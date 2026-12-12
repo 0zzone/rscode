@@ -1730,7 +1730,7 @@ impl Workbench {
 
     /// The inline original line number column left of the modified editor (`diffEditor.hideOriginalLineNumbers: false`).
     fn multi_diff_original_number(&self, line: Option<usize>, metrics: EditorMetrics) -> Div {
-        let column = super::line_number_column(metrics.line_numbers_width).h(px(metrics.line_height)).text_size(px(metrics.font_size)).line_height(px(metrics.line_height));
+        let column = super::line_number_column(metrics.line_numbers_width).h(px(metrics.line_height)).text_size(px(metrics.font_size)).font_weight(metrics.font_weight).line_height(px(metrics.line_height));
         div().flex().child(column.bg(self.color("editor.background")).text_color(self.color("editorLineNumber.foreground")).children(line.map(|line| (line + 1).to_string())))
     }
 
@@ -1770,6 +1770,7 @@ impl Workbench {
             .flex()
             .overflow_hidden()
             .text_size(px(metrics.font_size))
+            .font_weight(metrics.font_weight)
             .line_height(px(metrics.line_height))
             .text_color(self.color("editor.foreground"))
             .bg(self.color("editor.background"))
