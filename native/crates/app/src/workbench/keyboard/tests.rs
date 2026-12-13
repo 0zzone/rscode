@@ -137,6 +137,62 @@ fn keybindings_are_not_dispatched_while_an_ime_composition_is_in_progress(cx: &m
     assert_eq!(press(&workbench, "cmd-k", cx, &calls).0, ["myCommand"]);
 }
 
+#[cfg(target_os = "linux")]
+#[gpui::test]
+fn linux_terminal_dispatches_russian_layout_text_once(cx: &mut TestAppContext) {
+    use gpui::{KeyDownEvent, Keystroke, Modifiers, PlatformInput};
+
+    let (workbench, cx, _) = workbench_with(Vec::new(), cx);
+    let received = Rc::new(RefCell::new(String::new()));
+    let sink = received.clone();
+    cx.update(|window, _| window.activate_window());
+    workbench.update_in(cx, |workbench, window, cx| {
+        let launch = crate::terminal::ShellLaunchConfig { extension_pty: true, cwd: std::env::temp_dir(), ..Default::default() };
+        let id = workbench.add_terminal(launch, None, window, cx);
+        workbench.terminal_view.instance_mut(id).unwrap().process_input = Some(Box::new(move |text| sink.borrow_mut().push_str(text)));
+        workbench.show_terminal_tab(window, cx);
+    });
+    cx.run_until_parked();
+
+    let key_down = |cx: &mut VisualTestContext, key: &str, text: &str, modifiers: Modifiers| {
+        let keystroke = Keystroke { key: key.into(), key_char: Some(text.into()), modifiers };
+        let event = KeyDownEvent { keystroke, is_held: false, prefer_character_input: false };
+        cx.update(|window, cx| window.dispatch_event(PlatformInput::KeyDown(event), cx).propagate)
+    };
+    // Both XKB paths: a guessed US physical key and an untranslated keysym name.
+    for (key, text, modifiers) in [
+        ("g", "П", Modifiers::shift()),
+        ("h", "р", Modifiers::none()),
+        ("cyrillic_i", "и", Modifiers::none()),
+        ("d", "в", Modifiers::none()),
+        ("t", "е", Modifiers::none()),
+        ("n", "т", Modifiers::none()),
+        ("cyrillic_io", "Ё", Modifiers::shift()),
+        ("numerosign", "№", Modifiers::none()),
+        ("c", "с", Modifiers::control()),
+    ] {
+        assert!(!key_down(cx, key, text, modifiers), "do not insert {key} again via the platform input handler");
+    }
+    assert_eq!(received.borrow().as_str(), "ПриветЁ№\x03");
+    received.borrow_mut().clear();
+    for modifiers in [Modifiers::control(), Modifiers::alt(), Modifiers::super_key(), Modifiers::function()] {
+        key_down(cx, "cyrillic_a", "а", modifiers);
+    }
+    workbench.update(cx, |workbench, _| workbench.marked_text = Some(0..1));
+    key_down(cx, "cyrillic_a", "а", Modifiers::none());
+    workbench.update(cx, |workbench, _| {
+        workbench.marked_text = None;
+        workbench.keybindings.chords.push((parse_keybinding("ctrl+k")[0], "Ctrl+K".into()));
+    });
+    key_down(cx, "cyrillic_a", "а", Modifiers::none());
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.keybindings.chords.clear();
+        window.focus(&workbench.editor_focus, cx);
+    });
+    key_down(cx, "cyrillic_a", "а", Modifiers::none());
+    assert!(received.borrow().is_empty());
+}
+
 #[gpui::test]
 fn can_trigger_command_that_is_sharing_keybinding_with_chord(cx: &mut TestAppContext) {
     let (workbench, cx, calls) = workbench_with(vec![kb_item("cmd+k cmd+x", "chordCommand", None), kb_item("cmd+k", "simpleCommand", Some("key1"))], cx);

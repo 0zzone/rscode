@@ -245,6 +245,20 @@ impl Workbench {
             return;
         }
         if chord.is_modifier_key() {
+            // KeyCode.Unknown also lands here. XKB can deliver a printable character with
+            // no US shortcut key (e.g. Russian Shift+3: "numerosign", "№"). The terminal
+            // consumes key_char directly; stop the platform text handler from sending it twice.
+            #[cfg(target_os = "linux")]
+            if chord.key == 0
+                && !is_lone_modifier_up(keystroke)
+                && self.keybindings.chords.is_empty()
+                && keystroke.modifiers.is_subset_of(&gpui::Modifiers::shift())
+                && keystroke.key_char.as_deref().is_some_and(|text| !text.is_ascii() && !text.chars().any(char::is_control))
+                && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx)
+            {
+                cx.stop_propagation();
+                return;
+            }
             self.log_keybinding("\\ Keyboard event cannot be dispatched in keydown phase.");
             if is_lone_modifier_up(keystroke) {
                 if keystroke.key == "alt" {

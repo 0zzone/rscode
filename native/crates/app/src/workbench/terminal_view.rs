@@ -2,6 +2,8 @@
 //! side by side when split, with the tabs list at their right once there are two terminals.
 
 pub(super) mod grid;
+#[cfg(target_os = "linux")]
+mod ime;
 mod pty_turn;
 #[cfg(test)]
 mod tests;
@@ -1380,9 +1382,7 @@ impl Workbench {
             KeyResult::Send(data) => {
                 instance.input(&data);
                 let id = instance.id;
-                self.terminal_view.initial_hint_dismissed.insert(id);
-                self.terminal_view.suggest.user_data(&data);
-                self.terminal_view.command_guide = None;
+                self.terminal_did_type(id, &data);
             }
             KeyResult::PageUp => instance.scroll(Scroll::PageUp),
             KeyResult::PageDown => instance.scroll(Scroll::PageDown),
@@ -1392,6 +1392,12 @@ impl Workbench {
         self.sync_terminals_to_host();
         cx.notify();
         true
+    }
+
+    fn terminal_did_type(&mut self, id: u32, data: &str) {
+        self.terminal_view.initial_hint_dismissed.insert(id);
+        self.terminal_view.suggest.user_data(data);
+        self.terminal_view.command_guide = None;
     }
 
     /// `_skipTerminalCommands`: the defaults without the `-` entries of `terminal.integrated.commandsToSkipShell`,
@@ -1843,6 +1849,11 @@ impl Workbench {
         self.terminal_view.pane_bounds.insert(id, xterm_bounds);
         let sticky = self.terminal_sticky_scroll(id);
         let instance = self.terminal_view.instance(id).expect("resized above");
+        #[cfg(target_os = "linux")]
+        if focused && !detached {
+            let handler = ime::TerminalIme::new(cx.weak_entity(), instance, xterm_bounds);
+            window.handle_input(&self.terminal_view.focus, handler, cx);
+        }
         window.with_content_mask(Some(gpui::ContentMask { bounds }), |window| {
             grid::paint(xterm_bounds, instance, &look, window);
             if let Some(sticky) = &sticky {
