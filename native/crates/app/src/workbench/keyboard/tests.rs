@@ -23,6 +23,31 @@ fn kb_item(keybinding: &str, command: &str, when: Option<&str>) -> Item {
     Item::new(parse_keybinding(keybinding), command, None, when.map(|when| Expr::deserialize(when).unwrap()), true)
 }
 
+#[test]
+fn ordinary_terminal_keys_skip_context_but_conditional_bindings_get_one_fresh_snapshot() {
+    use std::cell::{Cell, LazyCell};
+    use std::collections::HashMap;
+
+    use crate::keybindings::{Resolution, Resolver};
+
+    let resolver = Resolver::new(vec![kb_item("b", "always", None), kb_item("m", "inTerminal", Some("terminalFocus && !terminalFindFocused"))], Vec::new());
+    let snapshots = Cell::new(0);
+    let resolve = |key: &str, focused: bool| {
+        let context = super::DispatchContext(LazyCell::new(|| {
+            snapshots.set(snapshots.get() + 1);
+            HashMap::from([("terminalFocus".to_owned(), Value::Bool(focused)), ("terminalFindFocused".to_owned(), Value::Bool(false))])
+        }));
+        resolver.resolve_logged(&context, &[], parse_keybinding(key)[0], &mut Vec::new())
+    };
+    assert_eq!(resolve("a", true), Resolution::NoMatchingKb);
+    assert!(matches!(resolve("b", true), Resolution::KbFound { command, .. } if command == "always"));
+    assert_eq!(snapshots.get(), 0);
+    assert!(matches!(resolve("m", true), Resolution::KbFound { command, .. } if command == "inTerminal"));
+    assert_eq!(snapshots.get(), 1);
+    assert_eq!(resolve("m", false), Resolution::NoMatchingKb);
+    assert_eq!(snapshots.get(), 2);
+}
+
 /// A workbench whose only keybindings are `items`, with every command they name recording its calls.
 fn workbench_with(items: Vec<Item>, cx: &mut TestAppContext) -> (Entity<Workbench>, &mut VisualTestContext, Calls) {
     let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();

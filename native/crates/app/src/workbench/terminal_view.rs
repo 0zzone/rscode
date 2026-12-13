@@ -2,6 +2,7 @@
 //! side by side when split, with the tabs list at their right once there are two terminals.
 
 pub(super) mod grid;
+mod pty_turn;
 #[cfg(test)]
 mod tests;
 
@@ -905,26 +906,39 @@ impl Workbench {
             return;
         }
         cx.spawn_in(window, async move |workbench, cx| {
-            while let Some(event) = receiver.next().await {
-                let mut events = vec![event];
-                while let Ok(event) = receiver.try_recv() {
-                    events.push(event);
-                }
+            let mut next = receiver.next().await;
+            while let Some(first) = next {
+                let mut pending = None;
+                let events = pty_turn::ready(first, || receiver.try_recv().ok(), &mut pending);
                 let handled = workbench.update_in(cx, |workbench, window, cx| workbench.terminal_events(id, events, window, cx));
                 if !matches!(handled, Ok(true)) {
                     break;
                 }
+                // Include output that arrived while finishing the update. Never delay a lone echo
+                // or poll an idle terminal; only a ready backlog needs a scheduler handoff.
+                next = match pending.or_else(|| receiver.try_recv().ok()) {
+                    Some(event) => {
+                        pty_turn::yield_once().await;
+                        Some(event)
+                    }
+                    None => receiver.next().await,
+                };
             }
         })
         .detach();
     }
 
     /// Returns false once the instance is gone.
-    fn terminal_events(&mut self, id: u32, events: Vec<PtyEvent>, window: &mut Window, cx: &mut Context<Self>) -> bool {
+    fn terminal_events(&mut self, id: u32, events: impl Iterator<Item = PtyEvent>, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if self.terminal_view.instance(id).is_none() {
+            return false;
+        }
+        let colors = TerminalColors::new(&self.theme);
+        let auto_replies = self.setting("terminal.integrated.autoReplies");
         for event in events {
             match event {
                 PtyEvent::Data(bytes) => {
-                    if self.terminal_data(id, &bytes, window, cx) {
+                    if self.apply_terminal_data(id, &bytes, &colors, &auto_replies, window, cx) {
                         self.sync_terminal_suggest(id, window, cx);
                     }
                 }
@@ -937,18 +951,28 @@ impl Workbench {
                 }
             }
         }
+        cx.notify();
         self.terminal_view.instance(id).is_some()
     }
 
     /// Output of the process, a PTY's or an extension pty's: the screen, the clipboard and what the host listens to.
     /// Returns whether the prompt input changed.
     pub(super) fn terminal_data(&mut self, id: u32, bytes: &[u8], window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if self.terminal_view.instance(id).is_none() {
+            return false;
+        }
         let colors = TerminalColors::new(&self.theme);
         let auto_replies = self.setting("terminal.integrated.autoReplies");
+        let changed = self.apply_terminal_data(id, bytes, &colors, &auto_replies, window, cx);
+        cx.notify();
+        changed
+    }
+
+    fn apply_terminal_data(&mut self, id: u32, bytes: &[u8], colors: &TerminalColors, auto_replies: &Value, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let Some(instance) = self.terminal_view.instance_mut(id) else { return false };
-        let processed = instance.process(bytes, &colors);
+        let processed = instance.process(bytes, colors);
         let input_changed = processed.input_changed;
-        instance.answer_auto_replies(&auto_replies, &processed.text);
+        instance.answer_auto_replies(auto_replies, &processed.text);
         // xtermTerminal.ts loads ClipboardAddon: OSC 52 writes go to the clipboard and `?` reads it back.
         if let Some(text) = instance.clipboard_requests.drain(..).last() {
             cx.write_to_clipboard(ClipboardItem::new_string(text));
@@ -966,7 +990,6 @@ impl Workbench {
             self.terminal_command_finished_quick_fixes(id, cx);
         }
         self.terminal_osc99(id, window, cx);
-        cx.notify();
         input_changed
     }
 

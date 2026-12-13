@@ -2,6 +2,7 @@
 //! down of the window resolves against the keybindings in the context of the focused part, before the
 //! focused element sees it. Multi-chord mode, its status messages and the context keys live here too.
 
+use std::cell::LazyCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
@@ -20,6 +21,16 @@ use crate::editor::TextDocument;
 use crate::keybindings::{self, Chord, Item, Resolution, Resolver};
 use crate::system_wide_keybindings::{HotKeys, SystemWide};
 use crate::workbench::editor_options::{COLUMN_SELECTION, FOLDING, MULTI_CURSOR_MODIFIER};
+
+/// One dispatch, one snapshot, and only if a binding reads a `when` key. Most terminal input
+/// has no binding: cloning all settings and visiting every workbench part would delay the PTY write.
+struct DispatchContext<F>(LazyCell<HashMap<String, Value>, F>);
+
+impl<F: FnOnce() -> HashMap<String, Value>> crate::contextkey::Context for DispatchContext<F> {
+    fn value(&self, key: &str) -> Option<&Value> {
+        self.0.get(key)
+    }
+}
 
 /// The keybindings and the dispatch state of `AbstractKeybindingService`.
 pub struct Keybindings {
@@ -246,7 +257,7 @@ impl Workbench {
         let current: Vec<Chord> = self.keybindings.chords.iter().map(|(chord, _)| *chord).collect();
         let in_chord_mode = !current.is_empty();
         let mut log = Vec::new();
-        let resolution = self.keybindings.resolver.resolve_logged(&self.keybinding_context(window), &current, chord, &mut log);
+        let resolution = self.keybindings.resolver.resolve_logged(&DispatchContext(LazyCell::new(|| self.keybinding_context(window))), &current, chord, &mut log);
         for line in &log {
             self.log_keybinding(line);
         }
