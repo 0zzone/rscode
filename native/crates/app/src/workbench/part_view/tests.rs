@@ -220,3 +220,27 @@ fn a_focused_unchecked_activity_item_draws_in_the_activity_bar_foreground(cx: &m
     // Windows cannot remove a folder while the live workbench holds a file in it.
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// docs/performance.md: `key_context` clones every setting, so the title bar builds it once for its global actions
+/// (their leading and navigation buttons and the overflow) instead of once for each. The empty editor group's
+/// watermark, in its own part view, builds its own.
+#[gpui::test]
+fn a_workbench_render_builds_the_key_context_once_for_the_title_bar(cx: &mut TestAppContext) {
+    use super::super::keyboard::KEY_CONTEXT_BUILDS;
+    let (dir, workbench, cx) = explorer("key-context-builds", cx);
+    let render = |cx: &mut VisualTestContext| {
+        workbench.update(cx, |_, cx| cx.notify());
+        cx.run_until_parked();
+        draw(cx);
+    };
+    for _ in 0..3 {
+        render(cx);
+    }
+    KEY_CONTEXT_BUILDS.with(|builds| builds.set(0));
+    render(cx);
+    let builds = KEY_CONTEXT_BUILDS.with(|builds| builds.get());
+    // The title bar and the watermark of the empty editor group.
+    assert_eq!(builds, 2, "a render builds the key context once for the title bar and once for the watermark");
+    // Windows cannot remove a folder while the live workbench holds a file in it.
+    let _ = std::fs::remove_dir_all(dir);
+}
