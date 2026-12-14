@@ -113,10 +113,9 @@ pub fn heading_level(content: &str) -> Option<u8> {
 /// `(start, end)` cell indices, outer ranges before the ranges they hold.
 pub fn folding_ranges(levels: &[Option<u8>]) -> Vec<(usize, usize)> {
     let headers: Vec<(usize, u8)> = levels.iter().enumerate().filter_map(|(index, level)| level.map(|level| (index, level))).collect();
-    let cells = levels;
     let mut ranges = Vec::new();
     for (position, (start, level)) in headers.iter().enumerate() {
-        let end = headers[position + 1..].iter().find(|(_, next)| next <= level).map_or(cells.len() - 1, |(next, _)| next - 1);
+        let end = headers[position + 1..].iter().find(|(_, next)| next <= level).map_or(levels.len() - 1, |(next, _)| next - 1);
         if end != *start {
             ranges.push((*start, end));
         }

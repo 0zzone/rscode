@@ -115,7 +115,7 @@ pub struct NotebookViews {
     /// notebookKernelServiceImpl.ts `getRunningSourceActions`: the label of the kernel source action running, by
     /// notebook.
     pub(super) running_sources: HashMap<String, String>,
-    heading_levels: std::cell::RefCell<HashMap<std::path::PathBuf, (u32, Option<u8>)>>,
+    heading_levels: std::cell::RefCell<HashMap<u32, (u32, Option<u8>)>>,
     base_context: std::cell::RefCell<Option<HashMap<String, Value>>>,
 }
 
@@ -147,7 +147,7 @@ impl NotebookViews {
     pub(super) fn heading_level(&self, editor: &OpenEditor) -> Option<u8> {
         let model = editor.text_model();
         let mut levels = self.heading_levels.borrow_mut();
-        if let Some((version, level)) = levels.get(&model.document.path)
+        if let Some((version, level)) = levels.get(&editor.model_id)
             && *version == model.version_id
         {
             return *level;
@@ -156,7 +156,7 @@ impl NotebookViews {
         if levels.len() > 4096 {
             levels.clear();
         }
-        levels.insert(model.document.path.clone(), (model.version_id, level));
+        levels.insert(editor.model_id, (model.version_id, level));
         level
     }
 }
