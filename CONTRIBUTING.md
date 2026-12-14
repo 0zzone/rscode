@@ -6,6 +6,13 @@ RSCode is a 1:1 port of VS Code 1.150.0 to Rust and [GPUI](https://www.gpui.rs):
 
 You need Rust (stable) with [cargo-gc](https://cargo-gc.leostera.dev) 0.2.0 (`cargo install cargo-gc --version 0.2.0 --locked`), [Bun](https://bun.sh) 1.4.5, Node.js 24 (for VS Code's own install and compile) and [Zig](https://ziglang.org) 0.17.1 (libghostty-vt-sys builds libghostty-vt with it). Every cargo command runs as `cargo gc <cmd>`: it removes the build artifacts no recent build used, so `native/target` stays bounded.
 
+Building Wasmtime also requires [CMake](https://cmake.org/download/) on your `PATH` (`brew install cmake` on macOS with Homebrew). Check with `cmake --version`.
+
+On macOS, check two more prerequisites before building.
+
+- Install the full [Xcode](https://developer.apple.com/xcode/) app (26 or later) and open it once to finish setup. The build uses Xcode's Icon Composer to render Dock icons. If `xcode-select -p` points to `/Library/Developer/CommandLineTools`, select Xcode with `sudo xcode-select --switch /Applications/Xcode.app`.
+- GPUI uses the [Metal Toolchain](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components) to compile shaders. If `xcrun metal --version` reports a missing toolchain, run `xcodebuild -downloadComponent metalToolchain` and check again.
+
 ```sh
 git clone --branch 1.150.0 --depth 1 https://github.com/microsoft/vscode upstream
 (cd upstream && npx -y pnpm@12.16.0 install && npx -y pnpm@12.16.0 run compile)
