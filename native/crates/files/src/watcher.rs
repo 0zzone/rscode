@@ -125,6 +125,55 @@ pub use notify::{Error as WatchError, ErrorKind as WatchErrorKind};
 /// the watcher's locks: it must not block or call back into the watcher.
 pub type OnError = Arc<dyn Fn(&WatchError) + Send + Sync>;
 
+/// fileService.ts `onDidFilesChange` of a window: the changes its workspace watcher (workspaceWatcher.ts) reports, for
+/// every part of the window that hears them. Upstream the extension host takes them from there
+/// (mainThreadFileSystemEventService.ts forwards `onDidFilesChange` as `$onFileEvent`) instead of watching the
+/// workspace again; a second recursive watch of each folder doubled inotify's watches and events.
+#[derive(Clone, Default)]
+pub struct FileChanges(Arc<Mutex<Subscribers>>);
+
+type Subscriber = Arc<dyn Fn(&[Change]) + Send + Sync>;
+
+#[derive(Default)]
+struct Subscribers {
+    next: u64,
+    listeners: Vec<(u64, Subscriber)>,
+}
+
+impl FileChanges {
+    /// `listener` hears every later `publish` until the subscription drops. It runs on the publisher's thread, the
+    /// watcher's: it must not block or call back into the watcher.
+    pub fn subscribe(&self, listener: impl Fn(&[Change]) + Send + Sync + 'static) -> FileChangesSubscription {
+        let mut subscribers = self.0.lock().unwrap();
+        subscribers.next += 1;
+        let id = subscribers.next;
+        subscribers.listeners.push((id, Arc::new(listener)));
+        FileChangesSubscription { changes: Arc::downgrade(&self.0), id }
+    }
+
+    pub fn publish(&self, changes: &[Change]) {
+        // Called outside the lock: a listener may subscribe or drop a subscription.
+        let listeners: Vec<Subscriber> = self.0.lock().unwrap().listeners.iter().map(|(_, listener)| listener.clone()).collect();
+        for listener in listeners {
+            listener(changes);
+        }
+    }
+}
+
+/// Ends its `FileChanges::subscribe` when dropped.
+pub struct FileChangesSubscription {
+    changes: Weak<Mutex<Subscribers>>,
+    id: u64,
+}
+
+impl Drop for FileChangesSubscription {
+    fn drop(&mut self) {
+        if let Some(changes) = self.changes.upgrade() {
+            changes.lock().unwrap().listeners.retain(|(id, _)| *id != self.id);
+        }
+    }
+}
+
 /// Watches folders and files by id; every batch of changes any watch covers goes to the callback, on the watcher's thread.
 pub struct Watcher {
     fs_events: Arc<Mutex<Backend>>,
@@ -1408,6 +1457,22 @@ mod tests {
     }
 
     /// nodejsWatcherLib.ts `onWatchedPathDeleted(requestResource)`: a watched folder's own deletion names the folder.
+    #[test]
+    fn file_changes_reach_every_subscriber_until_it_drops() {
+        let changes = FileChanges::default();
+        let (first, heard_first) = channel::<Vec<Change>>();
+        let (second, heard_second) = channel::<Vec<Change>>();
+        let first = Mutex::new(first);
+        let second = Mutex::new(second);
+        let subscription = changes.subscribe(move |batch| first.lock().unwrap().send(batch.to_vec()).unwrap());
+        let _kept = changes.subscribe(move |batch| second.lock().unwrap().send(batch.to_vec()).unwrap());
+        changes.publish(&[change("/w/a.txt", Updated)]);
+        drop(subscription);
+        changes.publish(&[change("/w/b.txt", Added)]);
+        assert_eq!(heard_first.try_iter().collect::<Vec<_>>(), [vec![change("/w/a.txt", Updated)]]);
+        assert_eq!(heard_second.try_iter().collect::<Vec<_>>(), [vec![change("/w/a.txt", Updated)], vec![change("/w/b.txt", Added)]]);
+    }
+
     #[test]
     fn a_deleted_watched_folder_reports_its_own_path() {
         let dir = std::env::temp_dir().join(format!("files-watch-own-folder-{}", std::process::id()));
