@@ -1595,7 +1595,7 @@ impl Workbench {
         let mut actions = Vec::new();
         // titlebarPart.ts: `MenuId.TitleBar`'s `0_leading` group and a separator lead the toolbar, but in a compact window.
         if !compact {
-            let leading = self.title_bar_global_buttons(TITLE_BAR_LEADING_GROUP, foreground, window, cx);
+            let leading = self.title_bar_global_buttons(TITLE_BAR_LEADING_GROUP, foreground, &self.key_context(window), cx);
             if !leading.is_empty() {
                 actions.extend(leading.into_iter().map(|(id, button)| title_item(actions_bar, &id, button, cx)));
                 actions.push(div().w(px(1.)).h(px(16.)).my(px(3.)).mx(px(4.)).bg(disabled).into_any_element());
@@ -1627,7 +1627,7 @@ impl Workbench {
         }
         // titlebarPart.ts: the global actions (`MenuId.TitleBar`, the bell) come after the layout controls.
         if !compact {
-            let global = self.title_bar_global_buttons("navigation", foreground, window, cx);
+            let global = self.title_bar_global_buttons("navigation", foreground, &self.key_context(window), cx);
             actions.extend(global.into_iter().map(|(id, button)| title_item(actions_bar, &id, button, cx)));
         }
         // titlebarPart.ts: with the activity bar on top or bottom, its global Manage action moves to the title bar.
