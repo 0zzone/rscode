@@ -441,7 +441,7 @@ impl Workbench {
     }
 
     /// The Search view's context keys (searchView.ts, constants.ts `SearchContext`).
-    pub(super) fn search_context(&self, window: &Window, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn search_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let visible = self.side_bar_view == SideBarView::Search;
         context.insert("searchViewletVisible".into(), json!(visible));
         if !visible {

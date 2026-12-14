@@ -269,7 +269,7 @@ impl Workbench {
     }
 
     /// The context keys of quickInputController.ts and quickInputService.ts.
-    pub(super) fn quick_input_context(&self, window: &Window, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn quick_input_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let Some(input) = self.quick_inputs.current() else { return };
         context.insert("inQuickOpen".into(), true.into());
         // `contextKey` of the quick access provider: Quick Open's is `inFilesPicker`.

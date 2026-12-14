@@ -353,7 +353,7 @@ impl Workbench {
         self.tasks.definitions.iter().filter(|definition| enabled(&definition.when)).map(|definition| definition.task_type.clone()).collect()
     }
 
-    pub(super) fn task_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn task_context(&self, context: &mut crate::contextkey::KeyContext) {
         context.insert("taskCommandsRegistered".into(), Value::Bool(self.tasks.commands_registered));
         // tasks.ts `TASK_RUNNING_STATE`: taskService.ts sets it from `isActiveSync`, which asks whether any active
         // task holds a terminal; the port's active tasks all run in one.

@@ -1297,7 +1297,7 @@ impl Workbench {
     }
 
     /// terminalContextKey.ts keys.
-    pub(super) fn terminal_context(&self, window: &Window, context: &mut HashMap<String, Value>) {
+    pub(super) fn terminal_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let view = &self.terminal_view;
         let focused = view.focus.is_focused(window);
         let find_focused = view.find.focus.is_focused(window);

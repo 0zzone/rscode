@@ -71,7 +71,7 @@ impl Workbench {
 
     /// `workspaceHasCommenting`, `activeCursorHasCommentingRange`, `activeEditorHasCommentingRange`,
     /// `activeCursorHasComment` and `commentWidgetVisible` (a thread of the editor is expanded).
-    pub(super) fn commenting_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn commenting_context(&self, context: &mut crate::contextkey::KeyContext) {
         context.insert("workspaceHasCommenting".into(), json!(self.comments_view_registered()));
         context.insert("commentingEnabled".into(), json!(!self.comments.commenting_disabled));
         let Some(editor) = self.editors.pane_editor() else { return };

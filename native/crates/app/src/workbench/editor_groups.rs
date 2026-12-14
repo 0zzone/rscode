@@ -396,7 +396,7 @@ impl Workbench {
     }
 
     /// The editor part's context keys (editorPart.ts `handleContextKeys`, editorGroupView.ts).
-    pub(super) fn editor_groups_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn editor_groups_context(&self, context: &mut crate::contextkey::KeyContext) {
         let groups = self.part_groups(self.editor_groups.part);
         // The modal group is in no grid: its keys follow the part's group active before it.
         let active = self.editors.group_ids_mru().into_iter().find(|group| groups.contains(group)).expect("the part has a group");

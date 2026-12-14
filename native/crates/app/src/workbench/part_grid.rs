@@ -148,7 +148,7 @@ impl Workbench {
         }
     }
 
-    pub(super) fn layout_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn layout_context(&self, context: &mut crate::contextkey::KeyContext) {
         let arrangement = self.arrangement();
         context.insert("sideBarVisible".into(), json!(self.is_part_visible(Part::SideBar)));
         context.insert("panelVisible".into(), json!(self.is_part_visible(Part::Panel)));

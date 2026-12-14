@@ -765,7 +765,7 @@ impl Workbench {
     }
 
     /// The context keys of the active webview editor: its editor id and its find widget's state.
-    pub(super) fn webview_editor_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn webview_editor_context(&self, context: &mut crate::contextkey::KeyContext) {
         let Some(active) = self.editors.active() else { return };
         let Some(panel) = self.webview_panels.panels.iter().find(|panel| panel.is_extensions() && panel.shows(active)) else { return };
         context.insert("activeEditor".into(), json!("WebviewEditor"));
@@ -1079,7 +1079,7 @@ mod tests {
         // A reveal in column One moves the panel there; its emptied group closes.
         request("$reveal", vec![json!("h1"), json!({ "viewColumn": 0, "preserveFocus": true })], cx);
         assert_eq!(states(cx), (1, json!({ "h1": { "visible": true, "active": true, "position": 0 } })));
-        let mut context = std::collections::HashMap::new();
+        let mut context = crate::contextkey::KeyContext::default();
         workbench.read_with(cx, |workbench, _| workbench.webview_editor_context(&mut context));
         assert_eq!(context.get("activeWebviewPanelId"), Some(&json!("preview")));
         // editorPart.ts `EditorAreaFocusContext`: the page of a webview editor holds the focus (the PDF preview's find keys).

@@ -13,7 +13,7 @@ use gpui::{
     App, Axis, Bounds, Context, DispatchPhase, EntityId, Hitbox, HitboxBehavior, IntoElement, ListState, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
     Pixels, Point, Rgba, ScrollDelta, ScrollHandle, ScrollEvent, Styled, Task, Window, canvas, div, fill, point, prelude::*, px, size,
 };
-use serde_json::{Value, json};
+use serde_json::json;
 
 use super::Workbench;
 use super::editor_view::Scrollbars;
@@ -450,7 +450,7 @@ impl Workbench {
     }
 
     /// listService.ts `createScrollObserver`: where the focused list's scroll position is.
-    pub(super) fn list_scroll_context(&self, window: &Window, context: &mut HashMap<String, Value>) {
+    pub(super) fn list_scroll_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let Some(list) = self.focused_list(window) else { return };
         let scroller = self.list_scroller(list);
         let (position, max) = (scroller.position(), scroller.max_position());
