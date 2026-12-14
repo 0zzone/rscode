@@ -233,6 +233,12 @@ impl Workbench {
         if self.find_input_keeps_arrow(keystroke, window) {
             return;
         }
+        // GPUI on Linux names a dead key composition after its composed keysym ("aacute"), which has no VS Code key
+        // code. It is not a modifier: the terminal still types its character, as xterm.js does from the keypress.
+        if chord.is_modifier_key() && !is_modifier_name(keystroke) && self.keybindings.chords.is_empty() && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx) {
+            cx.stop_propagation();
+            return;
+        }
         if chord.is_modifier_key() {
             self.log_keybinding("\\ Keyboard event cannot be dispatched in keydown phase.");
             if is_lone_modifier_up(keystroke) {
@@ -863,3 +869,8 @@ pub(super) fn report_failure(outcome: Outcome, cx: &mut Context<Workbench>) {
 
 #[cfg(test)]
 mod tests;
+
+/// A keystroke GPUI names after a modifier key, pressed or released.
+fn is_modifier_name(keystroke: &Keystroke) -> bool {
+    matches!(keystroke.key.as_str(), "shift" | "control" | "alt" | "platform" | "function")
+}
