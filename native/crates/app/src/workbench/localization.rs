@@ -4,7 +4,7 @@
 
 use std::path::PathBuf;
 
-use exthost::stores::{GalleryExtension, QueryOptions};
+use exthost::stores::{GalleryExtension, QueryOptions, Stores};
 use exthost::language_packs;
 use gpui::{Context, PromptLevel, Window};
 use serde_json::Value;
@@ -71,11 +71,7 @@ impl Workbench {
         self.show_quick_input(id, window, cx);
         self.flush_quick_input_events(window, cx);
         let stores = self.stores.clone();
-        let fetch = cx.background_executor().spawn(async move {
-            let options = QueryOptions { text: "category:\"language packs\"".into(), page_size: Some(20), page_number: 1, sort_by: None, sort_order: None, include_pre_release: false };
-            let pages = stores.search(&options);
-            pages.into_iter().filter_map(|page| page.result.ok()).flat_map(|(found, _)| found).collect::<Vec<GalleryExtension>>()
-        });
+        let fetch = cx.background_executor().spawn(async move { query_language_packs(&stores) });
         cx.spawn_in(window, async move |workbench, cx| {
             let available = available_languages(&fetch.await);
             let _ = workbench.update_in(cx, |workbench, window, cx| {
@@ -221,6 +217,49 @@ fn installed_languages(packs: &serde_json::Map<String, Value>) -> Vec<LanguageIt
 
 fn english() -> LanguageItem {
     LanguageItem { locale: "en".into(), label: "English".into(), extension_id: None, gallery: None }
+}
+
+/// The page the picker asks a store for at a time; the most packs any store lists run to a few pages of these.
+const LANGUAGE_PACKS_PAGE_SIZE: usize = 20;
+
+/// Every `category:"language packs"` result of every enabled store, page by page until each store's total is
+/// covered: a pack past the first page (the Arabic pack on Open VSX sits far down) would otherwise never be offered.
+fn query_language_packs(stores: &Stores) -> Vec<GalleryExtension> {
+    let options = QueryOptions { text: "category:\"language packs\"".into(), page_size: Some(LANGUAGE_PACKS_PAGE_SIZE), page_number: 1, sort_by: None, sort_order: None, include_pre_release: false };
+    let mut pages: Vec<(String, usize)> = stores.enabled().map(|store| (store.id.clone(), 1)).collect();
+    let mut found = Vec::new();
+    let mut loaded: Vec<(String, usize, usize)> = Vec::new();
+    while !pages.is_empty() {
+        for page in stores.search_pages(&pages, &options) {
+            match page.result {
+                Ok((extensions, total)) => {
+                    match loaded.iter().position(|(store, _, _)| *store == page.store) {
+                        Some(at) => {
+                            loaded[at].1 += extensions.len();
+                            loaded[at].2 = total;
+                        }
+                        None => loaded.push((page.store.clone(), extensions.len(), total)),
+                    }
+                    found.extend(extensions);
+                }
+                Err(error) => eprintln!("[localization] language packs query failed: {}: {error}", page.store),
+            }
+        }
+        pages = next_language_pages(&loaded, &pages);
+    }
+    found
+}
+
+/// The next page of each store whose loaded results do not yet cover its total, in store order; a store that
+/// answered no page, or whose total a later answer no longer reaches, stops.
+fn next_language_pages(loaded: &[(String, usize, usize)], asked: &[(String, usize)]) -> Vec<(String, usize)> {
+    loaded
+        .iter()
+        .filter_map(|(store, count, total)| {
+            let page = asked.iter().find(|(asked, _)| asked == store).map(|(_, page)| *page)?;
+            (count < total).then_some((store.clone(), page + 1))
+        })
+        .collect()
 }
 
 /// `getAvailableLanguages`: the gallery's packs with a localized language and an `lp-` tag, then English.

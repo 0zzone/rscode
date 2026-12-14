@@ -12,6 +12,36 @@ fn installed_languages_add_english_and_sort_by_label() {
 }
 
 #[test]
+fn next_language_pages_advance_only_stores_short_of_their_total() {
+    let loaded = vec![("open-vsx".to_string(), 20, 117), ("other".to_string(), 20, 20)];
+    let asked = vec![("open-vsx".to_string(), 1), ("other".to_string(), 1)];
+    assert_eq!(next_language_pages(&loaded, &asked), vec![("open-vsx".to_string(), 2)]);
+    // With the last page in, no store is asked again; a store that never answered is not asked either.
+    let loaded = vec![("open-vsx".to_string(), 117, 117)];
+    assert!(next_language_pages(&loaded, &asked).is_empty());
+}
+
+#[test]
+fn available_languages_offer_a_pack_beyond_the_first_page() {
+    let pack = |id: &str, locale: &str, label: &str| GalleryExtension {
+        id: id.to_string(),
+        tags: vec![format!("lp-{locale}")],
+        localized_languages: vec![label.to_string()],
+        ..GalleryExtension::default()
+    };
+    let found = vec![
+        pack("MS-CEINTL.vscode-language-pack-de", "de", "Deutsch"),
+        pack("Arabic-language.vscode-ar", "ar", "العربية"),
+        pack("Arabic-language.vscode-ar", "ar", "العربية"),
+    ];
+    let languages = available_languages(&found);
+    let locales: Vec<&str> = languages.iter().map(|language| language.locale.as_str()).collect();
+    assert_eq!(locales, ["de", "ar", "en"], "the Arabic pack is offered once, in first-seen order");
+    assert_eq!(languages[1].label, "العربية");
+    assert_eq!(languages[1].extension_id.as_deref(), Some("Arabic-language.vscode-ar"));
+}
+
+#[test]
 fn quick_pick_items_describe_locale_current_and_installs() {
     let item = LanguageItem { locale: "fr".into(), label: "français".into(), extension_id: Some("p.fr".into()), gallery: None };
     let entries = language_entries(&[english(), item], 3, "Installed");
