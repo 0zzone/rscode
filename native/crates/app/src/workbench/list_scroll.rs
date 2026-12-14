@@ -26,7 +26,7 @@ mod tests;
 
 /// listView.ts and the DomScrollableElements leave `verticalScrollbarSize` and `horizontalScrollbarSize` at
 /// scrollableElement.ts's global default, which modernUI.contribution.ts sets to `MODERN_UI_SCROLLBAR_SIZE`.
-const SCROLLBAR_SIZE: f32 = 8.;
+pub(super) const SCROLLBAR_SIZE: f32 = 8.;
 /// roundedCorners.css: cornerRadius.small on every `.scrollbar > .slider` under Modern UI.
 pub(super) const SLIDER_RADIUS: f32 = 4.;
 /// scrollableElement.ts `HIDE_TIMEOUT`.
@@ -305,7 +305,10 @@ impl Workbench {
 
     fn list_scrolled(&mut self, list: ListId, cx: &mut Context<Self>) {
         // Chromium's mouse move after a scroll leaves the row the content took from under the pointer; GPUI sends none.
-        self.leave_hover_target(cx);
+        // A hover's own contents take no target from under it.
+        if list != ListId::Scrollable(super::hover::HOVER_CONTENTS) {
+            self.leave_hover_target(cx);
+        }
         self.reveal_list_scrollbars(list, cx);
     }
 
