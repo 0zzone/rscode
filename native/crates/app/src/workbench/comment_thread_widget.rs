@@ -147,7 +147,7 @@ impl Workbench {
     /// `rangeActiveBackground`. Inline threads fill a line broken by the range to the editor's edge; floating ones end
     /// with the code, and a floating thread's empty range highlights its line's text (commentThreadFloatingWidget.ts).
     pub(super) fn comment_range_highlights(&self, editor: &OpenEditor, index: usize, char_width: f32, window: &Window) -> Vec<gpui::Div> {
-        if self.comments.commenting_disabled {
+        if self.comments.commenting_disabled || !self.comments.controllers.iter().any(|controller| controller.threads.iter().any(|thread| thread.zone_shown() && thread.range.is_some())) {
             return Vec::new();
         }
         let floating = self.floating_comment_threads();

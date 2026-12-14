@@ -250,6 +250,13 @@ impl Workbench {
         true
     }
 
+    fn drawn_list_scroller(&self, list: ListId) -> ListScroller {
+        match list {
+            ListId::Notebook(tab) => self.notebook_drawn_list_scroller(tab),
+            _ => self.list_scroller(list),
+        }
+    }
+
     /// `IListService.lastFocusedList` for the scroll commands and context key.
     fn focused_list(&self, window: &Window) -> Option<ListId> {
         if self.keybindings_editor.table_focus.is_focused(window) {
@@ -367,7 +374,7 @@ impl Workbench {
         if tabs && delta_left == 0. {
             (delta_left, delta_top) = (delta_top, 0.);
         }
-        let scroller = self.list_scroller(list);
+        let scroller = self.drawn_list_scroller(list);
         let smooth = !tabs && !editor_widget && matches!(event.delta, ScrollDelta::Lines(_)) && self.setting("workbench.list.smoothScrolling") == json!(true);
         // `getFutureScrollPosition`: a running smooth scroll continues from where it is going.
         let future = self.list_scroll(list).smooth.as_ref().map_or_else(|| scroller.position(), |smooth| smooth.to);
@@ -402,7 +409,7 @@ impl Workbench {
             ScrollDelta::Lines(delta) | ScrollDelta::Pages(delta) => (delta.x, delta.y),
         };
         let (_, delta_top) = wheel_scroll_delta(x, y, event.modifiers.alt, 1., 5.);
-        let scroller = self.list_scroller(list);
+        let scroller = self.drawn_list_scroller(list);
         let (position, max) = (scroller.position().y, scroller.max_position().y);
         (delta_top < 0. && position > 0.) || (delta_top > 0. && position < max)
     }
@@ -449,7 +456,7 @@ impl Workbench {
     /// listService.ts `createScrollObserver`: where the focused list's scroll position is.
     pub(super) fn list_scroll_context(&self, window: &Window, context: &mut HashMap<String, Value>) {
         let Some(list) = self.focused_list(window) else { return };
-        let scroller = self.list_scroller(list);
+        let scroller = self.drawn_list_scroller(list);
         let (position, max) = (scroller.position(), scroller.max_position());
         let at_top = position.y == 0.;
         // The reference's threshold of 1, since scrollHeight is rounded.
@@ -466,7 +473,7 @@ impl Workbench {
     /// The list's scroll layer, laid over the list's own bounds by its relative parent: it takes the wheel before the
     /// list, draws the top shadow and the scrollbars, and moves the list from them.
     pub(super) fn list_scroll_layer(&self, list: ListId, cx: &mut Context<Self>) -> impl IntoElement + use<> {
-        let scroller = self.list_scroller(list);
+        let scroller = self.drawn_list_scroller(list);
         let bounds = scroller.bounds();
         let (position, max) = (scroller.position(), scroller.max_position());
         let horizontal = self.horizontal_scrolling(list);

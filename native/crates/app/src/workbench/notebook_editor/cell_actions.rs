@@ -77,7 +77,7 @@ impl Workbench {
     /// The cell toolbar's scoped context keys (cellContextKeys.ts): the row's cell, not the focused one. The toolbar
     /// sits in the notebook editor, so its menus see the editor focused.
     fn cell_toolbar_context(&self, model: &NotebookModel, row: &CellRow, window: &Window) -> HashMap<String, Value> {
-        let mut context = self.key_context(window);
+        let mut context = self.notebook_views.base_context.borrow().clone().unwrap_or_else(|| self.key_context(window));
         let cell = &model.cells[row.index];
         let editable = !self.host.notebooks.interactives.iter().any(|interactive| interactive.notebook == model.uri_string());
         context.insert("notebookEditorFocused".into(), json!(true));
@@ -279,7 +279,7 @@ impl Workbench {
 
     /// The notebook toolbar's context: the editor focused, as the toolbar is in it.
     fn notebook_toolbar_context(&self, window: &Window) -> HashMap<String, Value> {
-        let mut context = self.key_context(window);
+        let mut context = self.notebook_views.base_context.borrow().clone().unwrap_or_else(|| self.key_context(window));
         context.insert("notebookEditorFocused".into(), json!(true));
         context
     }
@@ -414,9 +414,20 @@ impl Workbench {
 
     /// foldingModel.ts `recompute` over the notebook's cells.
     pub(in crate::workbench) fn notebook_folding_ranges(&self, model: &NotebookModel) -> Vec<(usize, usize)> {
-        let texts: Vec<String> = model.cells.iter().map(|cell| if cell.kind == MARKUP { self.cell_text(&cell.uri) } else { String::new() }).collect();
-        let sources: Vec<outline::CellSource> = model.cells.iter().zip(&texts).map(|(cell, text)| outline::CellSource { markup: cell.kind == MARKUP, text, executing: false }).collect();
-        outline::folding_ranges(&sources)
+        let editors = self.cell_editors();
+        self.notebook_folding_ranges_with(model, &editors)
+    }
+
+    pub(in crate::workbench) fn notebook_folding_ranges_with(&self, model: &NotebookModel, editors: &super::CellEditors) -> Vec<(usize, usize)> {
+        let levels: Vec<Option<u8>> = model
+            .cells
+            .iter()
+            .map(|cell| match cell.kind == MARKUP {
+                true => editors.get(&cell.uri).and_then(|editor| self.notebook_views.heading_level(editor)),
+                false => None,
+            })
+            .collect();
+        outline::folding_ranges(&levels)
     }
 
     /// Replaces cells with one undo step and moves the editor's focus to `focus`.

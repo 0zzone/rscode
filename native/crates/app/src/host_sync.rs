@@ -162,18 +162,13 @@ impl HostSync {
     /// and editor delta, the options that changed, then the tab model. `options` are a text editor's
     /// `ITextEditorConfiguration` as the workbench draws it (`options`); `readonly` is `isDocumentReadonly`, asked of added documents only.
     pub fn send_changes(&mut self, group: &EditorGroup, options: &dyn Fn(&OpenEditor) -> Value, readonly: &dyn Fn(&OpenEditor) -> bool) {
-        let open: Vec<&OpenEditor> = group.all_editors().filter(|editor| self.is_document(editor)).collect();
-        let mut added: Vec<&OpenEditor> = open.iter().copied().filter(|editor| !self.documents.iter().any(|(uri, _)| *uri == editor.document().uri_string())).collect();
+        let open: Vec<(&OpenEditor, String)> = group.all_editors().filter(|editor| self.is_document(editor)).map(|editor| (editor, editor.document().uri_string())).collect();
+        let known: HashSet<&str> = self.documents.iter().map(|(uri, _)| uri.as_str()).collect();
         // Editors of one model in several groups are one document.
-        let mut seen = Vec::new();
-        added.retain(|editor| {
-            let uri = editor.document().uri_string();
-            let new = !seen.contains(&uri);
-            seen.push(uri);
-            new
-        });
-        let removed: Vec<(String, Value)> =
-            self.documents.iter().filter(|(uri, _)| !open.iter().any(|editor| editor.document().uri_string() == *uri)).cloned().collect();
+        let mut seen = HashSet::new();
+        let added: Vec<&OpenEditor> = open.iter().filter(|(_, uri)| !known.contains(uri.as_str()) && seen.insert(uri.as_str())).map(|(editor, _)| *editor).collect();
+        let open_uris: HashSet<&str> = open.iter().map(|(_, uri)| uri.as_str()).collect();
+        let removed: Vec<(String, Value)> = self.documents.iter().filter(|(uri, _)| !open_uris.contains(uri.as_str())).cloned().collect();
         for editor in &added {
             for event in [format!("onLanguage:{}", editor.document().language_id), "onLanguage".to_string()] {
                 // `activate_by_event`, inlined: `is_text` still borrows `self.webview_tabs`.
