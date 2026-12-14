@@ -107,23 +107,23 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-**1534 of 3162 UI strings of the port go through the display language (48%).** The port takes its translations from the language packs of the 13 languages VS Code 1.150.0 ships, the latest on Open VSX. The rest of the UI shows English in every language. A UI string is a string the port shows that equals one of upstream's `localize` messages.
+**1553 of 3177 UI strings of the port go through the display language (48%).** The port takes its translations from the language packs of the 13 languages VS Code 1.150.0 ships, the latest on Open VSX. The rest of the UI shows English in every language. A UI string is a string the port shows that equals one of upstream's `localize` messages.
 
 | Language | Pack | Translated |
 |---|---|---|
-| 中文(繁體) (zh-tw) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| 中文(简体) (zh-cn) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| 日本語 (ja) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| 한국어 (ko) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| Deutsch (de) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| français (fr) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| español (es) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| русский (ru) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| italiano (it) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| português (Brasil) (pt-br) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| Türkçe (tr) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| čeština (cs) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
-| polski (pl) | 1.148.0 | `█████████░░░░░░░░░░░` 47% |
+| 中文(繁體) (zh-tw) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| 中文(简体) (zh-cn) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| 日本語 (ja) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| 한국어 (ko) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| Deutsch (de) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| français (fr) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| español (es) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| русский (ru) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| italiano (it) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| português (Brasil) (pt-br) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| Türkçe (tr) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| čeština (cs) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
+| polski (pl) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
 <!-- translation:end -->
 
 ## Cost
