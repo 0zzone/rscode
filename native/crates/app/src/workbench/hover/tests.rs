@@ -460,6 +460,24 @@ fn a_markdown_hover_wraps_at_the_max_width_and_is_placed_by_its_measured_size(cx
     assert_eq!(links, ["command:extension.js-debug.createDiagnostics"]);
 }
 
+/// scm.css `.history-item-hover`: a commit hover's paragraphs are 4px apart, not the 8px of other hovers, with 4px over
+/// the first and 2px under the last.
+#[gpui::test]
+fn a_history_item_hover_s_paragraphs_are_4px_apart(cx: &mut TestAppContext) {
+    let (workbench, cx) = open_workbench("hover-history-item-spacing", cx);
+    let target = Bounds { origin: point(px(300.), px(400.)), size: size(px(16.), px(22.)) };
+    let markdown = serde_json::json!({ "value": "one\n\ntwo\n\nthree" });
+    workbench.update_in(cx, |workbench, window, cx| workbench.show_managed_hover("target", super::HoverContent::Markdown(markdown), HoverOptions::history_item(), target, window, cx));
+    for _ in 0..2 {
+        cx.update(|window, cx| {
+            window.simulate_next_frame(cx);
+            drop(window.draw(cx));
+        });
+    }
+    let hover = cx.debug_bounds("workbench-hover").expect("the hover draws");
+    assert_eq!(hover.size.height, px(4. + 3. * 19. + 2. * 4. + 2. + 2. * 2. + 2.), "three lines, their margins, the padding and the border");
+}
+
 /// hoverWidget.ts `adjustHoverMaxHeight`: a markdown hover taller than its `maxHeightRatio` of the window (a long commit
 /// message in the Graph) is cut to that height and placed by it, and the wheel over it scrolls its contents to their
 /// end, not the list under it.
