@@ -519,21 +519,24 @@ pub(crate) struct FocusRef {
 impl FocusId {
     /// Obtains whether the element associated with this handle is currently focused.
     pub fn is_focused(&self, window: &Window) -> bool {
+        crate::fast::focus_reads::read_is_focused(window, *self);
         window.focus == Some(*self)
     }
 
     /// Obtains whether the element associated with this handle contains the focused
     /// element or is itself focused.
     pub fn contains_focused(&self, window: &Window, cx: &App) -> bool {
+        crate::fast::focus_reads::read_contains_focused(window, *self);
         window
-            .focused(cx)
+            .focus_handle_untracked(cx)
             .is_some_and(|focused| self.contains(focused.id, window))
     }
 
     /// Obtains whether the element associated with this handle is contained within the
     /// focused element or is itself focused.
     pub fn within_focused(&self, window: &Window, cx: &App) -> bool {
-        let focused = window.focused(cx);
+        crate::fast::focus_reads::read_any(window);
+        let focused = window.focus_handle_untracked(cx);
         focused.is_some_and(|focused| focused.id.contains(*self, window))
     }
 
@@ -3117,6 +3120,13 @@ impl Window {
 
     /// Obtain the currently focused [`FocusHandle`]. If no elements are focused, returns `None`.
     pub fn focused(&self, cx: &App) -> Option<FocusHandle> {
+        crate::fast::focus_reads::read_any(self);
+        self.focus_handle_untracked(cx)
+    }
+
+    /// [`Self::focused`], without noting the read for retained subtrees: for
+    /// readers that note a narrower one themselves.
+    pub(crate) fn focus_handle_untracked(&self, cx: &App) -> Option<FocusHandle> {
         self.focus
             .and_then(|id| FocusHandle::for_id(id, &cx.focus_handles))
     }
@@ -3139,12 +3149,13 @@ impl Window {
         }
 
         self.end_composition_before_focusing_native_view(handle.id, cx);
-        self.focus = Some(handle.id);
+        let previous = self.focus.replace(handle.id);
         self.sync_native_view_focus();
         self.focus_generation = self.focus_generation.wrapping_add(1);
         self.clear_pending_keystrokes(cx);
 
-        self.refresh();
+        // RSCode: draws again what reads the focus, not the whole window.
+        crate::fast::focus_reads::moved(self, previous);
     }
 
     /// Remove focus from all elements within this context's window.
@@ -3158,9 +3169,13 @@ impl Window {
         if self.focus.is_some() {
             self.focus_generation = self.focus_generation.wrapping_add(1);
         }
-        self.focus = None;
+        let previous = self.focus.take();
         self.sync_native_view_focus();
-        self.refresh();
+        // RSCode: draws again what reads the focus, not the whole window, and
+        // nothing when nothing was focused.
+        if previous.is_some() {
+            crate::fast::focus_reads::moved(self, previous);
+        }
     }
 
     /// Blur the window and don't allow anything in it to be focused again.
@@ -4468,12 +4483,14 @@ impl Window {
         }
         crate::fast::layers::hover_freeze::release_unhovered(self, cx);
         // Focus listeners may move focus (e.g. a dock forwarding focus to its active
-        // panel). `Window::focus` suppresses `refresh` while a draw is in progress, so
+        // panel). `Window::focus` asks for no frame while a draw is in progress, so
         // schedule another frame here to render the new focus state and dispatch the
-        // resulting focus events.
+        // resulting focus events. RSCode: what read the focus was marked changed by
+        // `Window::focus`, so the frame draws only that again.
         if self.focus != focus_before_listeners {
-            self.refresh();
+            self.invalidator.set_dirty(true);
         }
+        crate::fast::focus_reads::sweep(self, cx);
         self.needs_present.set(true);
 
         #[cfg(feature = "profiler")]

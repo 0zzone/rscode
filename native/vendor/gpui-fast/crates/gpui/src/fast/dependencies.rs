@@ -173,6 +173,7 @@ pub(crate) mod ambient {
 #[derive(Clone)]
 pub(crate) struct AmbientReads {
     globals: Rc<RefCell<Vec<TypeId>>>,
+    states: Rc<RefCell<Vec<(StateVersion, u64)>>>,
     recordings: Rc<Cell<usize>>,
 }
 
@@ -183,6 +184,22 @@ impl AmbientReads {
     pub(crate) fn note<T: 'static>(&self) {
         if self.recordings.get() > 0 {
             self.globals.borrow_mut().push(TypeId::of::<T>());
+        }
+    }
+
+    /// Whether a recording is open.
+    #[inline]
+    pub(crate) fn recording(&self) -> bool {
+        self.recordings.get() > 0
+    }
+
+    /// Records, for any recording that is open, that the window state
+    /// `version` belongs to was read as it is now. See
+    /// [`crate::fast::focus_reads`].
+    #[inline]
+    pub(crate) fn note_state(&self, version: &StateVersion) {
+        if self.recording() {
+            self.states.borrow_mut().push((version.clone(), version.get()));
         }
     }
 }
@@ -238,6 +255,7 @@ impl App {
     pub(crate) fn ambient_reads(&self) -> AmbientReads {
         AmbientReads {
             globals: self.dependencies.global_read_log.clone(),
+            states: self.dependencies.state_read_log.clone(),
             recordings: self.entities.access_log.recordings.clone(),
         }
     }
