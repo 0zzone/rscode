@@ -296,3 +296,23 @@ mod fake_portal {
         OwnedObjectPath::try_from(request).unwrap()
     }
 }
+
+/// RegisterHotKey gives an accelerator to one window system-wide, which is why the app shares one `HotKeys` across
+/// its workbench windows: a second `HotKeys` does not abort the app, and a dropped one frees its accelerators.
+#[cfg(target_os = "windows")]
+#[test]
+fn a_hot_key_is_held_once_system_wide_and_freed_when_dropped() {
+    let k = candidate("Ctrl+Alt+Shift+F9", "ctrl+alt+shift+f9", "cmd", None, false);
+    let (first_sender, _first) = futures::channel::mpsc::unbounded();
+    let mut first = super::HotKeys::new(first_sender);
+    if !first.register(&k) {
+        // Another application holds the key on this machine.
+        return;
+    }
+    let (second_sender, _second) = futures::channel::mpsc::unbounded();
+    let mut second = super::HotKeys::new(second_sender);
+    assert!(!second.register(&k), "a hot key is registered once system-wide");
+    drop(first);
+    assert!(second.register(&k));
+    assert_eq!(second.accelerator(2), Some("Ctrl+Alt+Shift+F9"));
+}
