@@ -503,8 +503,14 @@ fn mode(recursive: bool) -> RecursiveMode {
 /// parcel-bundler/watcher#76). notify follows them unless this is off, so a Wine `dosdevices/z:` link to `/`
 /// is watched as the whole disk, including `/proc` symlink loops. The path the watch was asked for is still
 /// followed when that path is itself a link. FSEvents ignores the flag.
-fn notify_backend(handler: Handler) -> notify::Result<Backend> {
-    let config = notify::Config::default().with_follow_symlinks(false);
+///
+/// It is told only the events the handler takes: creations, removals and modifications, as
+/// parcel's inotify backend watches (`IN_CREATE`, `IN_DELETE`, `IN_MODIFY`, `IN_ATTRIB`, the moves and the root's own
+/// deletion and move), never an open or a close. notify's default also asks inotify for every open and every close
+/// after a write (`Access` events, which `Handler` drops): a `git status` in a watched workspace opened every folder
+/// and many files below it, hundreds of events that woke notify's thread for nothing.
+fn notify_backend(handler: impl notify::EventHandler) -> notify::Result<Backend> {
+    let config = notify::Config::default().with_follow_symlinks(false).with_event_kinds(notify::EventKindMask::CORE);
     let watcher = <notify::RecommendedWatcher as notify::Watcher>::new(handler, config)?;
     Ok(Box::new(watcher))
 }
@@ -719,6 +725,27 @@ mod tests {
     /// A handler for `watcher`'s first backend, as `Watcher::new` gives notify, sending its changes to `sender`.
     fn handler_of(watcher: &Watcher, sender: Sender<Change>) -> Handler {
         Handler { sender, errors: watcher.errors.clone(), recursive_roots: watcher.recursive_roots.clone(), restarts: Arc::default(), backend: 0, restart_target: watcher.restart_target.clone() }
+    }
+
+    /// A file read in a watched folder raises nothing in notify's backend; a write still does.
+    #[test]
+    fn the_backend_hears_writes_not_reads() {
+        let dir = std::env::temp_dir().join(format!("rscode-watch-reads-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("read.txt");
+        std::fs::write(&file, "content").unwrap();
+        let (sender, receiver) = channel::<notify::Result<notify::Event>>();
+        let mut backend = notify_backend(sender).unwrap();
+        backend.watch(&dir, RecursiveMode::Recursive).unwrap();
+        let _ = std::fs::read_dir(&dir).unwrap().count();
+        let _ = std::fs::read_to_string(&file).unwrap();
+        let heard_read = receiver.recv_timeout(Duration::from_millis(300));
+        std::fs::write(dir.join("written.txt"), "new").unwrap();
+        let heard_write = receiver.recv_timeout(Duration::from_secs(2));
+        drop(backend);
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(heard_read.is_err(), "a read raised {heard_read:?}");
+        assert!(heard_write.is_ok(), "a write raised nothing");
     }
 
     #[test]
