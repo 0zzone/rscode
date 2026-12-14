@@ -244,6 +244,42 @@ fn a_deactivated_window_hides_the_cursors_and_stops_the_blink(cx: &mut TestAppCo
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// The pointer onto the Explorer's scrollbar slider, and off it along the track, draws the slider's hover color in the
+/// side bar alone: nothing notifies the workbench, and the other parts stay cached, as with a scroll.
+#[gpui::test]
+fn a_slider_hover_draws_again_only_the_part_it_is_in(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = explorer("slider-hover", cx);
+    let notified = Rc::new(Cell::new(0));
+    let _observer = {
+        let notified = notified.clone();
+        cx.update(|_, cx| cx.observe(&workbench, move |_, _| notified.set(notified.get() + 1)))
+    };
+    let bounds = workbench.read_with(cx, |workbench, _| workbench.list_scroller(ListId::Explorer).bounds());
+    // Both on the vertical track, which blocks the rows under it: low on it, off the slider at the top, then on the
+    // slider, so the rows' hover stays as it is.
+    let x = bounds.right() - gpui::px(3.);
+    let (track, slider) = (point(x, bounds.top() + bounds.size.height * 0.75), point(x, bounds.top() + gpui::px(4.)));
+    cx.simulate_mouse_move(bounds.center(), None, Modifiers::none());
+    cx.run_until_parked();
+    cx.simulate_mouse_move(track, None, Modifiers::none());
+    cx.run_until_parked();
+    draw(cx);
+    cx.run_until_parked();
+    for (to, what) in [(slider, "onto the slider"), (track, "off the slider")] {
+        let notifications = notified.get();
+        let (side_bar, title_bar, status_bar) = (part_renders(&workbench, Part::SideBar, cx), view_renders(&workbench, CachedPart::TitleBar, cx), view_renders(&workbench, CachedPart::StatusBar, cx));
+        cx.simulate_mouse_move(to, None, Modifiers::none());
+        cx.run_until_parked();
+        draw(cx);
+        assert_eq!(notified.get(), notifications, "{what}: the workbench is not notified");
+        assert!(part_renders(&workbench, Part::SideBar, cx) > side_bar, "{what}: the side bar draws the slider's hover");
+        assert_eq!(view_renders(&workbench, CachedPart::TitleBar, cx), title_bar, "{what}: the title bar is reused");
+        assert_eq!(view_renders(&workbench, CachedPart::StatusBar, cx), status_bar, "{what}: the status bar is reused");
+    }
+    // Windows cannot remove a folder while the live workbench holds a file in it.
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 /// activityaction.css `.action-item:focus .action-label`: a focused unchecked activity item draws in
 /// activityBar.foreground; the focus change draws the cached activity bar again.
 #[gpui::test]
