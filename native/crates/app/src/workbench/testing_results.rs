@@ -359,7 +359,12 @@ impl Workbench {
     pub(super) fn open_coverage_element(&mut self, element: &ResultsElement, cx: &mut Context<Self>) {
         let ResultsElement::Coverage { result, task } = element else { return };
         match self.is_coverage_open(element) {
-            true => self.testing.coverage.selected = None,
+            // testCoverageService.ts `closeCoverage`: the results row's label, the editors' coverage and the
+            // Test Coverage view all follow.
+            true => {
+                self.testing.coverage.selected = None;
+                cx.notify();
+            }
             false => self.open_coverage(result, *task, true, cx),
         }
     }

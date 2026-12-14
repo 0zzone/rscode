@@ -425,7 +425,8 @@ impl Workbench {
                 true => self.release_code_action_set(set),
                 false => self.set_active_code_actions(Some(set)),
             }
-            return cx.notify();
+            // The lightbulb is the editor's.
+            return self.notify_active_editor_parts(cx);
         }
         if trigger.filter.include.is_some() {
             if let Some(item) = valid_action_to_apply(&trigger, &set) {

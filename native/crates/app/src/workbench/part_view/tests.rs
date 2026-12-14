@@ -302,3 +302,231 @@ fn a_focused_unchecked_activity_item_draws_in_the_activity_bar_foreground(cx: &m
     // Windows cannot remove a folder while the live workbench holds a file in it.
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// A file of `lines` lines open in the main part, its editor focused, the panel shown, every part drawn.
+fn editing<'a>(name: &str, lines: usize, cx: &'a mut TestAppContext) -> (PathBuf, gpui::Entity<Workbench>, &'a mut VisualTestContext) {
+    let (dir, workbench, cx) = explorer(name, cx);
+    let file = dir.join("edited.txt");
+    std::fs::write(&file, "line\n".repeat(lines)).unwrap();
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.watch_editor_focus(window, cx);
+        workbench.set_part_hidden(Part::Panel, false, cx);
+        workbench.open_file(file, true, window, cx);
+    });
+    cx.update(|window, _| window.activate_window());
+    cx.run_until_parked();
+    workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.editor_focus, cx));
+    cx.run_until_parked();
+    draw(cx);
+    cx.run_until_parked();
+    (dir, workbench, cx)
+}
+
+/// The first line of the active editor, with whether its editor has the focus and is read-only, for a key's check.
+fn first_line(workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext) -> (String, bool, bool) {
+    workbench.update_in(cx, |workbench, window, _| {
+        (workbench.editors.active().unwrap().document().lines[0].clone(), workbench.editor_focus.is_focused(window), workbench.active_editor_readonly().is_some())
+    })
+}
+
+fn command(workbench: &gpui::Entity<Workbench>, id: &str, args: Vec<serde_json::Value>, cx: &mut VisualTestContext) {
+    workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command(id, args, window, cx)));
+    cx.run_until_parked();
+    draw(cx);
+    cx.run_until_parked();
+}
+
+fn type_text(workbench: &gpui::Entity<Workbench>, text: &str, cx: &mut VisualTestContext) {
+    command(workbench, "type", vec![serde_json::json!({ "text": text })], cx);
+}
+
+const PARTS: [CachedPart; 7] = [
+    CachedPart::TitleBar,
+    CachedPart::Grid(Part::ActivityBar),
+    CachedPart::Grid(Part::SideBar),
+    CachedPart::Grid(Part::Editor),
+    CachedPart::Grid(Part::Panel),
+    CachedPart::StatusBar,
+    CachedPart::Grid(Part::AuxiliaryBar),
+];
+
+/// The parts that drew again while `change` ran, of those drawn before it.
+fn parts_drawn_by(workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext, change: impl FnOnce(&mut VisualTestContext)) -> Vec<CachedPart> {
+    let renders = |cx: &mut VisualTestContext| -> Vec<Option<usize>> {
+        workbench.read_with(cx, |workbench, cx| PARTS.iter().map(|part| workbench.part_view_entity(*part).map(|view| view.read(cx).renders)).collect())
+    };
+    let before = renders(cx);
+    change(cx);
+    let after = renders(cx);
+    PARTS.iter().zip(before.iter().zip(&after)).filter(|(_, (before, after))| before.is_some() && before != after).map(|(part, _)| *part).collect()
+}
+
+fn assert_retained(what: &str, cx: &mut VisualTestContext) {
+    assert_eq!(cx.update(|window, cx| window.retained_frame_difference(cx)), None, "{what}: the parts drawn equal a full redraw");
+}
+
+/// GPUI_RETENTION_CHECK=1 draws every settled frame again from scratch to compare it, which renders every part view and
+/// so changes the counts `parts_drawn_by` reads. The tests that count skip under it; each compares its own frame
+/// with a full redraw in `assert_retained`.
+fn under_the_retention_check() -> bool {
+    std::env::var("GPUI_RETENTION_CHECK").is_ok_and(|value| value == "1")
+}
+
+/// editorStatus.ts follows `onDidChangeModelContent` and the code editor its own model: a key typed into an edited
+/// file draws the editor part and the status bar again, and leaves the title bar, the activity bar, the side bar
+/// and the panel as they drew.
+#[gpui::test]
+fn typing_draws_the_editor_part_and_the_status_bar_alone(cx: &mut TestAppContext) {
+    if under_the_retention_check() {
+        return;
+    }
+    let (dir, workbench, cx) = editing("typing", 20, cx);
+    // The first key makes the file dirty, which the Explorer's badge and the title show.
+    type_text(&workbench, "a", cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| type_text(&workbench, "b", cx));
+    assert_eq!(first_line(&workbench, cx), ("abline".to_string(), true, false), "(first line, focused, read-only)");
+    assert_eq!(drawn, vec![CachedPart::Grid(Part::Editor), CachedPart::StatusBar]);
+    assert_retained("typing", cx);
+    // Windows cannot remove a folder while the live workbench holds a file in it.
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// codeEditorWidget.ts `onDidChangeCursorPosition`: a caret move draws the editor part and the status bar's
+/// position again, nothing else.
+#[gpui::test]
+fn a_caret_move_draws_the_editor_part_and_the_status_bar_alone(cx: &mut TestAppContext) {
+    if under_the_retention_check() {
+        return;
+    }
+    let (dir, workbench, cx) = editing("caret", 20, cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| command(&workbench, "cursorRight", vec![], cx));
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.editors.active().unwrap().selection().head.column), 1);
+    assert_eq!(drawn, vec![CachedPart::Grid(Part::Editor), CachedPart::StatusBar]);
+    assert_retained("caret", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// dirtyFilesIndicator.ts: the key that makes a file dirty changes the Explorer's badge in the activity bar and
+/// the file's row in Open Editors, so every part draws again.
+#[gpui::test]
+fn the_key_that_makes_a_file_dirty_draws_every_part(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = editing("dirty", 20, cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| type_text(&workbench, "a", cx));
+    assert_eq!(first_line(&workbench, cx), ("aline".to_string(), true, false), "(first line, focused, read-only)");
+    assert!(drawn.contains(&CachedPart::Grid(Part::ActivityBar)), "the badge draws: {drawn:?}");
+    assert!(drawn.contains(&CachedPart::Grid(Part::SideBar)), "Open Editors draws: {drawn:?}");
+    assert_retained("first key", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// untitledTextEditorModel.ts `onDidChangeName`: a key on an untitled editor's first line renames it, which the
+/// window title in the title bar shows.
+#[gpui::test]
+fn a_key_that_renames_an_untitled_editor_draws_the_title_bar(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = editing("untitled", 1, cx);
+    command(&workbench, "workbench.action.files.newUntitledFile", vec![], cx);
+    workbench.update_in(cx, |workbench, window, cx| window.focus(&workbench.editor_focus, cx));
+    type_text(&workbench, "a", cx);
+    let title = |cx: &mut VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.window_title());
+    let before = title(cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| type_text(&workbench, "b", cx));
+    assert_ne!(title(cx), before, "the name follows the first line");
+    assert!(drawn.contains(&CachedPart::TitleBar), "the title draws: {drawn:?}");
+    assert_retained("untitled name", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// commandCenterControl.ts: the caret's jump that gives the history an entry to go back to enables Go Back in the
+/// title bar's command center.
+#[gpui::test]
+fn a_caret_jump_that_enables_go_back_draws_the_title_bar(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = editing("go-back", 200, cx);
+    let can_go_back = |cx: &mut VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.can_navigate(true));
+    assert!(!can_go_back(cx));
+    let drawn = parts_drawn_by(&workbench, cx, |cx| command(&workbench, "cursorBottom", vec![], cx));
+    assert!(can_go_back(cx), "the jump leaves an entry to go back to");
+    assert!(drawn.contains(&CachedPart::TitleBar), "Go Back draws: {drawn:?}");
+    // The jump scrolled: the editor's scrollbars fade out before the frame settles (scrollableElement.ts).
+    cx.executor().advance_clock(std::time::Duration::from_secs(2));
+    cx.run_until_parked();
+    draw(cx);
+    assert_retained("go back", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// codeEditorWidget.ts lays a wider line out inside the editor: the line that grows past the editor's width moves
+/// its horizontal scrollbar, which the editor part draws, and leaves the other parts as they drew.
+#[gpui::test]
+fn a_line_typed_past_the_editor_width_draws_the_editor_part_and_the_status_bar_alone(cx: &mut TestAppContext) {
+    if under_the_retention_check() {
+        return;
+    }
+    let (dir, workbench, cx) = editing("wide", 20, cx);
+    type_text(&workbench, "a", cx);
+    let wide = "w".repeat(400);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| type_text(&workbench, &wide, cx));
+    assert_eq!(first_line(&workbench, cx).0.len(), 405, "the line grew");
+    assert_eq!(drawn, vec![CachedPart::Grid(Part::Editor), CachedPart::StatusBar]);
+    cx.executor().advance_clock(std::time::Duration::from_secs(2));
+    cx.run_until_parked();
+    draw(cx);
+    assert_retained("wide line", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// terminalInstance.ts writes a shell's output into its own xterm: plain output draws the panel that shows the
+/// terminal, nothing else.
+#[gpui::test]
+fn terminal_output_draws_the_panel_alone(cx: &mut TestAppContext) {
+    if under_the_retention_check() {
+        return;
+    }
+    let (dir, workbench, cx) = editing("terminal", 20, cx);
+    let id = workbench.update_in(cx, |workbench, window, cx| {
+        let launch = crate::terminal::ShellLaunchConfig { extension_pty: true, cwd: std::env::temp_dir(), ..Default::default() };
+        workbench.add_terminal(launch, None, window, cx)
+    });
+    cx.run_until_parked();
+    draw(cx);
+    cx.run_until_parked();
+    let output = |text: &'static str, cx: &mut VisualTestContext| {
+        workbench.update_in(cx, |workbench, window, cx| _ = workbench.terminal_data(id, text.as_bytes(), window, cx));
+        cx.run_until_parked();
+        draw(cx);
+        cx.run_until_parked();
+    };
+    output("first\r\n", cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| output("second\r\n", cx));
+    assert_eq!(drawn, vec![CachedPart::Grid(Part::Panel)]);
+    assert_retained("terminal output", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// commandDetectionCapability.ts `onCommandExecuted` and the execution's data events: the output of a running
+/// command (after OSC 633;C) goes to the host as the execution's data and draws the panel alone; the command's start
+/// and finish are what decorate the terminal and draw every part.
+#[gpui::test]
+fn a_running_command_s_output_draws_the_panel_alone(cx: &mut TestAppContext) {
+    if under_the_retention_check() {
+        return;
+    }
+    let (dir, workbench, cx) = editing("terminal-command", 20, cx);
+    let id = workbench.update_in(cx, |workbench, window, cx| {
+        let launch = crate::terminal::ShellLaunchConfig { extension_pty: true, cwd: std::env::temp_dir(), ..Default::default() };
+        workbench.add_terminal(launch, None, window, cx)
+    });
+    cx.run_until_parked();
+    draw(cx);
+    cx.run_until_parked();
+    let output = |text: &'static str, cx: &mut VisualTestContext| {
+        workbench.update_in(cx, |workbench, window, cx| _ = workbench.terminal_data(id, text.as_bytes(), window, cx));
+        cx.run_until_parked();
+        draw(cx);
+        cx.run_until_parked();
+    };
+    output("\x1b]633;A\x07$ \x1b]633;B\x07loop\r\n\x1b]633;E;loop\x07\x1b]633;C\x07first\r\n", cx);
+    let drawn = parts_drawn_by(&workbench, cx, |cx| output("second\r\n", cx));
+    assert_eq!(drawn, vec![CachedPart::Grid(Part::Panel)]);
+    assert_retained("command output", cx);
+    let _ = std::fs::remove_dir_all(dir);
+}

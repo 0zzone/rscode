@@ -607,6 +607,15 @@ pub struct Workbench {
     appearance: Option<appearance_customization::Appearance>,
     part_grid: part_grid::PartGrid,
     part_views: HashMap<part_view::CachedPart, gpui::Entity<part_view::PartView>>,
+    /// What each part last drew of the active editor (`part_view::notify_active_editor_parts`).
+    parts_drawn: HashMap<part_view::CachedPart, part_view::EditorChrome>,
+    /// What `Workbench::render` reads first, notified to draw the Workbench again without its part views
+    /// (`part_view::redraw_root`).
+    root_ping: gpui::Entity<()>,
+    /// The part views drawn since the Workbench last drew, and, while it draws, those drawn before it: a part view
+    /// not among them keeps its last frame, and what it drew then still shows (`part_view::part_drew`).
+    parts_rendered: std::collections::HashSet<part_view::CachedPart>,
+    parts_rendered_before: std::collections::HashSet<part_view::CachedPart>,
     zen_mode: zen_mode::ZenMode,
     named_layouts: named_layouts::NamedLayouts,
     activities: activity::Activities,
@@ -663,7 +672,9 @@ pub struct Workbench {
 impl Render for Workbench {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // Cursors move and editors switch on many paths; every one of them renders.
-        self.forget_painted_hover_targets(window);
+        self.root_ping.read(cx);
+        self.parts_rendered_before = std::mem::take(&mut self.parts_rendered);
+        self.forget_hidden_parts(window);
         self.close_editor_message_on_cursor_change(cx);
         self.stop_inspect_tokens_on_model_change();
         self.follow_inspect_tokens_cursor(cx);
@@ -1010,6 +1021,10 @@ impl Workbench {
             appearance: None,
             part_grid: part_grid::PartGrid::default(),
             part_views: HashMap::new(),
+            parts_drawn: HashMap::new(),
+            root_ping: cx.new(|_| ()),
+            parts_rendered: Default::default(),
+            parts_rendered_before: Default::default(),
             zen_mode: Default::default(),
             named_layouts: Default::default(),
             activities: Default::default(),

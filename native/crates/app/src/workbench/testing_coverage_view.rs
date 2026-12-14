@@ -187,6 +187,8 @@ impl Workbench {
         if focus {
             self.show_view_container(super::view_locations::TESTING_CONTAINER, cx);
         }
+        // The results row's label, the editors' coverage and the Test Coverage view follow the selection.
+        cx.notify();
     }
 
     /// `onResultsChanged` with `completed`: the first task with coverage opens without focus, else coverage closes.
@@ -194,7 +196,10 @@ impl Workbench {
         let task = self.testing.results.iter().find(|result| result.id == run).and_then(|result| result.tasks.iter().position(|task| task.coverage.is_some()));
         match task {
             Some(task) => self.open_coverage(run, task, false, cx),
-            None => self.testing.coverage.selected = None,
+            None => {
+                self.testing.coverage.selected = None;
+                cx.notify();
+            }
         }
     }
 

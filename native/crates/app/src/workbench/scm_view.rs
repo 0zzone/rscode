@@ -567,7 +567,8 @@ impl Workbench {
     /// ancestors; the view shown again or a change of the shown repositories reveals it only where no collapsed
     /// ancestor hides it (#351225).
     pub(in crate::workbench) fn auto_reveal_scm_resource(&mut self) {
-        let shown = self.scm.changes_drawn.replace(false);
+        // A part that kept its frame still shows the Changes view it drew.
+        let shown = self.scm.changes_drawn.replace(false) || (self.scm.changes_shown && self.is_view_visible(super::view_panes::SCM_CHANGES_VIEW));
         let was_shown = std::mem::replace(&mut self.scm.changes_shown, shown);
         if !shown {
             return;
