@@ -1369,6 +1369,11 @@ impl Workbench {
         self.schedule_keybinding_marks(cx);
         self.schedule_unsupported_settings_markers(cx);
         self.update_marker_decorations(None);
+        // Send notebook and document/editor deltas before language providers request data for the opened document.
+        self.sync_webview_panels();
+        self.text_files_editors_changed();
+        self.send_notebook_changes();
+        self.send_host_changes();
         self.code_actions_model_changed(cx);
         self.code_lens_model_changed(cx);
         self.sync_comment_widgets();
@@ -1382,16 +1387,12 @@ impl Workbench {
         self.linked_editing_reinitialize(true, cx);
         self.semantic_tokens_model_changed(cx);
         self.refresh_language_status(cx);
-        self.sync_webview_panels();
         self.auto_lock_group();
         self.sync_editor_insets();
-        self.text_files_editors_changed();
         self.leave_compact_mode();
         self.save_editor_part_state();
         self.close_auxiliary_windows_of_closed_parts(cx);
         self.show_editor_if_hidden(cx);
-        self.send_notebook_changes();
-        self.send_host_changes();
         self.problems_quick_fix_model_opened(cx);
         self.track_locked_scroll_panes();
         cx.notify();
