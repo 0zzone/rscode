@@ -26,6 +26,7 @@ mod observers;
 mod oracle;
 mod pointer;
 mod press;
+mod press_reads;
 mod retained;
 mod retained_bench;
 mod scene_order;
