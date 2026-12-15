@@ -58,7 +58,7 @@ impl Workbench {
         let folder = workspace.file.is_none();
         let label = match &workspace.file {
             None => path_label(workspace.folders[0].fs_path(), None),
-            Some(file) => crate::nls::localize_args("vs/workbench/services/label/common/labelService#workspaceName", "{0} (Workspace)", &[&path_label(&file.with_extension(""), None)]),
+            Some(file) => crate::nls::localize_args("vs/workbench/services/label/common/labelService#workspaceNameVerbose", "{0} (Workspace)", &[&path_label(&file.with_extension(""), None)]),
         };
         // No productService.nameShort " Dev" suffix: the port names itself as a release build (port/notes.md Branding).
         let details = vec![
