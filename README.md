@@ -28,6 +28,9 @@ Extensions come from Open VSX, and more VS Code galleries can be added as stores
 
 Builds for macOS, Linux and Windows.
 
+> [!WARNING]
+> Download RSCode only from the [official releases](https://github.com/rokartur/rscode/releases) or [rscode.app](https://rscode.app). `rscode.dev` and `rscode.org` are not affiliated with this project in any way: do not download or run any files from those domains.
+
 ## Benchmark
 
 Opening the VS Code 1.150.0 source (22,408 files) with warm caches, median of 5 runs, RSCode at commit 434858bad42 (PR #511):
