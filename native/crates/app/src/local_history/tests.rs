@@ -160,3 +160,15 @@ fn all_files_lists_the_files_with_entries_until_all_are_removed() {
     remove_all(&home).unwrap();
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn local_history_localizes_registered_sources_only() {
+    let _pack = crate::nls::test_pack::set(serde_json::json!({
+        "vs/workbench/services/workingCopy/common/workingCopyHistoryService": { "default.source": "Zapisano plik" },
+        "vs/workbench/contrib/localHistory/browser/localHistoryCommands": { "localHistoryRestore.source": "Przywrócono plik" }
+    }));
+    assert_eq!(source_label(None), "Zapisano plik");
+    assert_eq!(source_label(Some("localHistoryRestore.source")), "Przywrócono plik");
+    assert_eq!(source_label(Some("File Saved")), "File Saved");
+    assert_eq!(source_label(Some("renamed.source")), "File Renamed");
+}

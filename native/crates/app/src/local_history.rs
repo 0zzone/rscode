@@ -242,14 +242,14 @@ fn write_listing(folder: &Path, resource: &str, entries: Vec<Entry>) -> io::Resu
 }
 
 /// SaveSourceRegistry `getSourceLabel`: the label of a registered source, else the source itself.
-pub fn source_label(source: Option<&str>) -> &str {
+pub fn source_label(source: Option<&str>) -> std::borrow::Cow<'_, str> {
     match source {
-        None | Some("default.source") => "File Saved",
-        Some("moved.source") => "File Moved",
-        Some("renamed.source") => "File Renamed",
-        Some("localHistoryRestore.source") => "File Restored",
-        Some("undoRedo.source") => "Undo / Redo",
-        Some(source) => source,
+        None | Some("default.source") => crate::nls::localize_key(Some("vs/workbench/services/workingCopy/common/workingCopyHistoryService#default.source"), "File Saved"),
+        Some("moved.source") => crate::nls::localize_key(Some("vs/workbench/services/workingCopy/common/workingCopyHistoryService#moved.source"), "File Moved"),
+        Some("renamed.source") => crate::nls::localize_key(Some("vs/workbench/services/workingCopy/common/workingCopyHistoryService#renamed.source"), "File Renamed"),
+        Some("localHistoryRestore.source") => crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistoryRestore.source"), "File Restored"),
+        Some("undoRedo.source") => crate::nls::localize_key(Some("vs/workbench/services/workingCopy/common/workingCopyHistoryTracker#undoRedo.source"), "Undo / Redo"),
+        Some(source) => std::borrow::Cow::Borrowed(source),
     }
 }
 

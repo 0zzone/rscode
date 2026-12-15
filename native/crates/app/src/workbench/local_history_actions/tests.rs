@@ -175,3 +175,19 @@ fn a_save_after_a_workspace_edit_is_named_by_its_label(cx: &mut TestAppContext) 
     assert_eq!(sources, [Some("Renaming saved to kept".to_owned()), Some("Workspace Edit".to_owned())]);
     std::fs::remove_dir_all(test_dir(&file)).unwrap();
 }
+
+#[gpui::test]
+fn local_history_diff_reorders_arguments_and_preserves_a_named_entry(cx: &mut TestAppContext) {
+    let (workbench, cx, file) = open(cx, "localized-diff");
+    let entries = create_entry(&workbench, cx, &file, "Version {2}");
+    let _pack = crate::nls::test_pack::set(serde_json::json!({
+        "vs/workbench/contrib/localHistory/browser/localHistoryCommands": {
+            "localHistoryCompareToFileEditorLabel": "{3} ↔ {1} ({0})"
+        }
+    }));
+    workbench.read_with(cx, |workbench, _| {
+        let args = workbench.diff_with_file_arguments(&("file".into(), file.clone()), &entries[0], serde_json::Value::Null);
+        assert_eq!(args[2], "notes.txt ↔ Version {2} (notes.txt)");
+    });
+    std::fs::remove_dir_all(test_dir(&file)).unwrap();
+}
