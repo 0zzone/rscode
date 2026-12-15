@@ -1,5 +1,21 @@
 # vscode-api-tests on the port
 
+## Milestone 33 integration check
+
+On 2026-12-15 the combined debug build at 536eb8103a8 ran both suites on the Studio host lane with the compiled extensions from VS Code 1.151.0 (b0a88f1ae0e), the Bun host, `SHELL=/bin/bash` and no test filter. The run used `port/tools/api-tests` with its release build step replaced by the prebuilt debug executable. All 413 folder tests and four workspace tests were reached.
+
+| Suite | Passing | Pending | Failing |
+|---|---:|---:|---:|
+| api-folder, all (exit 1 after 131 s) | 326 | 46 | 41 |
+| Chat, browser tools, run_in_terminal, lm, integrated browser and browser CDP | 3 | 19 | 40 |
+| `env.remoteName` (requires the removed GitHub sign-in extension) | 0 | 0 | 1 |
+| api-folder within the scope of `port/results/api-tests-reference.md` | 323 | 27 | 0 |
+| api-workspace (exit 0 after 1 s) | 4 | 0 | 0 |
+
+The command suite had stopped after `vscode.diff` opened a relative URI and the breadcrumb widget subtracted one from the empty path count. With the fix, all six command cases passed. This run also includes the three `ExtensionContext.withLock` tests.
+
+## Earlier runs
+
 Written by `port/tools/api-tests` at c6178df6-dirty on 2026-11-24, `SHELL=/bin/bash`, Bun host, built-in extensions and test extension from the reference checkout. Reference: `port/results/api-tests-reference.md` (folder 356/46/0, workspace 4/0/0).
 
 Not reached: tests of the reference run (402 folder, 4 workspace) the port did not get to before the suite ended.
