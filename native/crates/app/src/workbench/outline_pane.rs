@@ -314,6 +314,9 @@ impl Workbench {
         let clicked = id.clone();
         div()
             .id(("outline-row", index))
+            .when_some(row.element, |row, element| {
+                row.role(gpui::Role::TreeItem).aria_label(super::custom_editor_outline::aria_label(&element.symbol.name, &element.symbol.detail))
+            })
             .debug_selector(move || format!("outline-row-{index}"))
             .relative()
             .h(px(ROW_HEIGHT))

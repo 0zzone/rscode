@@ -229,12 +229,17 @@ impl Workbench {
     }
 }
 
+/// customEditorOutline.ts getAriaLabel, shared by the tree and the picker.
+pub(super) fn aria_label(name: &str, detail: &str) -> String {
+    if detail.is_empty() { name.to_owned() } else { format!("{name}, {detail}") }
+}
+
 fn outline_picks(handle: &str, outline: &CustomOutline, value: &str) -> (Vec<Entry>, Vec<Accept>, bool) {
     let query = value[super::quick_access::goto_symbol::PREFIX.len()..].trim();
     let query_low = query.to_lowercase();
     let (mut entries, mut accepts) = (Vec::new(), Vec::new());
     for symbol in &outline.all {
-        let label = format!("$({}) {}", crate::symbol_icons::codicon(symbol.kind), symbol.name);
+        let label = format!("$({}) {}", crate::symbol_icons::codicon(symbol.kind), crate::filters::escape_icons(&symbol.name));
         let mut highlights = Vec::new();
         if value != super::quick_access::goto_symbol::PREFIX {
             let parsed = crate::filters::parse_label_with_icons(&label);
@@ -245,7 +250,8 @@ fn outline_picks(handle: &str, outline: &CustomOutline, value: &str) -> (Vec<Ent
             highlights = crate::filters::matches_fuzzy_icon_aware(query, &parsed).unwrap_or_default();
         }
         let handle_index = accepts.len() as i64;
-        entries.push(Entry::Item(Item { handle: handle_index, label, description: symbol.detail.clone(), label_highlights: highlights, ..Item::default() }));
+        let aria_label = Some(aria_label(&symbol.name, symbol.detail.as_deref().unwrap_or_default()).into_boxed_str());
+        entries.push(Entry::Item(Item { handle: handle_index, label, aria_label, description: symbol.detail.clone(), label_highlights: highlights, ..Item::default() }));
         accepts.push(Accept::OutlineSymbol(OutlineSymbolTarget { handle: handle.to_owned(), version: outline.version, id: symbol.id }));
     }
     if accepts.is_empty() {

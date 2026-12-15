@@ -271,3 +271,15 @@ fn the_outline_breadcrumbs_and_go_to_symbol_show_a_custom_editor_s_symbols(cx: &
     assert_eq!(rows(cx), ["Abstract "]);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn custom_symbol_names_keep_literal_icon_text_and_their_spoken_detail() {
+    let mut outline = CustomOutline::default();
+    let name = r"Results $(gear) \$(check) $(loading~spin)";
+    outline.update(1, Some(vec![OutlineSymbol { id: 0, name: name.into(), detail: Some("Page 2".into()), kind: 14, children: Vec::new() }]), 0);
+    let (entries, _, _) = outline_picks("1", &outline, "@res");
+    let Entry::Item(item) = &entries[0] else { panic!("expected a symbol") };
+    assert_eq!(item.label, r"$(symbol-string) Results \$(gear) \$(check) \$(loading~spin)");
+    assert_eq!(item.aria_label.as_deref(), Some(format!("{name}, Page 2").as_str()));
+    assert_eq!(aria_label("Chapter", ""), "Chapter");
+}
