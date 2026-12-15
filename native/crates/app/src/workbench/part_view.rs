@@ -135,18 +135,18 @@ impl Workbench {
         self.notify_editor_parts(None, cx);
     }
 
-    /// A change the editors of one model draw, the editor `editor_id`'s or, with `None`, the active editor's (its
+    /// A change the editors of one model draw, the model `model_id` or, with `None`, the active editor's (its
     /// text, its cursors, a provider's late answer for it): the editor part and the status bar (editorStatus.ts)
     /// draw again. Every part draws again when another one could show it: an editor window is open (it draws from
     /// the Workbench), the active group is outside the main part, the model shows in a group outside it or in no
     /// group's tab (a diff's side, a notebook cell), or a part drew other `EditorChrome` than the editor has now (a
     /// dirty mark, the untitled name, Go Back).
-    pub(super) fn notify_editor_parts(&mut self, editor_id: Option<u32>, cx: &mut Context<Self>) {
+    pub(super) fn notify_editor_parts(&mut self, model_id: Option<u32>, cx: &mut Context<Self>) {
         let main = Some(super::editor_groups::MAIN_PART);
         if self.auxiliary_windows.part_ids().next().is_some() || self.part_of_group(self.editors.id) != main {
             return cx.notify();
         }
-        let model = match editor_id {
+        let model = match model_id {
             None => self.editors.active().map(|editor| editor.model.clone()),
             Some(id) => self.editors.all_editors().find(|editor| editor.model_id == id).map(|editor| editor.model.clone()),
         };
@@ -184,12 +184,14 @@ impl Workbench {
     fn part_content(&mut self, part: CachedPart, window: &mut Window, cx: &mut Context<Self>) -> gpui::Div {
         let view = window.current_view();
         self.hovers.forget_painted_targets(|painted_in| painted_in == view);
-        let main_group = self.part_active_group(super::editor_groups::MAIN_PART).expect("the main part has a group");
-        let chrome = match main_group == self.editors.id {
-            true => self.editor_chrome(),
-            false => self.with_group(main_group, |workbench| workbench.editor_chrome()),
-        };
-        self.parts_drawn.insert(part, chrome);
+        if !matches!(part, CachedPart::Grid(Part::Editor) | CachedPart::StatusBar) {
+            let main_group = self.part_active_group(super::editor_groups::MAIN_PART).expect("the main part has a group");
+            let chrome = match main_group == self.editors.id {
+                true => self.editor_chrome(),
+                false => self.with_group(main_group, |workbench| workbench.editor_chrome()),
+            };
+            self.parts_drawn.insert(part, chrome);
+        }
         self.parts_rendered.insert(part);
         let content = match part {
             CachedPart::Grid(Part::SideBar) => {

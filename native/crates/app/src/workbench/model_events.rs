@@ -67,11 +67,7 @@ impl Workbench {
     /// `cursor_position_changed` for a move the active editor made from its own input (a key, an editor command, a
     /// click): the parts that show the editor draw again (`notify_active_editor_parts`).
     pub(super) fn editor_cursor_changed(&mut self, cursor: Cursor, cx: &mut Context<Self>) {
-        if self.editors.active().is_none() {
-            return;
-        }
-        self.editor_listeners(None, cursor, cx);
-        self.notify_active_editor_parts(cx);
+        self.editor_content_changed(None, cursor, cx);
     }
 
     /// The listeners of a content change, or of a cursor move without one. Returns whether what changed shows only
