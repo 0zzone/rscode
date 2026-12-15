@@ -79,8 +79,7 @@ pub fn pump_gtk(cx: &mut App) {
         }
     })
     .detach();
-    // shortcut: polls every 8 ms; hand glib's poll fds to GPUI's loop if the wakeups show up in power use.
-    // Done (`pump`): GTK's events run as soon as one of GLib's poll fds is ready, a GLib timeout is due, or GPUI hands
+    // GTK's events run as soon as one of GLib's poll fds is ready, a GLib timeout is due, or GPUI hands
     // GTK something (`pump::nudge_pump`); at least every 50 ms, and every 8 ms while there is no doorbell.
     cx.spawn(async move |cx| {
         let mut pump = pump::Pump::new(Duration::from_millis(8));
@@ -235,6 +234,7 @@ impl Offscreen {
         self.release_keyboard();
         if self.window.is_visible() {
             self.window.hide();
+            pump::nudge_pump();
         }
     }
 
@@ -244,6 +244,7 @@ impl Offscreen {
         // A view `hide` unmapped is mapped again: WebKit paints it anew, into `damage`.
         if !self.window.is_visible() {
             self.window.show();
+            pump::nudge_pump();
         }
         let scale = window.scale_factor();
         let zoom = f64::from(scale) / f64::from(self.window.scale_factor());
@@ -688,7 +689,6 @@ impl Native {
 
     pub(super) fn hide(&self) {
         self.view.hide();
-        self.release_keyboard();
     }
 
     /// WebKitGTK's editing commands in the page, as Ctrl+C runs them, for the reason macos.rs gives.

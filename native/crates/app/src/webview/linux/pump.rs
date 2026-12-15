@@ -18,6 +18,7 @@ thread_local! {
 /// The pump's state between two runs of GTK's events: its doorbell, once made, and how long it waits next.
 pub(super) struct Pump {
     doorbell: Option<Doorbell>,
+    initialized: bool,
     /// How often GTK runs without a doorbell.
     interval: Duration,
     /// The last wait ended before its time (a ring, a nudge, a source ready).
@@ -30,13 +31,14 @@ pub(super) struct Pump {
 impl Pump {
     /// A pump that runs GTK every `interval` until it has a doorbell.
     pub(super) fn new(interval: Duration) -> Self {
-        Pump { doorbell: None, interval, early: false, wait: interval, armed: false }
+        Pump { doorbell: None, initialized: false, interval, early: false, wait: interval, armed: false }
     }
 
     /// After GTK's events ran (`dispatched` when GLib dispatched any): sets the next wait from GLib's fds and timeout
     /// and arms the doorbell with those fds, making the doorbell the first time.
     pub(super) fn ran(&mut self, context: &glib::MainContext, dispatched: bool) {
-        if self.doorbell.is_none() {
+        if !self.initialized {
+            self.initialized = true;
             self.doorbell = Doorbell::new().inspect_err(|error| eprintln!("[webview] GTK runs every {:?}, without a doorbell: {error}", self.interval)).ok();
             if let Some(doorbell) = &self.doorbell {
                 PUMP_NUDGE.with(|nudge| nudge.set(doorbell.ring.clone()).ok());
