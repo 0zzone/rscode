@@ -151,7 +151,7 @@ impl Workbench {
         }
         match container {
             // dirtyFilesIndicator.ts.
-            "workbench.view.explorer" => badges.push(number(self.dirty_working_copy_count(), &|count| if count == 1 { "1 unsaved file".into() } else { format!("{count} unsaved files") })),
+            "workbench.view.explorer" => badges.push(number(self.dirty_working_copy_count(), &|count| if count == 1 { crate::nls::localize_key(Some("vs/workbench/contrib/files/common/dirtyFilesIndicator#dirtyFile"), "1 unsaved file").into_owned() } else { crate::nls::localize_args("vs/workbench/contrib/files/common/dirtyFilesIndicator#dirtyFiles", "{0} unsaved files", &[&count.to_string()]) })),
             // scm/browser/activity.ts.
             "workbench.view.scm" => badges.push(number(self.scm_badge(), &scm_pending_changes)),
             "workbench.view.extensions" => {
@@ -162,15 +162,15 @@ impl Workbench {
                 let description = match (&badge, describe) {
                     (_, false) => String::new(),
                     (Badge::Number(count), true) => self.testing_badge_description(*count),
-                    (Badge::Icon("loading~spin"), true) => "Tests are running".into(),
-                    (_, true) => "Tests are being watched for changes".into(),
+                    (Badge::Icon("loading~spin"), true) => crate::nls::localize_key(Some("vs/workbench/contrib/testing/browser/testingExplorerView#testingRunningBadge"), "Tests are running").into_owned(),
+                    (_, true) => crate::nls::localize_key(Some("vs/workbench/contrib/testing/browser/testingExplorerView#testingContinuousBadge"), "Tests are being watched for changes").into_owned(),
                 };
                 (badge, description)
             })),
             // debugService.ts `onDidChangeCallStack`: the Call Stack's container counts the sessions without a parent.
             "workbench.view.debug" => {
                 let sessions = self.debug.sessions.iter().filter(|session| session.parent.is_none()).count() as u64;
-                badges.push(number(sessions, &|count| if count == 1 { "1 active session".into() } else { format!("{count} active sessions") }));
+                badges.push(number(sessions, &|count| if count == 1 { crate::nls::localize_key(Some("vs/workbench/contrib/debug/browser/debugService#1activeSession"), "1 active session").into_owned() } else { crate::nls::localize_args("vs/workbench/contrib/debug/browser/debugService#nActiveSessions", "{0} active sessions", &[&count.to_string()]) }));
             }
             _ => {}
         }
