@@ -26,7 +26,7 @@ pub const ICONS: [&str; 83] = [
     "symbol-ruler", "dashboard", "calendar", "shield", "verified", "debug", "flame", "compass", "paintcan", "archive", "mic", "jersey",
 ];
 
-/// iconPicker.ts `pickIcons`' icons: the codicons but `blank`, one id per font character, from
+/// iconPicker.ts `getPickableIcons`: the codicons but `blank` and the small and compact glyphs, one id per font character, from
 /// port/tools/gen-icon-registry.ts.
 static PICKER_ICONS: LazyLock<Vec<String>> = LazyLock::new(|| serde_json::from_str(include_str!("../icon_picker.json")).expect("icon_picker.json is a list of ids"));
 
