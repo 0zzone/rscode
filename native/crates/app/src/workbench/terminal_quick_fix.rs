@@ -208,7 +208,7 @@ impl Workbench {
             #[cfg(windows)]
             let listing = {
                 let mut command = std::process::Command::new("netstat");
-                exthost::hide_console(&mut command);
+                exthost::detach_console(&mut command);
                 command.arg("-ano").output().ok()?
             };
             let listing = String::from_utf8_lossy(&listing.stdout).into_owned();

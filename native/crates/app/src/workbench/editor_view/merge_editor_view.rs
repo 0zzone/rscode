@@ -682,7 +682,7 @@ impl Workbench {
     }
 
     /// The context keys of an active merge editor (mergeEditor.ts `_ctx*`, common/mergeEditor.ts).
-    pub(in crate::workbench) fn insert_merge_editor_context(&self, context: &mut std::collections::HashMap<String, Value>, window: &Window) {
+    pub(in crate::workbench) fn insert_merge_editor_context(&self, context: &mut crate::contextkey::KeyContext, window: &Window) {
         let Some(merge) = self.editors.active_merge() else { return };
         let layout = self.merge_layout();
         context.insert("activeEditor".into(), json!("mergeEditor"));

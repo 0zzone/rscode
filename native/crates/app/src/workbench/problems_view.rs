@@ -426,7 +426,7 @@ impl Workbench {
     }
 
     /// The `${MARKERS_VIEW_ID}.active` key, the filter keys and `focusedView` while the view or its filter has focus.
-    pub(super) fn problems_context(&self, window: &Window, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn problems_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         context.insert(format!("{MARKERS_VIEW_ID}.active"), json!(true));
         let filter_focused = self.problems.filter_focus.is_focused(window);
         let tree_focused = self.problems_focus.is_focused(window);

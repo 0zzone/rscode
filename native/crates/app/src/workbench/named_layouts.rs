@@ -3,7 +3,6 @@
 //! containers pinned to the bars, stored by name in the application storage, that a window switches between.
 
 use std::cell::Cell;
-use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -161,7 +160,7 @@ impl Workbench {
     }
 
     /// The context keys `activeNamedLayout` and `hasNamedLayouts` (`NamedLayoutsContribution`).
-    pub(super) fn named_layouts_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn named_layouts_context(&self, context: &mut crate::contextkey::KeyContext) {
         let active = self.named_layouts.active.as_deref().filter(|id| self.has_stored_layout(id)).unwrap_or(DEFAULT_ID);
         context.insert("activeNamedLayout".into(), json!(active));
         context.insert("hasNamedLayouts".into(), json!(self.has_stored_named_layouts()));
@@ -284,7 +283,7 @@ impl Workbench {
     /// namedLayouts.contribution.ts `NamedLayoutsMenu`: the layouts as its `navigation` group, the active one checked,
     /// then what the window shows and the actions that manage the layouts. A layout's name is its label as it is, as a
     /// native menu shows it: the port's menus take no single `&` for a mnemonic.
-    pub(super) fn named_layouts_menu_actions(&self, context: &HashMap<String, Value>) -> Vec<MenuAction> {
+    pub(super) fn named_layouts_menu_actions(&self, context: &dyn crate::contextkey::Context) -> Vec<MenuAction> {
         let active = self.active_layout_id();
         let mut actions: Vec<MenuAction> = self
             .named_layouts()

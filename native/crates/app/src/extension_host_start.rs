@@ -95,6 +95,7 @@ impl Workbench {
             development,
             host_debug: self.extension_host_debug.clone(),
             watch_errors: self.watch_errors.clone(),
+            file_changes: self.file_changes.clone(),
         };
         let window_closed = Arc::new(AtomicBool::new(false));
         let (session_ended, ended) = oneshot::channel::<()>();
@@ -172,6 +173,8 @@ struct WindowState {
     host_debug: ExtensionHostDebug,
     /// fileService.ts `onDidWatchError`: the session's watchers report to the workbench's.
     watch_errors: files::watcher::OnError,
+    /// fileService.ts `onDidFilesChange`: the workspace watcher's changes, which the session forwards to the host.
+    file_changes: files::watcher::FileChanges,
 }
 
 /// The extension host bundle: in the app files of RSCode.app, else port/tools/build-exthost's output in the checkout.
@@ -194,7 +197,7 @@ fn run_extension_host(
     status: &UnboundedSender<String>,
     window_closed: &AtomicBool,
 ) -> anyhow::Result<()> {
-    let WindowState { launch, app_root, extensions, settings, mut storage, workspace_trusted, workspace, development, host_debug, watch_errors } = window_state;
+    let WindowState { launch, app_root, extensions, settings, mut storage, workspace_trusted, workspace, development, host_debug, watch_errors, file_changes } = window_state;
     let user_data = launch.user_data;
     let paths = SessionPaths { app_root: &app_root, user_data: &user_data, workspace: workspace.as_ref() };
     let extension_tests = development.as_ref().is_some_and(|development| development.tests_path.is_some());
@@ -230,8 +233,7 @@ fn run_extension_host(
     let _ = status.unbounded_send(format!("{HANDSHAKE_PREFIX}{}", host.child.id()));
     let mut session = Session::new(host);
     let folders: Vec<WorkspaceFolder> = workspace.iter().flat_map(|workspace| workspace.folders.clone()).collect();
-    let watched = workspace_watches(&folders, &settings.lock().unwrap());
-    session.files = Some(MainThreadFiles::new(&watched, &extensions, settings.clone(), waker.clone(), watch_errors));
+    session.files = Some(MainThreadFiles::new(&file_changes, &extensions, settings.clone(), waker.clone(), watch_errors));
     session.workspace = Some(MainThreadWorkspace::new(folders, settings.clone(), &app_root, waker));
     session.configuration = Some(MainThreadConfiguration::new(settings, development.is_some()));
     session.storage = Some(storage);

@@ -5,7 +5,6 @@
 #[cfg(test)]
 mod tests;
 
-use std::collections::HashMap;
 use std::ops::Range;
 use std::time::{Duration, Instant};
 
@@ -632,7 +631,7 @@ impl Workbench {
     }
 
     /// The context keys of the editor (`inKeybindings` and its widgets').
-    pub(super) fn keybindings_editor_context(&self, window: &Window, context: &mut HashMap<String, Value>) {
+    pub(super) fn keybindings_editor_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         if !self.keybindings_editor_focused(window) {
             return;
         }
@@ -1005,7 +1004,7 @@ impl Workbench {
     }
 
     /// `.modal-editor-header`: the editor's icon and title, and the `ModalEditorTitle` actions.
-    fn modal_header(&self, header: ModalHeader, context: HashMap<String, Value>, diff_actions: Vec<(f64, String, gpui::Stateful<gpui::Div>)>, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    fn modal_header(&self, header: ModalHeader, context: crate::contextkey::KeyContext, diff_actions: Vec<(f64, String, gpui::Stateful<gpui::Div>)>, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let foreground = self.foreground_or("titleBar.activeForeground");
         let compact_header = self.modal_compact_header();
         let can_maximize = self.modal_can_maximize();
@@ -1071,7 +1070,7 @@ impl Workbench {
 
     /// modalEditorPart.ts `createEditorActions(MenuId.ModalEditorEditorTitle)`: the menu's `navigation` items with
     /// their orders, and a `...` with its other groups.
-    fn modal_editor_menu_actions(&self, args: &[Value], context: HashMap<String, Value>, foreground: gpui::Rgba, cx: &mut Context<Self>) -> (Vec<(f64, String, gpui::Stateful<gpui::Div>)>, Option<gpui::Stateful<gpui::Div>>) {
+    fn modal_editor_menu_actions(&self, args: &[Value], context: crate::contextkey::KeyContext, foreground: gpui::Rgba, cx: &mut Context<Self>) -> (Vec<(f64, String, gpui::Stateful<gpui::Div>)>, Option<gpui::Stateful<gpui::Div>>) {
         let menu = crate::menus::MenuId::ModalEditorEditorTitle;
         let mut buttons = Vec::new();
         for item in self.menus.iter().filter(|item| item.menu == menu && item.group == "navigation" && item.when.as_ref().is_none_or(|when| when.evaluate(&context))) {

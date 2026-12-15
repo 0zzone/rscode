@@ -2,10 +2,9 @@
 //! selection (`multipleSelectionSupport: true`) from the mouse and the keyboard, the focus moves that ignore
 //! filters, the parent, and collapsing to the focus.
 
-use std::collections::HashMap;
 
 use gpui::{Context, Modifiers, Window};
-use serde_json::{Value, json};
+use serde_json::json;
 
 use super::Workbench;
 use super::search_view::{ResultRow, RowKey, RowKind};
@@ -14,7 +13,7 @@ use crate::list_tree::parent;
 impl Workbench {
     /// listService.ts `WorkbenchListSupportsMultiSelectContextKey`, `WorkbenchListHasSelectionOrFocus` and the tree's
     /// `WorkbenchTreeElement*` keys of the focused row, while the results have the focus.
-    pub(super) fn search_list_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn search_list_context(&self, context: &mut crate::contextkey::KeyContext) {
         context.insert("listSupportsMultiselect".into(), json!(true));
         context.insert("listHasSelectionOrFocus".into(), json!(self.search.focused.is_some() || !self.search.selected.is_empty()));
         context.insert("listDoubleSelection".into(), json!(self.search.selected.len() == 2));

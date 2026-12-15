@@ -247,6 +247,7 @@ impl Workbench {
         self.tree_views.views = contributed_views(extensions);
         self.tree_views.containers = containers;
         self.load_raster_icons(cx);
+        *self.movable_views_cache.borrow_mut() = None;
         self.dispose_removed_view_commands();
         self.register_view_container_commands();
         let mut shown = Vec::new();
@@ -635,7 +636,7 @@ impl Workbench {
     }
 
     /// treeView.ts `showMessage` in views.css `.message`: a string as text, a markdown string by `processMessage`.
-    fn tree_view_message(&self, id: &str, message: &Value, context: &HashMap<String, Value>, cx: &mut Context<Self>) -> Div {
+    fn tree_view_message(&self, id: &str, message: &Value, context: &crate::contextkey::KeyContext, cx: &mut Context<Self>) -> Div {
         let selector = format!("tree-message-{id}");
         let container = div().debug_selector(move || selector).flex().pt(px(4.)).pb(px(4.)).pl(px(18.)).pr(px(12.)).line_height(px(18.2));
         if let Some(text) = message.as_str() {

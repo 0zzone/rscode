@@ -110,7 +110,7 @@ impl Workbench {
 
     /// editorGroupView.ts `createEditorActions`' secondary actions: a merge editor's layout items, `MenuId.EditorTitle`
     /// but its `navigation` group, and "Reopen Editor With" last while another editor type can open the resource.
-    fn editor_title_secondary_actions(&mut self, context: &std::collections::HashMap<String, Value>) -> Vec<MenuAction> {
+    fn editor_title_secondary_actions(&mut self, context: &crate::contextkey::KeyContext) -> Vec<MenuAction> {
         let mut actions = match self.editors.active_merge() {
             Some(_) => self.merge_more_actions(),
             None => Vec::new(),
