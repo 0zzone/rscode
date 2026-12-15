@@ -329,3 +329,18 @@ fn command_palette_keystroke_time() {
     println!("command palette, {} commands: {per_keystroke:?} per keystroke", commands.len());
     assert!(per_keystroke < std::time::Duration::from_millis(16), "{per_keystroke:?} per keystroke");
 }
+
+#[test]
+fn editor_localization_preserves_actions_and_preconditions() {
+    let context = std::collections::HashMap::from([("editorIsOpen".to_owned(), Value::Bool(true)), ("foldingEnabled".to_owned(), Value::Bool(true))]);
+    let english = editor_action_picks(&context);
+    let _pack = crate::nls::test_pack::set(serde_json::json!({
+        "vs/editor/contrib/find/browser/findController": {"startFindAction": "Znajdź"},
+        "vs/editor/contrib/folding/browser/folding": {"foldLevelAction.label": "Zwiń poziom {0}"}
+    }));
+    let localized = editor_action_picks(&context);
+    assert!(english.iter().map(|p| &p.id).eq(localized.iter().map(|p| &p.id)));
+    assert_eq!(localized.iter().find(|p| p.id == "actions.find").unwrap().label, "Znajdź");
+    assert!(localized.iter().any(|p| p.label == "Zwiń poziom 3"));
+    assert!(localized.iter().any(|p| p.label == "Fold"));
+}
