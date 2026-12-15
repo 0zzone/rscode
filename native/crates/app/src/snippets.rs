@@ -166,9 +166,9 @@ impl SnippetFile {
         };
         let source = match extension {
             Some((label, _)) => label.to_owned(),
-            None if self.source == SnippetSource::Workspace => "Workspace Snippet".to_owned(),
-            None if self.is_global_snippets => "Global User Snippet".to_owned(),
-            None => "User Snippet".to_owned(),
+            None if self.source == SnippetSource::Workspace => crate::nls::localize_key(Some("vs/workbench/contrib/snippets/browser/snippetsFile#source.workspaceSnippetGlobal"), "Workspace Snippet").into_owned(),
+            None if self.is_global_snippets => crate::nls::localize_key(Some("vs/workbench/contrib/snippets/browser/snippetsFile#source.userSnippetGlobal"), "Global User Snippet").into_owned(),
+            None => crate::nls::localize_key(Some("vs/workbench/contrib/snippets/browser/snippetsFile#source.userSnippet"), "User Snippet").into_owned(),
         };
         let snippet_identifier = match extension {
             Some((_, root)) => format!("{}/{name}", self.location.strip_prefix(root).map_or("undefined".into(), |relative| relative.to_string_lossy())),
