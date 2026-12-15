@@ -1,6 +1,7 @@
 //! Protocol urls (`code-oss://`): app.ts `handleProtocolUrl` for the urls that open a file or folder, then the
 //! window's url handlers: extensionUrlHandler.ts `ExtensionUrlHandler` and the handlers of mainThreadUrls.ts.
 
+use crate::nls::localize_key;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
@@ -218,8 +219,8 @@ async fn handle_extension_url(workbench: &WeakEntity<Workbench>, uri: Uri, trust
             true => format!("{}...{}", chars[..30].iter().collect::<String>(), chars[chars.len() - 5..].iter().collect::<String>()),
             false => text,
         };
-        let message = format!("Allow '{display_name}' extension to open this URI?");
-        let Ok(answer) = workbench.update_in(cx, |_, window, cx| dialog::show_message_box(window, crate::dialog::InTests::Confirm, PromptLevel::Info, &message, Some(&label), &["Open", "Cancel"], Some("Do not ask me again for this extension"), cx)) else {
+        let message = crate::nls::localize_args("vs/workbench/services/extensions/browser/extensionUrlHandler#confirmUrl", "Allow '{0}' extension to open this URI?", &[&display_name]);
+        let Ok(answer) = workbench.update_in(cx, |_, window, cx| dialog::show_message_box(window, crate::dialog::InTests::Confirm, PromptLevel::Info, &message, Some(&label), &[&localize_key(Some("vs/workbench/services/extensions/browser/extensionUrlHandler#open"), "&&Open"), &localize_key(Some("vs/platform/dialogs/common/dialogs#cancelButton"), "Cancel")], Some(&localize_key(Some("vs/workbench/services/extensions/browser/extensionUrlHandler#rememberConfirmUrl"), "Do not ask me again for this extension")), cx)) else {
             return true;
         };
         let Ok((0, checked)) = answer.await else { return true };
@@ -241,7 +242,7 @@ async fn handle_extension_url(workbench: &WeakEntity<Workbench>, uri: Uri, trust
 /// `handleUnhandledURL` up to the install: true once the extension runs, so the URI is handled again as trusted.
 /// A cancelled install prompt ends here; a failed one shows its error.
 async fn install(workbench: &WeakEntity<Workbench>, uri: &Uri, cx: &mut AsyncWindowContext) -> bool {
-    let justification = json!({ "reason": format!("This extension wants to open a URI:\n{}", uri.to_string(false)), "action": "Open URI" });
+    let justification = json!({ "reason": format!("{}\n{}", localize_key(Some("vs/workbench/services/extensions/browser/extensionUrlHandler#installDetail"), "This extension wants to open a URI:"), uri.to_string(false)), "action": localize_key(Some("vs/workbench/services/extensions/browser/extensionUrlHandler#openUri"), "Open URI") });
     let args = vec![json!(uri.authority), json!({ "justification": justification, "enable": true, "installPreReleaseVersion": !crate::product::is_stable() })];
     let Ok(outcome) = workbench.update_in(cx, |workbench, window, cx| workbench.execute_command("workbench.extensions.installExtension", args, window, cx)) else {
         return false;
