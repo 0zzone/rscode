@@ -20,7 +20,10 @@ test('every translation is text with at most one mnemonic', () => {
 	// languagePacks.ts appends this suffix directly to the locale.
 	const broken = translations.filter(({ id, text }) => {
 		const prefix = id === 'vs/platform/languagePacks/common/languagePacks#currentDisplayLanguage' ? ' ' : '';
-		return typeof text !== 'string' || !text.trim() || prefix + text.trim() !== text || text.split('&&').length > 2;
+		// replInputHintContentWidget.ts and reactionsAction.ts concatenate the next phrase directly.
+		const suffix = id === 'vs/workbench/contrib/interactive/browser/replInputHintContentWidget#emptyHintText'
+			|| id === 'vs/workbench/contrib/comments/browser/reactionsAction#comment.toggleableReaction' ? ' ' : '';
+		return typeof text !== 'string' || !text.trim() || prefix + text.trim() + suffix !== text || text.split('&&').length > 2;
 	});
 	expect(broken).toEqual([]);
 });

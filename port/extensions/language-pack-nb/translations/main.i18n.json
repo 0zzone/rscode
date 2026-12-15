@@ -1554,7 +1554,7 @@
 			"interactiveWindow": "Interaktivt vindu"
 		},
 		"vs/workbench/contrib/interactive/browser/replInputHintContentWidget": {
-			"emptyHintText": "Trykk på {0} for å kjøre."
+			"emptyHintText": "Trykk på {0} for å kjøre. "
 		},
 		"vs/workbench/contrib/issue/browser/issueTroubleshoot": {
 			"title.stop": "Stopp feilsøking av problem",
