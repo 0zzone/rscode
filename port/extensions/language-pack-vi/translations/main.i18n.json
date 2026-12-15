@@ -136,6 +136,7 @@
 			"maxComputationTime": "Thời gian chờ tính bằng mili giây trước khi hủy phép so sánh. Dùng 0 để không giới hạn.",
 			"maxFileSize": "Kích thước tệp tối đa để so sánh, tính bằng MB. Dùng 0 để không giới hạn.",
 			"maxTokenizationLineLength": "Để đảm bảo hiệu năng, các dòng dài hơn giới hạn này sẽ không được phân tách thành token.",
+			"multiDiffEditor.syncSplitView": "Áp dụng cho mọi tệp khi bạn điều chỉnh vị trí vạch chia giữa bản gốc và bản đã sửa của một tệp trong trình so sánh nhiều tệp.",
 			"renderGutterMenu": "Hiển thị lề riêng để hoàn nguyên và đưa thay đổi vào vùng chờ trong trình so sánh.",
 			"renderIndicators": "Hiển thị dấu +/- bên cạnh phần thêm/xóa trong trình so sánh.",
 			"renderMarginRevertIcon": "Hiển thị mũi tên hoàn nguyên thay đổi ở lề biểu tượng của trình so sánh.",
@@ -633,7 +634,8 @@
 			"copy as": "Sao chép dưới dạng",
 			"miCopy": "&&Sao chép",
 			"miCut": "&&Cắt",
-			"miPaste": "&&Dán"
+			"miPaste": "&&Dán",
+			"share": "Chia sẻ"
 		},
 		"vs/editor/contrib/codeAction/browser/codeAction": {
 			"applyCodeActionFailed": "Đã xảy ra lỗi không xác định khi áp dụng thao tác mã"
@@ -655,7 +657,9 @@
 			"editor.action.source.noneMessage.preferred": "Không có thao tác ưu tiên nào trên mã nguồn",
 			"editor.action.source.noneMessage.preferred.kind": "Không có thao tác ưu tiên nào trên mã nguồn cho '{0}'",
 			"fixAll.noneMessage": "Không có thao tác sửa tất cả",
-			"quickfix.trigger.label": "Sửa nhanh..."
+			"quickfix.trigger.label": "Sửa nhanh...",
+			"refactor.label": "Tái cấu trúc...",
+			"source.label": "Thao tác với mã nguồn..."
 		},
 		"vs/editor/contrib/codeAction/browser/codeActionContributions": {
 			"includeNearbyQuickFixes": "Hiển thị bản sửa nhanh gần nhất trên cùng dòng khi con trỏ không ở vị trí có thông tin chẩn đoán.",
@@ -829,6 +833,7 @@
 			"miGotoReference": "Đ&&i tới các tham chiếu",
 			"miGotoTypeDefinition": "Đi &&tới định nghĩa kiểu",
 			"noResultWord": "Không tìm thấy định nghĩa cho '{0}'",
+			"peek.submenu": "Xem nhanh",
 			"ref.title": "Tham chiếu",
 			"references.action.label": "Xem nhanh tham chiếu",
 			"references.no": "Không tìm thấy tham chiếu tới '{0}'",
@@ -898,6 +903,12 @@
 			"indentationToSpaces": "Chuyển thụt lề thành dấu cách",
 			"indentationToTabs": "Chuyển thụt lề thành ký tự tab",
 			"selectTabWidth": "Chọn độ rộng tab cho tệp hiện tại"
+		},
+		"vs/editor/contrib/inlineCompletions/browser/controller/commands": {
+			"accept": "Chấp nhận",
+			"acceptLine": "Chấp nhận dòng",
+			"acceptWord": "Chấp nhận từ",
+			"action.inlineSuggest.alwaysShowToolbar": "Luôn hiển thị thanh công cụ"
 		},
 		"vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget": {
 			"next": "Tiếp theo",
@@ -979,6 +990,9 @@
 		"vs/editor/contrib/peekView/browser/peekView": {
 			"label.close": "Đóng"
 		},
+		"vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess": {
+			"gotoLocation.status": "Dòng {0}, cột {1}: {2}"
+		},
 		"vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess": {
 			"gotoLine.columnPrompt": "Nhấn 'Enter' để đi tới dòng {0} hoặc nhập số cột (từ 1 đến {1}).",
 			"gotoLine.goToPosition": "Nhấn 'Enter' để đi tới dòng {0}, cột {1}.",
@@ -986,13 +1000,15 @@
 			"gotoLine.linePrompt": "Nhập số dòng cần đến (từ 1 đến {0}).",
 			"gotoLine.noEditor": "Hãy mở trình soạn thảo văn bản trước khi đi tới một dòng hoặc vị trí ký tự.",
 			"gotoLine.offsetPrompt": "Nhập vị trí ký tự cần đến (từ 1 đến {0}).",
-			"gotoLine.offsetPromptZero": "Nhập vị trí ký tự cần đến (từ 0 đến {0})."
+			"gotoLine.offsetPromptZero": "Nhập vị trí ký tự cần đến (từ 0 đến {0}).",
+			"gotoLineToggleButton": "Bật/tắt cách tính độ lệch bắt đầu từ 0"
 		},
 		"vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess": {
 			"_constructor": "hàm khởi tạo ({0})",
 			"array": "mảng ({0})",
 			"boolean": "giá trị logic ({0})",
 			"cannotRunGotoSymbolWithoutEditor": "Để đi tới một ký hiệu, trước tiên hãy mở trình soạn thảo văn bản có thông tin về ký hiệu.",
+			"cannotRunGotoSymbolWithoutSymbolProvider": "Trình soạn thảo văn bản hiện tại không cung cấp thông tin về ký hiệu.",
 			"class": "lớp ({0})",
 			"constant": "hằng số ({0})",
 			"enum": "kiểu liệt kê ({0})",
@@ -1010,6 +1026,8 @@
 			"noSymbolResults": "Không có ký hiệu nào trong trình soạn thảo",
 			"number": "số ({0})",
 			"object": "đối tượng ({0})",
+			"openToBottom": "Mở ở bên dưới",
+			"openToSide": "Mở ở bên cạnh",
 			"operator": "toán tử ({0})",
 			"package": "gói ({0})",
 			"property": "thuộc tính ({0})",
@@ -1044,6 +1062,11 @@
 			"toggleEditorStickyScroll.description": "Bật/tắt cuộn cố định của trình soạn thảo để hiển thị các phạm vi lồng nhau ở đầu khung nhìn"
 		},
 		"vs/editor/contrib/suggest/browser/suggestController": {
+			"accept.insert": "Chèn",
+			"accept.replace": "Thay thế",
+			"detail.less": "Hiển thị thêm",
+			"detail.more": "Hiển thị ít hơn",
+			"focus.suggestion": "Chọn",
 			"suggest.reset.label": "Đặt lại kích thước hộp gợi ý"
 		},
 		"vs/editor/contrib/suggest/browser/suggestWidget": {
@@ -1075,6 +1098,9 @@
 		},
 		"vs/platform/actions/common/menuResetAction": {
 			"title": "Đặt lại tất cả menu"
+		},
+		"vs/platform/actions/common/menuService": {
+			"configure keybinding": "Cấu hình phím tắt"
 		},
 		"vs/platform/chat/common/sessionArchiveActions": {
 			"chatSession.markAllAsDone": "Đánh dấu tất cả là đã xong"
@@ -1114,6 +1140,7 @@
 			"iconLabel.loading": "Đang tải..."
 		},
 		"vs/platform/keyboardLayout/common/keyboardConfig": {
+			"dispatch": "Chọn dùng `code` (khuyên dùng) hoặc `keyCode` để xử lý sự kiện nhấn phím.",
 			"keyboardConfigurationTitle": "Bàn phím"
 		},
 		"vs/platform/languagePacks/common/languagePacks": {
@@ -1156,13 +1183,55 @@
 			"quitMessageMac": "Bạn có chắc muốn thoát không?"
 		},
 		"vs/platform/meteredConnection/common/meteredConnection.config.contribution": {
+			"meteredConnection": "Coi kết nối mạng hiện tại là kết nối tính phí theo lưu lượng. Khi đó, ứng dụng sẽ hoãn cập nhật tự động, tải tiện ích mở rộng và các hoạt động mạng chạy nền khác để giảm lượng dữ liệu sử dụng.",
+			"meteredConnection.auto": "Tự động phát hiện kết nối tính phí theo lưu lượng dựa trên trạng thái mạng của hệ điều hành.",
+			"meteredConnection.off": "Không bao giờ coi kết nối mạng là kết nối tính phí theo lưu lượng.",
+			"meteredConnection.on": "Luôn coi kết nối mạng là kết nối tính phí theo lưu lượng. Các lượt cập nhật và tải xuống tự động sẽ bị hoãn.",
 			"networkConfigurationTitle": "Mạng"
 		},
+		"vs/platform/quickinput/browser/commandsQuickAccess": {
+			"canNotRun": "Đã xảy ra lỗi khi chạy lệnh '{0}'",
+			"morecCommands": "lệnh khác",
+			"recentlyUsed": "dùng gần đây",
+			"removeFromRecentlyUsed": "Xóa khỏi danh sách dùng gần đây",
+			"suggested": "lệnh tương tự"
+		},
 		"vs/platform/quickinput/browser/quickInput": {
-			"quickInput.back": "Quay lại"
+			"inputModeEntry": "Nhấn 'Enter' để xác nhận nội dung đã nhập hoặc 'Escape' để hủy",
+			"inputModeEntryDescription": "{0} (Nhấn 'Enter' để xác nhận hoặc 'Escape' để hủy)",
+			"quickInput.back": "Quay lại",
+			"quickInput.steps": "{0}/{1}"
+		},
+		"vs/platform/quickinput/browser/quickInputController": {
+			"ok": "OK",
+			"quickInput.back": "Quay lại",
+			"quickInput.countSelected": "Đã chọn {0}"
+		},
+		"vs/platform/quickinput/browser/quickPickPin": {
+			"pinCommand": "Ghim lệnh",
+			"pinnedCommand": "Lệnh đã ghim",
+			"terminal.commands.pinned": "đã ghim"
 		},
 		"vs/platform/request/common/request": {
-			"httpConfigurationTitle": "HTTP"
+			"electronFetch": "Dùng hàm fetch của Electron thay cho Node.js. Mọi tiện ích mở rộng cục bộ sẽ dùng hàm fetch của Electron cho API fetch toàn cục.",
+			"fetchAdditionalSupport": "Bổ sung tính năng cho hàm fetch của Node.js. Hiện có hỗ trợ proxy ({1}) và chứng chỉ hệ thống ({2}) khi bật các cài đặt tương ứng. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"httpConfigurationTitle": "HTTP",
+			"networkInterfaceCheckInterval": "Khoảng thời gian tính bằng giây giữa các lần kiểm tra thay đổi giao diện mạng để xóa bộ nhớ đệm proxy khi cần. Đặt thành -1 để tắt. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"noProxy": "Các tên miền bỏ qua cài đặt proxy khi gửi yêu cầu HTTP/HTTPS. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"proxy": "Cấu hình proxy cần dùng. Nếu không đặt, dùng các biến môi trường `http_proxy` và `https_proxy`. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"proxyAuthorization": "Giá trị gửi trong tiêu đề `Proxy-Authorization` của mọi yêu cầu mạng. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"proxyKerberosServicePrincipal": "Ghi đè tên chính của dịch vụ dùng để xác thực Kerberos với proxy HTTP. Nếu không đặt, dùng giá trị mặc định dựa trên tên máy chủ proxy. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"proxySupport": "Dùng tính năng hỗ trợ proxy cho tiện ích mở rộng. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"proxySupportFallback": "Bật hỗ trợ proxy cho tiện ích mở rộng. Nếu không tìm thấy proxy, dùng tùy chọn của yêu cầu.",
+			"proxySupportOff": "Tắt hỗ trợ proxy cho tiện ích mở rộng.",
+			"proxySupportOn": "Bật hỗ trợ proxy cho tiện ích mở rộng.",
+			"proxySupportOverride": "Bật hỗ trợ proxy cho tiện ích mở rộng và ghi đè tùy chọn của yêu cầu.",
+			"strictSSL": "Xác minh chứng chỉ máy chủ proxy dựa trên danh sách CA được cung cấp. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"systemCertificates": "Nạp chứng chỉ CA từ hệ điều hành. Trên Windows và macOS, cần tải lại cửa sổ sau khi tắt. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"systemCertificatesNode": "Nạp chứng chỉ hệ thống bằng tính năng tích hợp sẵn của Node.js. Tải lại cửa sổ sau khi thay đổi cài đặt này. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"systemCertificatesV2": "Thử nghiệm cách nạp chứng chỉ CA từ hệ điều hành có phạm vi áp dụng rộng hơn cách mặc định. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa.",
+			"useLocalProxy": "Dùng cấu hình proxy cục bộ trên máy chủ tiện ích mở rộng từ xa. Chỉ áp dụng dưới dạng cài đặt từ xa khi [phát triển từ xa](https://aka.ms/vscode-remote).",
+			"webSocketAdditionalSupport": "Bổ sung tính năng cho WebSocket tích hợp sẵn. Hiện có hỗ trợ proxy ({1}) và chứng chỉ hệ thống ({2}) khi bật các cài đặt tương ứng. Nếu tắt {0} khi [phát triển từ xa](https://aka.ms/vscode-remote), bạn có thể đặt riêng giá trị này cho máy cục bộ và máy từ xa."
 		},
 		"vs/platform/shell/node/shellEnv": {
 			"resolveShellEnvError": "Không thể xác định môi trường shell của bạn: {0}",
@@ -1263,11 +1332,18 @@
 			"openLicenseUrl": "Xem giấy phép"
 		},
 		"vs/workbench/browser/actions/layoutActions": {
+			"activityBar": "Thanh hoạt động",
+			"center": "Giữa",
+			"centerPanel": "Giữa",
+			"centeredLayout": "Bố cục căn giữa",
+			"close": "Đóng",
 			"customizeLayout": "Tùy chỉnh bố cục...",
+			"customizeLayoutQuickPickTitle": "Tùy chỉnh bố cục",
 			"decreaseEditorHeight": "Giảm chiều cao trình soạn thảo",
 			"decreaseEditorWidth": "Giảm chiều rộng trình soạn thảo",
 			"decreaseViewSize": "Giảm kích thước khung nhìn hiện tại",
 			"editorActionsPosition": "Vị trí thao tác trình soạn thảo",
+			"fullscreen": "Toàn màn hình",
 			"hideEditorActons": "Ẩn thao tác trình soạn thảo",
 			"hideEditorActonsDescription": "Ẩn thao tác trình soạn thảo trên thanh thẻ và thanh tiêu đề",
 			"hideEditorTabs": "Ẩn thẻ trình soạn thảo",
@@ -1277,6 +1353,13 @@
 			"increaseEditorHeight": "Tăng chiều cao trình soạn thảo",
 			"increaseEditorWidth": "Tăng chiều rộng trình soạn thảo",
 			"increaseViewSize": "Tăng kích thước khung nhìn hiện tại",
+			"justifyPanel": "Căn đều",
+			"layoutDensity": "Mật độ bố cục",
+			"layoutDensityCompact": "Thu gọn",
+			"layoutDensityDefault": "Mặc định",
+			"layoutModes": "Chế độ",
+			"leftPanel": "Trái",
+			"leftSideBar": "Trái",
 			"miAppearance": "&&Giao diện",
 			"miMoveSidebarLeft": "Chuyển &&thanh bên chính sang trái",
 			"miMoveSidebarRight": "Chuyển thanh bên chính sang &&phải",
@@ -1288,11 +1371,33 @@
 			"moveEditorActionsToTitleBar": "Chuyển thao tác trình soạn thảo sang thanh tiêu đề",
 			"moveEditorActionsToTitleBarDescription": "Chuyển thao tác trình soạn thảo từ thanh thẻ sang thanh tiêu đề",
 			"moveFocusedView": "Di chuyển khung nhìn đang tập trung",
+			"moveFocusedView.error.noFocusedView": "Hiện không có khung nhìn nào có tiêu điểm.",
+			"moveFocusedView.error.nonMovableView": "Không thể di chuyển khung nhìn đang có tiêu điểm.",
+			"moveFocusedView.newContainerInPanel": "Mục mới trên bảng điều khiển",
+			"moveFocusedView.newContainerInSidePanel": "Mục mới trên thanh bên phụ",
+			"moveFocusedView.newContainerInSidebar": "Mục mới trên thanh bên",
+			"moveFocusedView.selectDestination": "Chọn đích đến cho khung nhìn",
+			"moveFocusedView.selectView": "Chọn khung nhìn cần di chuyển",
+			"moveFocusedView.title": "Khung nhìn: Di chuyển {0}",
+			"moveSidebarLeft": "Chuyển thanh bên chính sang trái",
+			"moveSidebarRight": "Chuyển thanh bên chính sang phải",
 			"moveView": "Di chuyển khung nhìn",
 			"openAndCloseSidebar": "Mở/hiển thị và đóng/ẩn thanh bên",
+			"panel": "Bảng điều khiển",
+			"panelAlignment": "Căn chỉnh bảng điều khiển",
+			"panelContainer": "Bảng điều khiển / {0}",
 			"primary sidebar": "Thanh bên chính",
+			"quickOpen": "Vị trí ô nhập nhanh",
+			"resetFocusedView.error.noFocusedView": "Hiện không có khung nhìn nào có tiêu điểm.",
 			"resetFocusedViewLocation": "Đặt lại vị trí khung nhìn đang tập trung",
 			"resetViewLocations": "Đặt lại vị trí khung nhìn",
+			"restore defaults": "Khôi phục mặc định",
+			"rightPanel": "Phải",
+			"rightSideBar": "Phải",
+			"secondarySideBar": "Thanh bên phụ",
+			"secondarySideBarContainer": "Thanh bên phụ / {0}",
+			"selectToHide": "Chọn để ẩn",
+			"selectToShow": "Chọn để hiển thị",
 			"showEditorActons": "Hiển thị thao tác trình soạn thảo",
 			"showEditorActonsDescription": "Hiển thị các thao tác trình soạn thảo.",
 			"showMultipleEditorTabs": "Hiển thị nhiều thẻ trình soạn thảo",
@@ -1303,13 +1408,26 @@
 			"showSingleEditorTabDescription": "Hiển thị thanh thẻ với một thẻ",
 			"showSingleEditorTabZenMode": "Hiển thị một thẻ trình soạn thảo trong chế độ Zen",
 			"showSingleEditorTabZenModeDescription": "Hiển thị thanh thẻ với một thẻ trong chế độ Zen",
+			"sideBar": "Thanh bên chính",
+			"sideBarPosition": "Vị trí thanh bên chính",
+			"sidebar": "Thanh bên",
+			"sidebarContainer": "Thanh bên / {0}",
+			"statusBar": "Thanh trạng thái",
 			"toggleCenteredLayout": "Bật/tắt bố cục căn giữa",
 			"toggleEditor": "Bật/tắt hiển thị vùng trình soạn thảo",
 			"toggleSeparatePinnedEditorTabs": "Tách riêng các thẻ trình soạn thảo đã ghim",
 			"toggleSeparatePinnedEditorTabsDescription": "Bật/tắt việc hiển thị các thẻ trình soạn thảo đã ghim trên một hàng riêng phía trên các thẻ chưa ghim.",
+			"toggleSideBar": "Bật/tắt hiển thị thanh bên chính",
 			"toggleSidebar": "Bật/tắt hiển thị thanh bên chính",
 			"toggleSidebarPosition": "Chuyển đổi vị trí thanh bên chính",
-			"toggleStatusbar": "Bật/tắt hiển thị thanh trạng thái"
+			"toggleStatusbar": "Bật/tắt hiển thị thanh trạng thái",
+			"toggleVisibility": "Hiển thị",
+			"top": "Trên",
+			"zenMode": "Chế độ Zen"
+		},
+		"vs/workbench/browser/actions/layoutDensityActions": {
+			"layoutDensityCompact": "Thu gọn",
+			"layoutDensityDefault": "Mặc định"
 		},
 		"vs/workbench/browser/actions/listCommands": {
 			"toggleTreeStickyScroll": "Bật/tắt cuộn cố định dạng cây",
@@ -1378,8 +1496,16 @@
 			"workspaceFolderPickerPlaceholder": "Chọn thư mục trong không gian làm việc"
 		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
+			"activity bar position": "Vị trí thanh hoạt động",
+			"activity bar size": "Kích thước thanh hoạt động",
+			"activityBarSizeCompact": "Thu gọn",
+			"activityBarSizeDefault": "Mặc định",
 			"focusActivityBar": "Tập trung vào thanh hoạt động",
 			"hideActivityBar": "Ẩn thanh hoạt động",
+			"miBottomActivityBar": "&&Dưới",
+			"miDefaultActivityBar": "&&Mặc định",
+			"miHideActivityBar": "&&Ẩn",
+			"miTopActivityBar": "&&Trên",
 			"nextSideBarView": "Khung nhìn thanh bên chính tiếp theo",
 			"positionActivituBar": "Vị trí thanh hoạt động",
 			"positionActivityBarBottom": "Chuyển thanh hoạt động xuống dưới cùng",
@@ -1397,14 +1523,28 @@
 			"previousAuxiliaryBarView": "Khung nhìn thanh bên phụ trước đó",
 			"restoreAuxiliaryBar": "Khôi phục thanh bên phụ",
 			"toggleAuxiliaryBar": "Bật/tắt hiển thị thanh bên phụ",
-			"toggleMaximizedAuxiliaryBar": "Bật/tắt phóng to thanh bên phụ"
+			"toggleMaximizedAuxiliaryBar": "Bật/tắt phóng to thanh bên phụ",
+			"toggleSecondarySideBar": "Bật/tắt hiển thị thanh bên phụ"
+		},
+		"vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart": {
+			"activity bar position": "Vị trí thanh hoạt động",
+			"hide second side bar": "Ẩn thanh bên phụ",
+			"move second side bar left": "Chuyển thanh bên phụ sang trái",
+			"move second side bar right": "Chuyển thanh bên phụ sang phải",
+			"showIcons": "Hiển thị biểu tượng",
+			"showLabels": "Hiển thị nhãn"
 		},
 		"vs/workbench/browser/parts/banner/bannerPart": {
 			"closeBanner": "Đóng biểu ngữ",
 			"focusBanner": "Tập trung vào biểu ngữ"
 		},
 		"vs/workbench/browser/parts/compositeBarActions": {
-			"additionalViews": "Các dạng xem khác"
+			"additionalViews": "Các dạng xem khác",
+			"hide": "Ẩn '{0}'",
+			"hideBadge": "Ẩn huy hiệu",
+			"keep": "Giữ '{0}'",
+			"numberBadge": "{0} ({1})",
+			"showBadge": "Hiển thị huy hiệu"
 		},
 		"vs/workbench/browser/parts/editor/auxiliaryEditorPart": {
 			"disableCompactAuxiliaryWindow": "Tắt chế độ thu gọn",
@@ -1478,18 +1618,42 @@
 			"toggleInlineView": "Bật/tắt khung nhìn nội tuyến"
 		},
 		"vs/workbench/browser/parts/editor/editor.contribution": {
+			"activeGroupEditorsByMostRecentlyUsedQuickAccess": "Hiển thị các trình soạn thảo trong nhóm hiện tại theo thứ tự sử dụng gần nhất",
+			"allEditorsByAppearanceQuickAccess": "Hiển thị tất cả trình soạn thảo đang mở theo thứ tự xuất hiện",
+			"allEditorsByMostRecentlyUsedQuickAccess": "Hiển thị tất cả trình soạn thảo đang mở theo thứ tự sử dụng gần nhất",
+			"close": "Đóng",
+			"closeAll": "Đóng tất cả",
+			"closeAllSaved": "Đóng các tệp đã lưu",
 			"closeEditor": "Đóng trình soạn thảo",
 			"closeEditorGroup": "Đóng nhóm trình soạn thảo",
 			"closeEditorsInGroup": "Đóng tất cả trình soạn thảo trong nhóm",
 			"closeGroupAction": "Đóng nhóm",
 			"closeOtherEditors": "Đóng các trình soạn thảo khác trong nhóm",
+			"closeOthers": "Đóng các thẻ khác",
 			"closePinnedEditor": "Đóng trình soạn thảo đã ghim",
+			"closeRight": "Đóng các thẻ bên phải",
 			"closeRightEditors": "Đóng các trình soạn thảo bên phải trong nhóm",
 			"closeSavedEditors": "Đóng các trình soạn thảo đã lưu trong nhóm",
+			"configureEditors": "Cấu hình trình soạn thảo",
+			"configureTabs": "Cấu hình thẻ",
+			"copyEditorGroupToNewWindow": "Sao chép sang cửa sổ mới",
 			"copyEditorToNewWindow": "Sao chép trình soạn thảo sang cửa sổ mới",
+			"copyToNewWindow": "Sao chép sang cửa sổ mới",
+			"diffView": "Khung nhìn so sánh",
+			"diffView.automaticInline": "Tự động (hiện đang hiển thị nội tuyến)",
+			"diffView.automaticSideBySide": "Tự động (hiện đang hiển thị cạnh nhau)",
+			"diffView.inline": "Nội tuyến",
+			"diffView.sideBySide": "Cạnh nhau",
+			"editorActionsPosition": "Vị trí thao tác trình soạn thảo",
+			"editorQuickAccessPlaceholder": "Nhập tên trình soạn thảo cần mở.",
+			"hidden": "Ẩn",
+			"hideTabs": "Ẩn",
 			"ignoreTrimWhitespace.label": "Hiện khác biệt về khoảng trắng ở đầu và cuối dòng",
 			"keepEditor": "Giữ trình soạn thảo",
+			"keepOpen": "Giữ mở",
+			"lockEditorGroup": "Khóa nhóm",
 			"lockGroupAction": "Khóa nhóm",
+			"maximizeGroup": "Phóng to nhóm",
 			"miClearRecentOpen": "&&Xóa danh sách đã mở gần đây...",
 			"miCopyEditorToNewWindow": "&&Sao chép trình soạn thảo sang cửa sổ mới",
 			"miEditorLayout": "&&Bố cục trình soạn thảo",
@@ -1548,14 +1712,37 @@
 			"miTwoRowsEditorLayoutWithoutMnemonic": "Hai hàng",
 			"miTwoRowsRightEditorLayout": "Ha&&i hàng bên phải",
 			"miTwoRowsRightEditorLayoutWithoutMnemonic": "Hai hàng bên phải",
+			"moveAbove": "Di chuyển lên trên",
+			"moveBelow": "Di chuyển xuống dưới",
+			"moveEditorGroupToNewWindow": "Chuyển sang cửa sổ mới",
 			"moveEditorToNewWindow": "Di chuyển trình soạn thảo sang cửa sổ mới",
+			"moveLeft": "Di chuyển sang trái",
+			"moveRight": "Di chuyển sang phải",
+			"moveToNewWindow": "Chuyển sang cửa sổ mới",
+			"multipleTabs": "Nhiều thẻ",
 			"navigate.next.label": "Thay đổi tiếp theo",
 			"navigate.prev.label": "Thay đổi trước",
+			"newWindow": "Cửa sổ mới",
+			"pin": "Ghim",
 			"pinEditor": "Ghim trình soạn thảo",
 			"reopenAsText": "Mở lại dưới dạng văn bản",
 			"reopenWith": "Mở lại trình soạn thảo bằng...",
+			"share": "Chia sẻ",
+			"showOpenedEditors": "Hiển thị các trình soạn thảo đang mở",
+			"singleTab": "Một thẻ",
+			"splitAndMoveEditor": "Chia & di chuyển",
+			"splitDown": "Chia xuống dưới",
+			"splitLeft": "Chia sang trái",
+			"splitRight": "Chia sang phải",
+			"splitUp": "Chia lên trên",
+			"tabBar": "Thanh thẻ",
 			"textEditor": "Trình soạn thảo văn bản",
+			"titleBar": "Thanh tiêu đề",
+			"toggleLockGroup": "Khóa nhóm",
+			"togglePreviewMode": "Bật chế độ xem trước trong trình soạn thảo",
 			"unlockGroupAction": "Mở khóa nhóm",
+			"unmaximizeGroup": "Khôi phục kích thước nhóm",
+			"unpin": "Bỏ ghim",
 			"unpinEditor": "Bỏ ghim trình soạn thảo"
 		},
 		"vs/workbench/browser/parts/editor/editorActions": {
@@ -1776,7 +1963,15 @@
 			"singleSelectionRange": "Dòng {0}, cột {1} (đã chọn {2})",
 			"spacesAndTabsSize": "Dấu cách: {0} (Độ rộng tab: {1})",
 			"spacesSize": "Dấu cách: {0}",
+			"status.editor.columnSelectionMode": "Chế độ chọn theo cột",
 			"status.editor.enableInsertMode": "Bật chế độ chèn",
+			"status.editor.encoding": "Bảng mã của trình soạn thảo",
+			"status.editor.eol": "Ký tự xuống dòng trong trình soạn thảo",
+			"status.editor.indentation": "Thụt lề trong trình soạn thảo",
+			"status.editor.info": "Thông tin tệp",
+			"status.editor.mode": "Ngôn ngữ của trình soạn thảo",
+			"status.editor.selection": "Vùng chọn trong trình soạn thảo",
+			"status.editor.tabFocusMode": "Chế độ trợ năng",
 			"tabFocusModeEnabled": "Tab di chuyển tiêu điểm",
 			"tabSize": "Độ rộng tab: {0}"
 		},
@@ -1789,6 +1984,7 @@
 			"textDiffEditor": "Trình so sánh văn bản"
 		},
 		"vs/workbench/browser/parts/globalCompositeBar": {
+			"accounts": "Tài khoản",
 			"manage": "Quản lý",
 			"manage profile": "Quản lý {0} (Hồ sơ)"
 		},
@@ -1835,6 +2031,8 @@
 			"oneNotification": "1 thông báo mới",
 			"oneNotificationWithProgress": "1 thông báo mới ({0} đang thực hiện)",
 			"status.doNotDisturbTooltip": "Đã bật chế độ không làm phiền",
+			"status.message": "Thông báo trạng thái",
+			"status.notifications": "Thông báo",
 			"zeroNotifications": "Không có thông báo"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsViewer": {
@@ -1842,12 +2040,27 @@
 			"turnOffNotifications": "Tắt thông báo thông tin và cảnh báo từ '{0}'",
 			"turnOnNotifications": "Bật tất cả thông báo từ '{0}'"
 		},
+		"vs/workbench/browser/parts/paneCompositeBar": {
+			"auxiliarybar": "Thanh bên phụ",
+			"moveToMenu": "Di chuyển đến",
+			"panel": "Bảng điều khiển",
+			"resetLocation": "Đặt lại vị trí",
+			"sidebar": "Thanh bên chính"
+		},
+		"vs/workbench/browser/parts/paneCompositePart": {
+			"pane.emptyMessage": "Kéo một khung nhìn vào đây để hiển thị.",
+			"views": "Khung nhìn"
+		},
 		"vs/workbench/browser/parts/panel/panelActions": {
 			"alignPanel": "Căn chỉnh bảng điều khiển",
 			"alignPanelCenter": "Đặt căn chỉnh bảng điều khiển vào giữa",
+			"alignPanelCenterShort": "Giữa",
 			"alignPanelJustify": "Đặt căn chỉnh bảng điều khiển đều hai bên",
+			"alignPanelJustifyShort": "Căn đều",
 			"alignPanelLeft": "Đặt căn chỉnh bảng điều khiển sang trái",
+			"alignPanelLeftShort": "Trái",
 			"alignPanelRight": "Đặt căn chỉnh bảng điều khiển sang phải",
+			"alignPanelRightShort": "Phải",
 			"closePanel": "Ẩn bảng điều khiển",
 			"focusPanel": "Chuyển tiêu điểm vào bảng điều khiển",
 			"maximizePanel": "Phóng to bảng",
@@ -1856,14 +2069,27 @@
 			"moveSidePanelToPanel": "Di chuyển khung nhìn thanh bên phụ sang bảng điều khiển",
 			"nextPanelView": "Khung nhìn bảng điều khiển tiếp theo",
 			"openAndClosePanel": "Mở/hiển thị và đóng/ẩn bảng điều khiển",
+			"panelMaxNotSupported": "Bạn chỉ có thể phóng to bảng điều khiển khi bảng được căn giữa.",
 			"positionPanel": "Vị trí bảng điều khiển",
 			"positionPanelBottom": "Di chuyển bảng điều khiển xuống dưới",
+			"positionPanelBottomShort": "Dưới",
 			"positionPanelLeft": "Di chuyển bảng điều khiển sang trái",
+			"positionPanelLeftShort": "Trái",
 			"positionPanelRight": "Di chuyển bảng điều khiển sang phải",
+			"positionPanelRightShort": "Phải",
 			"positionPanelTop": "Di chuyển bảng điều khiển lên trên",
+			"positionPanelTopShort": "Trên",
 			"previousPanelView": "Khung nhìn bảng điều khiển trước đó",
 			"toggleMaximizedPanel": "Bật/tắt phóng to bảng điều khiển",
+			"togglePanel": "Bật/tắt hiển thị bảng điều khiển",
 			"togglePanelVisibility": "Bật/tắt hiển thị bảng điều khiển"
+		},
+		"vs/workbench/browser/parts/panel/panelPart": {
+			"align panel": "Căn chỉnh bảng điều khiển",
+			"hidePanel": "Ẩn bảng điều khiển",
+			"panel position": "Vị trí bảng điều khiển",
+			"showIcons": "Hiển thị biểu tượng",
+			"showLabels": "Hiển thị nhãn"
 		},
 		"vs/workbench/browser/parts/partGrid/partGridActions": {
 			"moveEditorIntoNewPartAbove": "Di chuyển trình soạn thảo vào phần mới bên trên",
@@ -1880,16 +2106,33 @@
 			"focusSideBar": "Chuyển tiêu điểm vào thanh bên chính"
 		},
 		"vs/workbench/browser/parts/statusbar/statusbarActions": {
-			"focusStatusBar": "Chuyển tiêu điểm tới thanh trạng thái"
+			"focusStatusBar": "Chuyển tiêu điểm tới thanh trạng thái",
+			"hide": "Ẩn '{0}'",
+			"manageExtension": "Quản lý tiện ích mở rộng"
+		},
+		"vs/workbench/browser/parts/statusbar/statusbarPart": {
+			"hideStatusBar": "Ẩn thanh trạng thái"
+		},
+		"vs/workbench/browser/parts/titlebar/commandCenterControl": {
+			"title2": "Tìm kiếm {0} — {1}"
 		},
 		"vs/workbench/browser/parts/titlebar/titlebarActions": {
 			"hideCustomTitleBar": "Ẩn thanh tiêu đề tùy chỉnh",
 			"hideCustomTitleBarInFullScreen": "Ẩn thanh tiêu đề tùy chỉnh ở chế độ toàn màn hình",
+			"manage": "Quản lý",
 			"showCustomTitleBar": "Hiển thị thanh tiêu đề tùy chỉnh",
-			"toggle.customTitleBar": "Thanh tiêu đề tùy chỉnh"
+			"toggle.commandCenter": "Trung tâm lệnh",
+			"toggle.customTitleBar": "Thanh tiêu đề tùy chỉnh",
+			"toggle.editorActions": "Thao tác trình soạn thảo",
+			"toggle.layout": "Nút điều chỉnh bố cục",
+			"toggle.navigation": "Nút điều hướng"
 		},
 		"vs/workbench/browser/parts/titlebar/titlebarPart": {
 			"focusTitleBar": "Chuyển tiêu điểm tới thanh tiêu đề"
+		},
+		"vs/workbench/browser/parts/titlebar/windowTitle": {
+			"commandCenterLabel.search": "Tìm kiếm",
+			"devExtensionWindowTitlePrefix": "[Máy chủ phát triển tiện ích mở rộng]"
 		},
 		"vs/workbench/browser/window": {
 			"closeWindowButtonLabel": "&&Đóng cửa sổ",
@@ -2144,6 +2387,7 @@
 			"miOpenBrowser": "&&Trình duyệt"
 		},
 		"vs/workbench/contrib/bulkEdit/browser/bulkEditService": {
+			"refactoring.autoSave": "Tự động lưu các tệp đã tham gia tái cấu trúc mã.",
 			"workspaceEdit": "Chỉnh sửa không gian làm việc"
 		},
 		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution": {
@@ -2229,6 +2473,9 @@
 			"workbench.action.chat.attachFile.label": "Thêm tệp vào Chat",
 			"workbench.action.chat.attachPinnedEditors.label": "Thêm trình soạn thảo đã ghim vào Chat",
 			"workbench.action.chat.attachSelection.label": "Thêm vùng chọn vào Chat"
+		},
+		"vs/workbench/contrib/chat/browser/actions/chatCopyActions": {
+			"chat.copySessionLink": "Sao chép liên kết"
 		},
 		"vs/workbench/contrib/chat/browser/actions/chatDeveloperActions": {
 			"sandbox": "Sandbox",
@@ -2521,7 +2768,8 @@
 			"chatWindowToggleConversation": "Bật/tắt cuộc hội thoại Chat"
 		},
 		"vs/workbench/contrib/codeActions/browser/codeActionsContribution": {
-			"editor.codeActionsOnSave": "Chạy thao tác mã cho trình soạn thảo khi lưu. Phải chỉ định thao tác mã và trình soạn thảo không được trong quá trình tắt. Khi đặt {0} thành `afterDelay`, thao tác mã chỉ chạy khi bạn chủ động lưu tệp. Ví dụ: `\"source.organizeImports\": \"explicit\" `"
+			"editor.codeActionsOnSave": "Chạy thao tác mã cho trình soạn thảo khi lưu. Phải chỉ định thao tác mã và trình soạn thảo không được trong quá trình tắt. Khi đặt {0} thành `afterDelay`, thao tác mã chỉ chạy khi bạn chủ động lưu tệp. Ví dụ: `\"source.organizeImports\": \"explicit\" `",
+			"notebook.codeActionsOnSave": "Chạy một loạt thao tác mã khi lưu sổ tay. Phải chỉ định thao tác mã và trình soạn thảo không được trong quá trình tắt. Khi đặt {0} thành `afterDelay`, thao tác mã chỉ chạy khi bạn chủ động lưu tệp. Ví dụ: `\"notebook.source.organizeImports\": \"explicit\"`"
 		},
 		"vs/workbench/contrib/codeEditor/browser/accessibility/accessibility": {
 			"announceCursorPosition": "Thông báo vị trí con trỏ",
@@ -2575,10 +2823,16 @@
 		},
 		"vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess": {
 			"gotoLine": "Đi tới dòng/cột...",
-			"gotoOffset": "Đi tới độ lệch..."
+			"gotoLineQuickAccess": "Đi tới dòng/cột",
+			"gotoLineQuickAccessPlaceholder": "Nhập số dòng và số cột nếu cần (ví dụ :42:5 để đi tới dòng 42, cột 5). Nhập :: để đi tới vị trí theo độ lệch ký tự (ví dụ ::1024 để đi tới ký tự thứ 1024 tính từ đầu tệp). Dùng số âm để di chuyển ngược lại.",
+			"gotoOffset": "Đi tới độ lệch...",
+			"gotoOffsetQuickAccess": "Đi tới vị trí theo độ lệch"
 		},
 		"vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess": {
 			"gotoSymbol": "Đi tới ký hiệu trong trình soạn thảo...",
+			"gotoSymbolByCategoryQuickAccess": "Đi tới ký hiệu trong trình soạn thảo theo danh mục",
+			"gotoSymbolQuickAccess": "Đi tới ký hiệu trong trình soạn thảo",
+			"gotoSymbolQuickAccessPlaceholder": "Nhập tên ký hiệu cần đi tới.",
 			"miGotoSymbolInEditor": "Đi tới k&&ý hiệu trong trình soạn thảo..."
 		},
 		"vs/workbench/contrib/codeEditor/browser/toggleColumnSelection": {
@@ -2607,7 +2861,9 @@
 			"toggleRenderWhitespace": "Bật/tắt hiển thị khoảng trắng"
 		},
 		"vs/workbench/contrib/codeEditor/browser/toggleWordWrap": {
-			"miToggleWordWrap": "&&Ngắt dòng tự động"
+			"miToggleWordWrap": "&&Ngắt dòng tự động",
+			"unwrapMinified": "Tắt ngắt dòng tự động cho tệp này",
+			"wrapMinified": "Bật ngắt dòng tự động cho tệp này"
 		},
 		"vs/workbench/contrib/codeEditor/electron-browser/startDebugTextMate": {
 			"startDebugTextMate": "Bắt đầu ghi nhật ký ngữ pháp cú pháp TextMate"
@@ -2776,16 +3032,22 @@
 			"showMoreStackFrames": "Hiển thị thêm {0} khung ngăn xếp"
 		},
 		"vs/workbench/contrib/debug/browser/callStackWidget": {
+			"goToFile": "Mở tệp",
 			"stackFrameLocation": "Dòng {0}, cột {1}"
 		},
 		"vs/workbench/contrib/debug/browser/debug.contribution": {
 			"SetNextStatement": "Đặt câu lệnh tiếp theo",
 			"allowBreakpointsEverywhere": "Cho phép đặt điểm dừng trong mọi tệp.",
 			"always": "Luôn hiển thị mục gỡ lỗi trên thanh trạng thái.",
+			"breakWhenValueChanges": "Dừng khi giá trị thay đổi",
+			"breakWhenValueIsAccessed": "Dừng khi truy cập giá trị",
+			"breakWhenValueIsRead": "Dừng khi đọc giá trị",
 			"breakpoints": "Điểm ngắt",
 			"callStack": "Ngăn xếp lời gọi",
 			"cancel": "Hủy gỡ lỗi.",
 			"closeReadonlyTabsOnEnd": "Đóng mọi thẻ chỉ đọc liên quan đến phiên gỡ lỗi khi phiên kết thúc.",
+			"copyStackTrace": "Sao chép ngăn xếp lời gọi",
+			"copyValue": "Sao chép giá trị",
 			"debug.autoExpandLazyVariables": "Cho phép trình gỡ lỗi tự động xác định giá trị và mở rộng các biến chỉ được tính khi cần, chẳng hạn như getter.",
 			"debug.autoExpandLazyVariables.auto": "Tự động mở rộng các biến chỉ được tính khi cần trong chế độ tối ưu cho trình đọc màn hình.",
 			"debug.autoExpandLazyVariables.off": "Không bao giờ tự động mở rộng các biến chỉ được tính khi cần.",
@@ -2826,6 +3088,7 @@
 			"debugToolBar.docked": "Chỉ hiển thị thanh công cụ gỡ lỗi trong các chế độ xem gỡ lỗi.",
 			"debugToolBar.floating": "Hiển thị thanh công cụ gỡ lỗi trong mọi chế độ xem.",
 			"debugToolBar.hidden": "Ẩn thanh công cụ gỡ lỗi.",
+			"editWatchExpression": "Chỉnh sửa biểu thức",
 			"gutterMiddleClickAction": "Thao tác khi nhấp chuột giữa vào lề trình soạn thảo.",
 			"inlineBreakpoint": "Điểm ngắt nội tuyến",
 			"inlineValues": "Hiển thị giá trị biến ngay trong dòng mã khi gỡ lỗi.",
@@ -2833,6 +3096,7 @@
 			"inlineValues.off": "Không bao giờ hiển thị giá trị biến ngay trong dòng mã khi gỡ lỗi.",
 			"inlineValues.on": "Luôn hiển thị giá trị biến ngay trong dòng mã khi gỡ lỗi.",
 			"jumpToCursor": "Nhảy tới con trỏ",
+			"launch": "Cấu hình khởi chạy gỡ lỗi toàn cục. Dùng thay cho 'launch.json' khi muốn chia sẻ cấu hình giữa các không gian làm việc.",
 			"loadedScripts": "Tập lệnh đã tải",
 			"miAddConfiguration": "Thêm cấu &&hình...",
 			"miContinue": "T&&iếp tục",
@@ -2853,7 +3117,11 @@
 			"openDebug": "Thời điểm mở chế độ xem gỡ lỗi.",
 			"openExplorerOnEnd": "Tự động mở trình khám phá khi kết thúc phiên gỡ lỗi.",
 			"prompt": "Hỏi người dùng.",
+			"removeWatchExpression": "Xóa biểu thức",
+			"restartFrame": "Khởi động lại khung ngăn xếp",
+			"run": "Chạy hoặc gỡ lỗi...",
 			"run and debug": "Chạy và gỡ lỗi",
+			"setValue": "Đặt giá trị",
 			"showBreakpointsInOverviewRuler": "Hiển thị điểm dừng trên thước tổng quan.",
 			"showErrors": "Mở chế độ xem Sự cố và không bắt đầu gỡ lỗi.",
 			"showInStatusBar": "Thời điểm hiển thị mục gỡ lỗi trên thanh trạng thái.",
@@ -2861,9 +3129,11 @@
 			"showSubSessionsInToolBar": "Hiển thị phiên gỡ lỗi con trên thanh công cụ gỡ lỗi. Khi tắt, lệnh dừng phiên con cũng sẽ dừng phiên cha.",
 			"showVariableTypes": "Hiển thị kiểu biến trong ngăn biến khi gỡ lỗi.",
 			"startDebugPlaceholder": "Nhập tên cấu hình bạn muốn khởi chạy.",
+			"startDebuggingHelp": "Bắt đầu gỡ lỗi",
 			"terminateThread": "Chấm dứt luồng",
 			"toolBarLocation": "Vị trí thanh công cụ gỡ lỗi. Chọn `floating` để thả nổi trong mọi chế độ xem, `docked` để neo trong chế độ xem gỡ lỗi, `commandCenter` để đặt trong trung tâm lệnh (cần {0}) hoặc `hidden` để ẩn.",
 			"variables": "Biến",
+			"viewMemory": "Xem dữ liệu nhị phân",
 			"watch": "Theo dõi"
 		},
 		"vs/workbench/contrib/debug/browser/debugActionViewItems": {
@@ -2882,14 +3152,18 @@
 		},
 		"vs/workbench/contrib/debug/browser/debugCommands": {
 			"addConfiguration": "Thêm cấu hình...",
+			"addToWatchExpressions": "Thêm vào Theo dõi",
 			"callStackBottom": "Điều hướng đến cuối ngăn xếp lời gọi",
 			"callStackDown": "Điều hướng xuống ngăn xếp lời gọi",
 			"callStackTop": "Điều hướng đến đầu ngăn xếp lời gọi",
 			"callStackUp": "Điều hướng lên ngăn xếp lời gọi",
 			"continueDebug": "Tiếp tục",
+			"copyAsExpression": "Sao chép dưới dạng biểu thức",
+			"copyValue": "Sao chép giá trị",
 			"debug": "Gỡ lỗi",
 			"disconnect": "Ngắt kết nối",
 			"disconnectSuspend": "Ngắt kết nối và tạm dừng",
+			"focusSession": "Chuyển tiêu điểm đến phiên",
 			"nextDebugConsole": "Chuyển tiêu điểm đến bảng điều khiển gỡ lỗi tiếp theo",
 			"openLaunchJson": "Mở '{0}'",
 			"openLoadedScript": "Mở tập lệnh đã tải...",
@@ -2923,7 +3197,7 @@
 			"miLogPoint": "Điểm &&ghi nhật ký...",
 			"miToggleBreakpoint": "Bật/tắt điểm &&ngắt",
 			"miTriggerByBreakpoint": "Điểm ngắt được &&kích hoạt...",
-			"openDisassemblyView": "Mở khung nhìn phân tách mã",
+			"openDisassemblyView": "Mở khung nhìn mã hợp ngữ",
 			"runToCursor": "Chạy đến con trỏ",
 			"toggleBreakpointAction": "Bật/tắt điểm ngắt",
 			"toggleDisassemblyViewSourceCode": "Bật/tắt mã nguồn trong khung nhìn phân tách mã",
@@ -2933,6 +3207,7 @@
 			"quickTip": "Giữ phím {0} để chuyển sang hộp thông tin ngôn ngữ của trình soạn thảo"
 		},
 		"vs/workbench/contrib/debug/browser/debugQuickAccess": {
+			"addConfigTo": "Thêm cấu hình ({0})...",
 			"addConfiguration": "Thêm cấu hình...",
 			"configure": "cấu hình",
 			"contributed": "do tiện ích mở rộng cung cấp",
@@ -2942,6 +3217,7 @@
 			"removeLaunchConfig": "Xóa cấu hình khởi chạy"
 		},
 		"vs/workbench/contrib/debug/browser/debugService": {
+			"1activeSession": "1 phiên đang hoạt động",
 			"active debug session removing folder": "Một phiên gỡ lỗi đang chạy.",
 			"compoundMustHaveConfigurations": "Cấu hình kết hợp phải có thuộc tính \"configurations\" để khởi chạy nhiều cấu hình.",
 			"configMissing": "Thiếu cấu hình '{0}' trong 'launch.json'.",
@@ -2951,6 +3227,7 @@
 			"debugTypeMissing": "Thiếu thuộc tính 'type' trong cấu hình khởi chạy đã chọn.",
 			"debugTypeNotSupported": "Loại gỡ lỗi '{0}' đã cấu hình không được hỗ trợ.",
 			"launchJsonDoesNotExist": "Không có 'launch.json' trong thư mục không gian làm việc đã truyền vào.",
+			"nActiveSessions": "{0} phiên đang hoạt động",
 			"noConfigurationNameInWorkspace": "Không tìm thấy cấu hình khởi chạy '{0}' trong không gian làm việc."
 		},
 		"vs/workbench/contrib/debug/browser/debugSession": {
@@ -2978,15 +3255,23 @@
 			"taskNotTracked": "Tác vụ '{0}' chưa thoát và chưa được định nghĩa 'problemMatcher'. Hãy định nghĩa bộ đối chiếu sự cố cho các tác vụ theo dõi."
 		},
 		"vs/workbench/contrib/debug/browser/debugToolBar": {
-			"notebook.moreRunActionsLabel": "Thêm..."
+			"notebook.moreRunActionsLabel": "Thêm...",
+			"reverseContinue": "Chạy ngược",
+			"stepBackDebug": "Lùi một bước"
 		},
 		"vs/workbench/contrib/debug/browser/debugViewlet": {
 			"miOpenConfigurations": "Mở &&cấu hình",
-			"openLaunchConfigDescription": "Mở tệp dùng để cấu hình cách gỡ lỗi chương trình của bạn"
+			"openLaunchConfigDescription": "Mở tệp dùng để cấu hình cách gỡ lỗi chương trình của bạn",
+			"startAdditionalSession": "Bắt đầu phiên khác"
 		},
 		"vs/workbench/contrib/debug/browser/repl": {
 			"clearRepl": "Xóa bảng điều khiển",
 			"clearRepl.descriotion": "Xóa toàn bộ đầu ra chương trình khỏi REPL gỡ lỗi của bạn",
+			"collapse": "Thu gọn tất cả",
+			"copy": "Sao chép",
+			"copyAll": "Sao chép tất cả",
+			"paste": "Dán",
+			"repl.action.find": "Bảng điều khiển gỡ lỗi: Chuyển tiêu điểm đến ô tìm kiếm",
 			"showing filtered repl lines": "Đang hiển thị {0} trong số {1}",
 			"workbench.debug.filter.placeholder": "Lọc (ví dụ: văn bản, !loại trừ, \\thoát)"
 		},
@@ -2994,6 +3279,12 @@
 			"removeVisualizer": "Xóa trình trực quan hóa",
 			"useVisualizer": "Trực quan hóa biến...",
 			"viewMemory.prompt": "Cần có tiện ích mở rộng này để kiểm tra dữ liệu nhị phân."
+		},
+		"vs/workbench/contrib/debug/browser/watchExpressionsView": {
+			"addWatchExpression": "Thêm biểu thức",
+			"copyAllWatchExpressions": "Sao chép tất cả",
+			"copyWatchExpression": "Sao chép biểu thức",
+			"removeAllWatchExpressions": "Xóa tất cả biểu thức"
 		},
 		"vs/workbench/contrib/debug/browser/welcomeView": {
 			"customizeRunAndDebug2": "Để tùy chỉnh Chạy và gỡ lỗi, hãy [tạo tệp launch.json]({0}).",
@@ -3047,9 +3338,14 @@
 			"disableAll": "Vô hiệu hóa tất cả tiện ích mở rộng đã cài đặt",
 			"disableAllWorkspace": "Vô hiệu hóa tất cả tiện ích mở rộng đã cài đặt cho không gian làm việc này",
 			"disableAutoUpdate": "Tắt tự động cập nhật cho tiện ích mở rộng",
+			"disablePreRleaseLabel": "Chuyển sang bản phát hành chính thức",
+			"download VSIX": "Tải VSIX xuống",
+			"download pre-release": "Tải VSIX bản thử nghiệm xuống",
+			"download specific version": "Tải VSIX của phiên bản cụ thể xuống...",
 			"enableAll": "Bật tất cả tiện ích mở rộng",
 			"enableAllWorkspace": "Bật tất cả tiện ích mở rộng cho không gian làm việc này",
 			"enableAutoUpdate": "Bật tự động cập nhật cho tiện ích mở rộng",
+			"enablePreRleaseLabel": "Chuyển sang bản phát hành thử nghiệm",
 			"extensionUpdates": "Hiển thị bản cập nhật tiện ích mở rộng",
 			"extensions": "Tiện ích mở rộng",
 			"extensions.affinity": "Cấu hình tiện ích mở rộng để chạy trong một tiến trình máy chủ tiện ích mở rộng khác.",
@@ -3076,6 +3372,7 @@
 			"extensionsWebWorker.true": "Luôn khởi chạy máy chủ tiện ích mở rộng Web Worker.",
 			"focusExtensions": "Chuyển tiêu điểm đến khung nhìn Tiện ích mở rộng",
 			"handleUriConfirmedExtensions": "Không yêu cầu xác nhận khi tiện ích mở rộng có trong danh sách này xử lý URI.",
+			"install": "Cài đặt",
 			"installExtensionFromLocation": "Cài đặt tiện ích mở rộng từ vị trí...",
 			"installExtensions": "Cài đặt tiện ích mở rộng",
 			"installedExtensions": "Hiển thị tiện ích mở rộng đã cài đặt",
@@ -3086,6 +3383,7 @@
 			"showBuiltInExtensions": "Hiển thị tiện ích mở rộng tích hợp sẵn",
 			"showDisabledExtensions": "Hiển thị tiện ích mở rộng đã vô hiệu hóa",
 			"showEnabledExtensions": "Hiển thị tiện ích mở rộng đã bật",
+			"showExtensions": "Tiện ích mở rộng",
 			"showFeaturedExtensions": "Hiển thị tiện ích mở rộng nổi bật",
 			"showLanguageExtensionsShort": "Tiện ích mở rộng ngôn ngữ",
 			"showPopularExtensions": "Hiển thị tiện ích mở rộng phổ biến",
@@ -3093,17 +3391,34 @@
 			"showRecommendedKeymapExtensionsShort": "Sơ đồ phím",
 			"showWorkspaceUnsupportedExtensions": "Hiển thị tiện ích mở rộng không được không gian làm việc hỗ trợ",
 			"updateAll": "Cập nhật tất cả tiện ích mở rộng",
+			"workbench.extensions.action.addExtensionToWorkspaceRecommendations": "Thêm vào danh sách đề xuất của không gian làm việc",
 			"workbench.extensions.action.addToWorkspaceFolderIgnoredRecommendations": "Thêm tiện ích mở rộng vào danh sách đề xuất bị bỏ qua của thư mục không gian làm việc",
 			"workbench.extensions.action.addToWorkspaceFolderRecommendations": "Thêm tiện ích mở rộng vào đề xuất của thư mục không gian làm việc",
 			"workbench.extensions.action.addToWorkspaceIgnoredRecommendations": "Thêm tiện ích mở rộng vào danh sách đề xuất bị bỏ qua của không gian làm việc",
 			"workbench.extensions.action.addToWorkspaceRecommendations": "Thêm tiện ích mở rộng vào đề xuất của không gian làm việc",
-			"workbench.extensions.action.manageTrustedPublishers": "Quản lý nhà phát hành tiện ích mở rộng đáng tin cậy"
+			"workbench.extensions.action.configure": "Cài đặt",
+			"workbench.extensions.action.configureKeybindings": "Phím tắt",
+			"workbench.extensions.action.ignoreRecommendation": "Bỏ qua đề xuất",
+			"workbench.extensions.action.manageTrustedPublishers": "Quản lý nhà phát hành tiện ích mở rộng đáng tin cậy",
+			"workbench.extensions.action.removeExtensionFromWorkspaceRecommendations": "Xóa khỏi danh sách đề xuất của không gian làm việc",
+			"workbench.extensions.action.toggleApplyToAllProfiles": "Áp dụng tiện ích mở rộng cho tất cả hồ sơ",
+			"workbench.extensions.action.undoIgnoredRecommendation": "Hoàn tác bỏ qua đề xuất"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsActions": {
 			"configureWorkspaceFolderRecommendedExtensions": "Cấu hình tiện ích mở rộng được đề xuất (Thư mục không gian làm việc)",
 			"configureWorkspaceRecommendedExtensions": "Cấu hình tiện ích mở rộng được đề xuất (Không gian làm việc)",
 			"id required": "Cần có ID tiện ích mở rộng.",
-			"install previous version": "Cài đặt phiên bản cụ thể của tiện ích mở rộng..."
+			"install another version": "Cài đặt phiên bản cụ thể...",
+			"install previous version": "Cài đặt phiên bản cụ thể của tiện ích mở rộng...",
+			"toggleAutoUpdatesForPublisherLabel": "Tự động cập nhật (theo nhà phát hành)",
+			"workbench.extensions.action.setColorTheme": "Đặt chủ đề màu",
+			"workbench.extensions.action.setFileIconTheme": "Đặt chủ đề biểu tượng tệp",
+			"workbench.extensions.action.setProductIconTheme": "Đặt chủ đề biểu tượng sản phẩm"
+		},
+		"vs/workbench/contrib/extensions/browser/extensionsCopyActions": {
+			"workbench.extensions.action.copyExtension": "Sao chép",
+			"workbench.extensions.action.copyExtensionId": "Sao chép ID tiện ích mở rộng",
+			"workbench.extensions.action.copyLink": "Sao chép liên kết"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsDependencyChecker": {
 			"auto install missing deps": "Cài đặt các phần phụ thuộc còn thiếu",
@@ -3150,6 +3465,10 @@
 		"vs/workbench/contrib/extensions/electron-browser/extensionsAutoProfiler": {
 			"show": "Hiển thị tiện ích mở rộng"
 		},
+		"vs/workbench/contrib/externalTerminal/browser/externalTerminal.contribution": {
+			"scopedConsoleAction.Integrated": "Mở trong Terminal tích hợp",
+			"scopedConsoleAction.external": "Mở trong Terminal ngoài"
+		},
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
 			"globalConsoleAction": "Mở Terminal ngoài mới",
 			"terminalConfigurationTitle": "Terminal bên ngoài"
@@ -3185,6 +3504,7 @@
 		"vs/workbench/contrib/files/browser/explorerViewlet": {
 			"addAFolder": "thêm thư mục",
 			"explore": "Trình khám phá",
+			"folders": "Thư mục",
 			"miViewExplorer": "Trình khám &&phá",
 			"noFolderButEditorsHelp": "Bạn chưa mở thư mục nào.\n{0}\nKhi mở thư mục, tất cả trình soạn thảo đang mở sẽ đóng lại. Để giữ chúng mở, hãy {1}.",
 			"noFolderHelp": "Bạn chưa mở thư mục nào.\n{0}",
@@ -3214,8 +3534,10 @@
 			"confirmOverwrite": "Thư mục đích đã có tệp hoặc thư mục tên là '{0}'. Bạn có muốn thay thế không?",
 			"confirmPasteNative": "Bạn có chắc muốn dán '{0}' không?",
 			"copyBulkEdit": "Dán {0} tệp",
+			"copyFile": "Sao chép",
 			"copyFileBulkEdit": "Dán {0}",
 			"createBulkEdit": "Tạo {0}",
+			"delete": "Xóa",
 			"deleteBulkEdit": "Xóa {0} tệp",
 			"deleteButtonLabel": "&&Xóa",
 			"deleteButtonLabelTrash": "Chuyển vào &&Thùng rác",
@@ -3245,6 +3567,8 @@
 			"openFileInEmptyWorkspaceMetadata": "Mở trình soạn thảo đang hoạt động trong cửa sổ mới không có thư mục nào đang mở.",
 			"openFileToShowInNewWindow.unsupportedschema": "Trình soạn thảo hiện hoạt phải chứa tài nguyên có thể mở được.",
 			"pasteButtonLabel": "&&Dán",
+			"pasteFile": "Dán",
+			"rename": "Đổi tên...",
 			"renameBulkEdit": "Đổi tên {0} thành {1}",
 			"replaceButtonLabel": "&&Thay thế",
 			"resetActiveEditorReadonlyInSession": "Đặt lại trạng thái chỉ đọc của trình soạn thảo đang hoạt động trong phiên",
@@ -3264,10 +3588,24 @@
 			"undoTrashFiles": "Bạn có thể khôi phục các tệp này từ Thùng rác."
 		},
 		"vs/workbench/contrib/files/browser/fileActions.contribution": {
+			"acceptLocalChanges": "Giữ các thay đổi của bạn và ghi đè nội dung tệp",
+			"close": "Đóng",
+			"closeAll": "Đóng tất cả",
+			"closeOthers": "Đóng các thẻ khác",
+			"closeSaved": "Đóng các tệp đã lưu",
 			"compareActiveWithSaved": "So sánh tệp đang hoạt động với bản đã lưu",
 			"compareActiveWithSavedMeta": "Mở một trình soạn thảo Diff mới để so sánh tệp đang hoạt động với phiên bản trên đĩa.",
+			"compareSelected": "So sánh các mục đã chọn",
+			"compareSource": "Chọn để so sánh",
+			"compareWithSaved": "So sánh với bản đã lưu",
+			"compareWithSelected": "So sánh với mục đã chọn",
+			"copyPath": "Sao chép đường dẫn",
 			"copyPathOfActive": "Sao chép đường dẫn của tệp đang hoạt động",
+			"copyRelativePath": "Sao chép đường dẫn tương đối",
 			"copyRelativePathOfActive": "Sao chép đường dẫn tương đối của tệp đang hoạt động",
+			"cut": "Cắt",
+			"deleteFile": "Xóa vĩnh viễn",
+			"explorerOpenWith": "Mở bằng...",
 			"miAutoSave": "Tự độ&&ng lưu",
 			"miCloseEditor": "Đóng trình &&soạn thảo",
 			"miGotoFile": "Đi t&&ới tệp...",
@@ -3276,8 +3614,15 @@
 			"miSave": "&&Lưu",
 			"miSaveAll": "Lưu t&&ất cả",
 			"miSaveAs": "Lưu t&&hành...",
+			"newFile": "Tệp văn bản mới",
 			"newFolderDescription": "Tạo thư mục mới",
+			"openFile": "Mở tệp...",
+			"openToSide": "Mở ở bên cạnh",
+			"reopenWith": "Mở lại trình soạn thảo bằng...",
+			"revealInSideBar": "Hiển thị trong khung nhìn Trình khám phá",
 			"revert": "Khôi phục tệp",
+			"revertLocalChanges": "Hủy các thay đổi của bạn và khôi phục nội dung tệp",
+			"saveAll": "Lưu tất cả",
 			"saveAllInGroup": "Lưu tất cả trong nhóm",
 			"saveFiles": "Lưu tất cả tệp"
 		},
@@ -3286,6 +3631,7 @@
 		},
 		"vs/workbench/contrib/files/browser/fileConstants": {
 			"newUntitledFile": "Tệp văn bản chưa đặt tên mới",
+			"removeFolderFromWorkspace": "Xóa thư mục khỏi không gian làm việc",
 			"save": "Lưu",
 			"saveAll": "Lưu tất cả",
 			"saveAs": "Lưu thành...",
@@ -3312,6 +3658,7 @@
 			"replaceButtonLabel": "&&Thay thế"
 		},
 		"vs/workbench/contrib/files/browser/files.contribution": {
+			"askUser": "Từ chối lưu và yêu cầu bạn tự giải quyết xung đột.",
 			"associations": "Cấu hình [mẫu glob](https://aka.ms/vscode-glob-patterns) để liên kết tệp với ngôn ngữ (ví dụ `\"*.extension\": \"html\"`). Nếu mẫu chứa ký tự phân cách đường dẫn thì đối chiếu với đường dẫn tuyệt đối của tệp, nếu không thì đối chiếu với tên tệp. Các liên kết này được ưu tiên hơn liên kết mặc định của ngôn ngữ đã cài đặt.",
 			"autoGuessEncoding": "Thử đoán bảng mã khi mở tệp trong trình soạn thảo. Có thể đặt riêng cho từng ngôn ngữ. Tính năng tìm kiếm văn bản bỏ qua cài đặt này và chỉ dùng {0}.",
 			"autoOpenDroppedFile": "Tự động mở tệp khi thả tệp vào trình khám phá.",
@@ -3320,6 +3667,11 @@
 			"autoReveal.off": "Không tự hiển thị và chọn tệp.",
 			"autoReveal.on": "Hiển thị và chọn tệp.",
 			"autoRevealExclude": "Chỉ định đường dẫn hoặc [mẫu glob](https://aka.ms/vscode-glob-patterns) để loại trừ các tệp và thư mục không cần tự hiển thị và chọn trong trình khám phá khi mở. Mẫu glob được xét tương đối so với thư mục không gian làm việc, trừ khi là đường dẫn tuyệt đối.",
+			"autoSave": "Cách [tự động lưu](https://code.visualstudio.com/docs/editor/codebasics#_save-auto-save) các thay đổi chưa lưu trong trình soạn thảo.",
+			"autoSaveDelay": "Thời gian chờ tính bằng mili giây trước khi tự động lưu thay đổi trong trình soạn thảo. Chỉ áp dụng khi đặt `#files.autoSave#` thành `{0}`.",
+			"autoSaveWhenNoErrors": "Chỉ [tự động lưu](https://code.visualstudio.com/docs/editor/codebasics#_save-auto-save) tệp không có lỗi nào được báo tại thời điểm kích hoạt tính năng tự động lưu. Chỉ áp dụng khi bật {0}.",
+			"autoSaveWorkspaceFilesOnly": "Chỉ [tự động lưu](https://code.visualstudio.com/docs/editor/codebasics#_save-auto-save) tệp trong không gian làm việc đang mở. Chỉ áp dụng khi bật {0}.",
+			"candidateGuessEncodings": "Danh sách bảng mã mà trình soạn thảo nên thử nhận diện. Các bảng mã khó phân biệt như `gbk` và `gb18030` được thử theo thứ tự trong danh sách. Nếu không nhận diện được bảng mã cho nội dung không phải UTF-8, chỉ dùng bảng mã cũ khi mọi bảng mã có thể giải mã mà không mất dữ liệu trong danh sách đều cho cùng kết quả. Nếu không xác định được bảng mã, dùng {0}.",
 			"compressSingleChildFolders": "Hiện thư mục dạng thu gọn trong trình khám phá. Các thư mục chỉ có một thư mục con được gộp thành một mục trên cây. Cách này hữu ích với cấu trúc gói Java chẳng hạn.",
 			"confirmDelete": "Yêu cầu xác nhận khi xóa tệp và thư mục trong trình khám phá.",
 			"confirmDragAndDrop": "Yêu cầu xác nhận khi kéo và thả để di chuyển tệp và thư mục trong trình khám phá.",
@@ -3333,30 +3685,59 @@
 			"copyRelativePathSeparator.auto": "Dùng ký tự phân cách đường dẫn của hệ điều hành.",
 			"copyRelativePathSeparator.backslash": "Dùng dấu gạch chéo ngược để phân cách đường dẫn.",
 			"copyRelativePathSeparator.slash": "Dùng dấu gạch chéo để phân cách đường dẫn.",
+			"defaultLanguage": "Mã định danh ngôn ngữ mặc định cho tệp mới. Đặt thành `${activeEditorLanguage}` để dùng mã định danh ngôn ngữ của trình soạn thảo văn bản hiện hoạt nếu có.",
 			"disabled": "Tắt đặt tên tăng dần. Khi hai tệp trùng tên, bạn sẽ được hỏi có muốn ghi đè tệp hiện có hay không.",
 			"enableDragAndDrop": "Cho phép kéo và thả để di chuyển tệp và thư mục trong trình khám phá. Chỉ áp dụng khi bắt đầu kéo từ bên trong trình khám phá.",
 			"enableUndo": "Cho phép hoàn tác thao tác trên tệp và thư mục trong trình khám phá.",
 			"enableUndo.default": "Trình khám phá hỏi trước khi hoàn tác nếu thao tác có thể làm mất dữ liệu.",
 			"enableUndo.light": "Trình khám phá không hỏi trước khi hoàn tác khi đang có tiêu điểm.",
 			"enableUndo.verbose": "Trình khám phá luôn hỏi trước khi hoàn tác.",
+			"encoding": "Bảng mã mặc định khi đọc và ghi tệp. Có thể đặt riêng cho từng ngôn ngữ.",
+			"eol": "Ký tự kết thúc dòng mặc định.",
+			"eol.CRLF": "CRLF",
+			"eol.LF": "LF",
+			"eol.auto": "Dùng ký tự kết thúc dòng của hệ điều hành.",
 			"everything": "Định dạng toàn bộ tệp.",
+			"exclude": "Cấu hình [mẫu glob](https://aka.ms/vscode-glob-patterns) để loại trừ tệp và thư mục. Trình khám phá tệp ẩn các đường dẫn khớp theo quy tắc phân biệt hoa thường của hệ thống tệp chứa thư mục không gian làm việc. Thêm `!` vào đầu mẫu để hiện tệp và thư mục khớp ngay cả khi mẫu khác loại trừ chúng, ví dụ `\"!node_modules/@types\": true`. Dùng `#search.exclude#` để đặt ngoại lệ riêng khi tìm kiếm. Dùng `#explorer.excludeGitIgnore#` để bỏ qua tệp theo `.gitignore`.",
 			"excludeGitignore": "Đọc các mục trong .gitignore và ẩn các mục khớp trong trình khám phá. Tương tự {0}.",
 			"expandSingleFolderWorkspaces": "Mở rộng không gian làm việc đa gốc chỉ chứa một thư mục khi khởi tạo trình khám phá.",
 			"explorer.decorations.badges": "Dùng huy hiệu để đánh dấu tệp.",
 			"explorer.decorations.colors": "Dùng màu để đánh dấu tệp.",
 			"explorer.incrementalNaming": "Cách đặt tên mới cho mục bị trùng khi dán vào trình khám phá.",
 			"explorerConfigurationTitle": "Trình khám phá tệp",
+			"fileDialogDefaultPath": "Đường dẫn mặc định cho hộp thoại tệp, thay cho thư mục chính của người dùng. Chỉ dùng khi không có đường dẫn theo ngữ cảnh như tệp hoặc thư mục mở gần nhất.",
 			"fileNestingEnabled": "Bật tính năng lồng tệp trong trình khám phá để nhóm các tệp liên quan trong cùng thư mục dưới một tệp cha.",
 			"fileNestingExpand": "Tự động mở rộng nhóm tệp lồng nhau. Cần đặt {0} để có hiệu lực.",
 			"fileNestingPatterns": "Cách lồng tệp trong trình khám phá. Cần đặt {0} để có hiệu lực. Mỗi __Mục__ là một mẫu cha và có thể chứa một ký tự `*` khớp với chuỗi bất kỳ. Mỗi __Giá trị__ là danh sách các mẫu con phân tách bằng dấu phẩy để hiển thị lồng dưới tệp cha tương ứng. Mẫu con có thể chứa các ký hiệu đặc biệt sau:\n- `${capture}`: Khớp với giá trị mà `*` trong mẫu cha đã khớp\n- `${basename}`: Khớp với tên tệp cha không kèm phần mở rộng, tức `file` trong `file.ts`\n- `${extname}`: Khớp với phần mở rộng của tệp cha, tức `ts` trong `file.ts`\n- `${dirname}`: Khớp với tên thư mục chứa tệp cha, tức `src` trong `src/file.ts`\n- `*`: Khớp với chuỗi bất kỳ, chỉ được dùng một lần trong mỗi mẫu con",
+			"files.autoSave.afterDelay": "Tự động lưu thay đổi trong trình soạn thảo sau khoảng thời gian đặt trong `#files.autoSaveDelay#`.",
+			"files.autoSave.off": "Không bao giờ tự động lưu thay đổi trong trình soạn thảo.",
+			"files.autoSave.onFocusChange": "Tự động lưu thay đổi khi trình soạn thảo mất tiêu điểm.",
+			"files.autoSave.onWindowChange": "Tự động lưu thay đổi trong trình soạn thảo khi cửa sổ mất tiêu điểm.",
+			"files.participants.timeout": "Thời gian chờ tính bằng mili giây trước khi hủy các trình xử lý tham gia tạo, đổi tên và xóa tệp. Dùng `0` để tắt các trình xử lý này.",
+			"files.restoreUndoStack": "Khôi phục lịch sử hoàn tác khi mở lại tệp.",
+			"files.saveConflictResolution": "Xung đột khi lưu có thể xảy ra nếu chương trình khác đã thay đổi tệp trên đĩa trong lúc bạn chỉnh sửa. Để tránh mất dữ liệu, bạn sẽ được yêu cầu so sánh thay đổi trong trình soạn thảo với bản trên đĩa. Chỉ nên đổi cài đặt này nếu bạn thường xuyên gặp lỗi xung đột khi lưu. Sử dụng thiếu thận trọng có thể làm mất dữ liệu.",
+			"files.simpleDialog.enable": "Dùng hộp thoại tệp đơn giản thay cho hộp thoại của hệ thống để mở và lưu tệp và thư mục.",
+			"files.simpleDialog.selectInitialPath": "Chọn sẵn đường dẫn đã điền khi mở hộp thoại tệp đơn giản.",
+			"files.simpleDialog.selectInitialPath.auto": "Chỉ chọn đường dẫn đã điền khi phát hiện trình đọc màn hình.",
+			"files.simpleDialog.selectInitialPath.off": "Không chọn đường dẫn đã điền. Đặt con trỏ ở cuối đường dẫn.",
+			"files.simpleDialog.selectInitialPath.on": "Luôn chọn đường dẫn đã điền để nội dung gõ vào thay thế đường dẫn đó.",
 			"filesConfigurationTitle": "Tệp",
+			"filesReadonlyExclude": "Cấu hình đường dẫn hoặc [mẫu glob](https://aka.ms/vscode-glob-patterns) để không đánh dấu chỉ đọc cho các tệp khớp với `#files.readonlyInclude#`. Mẫu glob được xét tương đối so với thư mục không gian làm việc, trừ khi là đường dẫn tuyệt đối. Tệp từ hệ thống tệp chỉ đọc luôn ở chế độ chỉ đọc bất kể cài đặt này.",
+			"filesReadonlyFromPermissions": "Đánh dấu tệp là chỉ đọc nếu quyền truy cập tệp quy định như vậy. Có thể ghi đè bằng `#files.readonlyInclude#` và `#files.readonlyExclude#`.",
+			"filesReadonlyInclude": "Cấu hình đường dẫn hoặc [mẫu glob](https://aka.ms/vscode-glob-patterns) để đánh dấu chỉ đọc. Mẫu glob được xét tương đối so với thư mục không gian làm việc, trừ khi là đường dẫn tuyệt đối. Dùng `#files.readonlyExclude#` để loại trừ đường dẫn khớp. Tệp từ hệ thống tệp chỉ đọc luôn ở chế độ chỉ đọc bất kể cài đặt này.",
 			"formatOnSave": "Định dạng tệp khi lưu. Cần có trình định dạng và trình soạn thảo không được trong quá trình tắt. Khi đặt {0} thành `afterDelay`, tệp chỉ được định dạng khi bạn chủ động lưu.",
 			"formatOnSaveMode": "Chọn định dạng toàn bộ tệp hay chỉ phần đã sửa khi lưu. Chỉ áp dụng khi bật `#editor.formatOnSave#`.",
+			"hotExit": "[Thoát nhanh](https://aka.ms/vscode-hot-exit) ghi nhớ tệp chưa lưu giữa các phiên để bạn có thể bỏ qua lời nhắc lưu khi thoát trình soạn thảo.",
+			"hotExit.off": "Tắt thoát nhanh. Khi đóng cửa sổ có trình soạn thảo chứa thay đổi chưa lưu, bạn sẽ được hỏi có muốn lưu hay không.",
+			"hotExit.onExit": "Thoát nhanh khi đóng cửa sổ cuối cùng trên Windows/Linux hoặc khi chạy lệnh `workbench.action.quit` (từ bảng lệnh, phím tắt hoặc menu). Mọi cửa sổ không mở thư mục nào sẽ được khôi phục trong lần khởi chạy tiếp theo. Dùng `File > Open Recent > More...` để xem danh sách các cửa sổ từng mở có tệp chưa lưu.",
+			"hotExit.onExitAndWindowClose": "Thoát nhanh khi đóng cửa sổ cuối cùng trên Windows/Linux hoặc khi chạy lệnh `workbench.action.quit` (từ bảng lệnh, phím tắt hoặc menu). Tính năng này cũng áp dụng khi đóng bất kỳ cửa sổ nào đang mở thư mục, dù đó có phải là cửa sổ cuối cùng hay không. Mọi cửa sổ không mở thư mục nào sẽ được khôi phục trong lần khởi chạy tiếp theo. Dùng `File > Open Recent > More...` để xem danh sách các cửa sổ từng mở có tệp chưa lưu.",
+			"insertFinalNewline": "Thêm ký tự xuống dòng ở cuối tệp khi lưu.",
 			"modification": "Định dạng phần đã sửa. Cần có tính năng quản lý mã nguồn và trình định dạng hỗ trợ 'Định dạng vùng chọn'.",
 			"modificationIfAvailable": "Thử chỉ định dạng phần đã sửa (cần có tính năng quản lý mã nguồn và trình định dạng hỗ trợ 'Định dạng vùng chọn'). Nếu không dùng được tính năng quản lý mã nguồn, toàn bộ tệp sẽ được định dạng.",
 			"openEditorsSortOrder": "Thứ tự sắp xếp các trình soạn thảo trong ngăn Trình soạn thảo đang mở.",
 			"openEditorsVisible": "Số trình soạn thảo tối đa hiển thị ban đầu trong ngăn Trình soạn thảo đang mở. Khi vượt giới hạn, thanh cuộn sẽ xuất hiện và bạn có thể đổi kích thước ngăn để hiện thêm mục.",
 			"openEditorsVisibleMin": "Số vị trí tối thiểu dành sẵn cho trình soạn thảo trong ngăn Trình soạn thảo đang mở. Đặt thành 0 để ngăn tự đổi kích thước theo số trình soạn thảo.",
+			"overwriteFileOnDisk": "Giải quyết xung đột bằng cách ghi đè tệp trên đĩa với nội dung trong trình soạn thảo.",
 			"simple": "Thêm từ \"copy\" vào cuối tên bị trùng, có thể kèm theo một số.",
 			"smart": "Thêm số vào cuối tên bị trùng. Nếu tên đã có số thì thử tăng số đó.",
 			"sortOrder": "Thuộc tính dùng để sắp xếp tệp và thư mục trong trình khám phá. Khi bật `#explorer.fileNesting.enabled#`, cũng áp dụng cho tệp lồng nhau.",
@@ -3374,7 +3755,17 @@
 			"sortOrderLexicographicOptions.lower": "Xếp nhóm tên viết thường trước nhóm tên viết hoa.",
 			"sortOrderLexicographicOptions.unicode": "Sắp xếp tên theo thứ tự Unicode.",
 			"sortOrderLexicographicOptions.upper": "Xếp nhóm tên viết hoa trước nhóm tên viết thường.",
-			"sortOrderReverse": "Đảo ngược thứ tự sắp xếp tệp và thư mục."
+			"sortOrderReverse": "Đảo ngược thứ tự sắp xếp tệp và thư mục.",
+			"trimFinalNewlines": "Xóa các ký tự xuống dòng thừa ở cuối tệp khi lưu, chỉ giữ lại một ký tự xuống dòng.",
+			"trimTrailingWhitespace": "Xóa khoảng trắng cuối dòng khi lưu tệp.",
+			"trimTrailingWhitespaceInRegexAndStrings": "Xóa khoảng trắng cuối dòng trong chuỗi nhiều dòng và biểu thức chính quy khi lưu hoặc chạy 'editor.action.trimTrailingWhitespace'. Các dòng chưa có thông tin token cập nhật có thể vẫn còn khoảng trắng cuối dòng.",
+			"useTrash": "Chuyển tệp và thư mục vào thùng rác của hệ điều hành (Recycle Bin trên Windows) khi xóa. Tắt tùy chọn này sẽ xóa vĩnh viễn tệp và thư mục.",
+			"watcherExclude": "Chỉ định đường dẫn hoặc [mẫu glob](https://aka.ms/vscode-glob-patterns) để loại trừ khỏi phạm vi theo dõi tệp. Đường dẫn có thể là tuyệt đối hoặc tương đối so với thư mục được theo dõi. Mẫu glob được đối chiếu từ thư mục được theo dõi. Nếu tiến trình theo dõi tệp dùng nhiều CPU, hãy loại trừ những thư mục lớn ít cần theo dõi (như thư mục đầu ra của bản dựng).",
+			"watcherInclude": "Chỉ định thêm đường dẫn cần theo dõi thay đổi trong không gian làm việc. Theo mặc định, mọi thư mục trong không gian làm việc đều được theo dõi đệ quy, trừ thư mục là liên kết tượng trưng. Bạn có thể thêm đường dẫn tuyệt đối hoặc tương đối để theo dõi các thư mục này. Đường dẫn tương đối được chuyển thành đường dẫn tuyệt đối dựa trên không gian làm việc đang mở."
+		},
+		"vs/workbench/contrib/files/browser/newTabButtonActions": {
+			"newTabButton.markdown": "Tài liệu Markdown mới",
+			"newTabButton.untitledFile": "Tệp văn bản mới chưa đặt tên"
 		},
 		"vs/workbench/contrib/files/browser/views/emptyView": {
 			"noWorkspace": "Chưa mở thư mục nào"
@@ -3418,6 +3809,10 @@
 			"learnMore": "Hướng dẫn",
 			"reload": "Tải lại"
 		},
+		"vs/workbench/contrib/files/common/dirtyFilesIndicator": {
+			"dirtyFile": "1 tệp chưa lưu",
+			"dirtyFiles": "{0} tệp chưa lưu"
+		},
 		"vs/workbench/contrib/files/electron-browser/fileActions.contribution": {
 			"filesCategory": "Tệp",
 			"revealInMac": "Hiển thị trong Finder"
@@ -3450,7 +3845,9 @@
 			"formatChanges": "Định dạng các dòng đã sửa"
 		},
 		"vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution": {
-			"imageCarouselConfigurationTitle": "Xem trước hình ảnh"
+			"imageCarousel.explorerContextMenu.enabled": "Hiển thị tùy chọn **Mở trong trình xem trước hình ảnh** trên menu ngữ cảnh của trình khám phá.",
+			"imageCarouselConfigurationTitle": "Xem trước hình ảnh",
+			"openImagesInCarousel": "Mở trong trình xem trước hình ảnh"
 		},
 		"vs/workbench/contrib/inlayHints/browser/inlayHintsAccessibilty": {
 			"read.title": "Đọc dòng kèm gợi ý nội tuyến",
@@ -3467,7 +3864,11 @@
 		"vs/workbench/contrib/interactive/browser/interactive.contribution": {
 			"interactive.history.focus": "Chuyển tiêu điểm đến lịch sử",
 			"interactive.input.focus": "Chuyển tiêu điểm đến trình soạn thảo đầu vào",
-			"interactiveWindow": "Cửa sổ tương tác"
+			"interactiveWindow": "Cửa sổ tương tác",
+			"interactiveWindow.alwaysScrollOnNewCell": "Tự động cuộn cửa sổ tương tác để hiện đầu ra của câu lệnh vừa thực thi. Khi tắt, cửa sổ chỉ cuộn nếu trước đó đã cuộn đến ô cuối.",
+			"interactiveWindow.executeWithShiftEnter": "Dùng Shift+Enter để thực thi nội dung ô nhập của cửa sổ tương tác (REPL) và dùng Enter để xuống dòng.",
+			"interactiveWindow.promptToSaveOnClose": "Hỏi có muốn lưu khi đóng cửa sổ tương tác hay không. Thay đổi này chỉ áp dụng cho cửa sổ tương tác mới.",
+			"interactiveWindow.showExecutionHint": "Hiện chỉ dẫn cách thực thi mã trong ô nhập của cửa sổ tương tác (REPL)."
 		},
 		"vs/workbench/contrib/interactive/browser/replInputHintContentWidget": {
 			"emptyHintText": "Nhấn {0} để thực thi. "
@@ -3583,6 +3984,7 @@
 			"show multiline": "Hiển thị thông báo trên nhiều dòng",
 			"show singleline": "Hiển thị thông báo trên một dòng",
 			"show warnings": "Hiển thị cảnh báo",
+			"status.problems": "Vấn đề",
 			"totalErrors": "Lỗi: {0}",
 			"totalInfos": "Thông tin: {0}",
 			"totalProblems": "Tổng cộng {0} vấn đề",
@@ -3655,6 +4057,8 @@
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution": {
 			"audioPreview.displayName": "Nghe thử âm thanh",
 			"imagePreview.displayName": "Xem trước hình ảnh",
+			"mediaPreview.video.autoPlay": "Tự động phát video ở chế độ tắt tiếng.",
+			"mediaPreview.video.loop": "Tự động phát lặp lại video.",
 			"mediaPreviewConfigurationTitle": "Xem trước nội dung đa phương tiện",
 			"videoPreview.displayName": "Xem trước video"
 		},
@@ -3668,9 +4072,12 @@
 			"imagePreview.zoomOut": "Thu nhỏ"
 		},
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar": {
+			"imagePreview.dimensionsStatus": "Kích thước hình ảnh",
 			"imagePreview.selectZoomLevel": "Chọn mức thu phóng",
 			"imagePreview.zoomFit": "Toàn bộ hình ảnh",
-			"imagePreview.zoomPercent": "{0}%"
+			"imagePreview.zoomPercent": "{0}%",
+			"imagePreview.zoomStatus": "Mức thu phóng hình ảnh",
+			"mediaPreview.fileSizeStatus": "Dung lượng tệp đa phương tiện"
 		},
 		"vs/workbench/contrib/mergeEditor/browser/commands/commands": {
 			"layout.column": "Bố cục theo cột",
@@ -3709,6 +4116,12 @@
 			"mergeEditor.selectFolderToSaveTo": "Chọn thư mục để lưu",
 			"mergeEditor.successfullyCopiedMergeEditorContents": "Đã sao chép trạng thái trình hợp nhất",
 			"mergeEditor.successfullySavedMergeEditorContentsToFolder": "Đã lưu trạng thái trình hợp nhất vào thư mục"
+		},
+		"vs/workbench/contrib/mergeEditor/browser/mergeEditor.contribution": {
+			"diffAlgorithm.advanced": "Dùng thuật toán so sánh nâng cao.",
+			"diffAlgorithm.advancedExternal": "Dùng thuật toán so sánh nâng cao từ gói bên ngoài `@vscode/diff` (JavaScript thuần).",
+			"diffAlgorithm.advancedWasm": "Dùng thuật toán so sánh nâng cao từ gói bên ngoài `@vscode/diff` (WebAssembly).",
+			"diffAlgorithm.legacy": "Dùng thuật toán so sánh cũ."
 		},
 		"vs/workbench/contrib/mergeEditor/browser/mergeEditorInput": {
 			"name": "Đang hợp nhất: {0}"
@@ -3766,15 +4179,24 @@
 			"status.meteredConnection.configure": "Cấu hình",
 			"status.meteredConnection.tooltip": "Đã bật chế độ kết nối tính phí theo lưu lượng. Để giảm mức sử dụng dữ liệu, một số hoạt động mạng trong nền đã tạm dừng, bao gồm cập nhật, đồng bộ cài đặt, tự động hoàn thành nội dòng, đo từ xa và các thao tác Git tự động."
 		},
+		"vs/workbench/contrib/modernUI/browser/modernUI.contribution": {
+			"layoutDensity": "Mật độ bố cục"
+		},
 		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
 			"ExpandAllDiffs": "Mở rộng tất cả Diff",
 			"collapseAllDiffs": "Thu gọn tất cả Diff",
+			"filesViewAndPosition": "Khung nhìn tệp & vị trí",
 			"focusFileList": "Chuyển tiêu điểm đến danh sách tệp",
 			"goToFile": "Mở tệp",
 			"goToNextChange": "Đi tới thay đổi tiếp theo",
 			"goToPreviousChange": "Đi tới thay đổi trước đó",
 			"openMultiDiffEditorLayoutDebug": "Mở trạng thái gỡ lỗi bố cục trình soạn thảo nhiều Diff",
-			"toggleFileList": "Bật/tắt danh sách tệp"
+			"positionFileListLeft": "Trái",
+			"positionFileListRight": "Phải",
+			"resizeAllDiffsTogether": "Thay đổi kích thước tất cả các bản so sánh cùng lúc",
+			"toggleFileList": "Bật/tắt danh sách tệp",
+			"viewFileListAsList": "Xem dưới dạng danh sách",
+			"viewFileListAsTree": "Xem dưới dạng cây"
 		},
 		"vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput": {
 			"name": "Trình so sánh nhiều tệp",
@@ -3782,17 +4204,42 @@
 			"nameWithOneFile": "{0} (1 tệp)"
 		},
 		"vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor": {
+			"multiDiffEditor.experimental.variant": "Chọn biến thể thử nghiệm của trình so sánh nhiều tệp.",
+			"multiDiffEditor.experimental.variant.cards": "Dùng giao diện thu gọn dạng thẻ.",
+			"multiDiffEditor.experimental.variant.noCards": "Dùng giao diện thu gọn không có thẻ.",
 			"multiDiffEditorConfigurationTitle": "Trình so sánh nhiều tệp"
 		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
+			"activeLayout": "Đang dùng",
+			"createdLayout": "Đã tạo và chuyển sang bố cục {0}.",
+			"deleteActiveLayoutDetail": "Đây là bố cục đang dùng nên cửa sổ sẽ chuyển sang bố cục mặc định.",
 			"deleteLayout": "Xóa bố cục...",
+			"deleteLayoutButton": "&&Xóa",
+			"deleteLayoutConfirmation": "Bạn có muốn xóa bố cục {0} không?",
+			"deleteLayoutPlaceholder": "Chọn bố cục cần xóa",
+			"deletedLayout": "Đã xóa bố cục {0}.",
+			"layoutName": "Tên bố cục",
+			"layoutNameEmpty": "Hãy nhập tên bố cục.",
+			"layoutNameExists": "Đã có bố cục mang tên {0}.",
+			"layoutNoLongerExists": "Bố cục {0} không còn tồn tại.",
 			"newLayout": "Bố cục mới...",
 			"newLayout.description": "Tạo một bố cục có tên từ bố cục hiện tại của cửa sổ và đặt làm bố cục đang hoạt động.",
+			"newLayoutPrompt": "Tên bố cục mới được tạo từ bố cục hiện tại của cửa sổ",
 			"renameLayout": "Đổi tên bố cục...",
+			"renameLayoutPlaceholder": "Chọn bố cục cần đổi tên",
+			"renameLayoutPrompt": "Tên mới của bố cục {0}",
+			"renamedLayout": "Đã đổi tên bố cục {0} thành {1}.",
 			"saveLayout": "Lưu bố cục",
 			"saveLayout.description": "Lưu các thay đổi vào bố cục đang hoạt động. Các thay đổi cũng được lưu khi cửa sổ chuyển sang bố cục khác hoặc đóng lại.",
+			"savedLayout": "Đã lưu bố cục {0}.",
 			"switchLayout": "Chuyển đổi bố cục...",
-			"switchToDefaultLayout": "Chuyển sang bố cục mặc định"
+			"switchLayoutPlaceholder": "Chọn bố cục muốn chuyển sang",
+			"switchToDefaultLayout": "Chuyển sang bố cục mặc định",
+			"switchedLayout": "Đã chuyển sang bố cục {0}.",
+			"switchedToDefaultLayout": "Đã chuyển sang bố cục {0}."
+		},
+		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
+			"defaultLayout": "Mặc định"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands": {
 			"notebookActions.changeCellToCode": "Chuyển ô thành mã",
@@ -3840,6 +4287,8 @@
 			"toggleNotebookClipboardLog": "Bật/tắt gỡ rối bảng nhớ tạm của Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/editorStatusBar/editorStatusBar": {
+			"notebook.activeCellStatusName": "Các vùng chọn trong trình soạn thảo Notebook",
+			"notebook.indentation": "Thụt lề trong Notebook",
 			"notebook.singleActiveCellIndicator": "Ô {0} trên {1}"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/find/notebookFind": {
@@ -3860,6 +4309,9 @@
 		"vs/workbench/contrib/notebook/browser/contrib/gettingStarted/notebookGettingStarted": {
 			"workbench.notebook.layout.gettingStarted.label": "Đặt lại phần bắt đầu với Notebook"
 		},
+		"vs/workbench/contrib/notebook/browser/contrib/layout/layoutActions": {
+			"notebook.toggleCellToolbarPosition": "Chuyển vị trí thanh công cụ của ô"
+		},
 		"vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor": {
 			"addFindMatchToSelection": "Thêm kết quả tìm kiếm tiếp theo vào vùng chọn",
 			"deleteLeftMultiSelection": "Xóa bên trái",
@@ -3878,10 +4330,17 @@
 			"focusLastCell": "Chuyển tiêu điểm tới ô cuối cùng",
 			"focusOutput": "Chuyển tiêu điểm vào đầu ra của ô đang hoạt động",
 			"focusOutputOut": "Thoát tiêu điểm khỏi đầu ra của ô đang hoạt động",
+			"notebook.navigation.allowNavigateToSurroundingCells": "Cho phép chuyển con trỏ sang ô trước hoặc sau khi con trỏ đang ở dòng đầu hoặc cuối trong trình soạn thảo của ô.",
 			"notebookActions.centerActiveCell": "Căn giữa ô đang hoạt động"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookInlineVariables": {
 			"clearAllInlineValues": "Xóa tất cả giá trị nội tuyến"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariableCommands": {
+			"copyWorkspaceVariableValue": "Sao chép giá trị"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariables": {
+			"notebookVariables": "Biến trong Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource": {
 			"notebook.indexedChildrenLimitReached": "Đã đạt giới hạn hiển thị"
@@ -3891,7 +4350,12 @@
 			"notebook.notebookVariables": "Biến Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline": {
+			"breadcrumbs.showCodeCells": "Hiển thị ô mã trên thanh đường dẫn của sổ tay.",
 			"filter": "Lọc mục",
+			"notebook.gotoSymbols.showAllSymbols": "Hiện đầy đủ ký hiệu mã và tiêu đề Markdown của sổ tay trong danh sách chọn nhanh Đi đến ký hiệu.",
+			"outline.showCodeCellSymbols": "Hiện ký hiệu trong ô mã trên dàn ý sổ tay. Cần bật `#notebook.outline.showCodeCells#`.",
+			"outline.showCodeCells": "Hiện ô mã trên dàn ý sổ tay.",
+			"outline.showMarkdownHeadersOnly": "Trong các ô Markdown, chỉ hiện những ô có tiêu đề trên dàn ý sổ tay.",
 			"toggleCodeCellSymbols": "Ký hiệu trong ô mã",
 			"toggleCodeCells": "Ô mã",
 			"toggleShowMarkdownHeadersOnly": "Chỉ hiển thị tiêu đề Markdown"
@@ -3905,13 +4369,22 @@
 			"notebookActions.joinSelectedCells": "Không thể gộp các ô khác loại"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/cellOutputActions": {
-			"imageFiles": "Tệp hình ảnh"
+			"imageFiles": "Tệp hình ảnh",
+			"notebookActions.copyOutput": "Sao chép đầu ra của ô",
+			"notebookActions.openOutputInNotebookOutputEditor": "Mở trong trình xem trước đầu ra",
+			"notebookActions.saveOutputImage": "Lưu hình ảnh",
+			"notebookActions.showAllOutput": "Hiển thị đầu ra trống"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/chat/cellChatActions": {
 			"notebook.apply1": "Chấp nhận và chạy"
 		},
+		"vs/workbench/contrib/notebook/browser/controller/chat/notebook.chat.contribution": {
+			"notebookActions.addOutputToChat": "Thêm đầu ra của ô vào cuộc trò chuyện"
+		},
 		"vs/workbench/contrib/notebook/browser/controller/coreActions": {
-			"notebookActions.category": "Notebook"
+			"miShare": "Chia sẻ",
+			"notebookActions.category": "Notebook",
+			"notebookMenu.insertCell": "Chèn ô"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/editActions": {
 			"autoDetect": "Tự động phát hiện",
@@ -3962,23 +4435,103 @@
 			"notebookActions.menu.insertMarkdown.ontoolbar": "Markdown"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/layoutActions": {
+			"cmd.toggle2": "Đường dẫn điều hướng",
+			"customizeNotebook": "Tùy chỉnh Notebook...",
 			"notebook.saveMimeTypeOrder": "Lưu thứ tự hiển thị loại MIME",
+			"notebook.showLineNumbers": "Số dòng",
+			"notebook.toggleCellToolbarPosition": "Chuyển vị trí thanh công cụ của ô",
 			"notebook.toggleLineNumbers": "Bật/tắt số dòng trong Notebook",
 			"toggleStickyScroll": "Bật/tắt cuộn dính trong Notebook",
 			"workbench.notebook.layout.configure.label": "Tùy chỉnh bố cục Notebook",
 			"workbench.notebook.layout.select.label": "Chọn giữa các bố cục Notebook"
 		},
+		"vs/workbench/contrib/notebook/browser/controller/sectionActions": {
+			"runCellsInSection": "Chạy các ô trong phần này"
+		},
 		"vs/workbench/contrib/notebook/browser/controller/variablesActions": {
 			"notebookActions.openVariablesView": "Biến"
 		},
+		"vs/workbench/contrib/notebook/browser/diff/notebookDiffActions": {
+			"notebook.diff.ignoreMetadata": "Ẩn khác biệt về siêu dữ liệu",
+			"notebook.diff.ignoreOutputs": "Ẩn khác biệt về đầu ra",
+			"notebook.diff.toggleInline": "Bật lệnh bật/tắt trình so sánh nội dòng thử nghiệm cho sổ tay."
+		},
 		"vs/workbench/contrib/notebook/browser/notebook.contribution": {
-			"notebookConfigurationTitle": "Sổ tay"
+			"insertToolbarLocation.betweenCells": "Thanh công cụ xuất hiện khi di chuột vào giữa các ô.",
+			"insertToolbarLocation.both": "Cả hai thanh công cụ.",
+			"insertToolbarLocation.hidden": "Ẩn các thao tác chèn ở mọi nơi.",
+			"insertToolbarLocation.notebookToolbar": "Thanh công cụ ở đầu trình soạn thảo sổ tay.",
+			"notebook.VariablesView.description": "Bật chế độ xem biến sổ tay thử nghiệm trong bảng gỡ lỗi.",
+			"notebook.backup.sizeLimit": "Giới hạn kích thước đầu ra của sổ tay tính bằng kilobyte (KB). Khi vượt ngưỡng này, tệp sổ tay không còn được sao lưu để tải lại nóng. Dùng 0 để không giới hạn.",
+			"notebook.cellExecutionTimeVerbosity.default.description": "Hiện thời lượng thực thi ô và thông tin nâng cao khi di chuột.",
+			"notebook.cellExecutionTimeVerbosity.description": "Mức độ chi tiết của thông tin thời gian thực thi trên thanh trạng thái của ô.",
+			"notebook.cellExecutionTimeVerbosity.verbose.description": "Hiện thời điểm và thời lượng thực thi ô gần nhất cùng thông tin nâng cao khi di chuột.",
+			"notebook.cellFailureDiagnostics": "Hiện thông tin chẩn đoán hiện có khi ô thực thi thất bại.",
+			"notebook.cellGenerate": "Bật thao tác tạo mã thử nghiệm để tạo ô mã có bật trò chuyện nội dòng.",
+			"notebook.cellToolbarLocation.description": "Chọn vị trí hiển thị thanh công cụ của ô hoặc ẩn thanh này.",
+			"notebook.cellToolbarVisibility.description": "Chọn hiện thanh công cụ của ô khi di chuột hoặc khi nhấp.",
+			"notebook.compactView.description": "Dùng giao diện thu gọn cho trình soạn thảo sổ tay. Ví dụ, khi bật, lề trái sẽ hẹp hơn.",
+			"notebook.confirmDeleteRunningCell": "Yêu cầu xác nhận trước khi xóa ô đang chạy.",
+			"notebook.consolidatedOutputButton.description": "Hiện thao tác với đầu ra trên thanh công cụ đầu ra.",
+			"notebook.consolidatedRunButton.description": "Hiện các thao tác bổ sung trong menu thả xuống cạnh nút chạy.",
+			"notebook.diff.enableOverviewRuler.description": "Hiện thước tổng quan trong trình so sánh sổ tay.",
+			"notebook.diff.enablePreview.description": "Dùng trình so sánh văn bản nâng cao cho sổ tay.",
+			"notebook.disableOutputFilePathLinks": "Tắt liên kết đường dẫn tệp trong đầu ra của ô sổ tay.",
+			"notebook.displayOrder.description": "Danh sách ưu tiên các kiểu MIME của đầu ra.",
+			"notebook.dragAndDrop.description": "Cho phép kéo và thả để di chuyển ô trong trình soạn thảo sổ tay.",
+			"notebook.editorOptions.experimentalCustomization": "Cài đặt cho trình soạn thảo mã trong sổ tay. Có thể tùy chỉnh hầu hết các cài đặt editor.* tại đây.",
+			"notebook.findFilters": "Tùy chỉnh cách hộp tìm kiếm tìm trong các ô sổ tay. Khi bật cả tìm trong mã nguồn và bản xem trước của nội dung đánh dấu, hộp tìm kiếm sẽ chọn tìm trong mã nguồn hoặc bản xem trước tùy trạng thái hiện tại của ô.",
+			"notebook.focusIndicator.description": "Vị trí hiển thị dấu chỉ tiêu điểm, dọc theo viền ô hoặc ở lề trái.",
+			"notebook.formatOnCellExecution": "Định dạng ô sổ tay khi thực thi. Cần có trình định dạng.",
+			"notebook.formatOnSave": "Định dạng sổ tay khi lưu. Cần có trình định dạng và trình soạn thảo không được trong quá trình tắt. Khi đặt {0} thành `afterDelay`, tệp chỉ được định dạng khi bạn chủ động lưu.",
+			"notebook.globalToolbar.description": "Hiện thanh công cụ chung trong trình soạn thảo sổ tay.",
+			"notebook.globalToolbarShowLabel": "Hiện nhãn cho các thao tác trên thanh công cụ sổ tay.",
+			"notebook.inlineValues.auto": "Chỉ hiện giá trị nội dòng khi đã đăng ký nguồn cung cấp giá trị nội dòng.",
+			"notebook.inlineValues.description": "Hiện giá trị nội dòng trong ô mã của sổ tay sau khi thực thi. Các giá trị này vẫn hiển thị cho đến khi bạn sửa ô, chạy lại ô hoặc chủ động xóa bằng nút Xóa tất cả đầu ra trên thanh công cụ hay lệnh `Notebook: Clear Inline Values`.",
+			"notebook.inlineValues.off": "Không bao giờ hiện giá trị nội dòng.",
+			"notebook.inlineValues.on": "Luôn hiện giá trị nội dòng. Nếu chưa đăng ký nguồn cung cấp giá trị nội dòng, dùng biểu thức chính quy thay thế. Cách này có thể ảnh hưởng đến hiệu năng với ô lớn.",
+			"notebook.insertFinalNewline": "Thêm ký tự xuống dòng ở cuối các ô mã khi lưu sổ tay.",
+			"notebook.insertToolbarPosition.description": "Vị trí hiển thị các thao tác chèn ô.",
+			"notebook.interactiveWindow.collapseCodeCells": "Mặc định thu gọn các ô mã trong cửa sổ tương tác.",
+			"notebook.markdown.lineHeight": "Chiều cao dòng tính bằng pixel của ô Markdown trong sổ tay. Đặt thành {0} để dùng {1}.",
+			"notebook.markup.fontFamily": "Họ phông chữ dùng để hiển thị nội dung đánh dấu trong sổ tay. Để trống để dùng họ phông chữ mặc định của giao diện làm việc.",
+			"notebook.markup.fontSize": "Cỡ chữ tính bằng pixel của nội dung đánh dấu được hiển thị trong sổ tay. Đặt thành {0} để dùng 120% giá trị {1}.",
+			"notebook.minimalErrorRendering": "Hiện thông tin lỗi theo kiểu tối giản.",
+			"notebook.multiCursor.enabled": "Thử nghiệm. Cho phép dùng một số thao tác với nhiều con trỏ trên nhiều ô trong trình soạn thảo sổ tay. Hiện hỗ trợ các thao tác cơ bản (gõ, cắt, sao chép, dán, tổ hợp ký tự) và một số lệnh của trình soạn thảo.",
+			"notebook.outputFontFamily": "Họ phông chữ của văn bản đầu ra trong ô sổ tay. Để trống để dùng {0}.",
+			"notebook.outputFontSize": "Cỡ chữ của văn bản đầu ra trong ô sổ tay. Đặt thành 0 để dùng {0}.",
+			"notebook.outputLineHeight": "Chiều cao dòng của văn bản đầu ra trong ô sổ tay.\n - Đặt thành 0 để dùng chiều cao dòng của trình soạn thảo.\n - Giá trị lớn hơn 0 và nhỏ hơn 8 là hệ số nhân với cỡ chữ.\n - Giá trị từ 8 trở lên được dùng trực tiếp làm chiều cao dòng.",
+			"notebook.outputScrolling": "Ban đầu hiện đầu ra của sổ tay trong vùng có thể cuộn nếu độ dài vượt giới hạn.",
+			"notebook.outputWordWrap": "Tự động ngắt dòng trong đầu ra.",
+			"notebook.remoteSaving": "Bật lưu sổ tay theo từng thay đổi giữa các tiến trình và qua kết nối từ xa. Khi bật, chỉ những thay đổi của sổ tay được gửi đến máy chủ tiện ích mở rộng, giúp cải thiện hiệu năng với sổ tay lớn và kết nối mạng chậm.",
+			"notebook.scrolling.revealNextCellOnExecute.description": "Khoảng cuộn để hiện ô tiếp theo khi chạy {0}.",
+			"notebook.scrolling.revealNextCellOnExecute.firstLine.description": "Cuộn để hiện dòng đầu của ô tiếp theo.",
+			"notebook.scrolling.revealNextCellOnExecute.fullCell.description": "Cuộn để hiện toàn bộ ô tiếp theo.",
+			"notebook.scrolling.revealNextCellOnExecute.none.description": "Không cuộn.",
+			"notebook.showCellStatusbar.description": "Hiện thanh trạng thái của ô.",
+			"notebook.showCellStatusbar.hidden.description": "Luôn ẩn thanh trạng thái của ô.",
+			"notebook.showCellStatusbar.visible.description": "Luôn hiện thanh trạng thái của ô.",
+			"notebook.showCellStatusbar.visibleAfterExecute.description": "Ẩn thanh trạng thái cho đến khi ô đã thực thi rồi hiện thanh này để cho biết trạng thái thực thi.",
+			"notebook.showFoldingControls.description": "Thời điểm hiện mũi tên thu gọn tiêu đề Markdown.",
+			"notebook.stickyScrollEnabled.description": "Thử nghiệm. Hiện tiêu đề ghim khi cuộn trong trình soạn thảo sổ tay.",
+			"notebook.stickyScrollMode.description": "Chọn xếp thẳng hàng hay thụt lề các dòng ghim lồng nhau.",
+			"notebook.stickyScrollMode.flat": "Xếp thẳng hàng các dòng ghim lồng nhau.",
+			"notebook.stickyScrollMode.indented": "Thụt lề các dòng ghim lồng nhau.",
+			"notebook.textOutputLineLimit": "Số dòng văn bản hiển thị trong đầu ra dạng văn bản. Khi bật {0}, cài đặt này xác định chiều cao vùng cuộn của đầu ra.",
+			"notebook.undoRedoPerCell.description": "Dùng lịch sử hoàn tác và làm lại riêng cho từng ô.",
+			"notebookConfigurationTitle": "Sổ tay",
+			"notebookFormatter.default": "Chỉ định trình định dạng sổ tay mặc định, được ưu tiên hơn mọi cài đặt định dạng khác. Giá trị phải là mã định danh của tiện ích mở rộng cung cấp trình định dạng.",
+			"showFoldingControls.always": "Luôn hiện nút thu gọn.",
+			"showFoldingControls.mouseover": "Chỉ hiện nút thu gọn khi di chuột lên.",
+			"showFoldingControls.never": "Không bao giờ hiện nút thu gọn và thu hẹp lề."
 		},
 		"vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl": {
 			"workbench.notebook.clearNotebookKernelsMRUCache": "Xóa bộ nhớ đệm MRU của kernel Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions": {
 			"notebook.cell.toggleLineNumbers.title": "Hiển thị số dòng của ô",
+			"notebook.lineNumbers": "Cách hiển thị số dòng trong trình soạn thảo của ô.",
+			"notebook.showLineNumbers": "Số dòng",
 			"notebook.toggleLineNumbers": "Bật/tắt số dòng trong Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput": {
@@ -4032,7 +4585,40 @@
 			"onboarding.tryout.copyLink": "Sao chép liên kết ví dụ tính năng"
 		},
 		"vs/workbench/contrib/outline/browser/outline.contribution": {
+			"filteredTypes.array": "Hiện các ký hiệu loại `array` trong dàn ý.",
+			"filteredTypes.boolean": "Hiện các ký hiệu loại `boolean` trong dàn ý.",
+			"filteredTypes.class": "Hiện các ký hiệu loại `class` trong dàn ý.",
+			"filteredTypes.constant": "Hiện các ký hiệu loại `constant` trong dàn ý.",
+			"filteredTypes.constructor": "Hiện các ký hiệu loại `constructor` trong dàn ý.",
+			"filteredTypes.enum": "Hiện các ký hiệu loại `enum` trong dàn ý.",
+			"filteredTypes.enumMember": "Hiện các ký hiệu loại `enumMember` trong dàn ý.",
+			"filteredTypes.event": "Hiện các ký hiệu loại `event` trong dàn ý.",
+			"filteredTypes.field": "Hiện các ký hiệu loại `field` trong dàn ý.",
+			"filteredTypes.file": "Hiện các ký hiệu loại `file` trong dàn ý.",
+			"filteredTypes.function": "Hiện các ký hiệu loại `function` trong dàn ý.",
+			"filteredTypes.interface": "Hiện các ký hiệu loại `interface` trong dàn ý.",
+			"filteredTypes.key": "Hiện các ký hiệu loại `key` trong dàn ý.",
+			"filteredTypes.method": "Hiện các ký hiệu loại `method` trong dàn ý.",
+			"filteredTypes.module": "Hiện các ký hiệu loại `module` trong dàn ý.",
+			"filteredTypes.namespace": "Hiện các ký hiệu loại `namespace` trong dàn ý.",
+			"filteredTypes.null": "Hiện các ký hiệu loại `null` trong dàn ý.",
+			"filteredTypes.number": "Hiện các ký hiệu loại `number` trong dàn ý.",
+			"filteredTypes.object": "Hiện các ký hiệu loại `object` trong dàn ý.",
+			"filteredTypes.operator": "Hiện các ký hiệu loại `operator` trong dàn ý.",
+			"filteredTypes.package": "Hiện các ký hiệu loại `package` trong dàn ý.",
+			"filteredTypes.property": "Hiện các ký hiệu loại `property` trong dàn ý.",
+			"filteredTypes.string": "Hiện các ký hiệu loại `string` trong dàn ý.",
+			"filteredTypes.struct": "Hiện các ký hiệu loại `struct` trong dàn ý.",
+			"filteredTypes.typeParameter": "Hiện các ký hiệu loại `typeParameter` trong dàn ý.",
+			"filteredTypes.variable": "Hiện các ký hiệu loại `variable` trong dàn ý.",
 			"name": "Dàn ý",
+			"outline.initialState": "Chọn thu gọn hoặc mở rộng các mục trong dàn ý.",
+			"outline.initialState.collapsed": "Thu gọn mọi mục.",
+			"outline.initialState.expanded": "Mở rộng mọi mục.",
+			"outline.problem.colors": "Dùng màu để báo lỗi và cảnh báo trên các mục trong dàn ý. Không có hiệu lực khi tắt {0}.",
+			"outline.problems.badges": "Dùng huy hiệu để báo lỗi và cảnh báo trên các mục trong dàn ý. Không có hiệu lực khi tắt {0}.",
+			"outline.showIcons": "Hiện biểu tượng bên cạnh các mục trong dàn ý.",
+			"outline.showProblem": "Hiện lỗi và cảnh báo trên các mục trong dàn ý. Không có hiệu lực khi tắt {0}.",
 			"outlineConfigurationTitle": "Dàn ý"
 		},
 		"vs/workbench/contrib/outline/browser/outlinePane": {
@@ -4288,17 +4874,38 @@
 			"openProcessExplorer": "Mở Trình khám phá tiến trình"
 		},
 		"vs/workbench/contrib/quickaccess/browser/commandsQuickAccess": {
+			"clearButtonLabel": "&&Xóa",
 			"clearCommandHistory": "Xóa lịch sử lệnh",
+			"commandWithCategory": "{0}: {1}",
+			"configure keybinding": "Cấu hình phím tắt",
+			"confirmClearDetail": "Không thể hoàn tác thao tác này!",
+			"confirmClearMessage": "Bạn có muốn xóa lịch sử các lệnh đã dùng gần đây không?",
+			"noCommandResults": "Không có lệnh nào khớp",
 			"showTriggerActions": "Hiển thị tất cả lệnh"
 		},
 		"vs/workbench/contrib/quickaccess/browser/quickAccess.contribution": {
+			"commandPalette": "Bảng lệnh...",
+			"commandsQuickAccess": "Hiển thị và chạy lệnh",
+			"commandsQuickAccessPlaceholder": "Nhập tên lệnh cần chạy.",
+			"helpQuickAccessPlaceholder": "Nhập '{0}' để xem hướng dẫn về các thao tác bạn có thể thực hiện tại đây.",
 			"miCommandPalette": "Bảng &&lệnh...",
 			"miGotoLine": "Đi tới dòn&&g/cột...",
 			"miOpenView": "&&Mở khung nhìn...",
-			"miShowAllCommands": "Hiển thị tất cả lệnh"
+			"miShowAllCommands": "Hiển thị tất cả lệnh",
+			"more": "Thêm",
+			"viewQuickAccess": "Mở khung nhìn",
+			"viewQuickAccessPlaceholder": "Nhập tên khung nhìn, kênh đầu ra hoặc Terminal cần mở."
 		},
 		"vs/workbench/contrib/quickaccess/browser/viewQuickAccess": {
-			"openView": "Mở khung nhìn"
+			"channels": "Đầu ra",
+			"debugConsoles": "Bảng điều khiển gỡ lỗi",
+			"noViewResults": "Không có khung nhìn nào khớp",
+			"openView": "Mở khung nhìn",
+			"panels": "Bảng điều khiển",
+			"secondary side bar": "Thanh bên phụ",
+			"terminalTitle": "{0}: {1}",
+			"terminals": "Terminal",
+			"views": "Thanh bên"
 		},
 		"vs/workbench/contrib/relauncher/browser/relauncher.contribution": {
 			"relaunchSettingDetail": "Nhấn nút khởi động lại để khởi động lại {0} và bật cài đặt này.",
@@ -4410,6 +5017,14 @@
 			"synchronizeScrolling": "Đồng bộ hóa cuộn giữa các trình soạn thảo",
 			"toggleLockedScrolling": "Bật/tắt khóa cuộn giữa các trình soạn thảo"
 		},
+		"vs/workbench/contrib/search/browser/anythingQuickAccess": {
+			"closeEditor": "Xóa khỏi danh sách đã mở gần đây",
+			"fileResultsSeparator": "kết quả tìm tệp",
+			"noAnythingResults": "Không có kết quả nào khớp",
+			"openToBottom": "Mở ở bên dưới",
+			"openToSide": "Mở ở bên cạnh",
+			"recentlyOpenedSeparator": "đã mở gần đây"
+		},
 		"vs/workbench/contrib/search/browser/replaceService": {
 			"fileReplaceChanges": "{0} ↔ {1} (Xem trước thay thế)"
 		},
@@ -4420,16 +5035,33 @@
 		"vs/workbench/contrib/search/browser/searchActionsBase": {
 			"search": "Tìm kiếm"
 		},
+		"vs/workbench/contrib/search/browser/searchActionsCopy": {
+			"copyAllLabel": "Sao chép tất cả",
+			"copyMatchLabel": "Sao chép",
+			"copyPathLabel": "Sao chép đường dẫn"
+		},
 		"vs/workbench/contrib/search/browser/searchActionsFind": {
+			"excludeFileTypeFromSearch": "Không tìm trong các tệp thuộc loại này",
+			"excludeFolderFromSearch": "Loại thư mục khỏi phạm vi tìm kiếm",
 			"findInFiles": "Tìm trong tệp",
 			"findInFiles.description": "Mở tìm kiếm trong không gian làm việc",
-			"miFindInFiles": "T&&ìm trong tệp"
+			"findInFolder": "Tìm trong thư mục...",
+			"includeFileTypeInSearch": "Đưa loại tệp này vào phạm vi tìm kiếm",
+			"miFindInFiles": "T&&ìm trong tệp",
+			"restrictResultsToFolder": "Chỉ tìm trong thư mục này",
+			"revealInSideBar": "Hiển thị trong khung nhìn Trình khám phá",
+			"search.expandRecursively": "Mở rộng tất cả các cấp"
 		},
 		"vs/workbench/contrib/search/browser/searchActionsNav": {
 			"FocusNextSearchResult.label": "Chuyển tiêu điểm tới kết quả tìm kiếm tiếp theo",
 			"FocusPreviousSearchResult.label": "Chuyển tiêu điểm tới kết quả tìm kiếm trước",
 			"focusSearchListCommandLabel": "Chuyển tiêu điểm tới danh sách",
 			"replaceInFiles": "Thay thế trong tệp"
+		},
+		"vs/workbench/contrib/search/browser/searchActionsRemoveReplace": {
+			"RemoveAction.label": "Bỏ qua",
+			"file.replaceAll.label": "Thay thế tất cả",
+			"match.replace.label": "Thay thế"
 		},
 		"vs/workbench/contrib/search/browser/searchActionsSymbol": {
 			"miGotoSymbolInWorkspace": "Đi tới ký hiệu trong không gian &&làm việc...",
@@ -4448,6 +5080,12 @@
 			"ViewAsListAction.label": "Xem dưới dạng danh sách",
 			"ViewAsTreeAction.label": "Xem dưới dạng cây",
 			"clearSearchHistoryLabel": "Xóa lịch sử tìm kiếm"
+		},
+		"vs/workbench/contrib/search/browser/searchQuickAccess.contribution": {
+			"anythingQuickAccess": "Đi tới tệp",
+			"anythingQuickAccessPlaceholder": "Tìm tệp theo tên (thêm {0} để đi tới dòng hoặc {1} để đi tới ký hiệu) hoặc dán liên kết",
+			"symbolsQuickAccess": "Đi tới ký hiệu trong không gian làm việc",
+			"symbolsQuickAccessPlaceholder": "Nhập tên ký hiệu cần mở."
 		},
 		"vs/workbench/contrib/search/browser/searchView": {
 			"excludes.enable": "bật",
@@ -4500,6 +5138,9 @@
 		"vs/workbench/contrib/search/browser/searchWidget": {
 			"search.placeHolder": "Tìm kiếm",
 			"search.replace.placeHolder": "Thay thế"
+		},
+		"vs/workbench/contrib/search/browser/symbolsQuickAccess": {
+			"noSymbolResults": "Không có ký hiệu nào khớp trong không gian làm việc"
 		},
 		"vs/workbench/contrib/search/common/search": {
 			"searchConfigurationTitle": "Tìm kiếm"
@@ -4587,6 +5228,9 @@
 		"vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionConfigPicker": {
 			"agentHostSessionConfig.branchItemShowChanges": "Hiển thị thay đổi"
 		},
+		"vs/workbench/contrib/share/browser/shareService": {
+			"toggle.share": "Chia sẻ"
+		},
 		"vs/workbench/contrib/snippets/browser/commands/abstractSnippetsActions": {
 			"snippets": "Đoạn mã"
 		},
@@ -4601,7 +5245,8 @@
 			"new.global": "Tệp đoạn mã toàn cục mới...",
 			"new.global.sep": "Đoạn mã mới",
 			"openSnippet.label": "Cấu hình đoạn mã",
-			"openSnippet.pickLanguage": "Chọn tệp đoạn mã hoặc tạo đoạn mã"
+			"openSnippet.pickLanguage": "Chọn tệp đoạn mã hoặc tạo đoạn mã",
+			"userSnippets": "Đoạn mã"
 		},
 		"vs/workbench/contrib/snippets/browser/commands/fileTemplateSnippets": {
 			"label": "Điền đoạn mã vào tệp",
@@ -4727,7 +5372,15 @@
 			"miNewTerminal": "&&Terminal mới",
 			"miRunActiveFile": "Chạy tệp đang &&hoạt động",
 			"miRunSelectedText": "Chạy &&văn bản đã chọn",
-			"miSplitTerminal": "Chia &&đôi Terminal"
+			"miSplitTerminal": "Chia &&đôi Terminal",
+			"workbench.action.terminal.changeColor": "Đổi màu...",
+			"workbench.action.terminal.changeIcon": "Đổi biểu tượng...",
+			"workbench.action.terminal.clear": "Xóa",
+			"workbench.action.terminal.copySelection.short": "Sao chép",
+			"workbench.action.terminal.copySelectionAsHtml": "Sao chép dưới dạng HTML",
+			"workbench.action.terminal.paste.short": "Dán",
+			"workbench.action.terminal.renameInstance": "Đổi tên...",
+			"workbench.action.terminal.selectAll": "Chọn tất cả"
 		},
 		"vs/workbench/contrib/terminal/common/terminalConfiguration": {
 			"cwd": "thư mục làm việc hiện tại của terminal.",
@@ -4747,10 +5400,12 @@
 			"workspaceFolderName": "`name` của không gian làm việc nơi khởi chạy terminal."
 		},
 		"vs/workbench/contrib/terminal/common/terminalStrings": {
+			"killTerminal": "Chấm dứt Terminal",
 			"moveIntoNewWindow": "Di chuyển Terminal vào cửa sổ mới",
 			"moveToEditor": "Di chuyển Terminal vào vùng trình soạn thảo",
 			"newInNewWindow": "Cửa sổ Terminal mới",
 			"splitTerminal": "Chia đôi Terminal",
+			"terminal.new": "Terminal mới",
 			"terminalCategory": "Terminal",
 			"unsplitTerminal": "Hủy chia đôi Terminal",
 			"workbench.action.terminal.changeColor": "Đổi màu...",
@@ -4834,7 +5489,9 @@
 			"workbench.action.terminal.openLastUrlLink.description": "Mở liên kết URL/URI được phát hiện gần nhất trong Terminal"
 		},
 		"vs/workbench/contrib/terminalContrib/quickAccess/browser/terminal.quickAccess.contribution": {
-			"quickAccessTerminal": "Chuyển Terminal đang hoạt động"
+			"quickAccessTerminal": "Chuyển Terminal đang hoạt động",
+			"tasksQuickAccessHelp": "Hiển thị tất cả Terminal đang mở",
+			"tasksQuickAccessPlaceholder": "Nhập tên Terminal cần mở."
 		},
 		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminal.quickFix.contribution": {
 			"workbench.action.terminal.showQuickFixes": "Hiển thị sửa lỗi nhanh cho Terminal"
@@ -4846,6 +5503,7 @@
 			"sendSignal": "Gửi tín hiệu"
 		},
 		"vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminal.stickyScroll.contribution": {
+			"stickyScroll": "Cuộn cố định",
 			"workbench.action.terminal.toggleStickyScroll": "Bật/tắt cuộn cố định"
 		},
 		"vs/workbench/contrib/terminalContrib/suggest/browser/terminal.suggest.contribution": {
@@ -4879,8 +5537,10 @@
 			"coverage.declExecutedCount": "Đã thực thi `{0}` {1} lần.",
 			"coverage.declExecutedNo": "`{0}` chưa được thực thi.",
 			"coverage.declExecutedYes": "Đã thực thi `{0}`.",
+			"coverage.hideInline": "Ẩn độ bao phủ nội tuyến",
 			"coverage.toggleInline": "Bật/tắt độ bao phủ nội tuyến",
 			"testing.coverageForTestAvailable": "{0} bài kiểm thử đã chạy mã trong tệp này",
+			"testing.filterActionLabel": "Lọc độ bao phủ theo kiểm thử",
 			"testing.goToNextMissedLine": "Đi tới dòng chưa được bao phủ tiếp theo",
 			"testing.goToNextMissedLineDesc": "Điều hướng đến dòng tiếp theo chưa được kiểm thử bao phủ.",
 			"testing.goToPreviousMissedLine": "Đi tới dòng chưa được bao phủ trước đó",
@@ -4989,6 +5649,10 @@
 			"testing.revealInExplorer": "Hiển thị trong Trình khám phá kiểm thử",
 			"testing.showResultOutput": "Hiển thị đầu ra của kiểm thử"
 		},
+		"vs/workbench/contrib/testing/browser/testResultsView/testResultsViewContent": {
+			"testing.callStack.debug": "Gỡ lỗi kiểm thử",
+			"testing.callStack.run": "Chạy lại kiểm thử"
+		},
 		"vs/workbench/contrib/testing/browser/testing.contribution": {
 			"miViewTesting": "&&Kiểm thử",
 			"noTestProvidersRegistered": "Chưa tìm thấy bài kiểm thử nào trong không gian làm việc này.",
@@ -5032,9 +5696,11 @@
 			"defaultTestProfile": "{0} (Mặc định)",
 			"noResults": "Chưa có kết quả kiểm thử.",
 			"selectDefaultConfigs": "Chọn hồ sơ mặc định",
+			"testingContinuousBadge": "Đang theo dõi các thay đổi để chạy lại kiểm thử",
 			"testingCountBadgeFailed": "{0} bài kiểm thử thất bại",
 			"testingCountBadgePassed": "{0} bài kiểm thử thành công",
-			"testingCountBadgeSkipped": "{0} bài kiểm thử bị bỏ qua"
+			"testingCountBadgeSkipped": "{0} bài kiểm thử bị bỏ qua",
+			"testingRunningBadge": "Đang chạy kiểm thử"
 		},
 		"vs/workbench/contrib/testing/browser/testingOutputPeek": {
 			"close": "Đóng",
@@ -5064,10 +5730,14 @@
 			"selectIconTheme.label": "Chủ đề biểu tượng tệp",
 			"selectProductIconTheme.label": "Chủ đề biểu tượng sản phẩm",
 			"selectTheme.label": "Chủ đề màu",
+			"themes": "Chủ đề",
+			"themes.selectIconTheme.label": "Chủ đề biểu tượng tệp",
+			"themes.selectProductIconTheme.label": "Chủ đề biểu tượng sản phẩm",
 			"toggleLightDarkThemes.label": "Chuyển đổi giữa chủ đề sáng/tối",
 			"tryNewDefaultThemes": "Dùng thử các chủ đề mặc định mới"
 		},
 		"vs/workbench/contrib/timeline/browser/timeline.contribution": {
+			"files.openTimeline": "Mở dòng thời gian",
 			"filterTimeline": "Lọc dòng thời gian",
 			"timelineConfigurationTitle": "Dòng thời gian"
 		},
@@ -5106,11 +5776,18 @@
 			"title.loading": "Đang tải..."
 		},
 		"vs/workbench/contrib/update/browser/update": {
+			"DownloadingUpdate": "Đang tải bản cập nhật xuống...",
+			"checkForUpdates": "Kiểm tra bản cập nhật...",
 			"checkingForUpdates": "Đang kiểm tra bản cập nhật cho {0}...",
+			"checkingForUpdates2": "Đang kiểm tra bản cập nhật...",
+			"download update_1": "Tải bản cập nhật xuống (1)",
 			"downloading": "Đang tải xuống bản cập nhật cho {0}...",
+			"installUpdate...": "Cài đặt bản cập nhật... (1)",
 			"noUpdatesAvailable": "Hiện không có bản cập nhật nào.",
 			"read the release notes": "Chào mừng bạn đến với {0} v{1}! Bạn có muốn đọc ghi chú phát hành không?",
 			"releaseNotes": "Ghi chú phát hành",
+			"restartToUpdate": "Khởi động lại để cập nhật (1)",
+			"showUpdateReleaseNotes": "Hiển thị ghi chú của bản cập nhật",
 			"updateIsReady": "Có bản cập nhật mới cho {0}."
 		},
 		"vs/workbench/contrib/update/browser/update.contribution": {
@@ -5118,7 +5795,9 @@
 			"developerCategory": "Nhà phát triển",
 			"downloadUpdate": "Tải xuống bản cập nhật",
 			"installUpdate": "Cài đặt bản cập nhật",
+			"mshowReleaseNotes": "Hiển thị &&ghi chú phát hành",
 			"restartToUpdate": "Khởi động lại để cập nhật",
+			"showReleaseNotes": "Hiển thị ghi chú phát hành",
 			"showReleaseNotesCurrentFile": "Mở tệp hiện tại dưới dạng ghi chú phát hành",
 			"showUpdateInfo": "Hiển thị thông tin cập nhật"
 		},
@@ -5286,6 +5965,11 @@
 		"vs/workbench/contrib/userDataSync/electron-browser/userDataSync.contribution": {
 			"Open Backup folder": "Mở thư mục sao lưu cục bộ"
 		},
+		"vs/workbench/contrib/webview/browser/webview.contribution": {
+			"copy": "Sao chép",
+			"cut": "Cắt",
+			"paste": "Dán"
+		},
 		"vs/workbench/contrib/webview/electron-browser/webviewCommands": {
 			"openToolsDescription": "Mở Công cụ nhà phát triển cho các Webview đang hoạt động",
 			"openToolsLabel": "Mở Công cụ nhà phát triển Webview"
@@ -5447,6 +6131,7 @@
 			"Create": "Tạo",
 			"change keybinding": "Cấu hình phím tắt",
 			"file": "Tệp",
+			"miNewFile2": "Tệp văn bản",
 			"miNewFileWithName": "Tạo tệp mới ({0})",
 			"newFilePlaceholder": "Chọn loại tệp hoặc nhập tên tệp...",
 			"newFileTitle": "Tệp mới...",
@@ -5583,7 +6268,9 @@
 			"newTab": "Thẻ cửa sổ mới",
 			"showNextWindowTab": "Hiển thị thẻ cửa sổ tiếp theo",
 			"showPreviousTab": "Hiển thị thẻ cửa sổ trước đó",
-			"toggleWindowTabsBar": "Bật/tắt thanh thẻ cửa sổ"
+			"toggleWindowTabsBar": "Bật/tắt thanh thẻ cửa sổ",
+			"touchbar.enabled": "Bật các nút trên Touch Bar của bàn phím macOS nếu có.",
+			"touchbar.ignored": "Các mã định danh của mục cần ẩn trên Touch Bar (ví dụ `workbench.action.navigateBack`)."
 		},
 		"vs/workbench/electron-browser/parts/dialogs/dialogHandler": {
 			"copy": "&&Sao chép",
@@ -5594,6 +6281,27 @@
 			"configure": "Cấu hình",
 			"learnMore": "Tìm hiểu thêm",
 			"restart": "Khởi động lại"
+		},
+		"vs/workbench/services/actions/common/menusExtensionPoint": {
+			"dup0": "Lệnh `{0}` đã được đăng ký",
+			"dup1": "Lệnh `{0}` đã được {1} ({2}) đăng ký",
+			"dupe.command": "Mục menu dùng cùng một lệnh cho cả lệnh mặc định và lệnh thay thế",
+			"missing.submenu": "Mục menu tham chiếu đến menu con `{0}` chưa được định nghĩa trong phần 'submenus'.",
+			"nonempty": "giá trị không được để trống.",
+			"opticon": "có thể bỏ qua thuộc tính `icon`, nếu có thì phải dùng chuỗi hoặc giá trị dạng `{dark, light}`",
+			"optstring": "có thể bỏ qua thuộc tính `{0}`, nếu có thì phải dùng kiểu `string`",
+			"proposedAPI.invalid": "{0} là mã định danh menu đang được đề xuất. Để sử dụng, bạn phải khai báo 'package.json#enabledApiProposals: [\"{1}\"]' và chạy ở chế độ phát triển hoặc dùng tùy chọn dòng lệnh --enable-proposed-api {2}",
+			"require": "các mục trong menu con phải là một đối tượng",
+			"requireStringOrObject": "thuộc tính `{0}` là bắt buộc và phải có kiểu `string` hoặc `object`",
+			"requirearray": "các mục trong menu con phải là một mảng",
+			"requirestring": "thuộc tính `{0}` là bắt buộc và phải có kiểu `string`",
+			"requirestrings": "hai thuộc tính `{0}` và `{1}` là bắt buộc và phải có kiểu `string`",
+			"submenuId.duplicate.id": "Menu con `{0}` đã được đăng ký trước đó.",
+			"submenuId.invalid.id": "`{0}` không phải là mã định danh menu con hợp lệ",
+			"submenuId.invalid.label": "`{0}` không phải là nhãn menu con hợp lệ",
+			"submenuItem.duplicate": "Menu con `{0}` đã được thêm vào menu `{1}`.",
+			"unsupported.submenureference": "Mục menu tham chiếu đến một menu con trong khi menu này không hỗ trợ menu con.",
+			"viewContainerTitle.when": "Mục đóng góp cho menu {0} phải kiểm tra {1} trong mệnh đề {2}."
 		},
 		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
 			"allFiles": "Tất cả tệp",
