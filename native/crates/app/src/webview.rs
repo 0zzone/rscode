@@ -43,6 +43,10 @@ pub fn dispatch_page_keystroke(window: &mut gpui::Window, keystroke: gpui::Keyst
 /// since 121; WebKit (WKWebView, WebKitGTK) has none and gets `edit_context.js` in its extension frames.
 pub const EDIT_CONTEXT_SUPPORTED: bool = true;
 
+/// Whether GPUI draws the views itself, from a texture deferred at priority 1 (linux.rs `Offscreen::show`), rather than
+/// placing a native view over its window (macOS, Windows). An overlay deferred above them draws over them.
+pub const DRAWN_BY_GPUI: bool = cfg!(target_os = "linux");
+
 const RESOURCE_AUTHORITY: &str = "vscode-resource.vscode-cdn.net";
 /// The host page's site; index.html only checks that the hostname starts with the parent origin hash.
 const HOST_SITE: &str = "vscode-webview.vscode-cdn.net";

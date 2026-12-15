@@ -314,9 +314,12 @@ impl Workbench {
     }
 
     /// Native views draw over GPUI's layer: a quick input, menu or dialog on top of a webview would be hidden.
-    /// shortcut: the webview hides under these overlays, where Electron draws them over its iframe.
+    /// shortcut: the webview hides under these overlays, where Electron draws them over its iframe. Where GPUI draws the
+    /// views (`webview::DRAWN_BY_GPUI`) the overlays draw over them instead (`over_webviews`), so the webview stays: hiding
+    /// it there blanked its area, white in a light theme, for as long as a context menu showed.
     pub(super) fn webview_covered(&self) -> bool {
-        self.quick_inputs.current().is_some() || self.keybindings_editor.open || self.context_menu.is_some() || !self.dialogs.is_empty()
+        let overlay = self.quick_inputs.current().is_some() || self.context_menu.is_some() || !self.dialogs.is_empty();
+        self.keybindings_editor.open || (overlay && !webview::DRAWN_BY_GPUI)
     }
 
     /// Runs each render: the active panel's webview exists, the others hide or are released, and a webview
@@ -1000,6 +1003,17 @@ pub(super) fn keystroke(data: &Value) -> Option<Keystroke> {
     Some(Keystroke { modifiers, key, key_char: None })
 }
 
+/// An overlay (quick input, notifications, accessible view, menu, dialog, action widget, an auxiliary window's hover)
+/// over the webviews: where GPUI draws them, deferred above their
+/// priority-1 draws (`webview::DRAWN_BY_GPUI`), as the hover is; elsewhere as it is, the native views hiding under it
+/// (`Workbench::webview_covered`).
+pub(super) fn over_webviews(overlay: impl IntoElement) -> gpui::AnyElement {
+    match webview::DRAWN_BY_GPUI {
+        true => gpui::deferred(overlay).with_priority(2).into_any_element(),
+        false => overlay.into_any_element(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1073,7 +1087,8 @@ mod tests {
         std::fs::remove_dir_all(dir).unwrap();
     }
 
-    /// A custom dialog covers the webviews: their native views would draw over its modal block (rscode#135).
+    /// A custom dialog covers the webviews: their native views would draw over its modal block (rscode#135). Where GPUI
+    /// draws the views, the dialog draws over them instead and they stay (`over_webviews`).
     #[gpui::test]
     fn a_custom_dialog_covers_the_webviews(cx: &mut gpui::TestAppContext) {
         use super::super::dialog_view::{CustomDialog, DialogButton};
@@ -1093,7 +1108,7 @@ mod tests {
 
         let dialog = CustomDialog { icon: "warning", message: "Trust?".into(), detail: None, details: Vec::new(), inputs: Vec::new(), checkbox: None, checkbox_checked: false, buttons: vec![DialogButton { label: "OK".into(), detail: None }], cancel: Some(0) };
         let _answer = workbench.update(cx, |workbench, cx| workbench.show_custom_dialog(dialog, cx));
-        assert!(covered(cx));
+        assert_eq!(covered(cx), !webview::DRAWN_BY_GPUI);
 
         workbench.update(cx, |workbench, cx| workbench.close_custom_dialog(0, cx));
         assert!(!covered(cx));
