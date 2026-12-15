@@ -88,12 +88,11 @@ impl Workbench {
         }
         let line = row - instance.term.display_offset() as i32;
         let mut link_line = TerminalLinkLine::from_terminal(&instance.term, line);
-        let line_text = link_line.text.clone();
         let pointer = BufferCellPosition { x: column + 1, y: line + 1 };
         match self.terminal_view.extension_links.lines.get(&id) {
             // xterm waits for the extension provider before it takes a builtin link.
-            Some((asked, None)) if *asked == line_text => return None,
-            Some((asked, Some(links))) if *asked == line_text => {
+            Some((asked, None)) if *asked == link_line.text => return None,
+            Some((asked, Some(links))) if *asked == link_line.text => {
                 if let Some((link, range)) = provided_link_at(id, &mut link_line, links, pointer) {
                     return Some(HoveredLink { id, cells: link_line.cells_in_range(range), link });
                 }
@@ -287,6 +286,7 @@ struct TerminalLinkLine {
     cols: usize,
     start_line: i32,
     text: String,
+    utf16_len: usize,
     row_ends: Vec<usize>,
     row: Option<usize>,
     x: usize,
@@ -300,14 +300,14 @@ impl TerminalLinkLine {
         let mut row_ends = Vec::new();
         let max_rows = lines.len().min(2048.max(cols * 2) + 1);
         for (row, line) in lines.iter().take(max_rows).enumerate() {
-            let visible = visible_line_text(line, cols);
-            utf16_len += visible.encode_utf16().count();
-            text.push_str(&visible);
-            if row + 1 < max_rows && row_ends.len() == row {
+            let start = text.len();
+            append_visible_line_text(&mut text, line, cols);
+            utf16_len += text[start..].encode_utf16().count();
+            if row + 1 < max_rows {
                 row_ends.push(utf16_len);
             }
         }
-        Self { lines, cols, start_line, text, row_ends, row: None, x: 0, column: 1 }
+        Self { lines, cols, start_line, text, utf16_len, row_ends, row: None, x: 0, column: 1 }
     }
 
     fn from_terminal(term: &ghostty_vt::Term, row: i32) -> Self {
@@ -388,10 +388,10 @@ impl TerminalLinkLine {
 
 /// `terminalLinkHelpers.ts` `getVisibleLineText`: the line's visible cells up to `cols`, skipping wide-character
 /// spacers and trimming blank cells past the text on unwrapped rows.
-fn visible_line_text(line: &ghostty_vt::Row, cols: usize) -> String {
+fn append_visible_line_text(text: &mut String, line: &ghostty_vt::Row, cols: usize) {
     let limit = line.len().min(cols);
     let wraps = limit > 0 && line[Column(limit - 1)].flags.contains(Flags::WRAPLINE);
-    let mut text = String::new();
+    let start = text.len();
     for column in 0..limit {
         let cell = &line[Column(column)];
         if cell.flags.intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER) {
@@ -403,10 +403,9 @@ fn visible_line_text(line: &ghostty_vt::Row, cols: usize) -> String {
         }
     }
     if !wraps {
-        let trimmed = text.trim_end_matches(' ').len();
+        let trimmed = start + text[start..].trim_end_matches(' ').len();
         text.truncate(trimmed);
     }
-    text
 }
 
 /// Converts a 0-based char range in `text` to a 1-based UTF-16 `LinkRange`.
@@ -455,7 +454,7 @@ fn provided_link(dto: &Value) -> Option<ProvidedLink> {
 /// The first provided link covering `pointer`, and its buffer range.
 fn provided_link_at(instance: u32, link_line: &mut TerminalLinkLine, links: &[ProvidedLink], pointer: BufferCellPosition) -> Option<(TerminalLink, BufferRange)> {
     for link in links {
-        if link.length == 0 {
+        if link.length == 0 || link.length > link_line.utf16_len.saturating_sub(link.start) {
             continue;
         }
         let buffer_range = link_line.get_buffer_range(LinkRange {
@@ -487,18 +486,17 @@ fn escape_markdown(text: &str) -> String {
 /// The link covering `pointer` and its buffer range: a URL first (the URI detector runs before the local one), then
 /// an existing file path resolved against the terminal's cwd and `~`.
 fn link_at(link_line: &mut TerminalLinkLine, pointer: BufferCellPosition, cwd: &Path, home: Option<&Path>) -> Option<(TerminalLink, BufferRange)> {
-    let text = link_line.text.clone();
-    for link in compute_links(&[text.as_str()]) {
+    for link in compute_links(&[link_line.text.as_str()]) {
         let range = link.start_column - 1..link.end_column - 1;
-        let buffer_range = link_line.get_buffer_range(char_range_to_utf16(&text, range));
+        let buffer_range = link_line.get_buffer_range(char_range_to_utf16(&link_line.text, range));
         if buffer_range.contains(pointer) {
             return Some((TerminalLink::Url(link.url), buffer_range));
         }
     }
-    for parsed in detect_links(&text) {
+    for parsed in detect_links(&link_line.text) {
         let start = parsed.prefix.as_ref().map_or(parsed.path.index, |prefix| prefix.index);
         let end = parsed.suffix.as_ref().map_or(parsed.path.index + parsed.path.text.chars().count(), |suffix| suffix.suffix.index + suffix.suffix.text.chars().count());
-        let buffer_range = link_line.get_buffer_range(char_range_to_utf16(&text, start..end));
+        let buffer_range = link_line.get_buffer_range(char_range_to_utf16(&link_line.text, start..end));
         if !buffer_range.contains(pointer) {
             continue;
         }
@@ -614,6 +612,16 @@ mod tests {
             let mut clipped = TerminalLinkLine::new(vec![full.row(Line(0))], 5, 0);
             assert_eq!(clipped.text, "abcd文");
             assert_eq!(clipped.get_buffer_range(range(5, 6)), buf_range((5, 1), (5, 1)));
+        }
+    }
+
+    #[test]
+    fn extension_ranges_must_fit_the_visible_utf16_text() {
+        let mut line = link_line_for("abc", 10);
+        let pointer = BufferCellPosition { x: 1, y: 1 };
+        for (start, length) in [(0, 4), (0, usize::MAX), (usize::MAX, 1)] {
+            let links = [ProvidedLink { id: 1, start, length, label: None }];
+            assert!(provided_link_at(1, &mut line, &links, pointer).is_none());
         }
     }
 
