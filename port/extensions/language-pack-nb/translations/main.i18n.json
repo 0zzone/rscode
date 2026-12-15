@@ -73,8 +73,59 @@
 			"switchSide": "Bytt side",
 			"toggleCollapseUnchangedRegions": "Veksle mellom å skjule og vise uendrede områder"
 		},
+		"vs/editor/common/config/editorConfigurationSchema": {
+			"editorConfigurationTitle": "Editor"
+		},
+		"vs/editor/common/config/editorOptions": {
+			"editorViewAccessibleLabel": "Editorinnhold"
+		},
+		"vs/editor/common/standaloneStrings": {
+			"acceptSuggestAction": "Bruk Godta forslag{0} for å godta det valgte forslaget.",
+			"announceCursorPosition": "Kjør kommandoen Les opp markørposisjon{0} for å høre gjeldende linje og kolonne.",
+			"codeFolding": "Bruk kommandoen Veksle mellom å folde sammen og ut{0} for å folde sammen kodeblokker og konsentrere deg om koden du er interessert i.",
+			"debug.startDebugging": "Kommandoen Feilsøk: Start feilsøking{0} starter en feilsøkingsøkt.",
+			"debugConsole.addToWatch": "Kommandoen Feilsøk: Legg til i overvåking{0} legger den merkede teksten til i overvåkingsvisningen.",
+			"debugConsole.executeSelection": "Kommandoen Feilsøk: Kjør utvalg{0} kjører den merkede teksten i feilsøkingskonsollen.",
+			"debugConsole.setBreakpoint": "Kommandoen Feilsøk: Innebygd stoppunkt{0} legger til eller fjerner et stoppunkt ved markøren i den aktive editoren.",
+			"defaultWindowTitleExcludingEditorState": "Innstillingen window.title omfatter for øyeblikket ikke activeEditorState som standard. Den angir blant annet om filen er endret eller har problemer. Slå dette på med accessibility.windowTitleOptimized.",
+			"defaultWindowTitleIncludesEditorState": "Som standard omfatter innstillingen window.title også activeEditorState, som blant annet angir om filen er endret eller har problemer. Slå dette av med accessibility.windowTitleOptimized.",
+			"editableDiffEditor": "Du er i en rute i en diff-editor.",
+			"editableEditor": "Du er i en kodeeditor.",
+			"focusNotifications": "Flytt fokus til varselboblene{0} for å navigere mellom dem med tastaturet. Utfør hovedhandlingen for varselet som har fokus{1}.",
+			"goToSymbol": "Bruk Gå til symbol{0} for å gå raskt fra ett symbol til et annet i gjeldende fil.",
+			"intellisense": "Bruk IntelliSense for å skrive kode mer effektivt og gjøre færre feil. Vis forslag{0}.",
+			"listAnnouncementsCommand": "Kjør kommandoen Vis signalmeldinger for å få en oversikt over meldingene og gjeldende status for hver av dem.",
+			"listSignalSoundsCommand": "Kjør kommandoen Vis signallyder for å få en oversikt over alle lydene og gjeldende status for hver av dem.",
+			"readonlyDiffEditor": "Du er i en skrivebeskyttet rute i en diff-editor.",
+			"readonlyEditor": "Du er i en skrivebeskyttet kodeeditor.",
+			"showOrFocusHover": "Vis svevevinduet eller flytt fokus til det{0} for å lese informasjon om gjeldende symbol.",
+			"stickScrollKb": "Bruk Flytt fokus til fast rulling{0} for å flytte fokus til de gjeldende nestede områdene.",
+			"suggestActionsKb": "Åpne forslagslisten{0} for å vise mulige forslag direkte i teksten.",
+			"tabFocusModeOffMsg": "Når du trykker på Tab i denne editoren, settes det inn et tabulatortegn. Endre denne virkemåten{0}.",
+			"tabFocusModeOnMsg": "Når du trykker på Tab i denne editoren, flyttes fokus til neste element som kan få fokus. Endre denne virkemåten{0}.",
+			"toggleSuggestionFocus": "Veksle fokus mellom forslagslisten og editoren{0}, og flytt fokus til eller fra detaljene med{1} for å lære mer om forslaget.",
+			"toolbar": "Når skjermleseren sier at du er på en verktøylinje i arbeidsbenken, bruker du piltastene til å gå fra én handling til en annen."
+		},
+		"vs/editor/common/viewLayout/viewLineRenderer": {
+			"overflow.chars": "{0} tegn",
+			"showMore": "Vis flere ({0})"
+		},
+		"vs/editor/contrib/anchorSelect/browser/anchorSelect": {
+			"anchorSet": "Anker angitt ved {0}:{1}",
+			"cancelSelectionAnchor": "Opphev utvalgsanker",
+			"goToSelectionAnchor": "Gå til utvalgsanker",
+			"selectFromAnchorToCursor": "Merk fra anker til markør",
+			"setSelectionAnchor": "Angi utvalgsanker"
+		},
 		"vs/editor/contrib/bracketMatching/browser/bracketMatching": {
 			"miGoToBracket": "G&&å til parentes"
+		},
+		"vs/editor/contrib/caretOperations/browser/caretOperations": {
+			"caret.moveLeft": "Flytt merket tekst til venstre",
+			"caret.moveRight": "Flytt merket tekst til høyre"
+		},
+		"vs/editor/contrib/caretOperations/browser/transpose": {
+			"transposeLetters.label": "Bytt om bokstaver"
 		},
 		"vs/editor/contrib/clipboard/browser/clipboard": {
 			"actions.clipboard.copyLabel": "Kopier",
@@ -85,28 +136,138 @@
 			"miCut": "Klipp &&ut",
 			"miPaste": "&&Lim inn"
 		},
+		"vs/editor/contrib/codeAction/browser/codeAction": {
+			"applyCodeActionFailed": "Det oppstod en ukjent feil da kodehandlingen skulle utføres"
+		},
 		"vs/editor/contrib/codeAction/browser/codeActionCommands": {
+			"editor.action.autoFix.noneMessage": "Ingen automatiske rettelser tilgjengelig",
+			"editor.action.codeAction.noneMessage": "Ingen kodehandlinger tilgjengelig",
+			"editor.action.codeAction.noneMessage.kind": "Ingen kodehandlinger tilgjengelig for «{0}»",
+			"editor.action.codeAction.noneMessage.preferred": "Ingen foretrukne kodehandlinger tilgjengelig",
+			"editor.action.codeAction.noneMessage.preferred.kind": "Ingen foretrukne kodehandlinger tilgjengelig for «{0}»",
+			"editor.action.organize.noneMessage": "Ingen tilgjengelig handling for å organisere importer",
+			"editor.action.quickFix.noneMessage": "Ingen kodehandlinger tilgjengelig",
+			"editor.action.refactor.noneMessage": "Ingen refaktoreringer tilgjengelig",
+			"editor.action.refactor.noneMessage.kind": "Ingen refaktoreringer tilgjengelig for «{0}»",
+			"editor.action.refactor.noneMessage.preferred": "Ingen foretrukne refaktoreringer tilgjengelig",
+			"editor.action.refactor.noneMessage.preferred.kind": "Ingen foretrukne refaktoreringer tilgjengelig for «{0}»",
+			"editor.action.source.noneMessage": "Ingen kildehandlinger tilgjengelig",
+			"editor.action.source.noneMessage.kind": "Ingen kildehandlinger tilgjengelig for «{0}»",
+			"editor.action.source.noneMessage.preferred": "Ingen foretrukne kildehandlinger tilgjengelig",
+			"editor.action.source.noneMessage.preferred.kind": "Ingen foretrukne kildehandlinger tilgjengelig for «{0}»",
+			"fixAll.noneMessage": "Ingen tilgjengelig handling for å rette alt",
 			"quickfix.trigger.label": "Hurtigløsning..."
+		},
+		"vs/editor/contrib/codeAction/browser/codeActionController": {
+			"hideMoreActions": "Skjul deaktiverte",
+			"showMoreActions": "Vis deaktiverte"
+		},
+		"vs/editor/contrib/codeAction/browser/codeActionMenu": {
+			"codeAction.widget.id.convert": "Skriv om",
+			"codeAction.widget.id.extract": "Trekk ut",
+			"codeAction.widget.id.inline": "Bygg inn",
+			"codeAction.widget.id.more": "Flere handlinger...",
+			"codeAction.widget.id.move": "Flytt",
+			"codeAction.widget.id.quickfix": "Hurtigretting",
+			"codeAction.widget.id.source": "Kildehandling",
+			"codeAction.widget.id.surround": "Omslutt med"
+		},
+		"vs/editor/contrib/codeAction/browser/lightBulbWidget": {
+			"codeAction": "Vis kodehandlinger",
+			"codeActionAutoRun": "Kjør: {0}",
+			"codeActionWithKb": "Vis kodehandlinger ({0})",
+			"preferredcodeActionWithKb": "Vis kodehandlinger. Foretrukket hurtigretting er tilgjengelig ({0})"
 		},
 		"vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerActions": {
 			"showOrFocusStandaloneColorPicker": "Vis eller fokuser på frittstående fargevelger",
 			"showOrFocusStandaloneColorPickerDescription": "Vis eller fokuser på en frittstående fargevelger som bruker standard fargeleverandør. Den viser hex-/rgb-/hsl-farger."
 		},
 		"vs/editor/contrib/comment/browser/comment": {
+			"comment.block": "Slå av/på blokkommentar",
+			"comment.line": "Slå av/på linjekommentar",
+			"comment.line.add": "Legg til linjekommentar",
+			"comment.line.remove": "Fjern linjekommentar",
 			"miToggleBlockComment": "Slå av/på &&blokkommentar",
 			"miToggleLineComment": "Slå av/&&på linjekommentar"
 		},
+		"vs/editor/contrib/contextmenu/browser/contextmenu": {
+			"context.minimap.minimap": "Minikart",
+			"context.minimap.renderCharacters": "Vis tegn",
+			"context.minimap.side": "Side",
+			"context.minimap.side.left": "Venstre",
+			"context.minimap.side.right": "Høyre",
+			"context.minimap.size": "Vertikal størrelse",
+			"context.minimap.size.fill": "Fyll",
+			"context.minimap.size.fit": "Tilpass",
+			"context.minimap.size.proportional": "Proporsjonal",
+			"context.minimap.slider": "Glidebryter",
+			"context.minimap.slider.always": "Alltid",
+			"context.minimap.slider.mouseover": "Når pekeren holdes over"
+		},
+		"vs/editor/contrib/cursorUndo/browser/cursorUndo": {
+			"cursor.redo": "Gjør om markørflytting",
+			"cursor.undo": "Angre markørflytting"
+		},
+		"vs/editor/contrib/dropOrPasteInto/browser/copyPasteContribution": {
+			"pasteAs": "Lim inn som...",
+			"pasteAsText": "Lim inn som tekst"
+		},
 		"vs/editor/contrib/find/browser/findController": {
+			"findMatchAction.goToMatch": "Gå til treff...",
+			"findNextMatchAction": "Søk etter neste",
+			"findPreviousMatchAction": "Søk etter forrige",
 			"miFind": "&&Søk",
-			"miReplace": "Ers&&tatt"
+			"miReplace": "Ers&&tatt",
+			"nextSelectionMatchFindAction": "Finn neste forekomst av utvalget",
+			"previousSelectionMatchFindAction": "Finn forrige forekomst av utvalget",
+			"startFindAction": "Søk",
+			"startFindWithArgsAction": "Søk med argumenter",
+			"startFindWithSelectionAction": "Søk etter utvalget",
+			"startReplace": "Erstatt"
 		},
 		"vs/editor/contrib/find/browser/findWidget": {
 			"label.matchesLocation": "{0} av {1}",
-			"label.noResults": "Ingen treff"
+			"label.noResults": "Ingen treff",
+			"label.replaceButton": "Erstatt",
+			"placeholder.find": "Søk",
+			"placeholder.replace": "Erstatt"
+		},
+		"vs/editor/contrib/folding/browser/folding": {
+			"createManualFoldRange.label": "Opprett foldeområde fra utvalget",
+			"foldAction.label": "Fold sammen",
+			"foldAllAction.label": "Fold sammen alt",
+			"foldAllBlockComments.label": "Fold sammen alle blokkommentarer",
+			"foldAllExcept.label": "Fold sammen alt unntatt utvalget",
+			"foldAllMarkerRegions.label": "Fold sammen alle områder",
+			"foldLevelAction.label": "Fold sammen nivå {0}",
+			"foldRecursivelyAction.label": "Fold sammen rekursivt",
+			"gotoNextFold.label": "Gå til neste foldeområde",
+			"gotoParentFold.label": "Gå til overordnet foldeområde",
+			"gotoPreviousFold.label": "Gå til forrige foldeområde",
+			"removeManualFoldingRanges.label": "Fjern manuelle foldeområder",
+			"toggleFoldAction.label": "Veksle mellom å folde sammen og ut",
+			"toggleFoldRecursivelyAction.label": "Veksle mellom å folde sammen og ut rekursivt",
+			"toggleImportFold.label": "Veksle mellom å folde sammen og ut importer",
+			"unFoldRecursivelyAction.label": "Fold ut rekursivt",
+			"unfoldAction.label": "Fold ut",
+			"unfoldAllAction.label": "Fold ut alt",
+			"unfoldAllExcept.label": "Fold ut alt unntatt utvalget",
+			"unfoldAllMarkerRegions.label": "Fold ut alle områder"
+		},
+		"vs/editor/contrib/fontZoom/browser/fontZoom": {
+			"EditorFontZoomIn.label": "Øk skriftstørrelsen i editoren",
+			"EditorFontZoomOut.label": "Reduser skriftstørrelsen i editoren",
+			"EditorFontZoomReset.label": "Tilbakestill skriftstørrelsen i editoren"
+		},
+		"vs/editor/contrib/format/browser/formatActions": {
+			"formatDocument.label": "Formater dokument",
+			"formatSelection.label": "Formater utvalg"
 		},
 		"vs/editor/contrib/gotoError/browser/gotoError": {
 			"markerAction.next.label": "Gå til neste problem (feil, advarsel, informasjon)",
+			"markerAction.nextInFiles.label": "Gå til neste problem i filer (feil, advarsel, informasjon)",
 			"markerAction.previous.label": "Gå til forrige problem (feil, advarsel, informasjon)",
+			"markerAction.previousInFiles.label": "Gå til forrige problem i filer (feil, advarsel, informasjon)",
 			"miGotoNextProblem": "Neste &&problem",
 			"miGotoPreviousProblem": "F&&orrige problem"
 		},
@@ -144,31 +305,124 @@
 		"vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget": {
 			"peekView.alternateTitle": "Referanser"
 		},
+		"vs/editor/contrib/hover/browser/contentHoverRendered": {
+			"hoverAccessibilityStatusBar": "Dette er statuslinjen i et svevevindu.",
+			"hoverAccessibilityStatusBarActionWithKeybinding": "Den har en handling med etiketten {0} og hurtigtasten {1}.",
+			"hoverAccessibilityStatusBarActionWithoutKeybinding": "Den har en handling med etiketten {0}."
+		},
+		"vs/editor/contrib/hover/browser/hoverAccessibleViews": {
+			"decreaseVerbosity": "- Bruk kommandoen Vis færre detaljer i svevevinduet for å vise færre detaljer i delen som har fokus.",
+			"increaseVerbosity": "- Bruk kommandoen Vis flere detaljer i svevevinduet for å vise flere detaljer i delen som har fokus."
+		},
+		"vs/editor/contrib/hover/browser/hoverActions": {
+			"showDefinitionPreviewHover": "Vis forhåndsvisning av definisjonen i et svevevindu"
+		},
+		"vs/editor/contrib/hover/browser/hoverCopyButton": {
+			"hover.copied": "Kopiert til utklippstavlen"
+		},
 		"vs/editor/contrib/hover/browser/markdownHoverParticipant": {
 			"decreaseVerbosity": "Vis færre detaljer ved pekerfølsom hjelp",
-			"increaseVerbosity": "Vis flere detaljer ved pekerfølsom hjelp"
+			"increaseVerbosity": "Vis flere detaljer ved pekerfølsom hjelp",
+			"modesContentHover.loading": "Laster inn..."
+		},
+		"vs/editor/contrib/hover/browser/markerHoverParticipant": {
+			"checkingForQuickFixes": "Ser etter hurtigrettinger...",
+			"diagnosticMessage": "{0}: {1}",
+			"hint": "Tips",
+			"noQuickFixes": "Ingen hurtigrettinger tilgjengelig",
+			"quick fixes": "Hurtigretting...",
+			"view problem": "Vis problem"
+		},
+		"vs/editor/contrib/inPlaceReplace/browser/inPlaceReplace": {
+			"InPlaceReplaceAction.next.label": "Erstatt med neste verdi",
+			"InPlaceReplaceAction.previous.label": "Erstatt med forrige verdi"
+		},
+		"vs/editor/contrib/indentation/browser/indentation": {
+			"changeTabDisplaySize": "Endre visningsbredden for tabulatortegn",
+			"detectIndentation": "Gjenkjenn innrykk ut fra innholdet",
+			"editor.reindentlines": "Juster innrykk på nytt",
+			"editor.reindentselectedlines": "Juster innrykk på merkede linjer på nytt",
+			"indentUsingSpaces": "Bruk mellomrom til innrykk",
+			"indentUsingTabs": "Bruk tabulatortegn til innrykk",
+			"indentationToSpaces": "Konverter innrykk til mellomrom",
+			"indentationToTabs": "Konverter innrykk til tabulatortegn"
+		},
+		"vs/editor/contrib/insertFinalNewLine/browser/insertFinalNewLine": {
+			"insertFinalNewLine": "Sett inn linjeskift på slutten"
+		},
+		"vs/editor/contrib/lineSelection/browser/lineSelection": {
+			"expandLineSelection": "Utvid linjeutvalg"
 		},
 		"vs/editor/contrib/linesOperations/browser/linesOperations": {
+			"duplicateSelection": "Dupliser utvalg",
+			"editor.transformToCamelcase": "Gjør om til camelCase",
+			"editor.transformToKebabcase": "Gjør om til kebab-case",
+			"editor.transformToLowercase": "Gjør om til små bokstaver",
+			"editor.transformToPascalcase": "Gjør om til PascalCase",
+			"editor.transformToSnakecase": "Gjør om til snake_case",
+			"editor.transformToTitlecase": "Gjør om til stor forbokstav i hvert ord",
+			"editor.transformToUppercase": "Gjør om til store bokstaver",
+			"editor.transpose": "Bytt om tegnene på hver side av markøren",
+			"lines.copyDown": "Kopier linje ned",
+			"lines.copyUp": "Kopier linje opp",
+			"lines.delete": "Slett linje",
+			"lines.deleteAllLeft": "Slett alt til venstre",
+			"lines.deleteAllRight": "Slett alt til høyre",
+			"lines.deleteDuplicates": "Slett duplikatlinjer",
+			"lines.indent": "Rykk inn linje",
+			"lines.insertAfter": "Sett inn linje under",
+			"lines.insertBefore": "Sett inn linje over",
+			"lines.joinLines": "Slå sammen linjer",
+			"lines.moveDown": "Flytt linje ned",
+			"lines.moveUp": "Flytt linje opp",
+			"lines.outdent": "Reduser innrykk på linje",
+			"lines.reverseLines": "Snu rekkefølgen på linjene",
+			"lines.sortAscending": "Sorter linjer stigende",
+			"lines.sortDescending": "Sorter linjer synkende",
+			"lines.trimTrailingWhitespace": "Fjern avsluttende blanktegn",
 			"miCopyLinesDown": "Ko&&pier linje ned",
 			"miCopyLinesUp": "&&Kopier linje opp",
 			"miDuplicateSelection": "&&Dupliser utvalg",
 			"miMoveLinesDown": "F&&lytt linje ned",
 			"miMoveLinesUp": "&&Flytt linje opp"
 		},
+		"vs/editor/contrib/linkedEditing/browser/linkedEditing": {
+			"linkedEditing.label": "Start koblet redigering"
+		},
 		"vs/editor/contrib/multicursor/browser/multicursor": {
+			"addSelectionToNextFindMatch": "Legg til neste forekomst",
+			"addSelectionToPreviousFindMatch": "Legg til forrige forekomst",
+			"changeAll.label": "Endre alle forekomster",
+			"cursorAdded": "Markør lagt til: {0}",
+			"cursorsAdded": "Markører lagt til: {0}",
 			"miAddSelectionToNextFindMatch": "Legg til &&neste forekomst",
 			"miAddSelectionToPreviousFindMatch": "Legg til fo&&rrige forekomst",
 			"miInsertCursorAbove": "Legg til m&&arkør over",
 			"miInsertCursorAtEndOfEachLineSelected": "Legg til markører &&ved linjeslutt",
 			"miInsertCursorBelow": "Legg &&til markør under",
-			"miSelectHighlights": "M&&erk alle forekomster"
+			"miSelectHighlights": "M&&erk alle forekomster",
+			"moveSelectionToNextFindMatch": "Flytt siste utvalg til neste søkeresultat",
+			"moveSelectionToPreviousFindMatch": "Flytt siste utvalg til forrige søkeresultat",
+			"mutlicursor.addCursorsToBottom": "Legg til markører ned til slutten",
+			"mutlicursor.addCursorsToTop": "Legg til markører opp til starten",
+			"mutlicursor.focusNextCursor": "Flytt fokus til neste markør",
+			"mutlicursor.focusPreviousCursor": "Flytt fokus til forrige markør",
+			"mutlicursor.insertAbove": "Legg til markør over",
+			"mutlicursor.insertAtEndOfEachLineSelected": "Legg til markører på slutten av linjene",
+			"mutlicursor.insertBelow": "Legg til markør under",
+			"selectAllOccurrencesOfFindMatch": "Merk alle forekomster av søketreffet"
 		},
 		"vs/editor/contrib/peekView/browser/peekView": {
 			"label.close": "Lukk"
 		},
+		"vs/editor/contrib/rename/browser/rename": {
+			"rename.label": "Gi symbolet nytt navn"
+		},
 		"vs/editor/contrib/smartSelect/browser/smartSelect": {
 			"miSmartSelectGrow": "&&Utvid utvalg",
-			"miSmartSelectShrink": "Redu&&ser utvalg"
+			"miSmartSelectShrink": "Redu&&ser utvalg",
+			"smartSelect.expand": "Utvid utvalg",
+			"smartSelect.shrink": "Reduser utvalg"
 		},
 		"vs/editor/contrib/stickyScroll/browser/stickyScrollActions": {
 			"focusStickyScroll": "Fokuser på fast rulling i editoren",
@@ -176,6 +430,12 @@
 			"stickyScroll": "Fast rulling",
 			"toggleEditorStickyScroll": "Slå av/på fast rulling i editoren",
 			"toggleEditorStickyScroll.description": "Slå av/på fast rulling i editoren, som viser de nestede områdene øverst i visningsområdet"
+		},
+		"vs/editor/contrib/suggest/browser/suggestController": {
+			"suggest.reset.label": "Tilbakestill størrelsen på forslagslisten"
+		},
+		"vs/editor/contrib/suggest/browser/suggestWidget": {
+			"suggestWidget.loading": "Laster inn..."
 		},
 		"vs/editor/contrib/toggleTabFocusMode/browser/toggleTabFocusMode": {
 			"tabMovesFocusDescriptions": "Avgjør om tabulatortasten flytter fokus rundt i arbeidsbenken eller setter inn tabulatortegn i gjeldende editor. Dette kalles også tabulatorfangst, tabulatornavigering eller tabulatorfokusmodus.",
@@ -228,8 +488,16 @@
 		"vs/platform/hover/browser/updatableHoverWidget": {
 			"iconLabel.loading": "Laster inn..."
 		},
+		"vs/platform/keyboardLayout/common/keyboardConfig": {
+			"keyboardConfigurationTitle": "Tastatur"
+		},
 		"vs/platform/languagePacks/common/languagePacks": {
 			"currentDisplayLanguage": " (gjeldende)"
+		},
+		"vs/platform/markers/common/markers": {
+			"sev.error": "Feil",
+			"sev.info": "Informasjon",
+			"sev.warning": "Advarsel"
 		},
 		"vs/platform/menubar/electron-main/menubar": {
 			"mAbout": "Om {0}",
@@ -262,12 +530,24 @@
 			"quit": "&&Avslutt",
 			"quitMessageMac": "Er du sikker på at du vil avslutte?"
 		},
+		"vs/platform/meteredConnection/common/meteredConnection.config.contribution": {
+			"networkConfigurationTitle": "Nettverk"
+		},
 		"vs/platform/quickinput/browser/quickInput": {
 			"quickInput.back": "Tilbake"
+		},
+		"vs/platform/request/common/request": {
+			"httpConfigurationTitle": "HTTP"
 		},
 		"vs/platform/shell/node/shellEnv": {
 			"resolveShellEnvError": "Kan ikke hente skallmiljøet: {0}",
 			"resolveShellEnvTimeout": "Det tok for lang tid å hente skallmiljøet. Kontroller skallkonfigurasjonen og start på nytt."
+		},
+		"vs/platform/telemetry/common/telemetryService": {
+			"telemetryConfigurationTitle": "Telemetri"
+		},
+		"vs/platform/update/common/update.config.contribution": {
+			"updateConfigurationTitle": "Oppdatering"
 		},
 		"vs/platform/windows/electron-main/windowsMainService": {
 			"allow": "&&Tillat",
@@ -344,6 +624,7 @@
 			"logWorkingCopies": "Logg arbeidskopier",
 			"policyDiagnostics": "Policydiagnostikk",
 			"removeLargeStorageDatabaseEntries": "Fjern store oppføringer i lagringsdatabasen...",
+			"screencastModeConfigurationTitle": "Skjermopptaksmodus",
 			"snapshotTrackedDisposables": "Ta øyeblikksbilde av sporede frigjørbare objekter",
 			"startTrackDisposables": "Start sporing av frigjørbare objekter",
 			"stopTrackDisposables": "Stopp sporing av frigjørbare objekter",
@@ -504,6 +785,52 @@
 			"disableCompactAuxiliaryWindow": "Slå av kompakt modus",
 			"enableCompactAuxiliaryWindow": "Slå på kompakt modus",
 			"toggleCompactAuxiliaryWindow": "Slå av/på kompakt vindusmodus"
+		},
+		"vs/workbench/browser/parts/editor/breadcrumbs": {
+			"enabled": "Slå navigasjonsstien av eller på.",
+			"filepath": "Avgjør om og hvordan filbaner vises i navigasjonsstien.",
+			"filepath.last": "Vis bare det siste elementet i filbanen i navigasjonsstien.",
+			"filepath.off": "Ikke vis filbanen i navigasjonsstien.",
+			"filepath.on": "Vis filbanen i navigasjonsstien.",
+			"filteredTypes.array": "Vis `array`-symboler i navigasjonsstien.",
+			"filteredTypes.boolean": "Vis `boolean`-symboler i navigasjonsstien.",
+			"filteredTypes.class": "Vis `class`-symboler i navigasjonsstien.",
+			"filteredTypes.constant": "Vis `constant`-symboler i navigasjonsstien.",
+			"filteredTypes.constructor": "Vis `constructor`-symboler i navigasjonsstien.",
+			"filteredTypes.enum": "Vis `enum`-symboler i navigasjonsstien.",
+			"filteredTypes.enumMember": "Vis `enumMember`-symboler i navigasjonsstien.",
+			"filteredTypes.event": "Vis `event`-symboler i navigasjonsstien.",
+			"filteredTypes.field": "Vis `field`-symboler i navigasjonsstien.",
+			"filteredTypes.file": "Vis `file`-symboler i navigasjonsstien.",
+			"filteredTypes.function": "Vis `function`-symboler i navigasjonsstien.",
+			"filteredTypes.interface": "Vis `interface`-symboler i navigasjonsstien.",
+			"filteredTypes.key": "Vis `key`-symboler i navigasjonsstien.",
+			"filteredTypes.method": "Vis `method`-symboler i navigasjonsstien.",
+			"filteredTypes.module": "Vis `module`-symboler i navigasjonsstien.",
+			"filteredTypes.namespace": "Vis `namespace`-symboler i navigasjonsstien.",
+			"filteredTypes.null": "Vis `null`-symboler i navigasjonsstien.",
+			"filteredTypes.number": "Vis `number`-symboler i navigasjonsstien.",
+			"filteredTypes.object": "Vis `object`-symboler i navigasjonsstien.",
+			"filteredTypes.operator": "Vis `operator`-symboler i navigasjonsstien.",
+			"filteredTypes.package": "Vis `package`-symboler i navigasjonsstien.",
+			"filteredTypes.property": "Vis `property`-symboler i navigasjonsstien.",
+			"filteredTypes.string": "Vis `string`-symboler i navigasjonsstien.",
+			"filteredTypes.struct": "Vis `struct`-symboler i navigasjonsstien.",
+			"filteredTypes.typeParameter": "Vis `typeParameter`-symboler i navigasjonsstien.",
+			"filteredTypes.variable": "Vis `variable`-symboler i navigasjonsstien.",
+			"icons": "Vis ikoner for elementene i navigasjonsstien.",
+			"showEditorType": "Avgjør om navigasjonsstien skal ha en rullegardinmeny for å bytte mellom editorer som kan åpne den gjeldende filen (for eksempel teksteditoren og en egendefinert editor). Menyen vises bare når en mer spesialisert editor er tilgjengelig.",
+			"showInUntitledFiles": "Avgjør om navigasjonsstien skal vises for filer uten navn.",
+			"symbolPathSeparator": "Skilletegnet som brukes når du kopierer symbolstien fra navigasjonsstien.",
+			"symbolSortOrder": "Angir hvordan symboler sorteres i disposisjonen i navigasjonsstien.",
+			"symbolSortOrder.name": "Vis symbolene i alfabetisk rekkefølge.",
+			"symbolSortOrder.position": "Vis symbolene i den rekkefølgen de forekommer i filen.",
+			"symbolSortOrder.type": "Sorter symbolene etter type.",
+			"symbolpath": "Avgjør om og hvordan symboler vises i navigasjonsstien.",
+			"symbolpath.last": "Vis bare det gjeldende symbolet i navigasjonsstien.",
+			"symbolpath.off": "Ikke vis symboler i navigasjonsstien.",
+			"symbolpath.on": "Vis alle symboler i navigasjonsstien.",
+			"title": "Navigasjonssti"
 		},
 		"vs/workbench/browser/parts/editor/breadcrumbsControl": {
 			"cmd.copyPath": "Kopier brødsmulestien",
@@ -715,6 +1042,9 @@
 			"toggleEditorWidths": "Bytt størrelser på editorgrupper",
 			"toggleMaximizeEditorGroup": "Slå av/på maksimering av editorgruppe"
 		},
+		"vs/workbench/browser/parts/editor/editorAddTabControl": {
+			"addTab": "Legg til fane"
+		},
 		"vs/workbench/browser/parts/editor/editorCommands": {
 			"closeModalEditor": "Lukk modal editor",
 			"focusLeftSideEditor": "Fokuser på første side i aktiv editor",
@@ -733,14 +1063,31 @@
 			"toggleSplitEditorInGroupLayout": "Bytt oppsett for delt editor i gruppe",
 			"unlockEditorGroup": "Lås opp editorgruppe"
 		},
+		"vs/workbench/browser/parts/editor/editorDropTarget": {
+			"dropIntoEditorPrompt": "Hold __{0}__ inne for å slippe i editoren"
+		},
 		"vs/workbench/browser/parts/editor/editorGroupView": {
-			"groupLabel": "Gruppe {0}"
+			"groupLabel": "Gruppe {0}",
+			"reopenWith": "Åpne editor på nytt med"
 		},
 		"vs/workbench/browser/parts/editor/editorGroupWatermark": {
+			"watermark.findInFiles": "Søk i filer",
+			"watermark.newUntitledFile": "Ny tekstfil uten navn",
+			"watermark.openChat": "Åpne chat",
+			"watermark.openFileFolder": "Åpne fil eller mappe",
+			"watermark.openRecent": "Åpne nylige",
+			"watermark.openSettings": "Åpne innstillinger",
+			"watermark.quickAccess": "Gå til fil",
+			"watermark.showCommands": "Vis alle kommandoer",
+			"watermark.startDebugging": "Start feilsøking",
 			"watermark.toggleTerminal": "Slå av/på terminal"
 		},
 		"vs/workbench/browser/parts/editor/editorPartActions": {
 			"moveEditorToPart": "Flytt editor til del..."
+		},
+		"vs/workbench/browser/parts/editor/editorPlaceholder": {
+			"retry": "Prøv på nytt",
+			"unavailableResourceErrorEditorText": "Kan ikke åpne editoren fordi filen ikke ble funnet."
 		},
 		"vs/workbench/browser/parts/editor/editorStatus": {
 			"changeEncoding": "Endre filkoding",
@@ -852,10 +1199,129 @@
 			"closeWindowMessage": "Er du sikker på at du vil lukke vinduet?",
 			"doNotAskAgain": "Ikke spør meg igjen"
 		},
+		"vs/workbench/browser/workbench.contribution": {
+			"activeEditorLanguageId": "`${activeEditorLanguageId}`: språk-ID-en til den aktive editoren (f.eks. typescript).",
+			"activeEditorLong": "`${activeEditorLong}`: hele filbanen (f.eks. /Users/Development/myFolder/myFileFolder/myFile.txt).",
+			"activeEditorMedium": "`${activeEditorMedium}`: filbanen i forhold til arbeidsområdemappen (f.eks. myFolder/myFileFolder/myFile.txt).",
+			"activeEditorShort": "`${activeEditorShort}`: filnavnet (f.eks. myFile.txt).",
+			"activeEditorState": "`${activeEditorState}`: informasjon om tilstanden til den aktive editoren (f.eks. endret). Legges som standard til i skjermlesermodus når {0} er aktivert.",
+			"activeFolderLong": "`${activeFolderLong}`: hele banen til mappen som inneholder filen (f.eks. /Users/Development/myFolder/myFileFolder).",
+			"activeFolderMedium": "`${activeFolderMedium}`: banen til mappen som inneholder filen, i forhold til arbeidsområdemappen (f.eks. myFolder/myFileFolder).",
+			"activeFolderShort": "`${activeFolderShort}`: navnet på mappen som inneholder filen (f.eks. myFileFolder).",
+			"activeRepositoryBranchName": "`${activeRepositoryBranchName}`: navnet på den aktive grenen i det aktive repositoriet (f.eks. main).",
+			"activeRepositoryName": "`${activeRepositoryName}`: navnet på det aktive repositoriet (f.eks. vscode).",
+			"appName": "`${appName}`: f.eks. VS Code.",
+			"customEditorLabelDescriptionExample": "Eksempel: `\"**/static/**/*.html\": \"${filename} - ${dirname} (${extname})\"` viser filen `WORKSPACE_FOLDER/static/folder/file.html` som `file - folder (html)`.",
+			"dirty": "`${dirty}`: viser om den aktive editoren har ulagrede endringer.",
+			"focusedView": "`${focusedView}`: navnet på visningen som har fokus.",
+			"folderLocation": "`${folderLocation}`: etiketten for den alternative plasseringen til arbeidsområdemappen (f.eks. my-location). Tom når mappen er på sin primære plassering.",
+			"folderName": "`${folderName}`: navnet på arbeidsområdemappen som inneholder filen (f.eks. myFolder).",
+			"folderPath": "`${folderPath}`: banen til arbeidsområdemappen som inneholder filen (f.eks. /Users/Development/myFolder).",
+			"profileName": "`${profileName}`: navnet på profilen arbeidsområdet er åpnet i (f.eks. Datavitenskap (Profil)). Ignoreres hvis standardprofilen brukes.",
+			"remoteName": "`${remoteName}`: f.eks. SSH",
+			"rootName": "`${rootName}`: navnet på arbeidsområdet, eventuelt med navn på ekstern tilkobling og arbeidsområdeindikator (f.eks. myFolder, myRemoteFolder [SSH] eller myWorkspace (Arbeidsområde)).",
+			"rootNameShort": "`${rootNameShort}`: kortnavnet på arbeidsområdet uten suffikser (f.eks. myFolder, myRemoteFolder eller myWorkspace).",
+			"rootPath": "`${rootPath}`: banen til det åpne arbeidsområdet eller den åpne mappen (f.eks. /Users/Development/myWorkspace).",
+			"separator": "`${separator}`: et skilletegn (\" - \") som bare vises når det er variabler med verdier eller fast tekst på begge sider.",
+			"workbench.editor.label.dirname": "`${dirname}`: navnet på mappen som inneholder filen (f.eks. `WORKSPACE_FOLDER/folder/file.txt -> folder`).",
+			"workbench.editor.label.extname": "`${extname}`: filtypen (f.eks. `WORKSPACE_FOLDER/folder/file.txt -> txt`).",
+			"workbench.editor.label.filename": "`${filename}`: filnavnet uten filtype (f.eks. `WORKSPACE_FOLDER/folder/file.txt -> file`).",
+			"workbench.editor.label.nthdirname": "`${dirname(N)}`: navnet på den n-te overordnede mappen til filen (f.eks. `N=2: WORKSPACE_FOLDER/static/folder/file.txt -> WORKSPACE_FOLDER`). Bruk negative tall for å velge mapper fra starten av banen (f.eks. `N=-1: WORKSPACE_FOLDER/folder/file.txt -> WORKSPACE_FOLDER`). Hvis __elementet__ er et absolutt banemønster, viser den første mappen (`N=-1`) til den første mappen i den absolutte banen. Ellers viser den til arbeidsområdemappen.",
+			"workbench.editor.label.nthextname": "`${extname(N)}`: filens n-te punktumdelte filendelse (f.eks. `N=2: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext1`). Bruk negative tall for å telle fra starten av filendelsen (f.eks. `N=-1: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext2`)."
+		},
 		"vs/workbench/browser/workbench.zenMode.contribution": {
 			"miToggleZenMode": "Zen-modus",
 			"tabBar": "Fanelinje",
-			"toggleZenMode": "Slå av/på zen-modus"
+			"toggleZenMode": "Slå av/på zen-modus",
+			"zenModeConfigurationTitle": "Zen-modus"
+		},
+		"vs/workbench/common/configuration": {
+			"applicationConfigurationTitle": "Program",
+			"problemsConfigurationTitle": "Problemer",
+			"securityConfigurationTitle": "Sikkerhet",
+			"windowConfigurationTitle": "Vindu",
+			"workbenchConfigurationTitle": "Arbeidsbenk"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityConfiguration": {
+			"accessibility.debugWatchVariableAnnouncements": "Avgjør om endringer i variabler skal leses opp i overvåkingsvisningen under feilsøking.",
+			"accessibility.hideAccessibleView": "Avgjør om den tilgjengelige visningen skal skjules.",
+			"accessibility.replEditor.readLastExecutedOutput": "Avgjør om utdata fra kjøringer i den innebygde REPL-en skal leses opp.",
+			"accessibility.signalOptions.debouncePositionChanges": "Avgjør om flere raske posisjonsendringer skal behandles samlet",
+			"accessibility.signalOptions.volume": "Lydstyrken i prosent (0–100).",
+			"accessibility.signals.clear": "Gir et lydsignal og/eller en talemelding når innholdet tømmes, for eksempel i terminalen, feilsøkingskonsollen eller en utdatakanal.",
+			"accessibility.signals.codeActionApplied": "Spiller av en lyd når kodehandlingen er utført.",
+			"accessibility.signals.codeActionTriggered": "Spiller av en lyd når en kodehandling utløses.",
+			"accessibility.signals.confetti": "Spiller av en munter lyd når det vises konfetti.",
+			"accessibility.signals.dictationDisconnected": "Spiller av en lyd når diktering kobles fra.",
+			"accessibility.signals.diffLineDeleted": "Spiller av en lyd når fokus flyttes til en slettet linje i tilgjengelig diff-visning eller til neste eller forrige endring.",
+			"accessibility.signals.diffLineInserted": "Spiller av en lyd når fokus flyttes til en innsatt linje i tilgjengelig diff-visning eller til neste eller forrige endring.",
+			"accessibility.signals.diffLineModified": "Spiller av en lyd når fokus flyttes til en endret linje i tilgjengelig diff-visning eller til neste eller forrige endring.",
+			"accessibility.signals.editsKept": "Gir et lydsignal og/eller en talemelding når endringer beholdes.",
+			"accessibility.signals.editsUndone": "Gir et lydsignal og/eller en talemelding når endringer er angret.",
+			"accessibility.signals.format": "Gir et lydsignal og/eller en talemelding når en fil eller notatblokk formateres.",
+			"accessibility.signals.lineHasBreakpoint": "Gir et lydsignal og/eller en talemelding når den aktive linjen har et stoppunkt.",
+			"accessibility.signals.lineHasError": "Gir et lydsignal og/eller en talemelding når den aktive linjen har en feil.",
+			"accessibility.signals.lineHasFoldedArea": "Gir et lydsignal og/eller en talemelding når den aktive linjen har et sammenfoldet område som kan foldes ut.",
+			"accessibility.signals.lineHasInlineSuggestion": "Spiller av en lyd når den aktive linjen har et innebygd forslag.",
+			"accessibility.signals.lineHasWarning": "Gir et lydsignal og/eller en talemelding når den aktive linjen har en advarsel.",
+			"accessibility.signals.nextEditSuggestion": "Gir et lydsignal og/eller en talemelding når det finnes et forslag til neste endring.",
+			"accessibility.signals.noInlayHints": "Gir et lydsignal og/eller en talemelding når du prøver å lese en linje med innebygde hint og linjen mangler slike hint.",
+			"accessibility.signals.notebookCellCompleted": "Gir et lydsignal og/eller en talemelding når en celle i en notatblokk er kjørt uten feil.",
+			"accessibility.signals.notebookCellFailed": "Gir et lydsignal og/eller en talemelding når kjøringen av en celle i en notatblokk mislykkes.",
+			"accessibility.signals.onDebugBreak": "Gir et lydsignal og/eller en talemelding når feilsøkeren stopper ved et stoppunkt.",
+			"accessibility.signals.positionHasError": "Gir et lydsignal og/eller en talemelding når den aktive linjen har en advarsel.",
+			"accessibility.signals.positionHasWarning": "Gir et lydsignal og/eller en talemelding når den aktive linjen har en advarsel.",
+			"accessibility.signals.progress": "Gjentar et lydsignal og/eller en talemelding mens arbeidet pågår.",
+			"accessibility.signals.save": "Gir et lydsignal og/eller en talemelding når en fil lagres.",
+			"accessibility.signals.taskCompleted": "Gir et lydsignal og/eller en talemelding når en oppgave er fullført.",
+			"accessibility.signals.taskFailed": "Gir et lydsignal og/eller en talemelding når en oppgave mislykkes (avslutningskode ulik null).",
+			"accessibility.signals.terminalBell": "Gir et lydsignal og/eller en talemelding når terminalklokken ringer.",
+			"accessibility.signals.terminalCommandFailed": "Gir et lydsignal og/eller en talemelding når en terminalkommando mislykkes (avslutningskode ulik null), eller når du går til en kommando med en slik avslutningskode i den tilgjengelige visningen.",
+			"accessibility.signals.terminalCommandSucceeded": "Gir et lydsignal og/eller en talemelding når en terminalkommando lykkes (avslutningskode null), eller når du går til en kommando med en slik avslutningskode i den tilgjengelige visningen.",
+			"accessibility.signals.terminalQuickFix": "Gir et lydsignal og/eller en talemelding når det finnes hurtigreparasjoner for terminalen.",
+			"accessibility.underlineLinks": "Avgjør om lenker i arbeidsbenken skal understrekes.",
+			"accessibility.windowTitleOptimized": "Avgjør om {0} skal optimaliseres for skjermlesere i skjermlesermodus. Når dette er aktivert, legges {1} til på slutten av vindustittelen.",
+			"accessibilityConfigurationTitle": "Tilgjengelighet",
+			"dimUnfocusedEnabled": "Avgjør om editorer og terminaler uten fokus skal tones ned slik at det blir tydeligere hvor teksten du skriver, havner. Dette fungerer i de fleste editorer, med unntak av blant annet notatblokker og nettvisningseditorer fra utvidelser som bruker iframe-elementer.",
+			"dimUnfocusedOpacity": "Ugjennomsiktighet (0,2 til 1,0) for editorer og terminaler uten fokus. Gjelder bare når {0} er aktivert.",
+			"replEditor.autoFocusAppendedCell": "Avgjør om fokus automatisk skal flyttes til REPL når kode kjøres.",
+			"terminal.integrated.accessibleView.closeOnKeyPress": "Lukk den tilgjengelige visningen ved tastetrykk, og flytt fokus tilbake til elementet den ble åpnet fra.",
+			"verbosity.appearanceCustomization.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen når hurtigmenyen for tilpasning av utseendet har fokus.",
+			"verbosity.automations": "Forklarer hvordan du bruker visningene for å administrere automatiseringer, blant annet hvordan du navigerer med tastaturet og undersøker planlagte kjøringer.",
+			"verbosity.browserElementCommenting": "Forklarer hvordan du åpner tilgjengelighetshjelpen for kommentarer til elementer i den integrerte nettleseren.",
+			"verbosity.comments": "Opplyser om tilgjengelige handlinger i kommentarkontrollen eller i en fil med kommentarer.",
+			"verbosity.connectionDiagnostics": "Forklarer hvordan du åpner tilgjengelighetshjelpen for tilkoblingsdiagnostikk når rapporten har fokus.",
+			"verbosity.customizationDiscovery.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen når du utforsker tilpasninger.",
+			"verbosity.customizationMigrations.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen for sjekklisten for overføring av tilpasninger.",
+			"verbosity.debug": "Forklarer hvordan du åpner tilgjengelighetshjelpen for feilsøkingskonsollen når konsollen eller visningen Kjør og feilsøk har fokus. Vinduet må lastes inn på nytt før endringen trer i kraft.",
+			"verbosity.diffEditor.description": "Forklarer hvordan du navigerer mellom endringer når diff-editoren har fokus.",
+			"verbosity.diffEditorActive": "Gi beskjed når en diff-editor blir aktiv.",
+			"verbosity.emptyEditorHint": "Opplyser om relevante handlinger i en tom teksteditor.",
+			"verbosity.emptyFileEditorSearch": "Forklarer hvordan du bruker filsøk i den tomme fileditoren.",
+			"verbosity.find": "Forklarer hvordan du åpner tilgjengelighetshjelpen for søk når søkefeltet har fokus.",
+			"verbosity.hover": "Forklarer hvordan du åpner pekeboksen i en tilgjengelig visning.",
+			"verbosity.inlineCompletions.description": "Forklarer hvordan du åpner pekeboksen for innebygde fullføringer og den tilgjengelige visningen.",
+			"verbosity.keybindingsEditor.description": "Forklarer hvordan du endrer en hurtigtast når en rad i hurtigtasteditoren har fokus, og hvordan du går til resultattabellen.",
+			"verbosity.multiDiffEditorFileList.description": "Forklarer hvordan du navigerer i listen over endrede filer når diff-editoren for flere filer har fokus.",
+			"verbosity.newSessionWelcome": "Les opp velkomstmeldingen når skrivefeltet for en ny økt vises.",
+			"verbosity.notebook": "Forklarer hvordan du flytter fokus til cellebeholderen eller editoren inne i den når en celle i en notatblokk har fokus.",
+			"verbosity.notification": "Forklarer hvordan du åpner varselet i en tilgjengelig visning.",
+			"verbosity.releaseNotes": "Forklarer hvordan du åpner tilgjengelighetshjelpen for produktmerknadene når de har fokus.",
+			"verbosity.remotes.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen når du administrerer eksterne tilkoblinger.",
+			"verbosity.replEditor.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen for REPL-editoren når den har fokus.",
+			"verbosity.sandboxProfiles": "Forklarer hvordan du åpner hjelpen i editoren for sandkasseprofiler.",
+			"verbosity.scm": "Forklarer hvordan du åpner tilgjengelighetshjelpen for kildekontroll når inndatafeltet har fokus.",
+			"verbosity.screenshotTool": "Forklarer hvordan du åpner tilgjengelighetshjelpen for skjermbildeverktøyet når det åpnes.",
+			"verbosity.sessionCanvas": "Forklarer hvordan du åpner tilgjengelighetshjelpen for lerretet når det har fokus.",
+			"verbosity.sessionPorts": "Forklarer hvordan du åpner tilgjengelighetshjelpen for de videresendte portene i en økt når de har fokus.",
+			"verbosity.sessionWorkspaceEditor": "Forklarer hvordan du bruker arbeidsområdeeditoren når den har fokus.",
+			"verbosity.sessionWorktreeCleanup": "Forklarer hvordan du bruker editoren for administrasjon av lagringsplass for agentøkter når den har fokus.",
+			"verbosity.sessionsChanges": "Forklarer hvordan du åpner tilgjengelighetshjelpen for visningen Endringer når den har fokus.",
+			"verbosity.sessionsGetStarted": "Forklarer hvordan du åpner tilgjengelighetshjelpen for sjekklisten Kom i gang i visningen Økter.",
+			"verbosity.sessionsListNotification": "Forklarer hvordan du åpner tilgjengelighetshjelpen for angremeldingen i øktlisten.",
+			"verbosity.survey": "Forklarer hvordan du navigerer i og bruker editorruten for spørreundersøkelser.",
+			"verbosity.terminal.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen for terminalen når den har fokus.",
+			"verbosity.walkthrough": "Forklarer hvordan du åpner veiledningen i en tilgjengelig visning."
 		},
 		"vs/workbench/contrib/accessibility/browser/accessibleViewActions": {
 			"editor.action.accessibilityHelp": "Åpne tilgjengelighetshjelp",
@@ -865,6 +1331,10 @@
 			"editor.action.accessibleViewGoToSymbol": "Gå til symbol i tilgjengelig visning",
 			"editor.action.accessibleViewNext": "Vis neste i tilgjengelig visning",
 			"editor.action.accessibleViewPrevious": "Vis forrige i tilgjengelig visning"
+		},
+		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.simpleFileDialogSelectInitialPath": "Når en skjermleser oppdages, merkes den forhåndsutfylte banen i den enkle fildialogboksen slik at det du skriver, erstatter den. Du kan endre dette med innstillingen files.simpleDialog.selectInitialPath.",
+			"editorType.openToSideHelp": "Hold Alt inne i menyen Åpne editor på nytt med for å vise alternativer merket med (Åpne ved siden av) etter editornavnet. I Windows og Linux kan du også bruke Skift. Systemmenyer velger alternativet når menyen åpnes. Egendefinerte menyer oppdateres mens de er åpne. Klikk på et menyelement eller trykk på Enter for å utføre handlingen som vises. For editorer som ikke kan deles, er dette alternativet utilgjengelig for gjeldende type. Når du bytter editortype, beholdes utvalget hvis editoren støtter det."
 		},
 		"vs/workbench/contrib/accessibilitySignals/browser/commands": {
 			"accessibility.announcement.help": "Hjelp: List opp signalkunngjøringer",
@@ -1001,6 +1471,13 @@
 			"title": "Kikk på kallhierarki",
 			"title.incoming": "Vis innkommende kall",
 			"title.outgoing": "Vis utgående kall"
+		},
+		"vs/workbench/contrib/callHierarchy/browser/callHierarchyPeek": {
+			"callFrom": "Kall fra «{0}»",
+			"callsTo": "Kall til «{0}»",
+			"empt.callsFrom": "Ingen kall fra «{0}»",
+			"empt.callsTo": "Ingen kall til «{0}»",
+			"title.loading": "Laster inn..."
 		},
 		"vs/workbench/contrib/chat/browser/actions/chatAccessibilityActions": {
 			"chat.category": "Chat",
@@ -1358,6 +1835,9 @@
 			"label.previousMatchButton": "Forrige treff",
 			"placeholder.find": "Søk"
 		},
+		"vs/workbench/contrib/codeEditor/browser/inspectEditorTokens/inspectEditorTokens": {
+			"inspectEditorTokens": "Utvikler: Inspiser tokener og virkeområder i editoren"
+		},
 		"vs/workbench/contrib/codeEditor/browser/inspectKeybindings": {
 			"workbench.action.inspectKeyMap": "Inspiser tastetilordninger",
 			"workbench.action.inspectKeyMapJSON": "Inspiser tastetilordninger (JSON)"
@@ -1427,6 +1907,7 @@
 			"startThread": "Start diskusjon"
 		},
 		"vs/workbench/contrib/comments/browser/comments.contribution": {
+			"commentsConfigurationTitle": "Kommentarer",
 			"reply": "Svar"
 		},
 		"vs/workbench/contrib/comments/browser/commentsController": {
@@ -1474,12 +1955,64 @@
 		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
 			"builtinProviderDisplayName": "Innebygd"
 		},
+		"vs/workbench/contrib/debug/browser/baseDebugView": {
+			"debug.lazyButton.tooltip": "Klikk for å utvide"
+		},
+		"vs/workbench/contrib/debug/browser/breakpointEditorContribution": {
+			"addBreakpoint": "Legg til stoppunkt",
+			"addConditionalBreakpoint": "Legg til betinget stoppunkt...",
+			"addLogPoint": "Legg til loggpunkt...",
+			"addTriggeredBreakpoint": "Legg til utløst stoppunkt...",
+			"breakpoint": "Stoppunkt",
+			"breakpointHasConditionDisabled": "Hvis du fjerner dette punktet ({0}), går følgende tapt: {1}. Vurder å aktivere {0} i stedet.",
+			"breakpointHasConditionEnabled": "Hvis du fjerner dette punktet ({0}), går følgende tapt: {1}. Vurder å deaktivere {0} i stedet.",
+			"condition": "vilkår",
+			"disable": "&&Deaktiver",
+			"disableBreakpoint": "Deaktiver {0}",
+			"disableBreakpointOnLine": "Deaktiver linjestoppunkt",
+			"disableInlineColumnBreakpoint": "Deaktiver innebygd stoppunkt i kolonne {0}",
+			"disableLogPoint": "{0} {1}",
+			"editBreakpoint": "Rediger {0}...",
+			"editBreakpoints": "Rediger stoppunkter",
+			"editInlineBreakpointOnColumn": "Rediger innebygd stoppunkt i kolonne {0}",
+			"editLineBreakpoint": "Rediger linjestoppunkt",
+			"enable": "&&Aktiver",
+			"enableBreakpoint": "Aktiver {0}",
+			"enableBreakpointOnLine": "Aktiver linjestoppunkt",
+			"enableBreakpoints": "Aktiver innebygd stoppunkt i kolonne {0}",
+			"enableDisableBreakpoints": "Aktiver/deaktiver stoppunkter",
+			"logPoint": "Loggpunkt",
+			"message": "melding",
+			"removeBreakpoint": "Fjern {0}",
+			"removeBreakpoints": "Fjern stoppunkter",
+			"removeInlineBreakpointOnColumn": "Fjern innebygd stoppunkt i kolonne {0}",
+			"removeLineBreakpoint": "Fjern linjestoppunkt",
+			"removeLogPoint": "&&Fjern {0}",
+			"runToLine": "Kjør til linje"
+		},
+		"vs/workbench/contrib/debug/browser/breakpointWidget": {
+			"breakpointWidgetExpressionPlaceholder": "Stopp når uttrykket er sant. Trykk på «{0}» for å godta eller «{1}» for å avbryte.",
+			"breakpointWidgetHitCountPlaceholder": "Stopp når vilkåret for antall treff er oppfylt. Trykk på «{0}» for å godta eller «{1}» for å avbryte.",
+			"breakpointWidgetLogMessagePlaceholder": "Melding som skal logges når stoppunktet nås. Uttrykk i {} erstattes med verdiene sine. Trykk på «{0}» for å godta eller «{1}» for å avbryte.",
+			"expression": "Uttrykk",
+			"hitCount": "Antall treff",
+			"logMessage": "Loggmelding",
+			"noTriggerByBreakpoint": "Ingen",
+			"ok": "OK",
+			"triggeredBy": "Vent på stoppunkt"
+		},
 		"vs/workbench/contrib/debug/browser/breakpointsView": {
 			"activateBreakpoints": "Slå av/på aktivering av stoppunkter",
 			"addDataBreakpointOnAddress": "Legg til datastoppunkt på adresse",
 			"addFunctionBreakpoint": "Legg til funksjonsstoppunkt",
+			"breakpointUnsupported": "Feilsøkeren støtter ikke stoppunkter av denne typen",
 			"disableAllBreakpoints": "Deaktiver alle stoppunkter",
+			"disabledBreakpoint": "Deaktivert stoppunkt",
+			"disabledLogpoint": "Deaktivert loggpunkt",
 			"enableAllBreakpoints": "Aktiver alle stoppunkter",
+			"expression": "Vilkår: {0}",
+			"hitCount": "Antall treff: {0}",
+			"logMessage": "Loggmelding: {0}",
 			"miDataBreakpoint": "&&Datastoppunkt...",
 			"miDisableAllBreakpoints": "&&Deaktiver alle stoppunkter",
 			"miEnableAllBreakpoints": "Akti&&ver alle stoppunkter",
@@ -1487,12 +2020,23 @@
 			"miRemoveAllBreakpoints": "F&&jern alle stoppunkter",
 			"reapplyAllBreakpoints": "Bruk alle stoppunkter på nytt",
 			"removeAllBreakpoints": "Fjern alle stoppunkter",
-			"toggleBreakpointsPresentation": "Bytt presentasjon av stoppunktvisningen"
+			"toggleBreakpointsPresentation": "Bytt presentasjon av stoppunktvisningen",
+			"triggeredBy": "Treff etter stoppunkt: {0}",
+			"unverifiedBreakpoint": "Ubekreftet stoppunkt",
+			"unverifiedLogpoint": "Ubekreftet loggpunkt"
+		},
+		"vs/workbench/contrib/debug/browser/callStackView": {
+			"loadAllStackFrames": "Last inn flere stakkrammer",
+			"pausedOn": "Satt på pause ved {0}",
+			"running": "Kjører",
+			"showMoreAndOrigin": "Vis {0} til: {1}",
+			"showMoreStackFrames": "Vis {0} stakkrammer til"
 		},
 		"vs/workbench/contrib/debug/browser/debug.contribution": {
 			"SetNextStatement": "Angi neste setning",
 			"breakpoints": "Stoppunkter",
 			"callStack": "Kallstakk",
+			"debugConfigurationTitle": "Feilsøking",
 			"debugPanel": "Feilsøkingskonsoll",
 			"inlineBreakpoint": "Innebygd stoppunkt",
 			"jumpToCursor": "Hopp til markøren",
@@ -1515,6 +2059,19 @@
 			"terminateThread": "Avslutt tråd",
 			"variables": "Variabler",
 			"watch": "Overvåking"
+		},
+		"vs/workbench/contrib/debug/browser/debugActionViewItems": {
+			"noConfigurations": "Ingen konfigurasjoner"
+		},
+		"vs/workbench/contrib/debug/browser/debugAdapterManager": {
+			"CouldNotFindLanguage": "Du mangler en utvidelse for feilsøking av {0}. Vil du søke etter en utvidelse for {0} på Marketplace?",
+			"debugNoType": "«type» må angis for feilsøkeren og må være av typen «string».",
+			"findExtension": "&&Finn utvidelse for {0}",
+			"installExt": "Installer utvidelse...",
+			"installLanguage": "Installer en utvidelse for {0}...",
+			"moreOptionsForDebugType": "Flere alternativer for {0}...",
+			"selectDebug": "Velg feilsøker",
+			"suggestedDebuggers": "Foreslått"
 		},
 		"vs/workbench/contrib/debug/browser/debugCommands": {
 			"addConfiguration": "Legg til konfigurasjon...",
@@ -1544,6 +2101,12 @@
 			"stop": "Stopp",
 			"toggleExceptionBreakpoints": "Slå av/på unntaksstoppunkter"
 		},
+		"vs/workbench/contrib/debug/browser/debugConfigurationManager": {
+			"editLaunchConfig": "Rediger feilsøkingskonfigurasjon i launch.json",
+			"selectConfiguration": "Velg startkonfigurasjon",
+			"user settings": "brukerinnstillinger",
+			"workspace": "arbeidsområde"
+		},
 		"vs/workbench/contrib/debug/browser/debugEditorActions": {
 			"addToWatch": "Legg til i overvåking",
 			"debugCategory": "Feilsøk",
@@ -1559,16 +2122,81 @@
 			"toggleDisassemblyViewSourceCode": "Slå av/på kildekode i disassembleringsvisning",
 			"toggleDisassemblyViewSourceCodeDescription": "Viser eller skjuler kildekode i disassembleringen"
 		},
+		"vs/workbench/contrib/debug/browser/debugHover": {
+			"quickTip": "Hold {0} inne for å bytte til svevevinduet for språket i editoren"
+		},
+		"vs/workbench/contrib/debug/browser/debugService": {
+			"active debug session removing folder": "En feilsøkingsøkt kjører.",
+			"compoundMustHaveConfigurations": "En sammensatt konfigurasjon må ha attributtet «configurations» for å starte flere konfigurasjoner.",
+			"configMissing": "Konfigurasjonen «{0}» mangler i «launch.json».",
+			"debugAdapterCrash": "Prosessen for feilsøkingsadapteren ble uventet avsluttet ({0})",
+			"debugRequesMissing": "Attributtet «{0}» mangler i den valgte feilsøkingskonfigurasjonen.",
+			"debugRequestNotSupported": "Attributtet «{0}» har en verdi som ikke støttes i den valgte feilsøkingskonfigurasjonen: «{1}».",
+			"debugTypeMissing": "Egenskapen «type» mangler i den valgte startkonfigurasjonen.",
+			"debugTypeNotSupported": "Den konfigurerte feilsøkingstypen «{0}» støttes ikke.",
+			"launchJsonDoesNotExist": "«launch.json» finnes ikke for den angitte arbeidsområdemappen.",
+			"noConfigurationNameInWorkspace": "Fant ikke startkonfigurasjonen «{0}» i arbeidsområdet."
+		},
+		"vs/workbench/contrib/debug/browser/debugSession": {
+			"noDebugAdapter": "Ingen feilsøker tilgjengelig. Kan ikke sende «{0}»"
+		},
+		"vs/workbench/contrib/debug/browser/debugStatus": {
+			"selectAndStartDebug": "Velg og start feilsøkingskonfigurasjon",
+			"status.debug": "Feilsøking"
+		},
+		"vs/workbench/contrib/debug/browser/debugTaskRunner": {
+			"DebugTaskNotFound": "Fant ikke den angitte oppgaven.",
+			"DebugTaskNotFoundWithTaskId": "Fant ikke oppgaven «{0}».",
+			"abort": "Avbryt",
+			"configureTask": "Konfigurer oppgave",
+			"debugAnyway": "&&Feilsøk likevel",
+			"debugAnywayNoMemo": "Feilsøk likevel",
+			"preLaunchTaskError": "Det er en feil etter kjøring av preLaunchTask «{0}».",
+			"preLaunchTaskErrors": "Det er feil etter kjøring av preLaunchTask «{0}».",
+			"preLaunchTaskExitCode": "preLaunchTask «{0}» ble avsluttet med avslutningskode {1}.",
+			"preLaunchTaskTerminated": "preLaunchTask «{0}» ble avsluttet.",
+			"remember": "Husk valget mitt i brukerinnstillingene",
+			"rememberTask": "Husk valget mitt for denne oppgaven",
+			"runningTask": "Venter på preLaunchTask «{0}»...",
+			"showErrors": "&&Vis feil",
+			"taskNotTracked": "Oppgaven «{0}» er ikke avsluttet og har ingen «problemMatcher» definert. Husk å definere en «problemMatcher» for overvåkingsoppgaver."
+		},
+		"vs/workbench/contrib/debug/browser/debugToolBar": {
+			"notebook.moreRunActionsLabel": "Mer..."
+		},
 		"vs/workbench/contrib/debug/browser/debugViewlet": {
 			"miOpenConfigurations": "&&Åpne konfigurasjoner",
 			"openLaunchConfigDescription": "Åpner filen som brukes til å konfigurere hvordan programmet feilsøkes"
 		},
 		"vs/workbench/contrib/debug/browser/repl": {
 			"clearRepl": "Tøm konsollen",
-			"clearRepl.descriotion": "Fjerner alle programutdata fra feilsøkings-REPL-en"
+			"clearRepl.descriotion": "Fjerner alle programutdata fra feilsøkings-REPL-en",
+			"showing filtered repl lines": "Viser {0} av {1}",
+			"workbench.debug.filter.placeholder": "Filtrer (f.eks. tekst, !utelat, \\escape)"
+		},
+		"vs/workbench/contrib/debug/browser/variablesView": {
+			"removeVisualizer": "Fjern visualisering",
+			"useVisualizer": "Visualiser variabel...",
+			"viewMemory.prompt": "Du trenger denne utvidelsen for å inspisere binærdata."
 		},
 		"vs/workbench/contrib/debug/browser/welcomeView": {
-			"run": "Kjør"
+			"customizeRunAndDebug2": "[Opprett en launch.json-fil]({0}) for å tilpasse Kjør og feilsøk.",
+			"run": "Kjør",
+			"runAndDebugAction": "Kjør og feilsøk"
+		},
+		"vs/workbench/contrib/debug/common/debugModel": {
+			"breakpointDirtydHover": "Ubekreftet stoppunkt. Filen er endret. Start feilsøkingsøkten på nytt.",
+			"notAvailable": "ikke tilgjengelig",
+			"paused": "Satt på pause",
+			"running": "Kjører"
+		},
+		"vs/workbench/contrib/debug/common/debugSource": {
+			"unknownSource": "Ukjent kilde"
+		},
+		"vs/workbench/contrib/debug/common/debugger": {
+			"launch.config.comment1": "Bruk IntelliSense for å finne ut hvilke attributter du kan bruke.",
+			"launch.config.comment2": "Hold pekeren over eksisterende attributter for å se beskrivelser.",
+			"launch.config.comment3": "Du finner mer informasjon her: {0}"
 		},
 		"vs/workbench/contrib/debug/common/disassemblyViewInput": {
 			"disassemblyInputName": "Disassemblering"
@@ -1600,6 +2228,7 @@
 			"enableAutoUpdate": "Aktiver automatisk oppdatering av utvidelser",
 			"extensionUpdates": "Vis oppdateringer for utvidelser",
 			"extensions": "Utvidelser",
+			"extensionsConfigurationTitle": "Utvidelser",
 			"focusExtensions": "Fokuser på utvidelsesvisningen",
 			"installExtensionFromLocation": "Installer utvidelse fra plassering...",
 			"installExtensions": "Installer utvidelser",
@@ -1676,12 +2305,16 @@
 			"show": "Vis utvidelser"
 		},
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
-			"globalConsoleAction": "Åpne ny ekstern terminal"
+			"globalConsoleAction": "Åpne ny ekstern terminal",
+			"terminalConfigurationTitle": "Ekstern terminal"
 		},
 		"vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService": {
 			"selectOpenerConfigureTitle": "Konfigurer standardprogram...",
 			"selectOpenerDefaultLabel": "Åpne i standardnettleseren",
 			"selectOpenerPlaceHolder": "Hvordan vil du åpne {0}?"
+		},
+		"vs/workbench/contrib/files/browser/editors/textFileEditor": {
+			"unavailableResourceErrorEditorText": "Kan ikke åpne editoren fordi filen ikke ble funnet."
 		},
 		"vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler": {
 			"compareChanges": "Sammenlign",
@@ -1830,6 +2463,10 @@
 			"mergeDetail": "Når du slår sammen mapper, kombineres innholdet og filer med samme navn erstattes.",
 			"replaceButtonLabel": "&&Erstatt"
 		},
+		"vs/workbench/contrib/files/browser/files.contribution": {
+			"explorerConfigurationTitle": "Filutforsker",
+			"filesConfigurationTitle": "Filer"
+		},
 		"vs/workbench/contrib/files/browser/views/emptyView": {
 			"noWorkspace": "Ingen mappe er åpnet"
 		},
@@ -1876,6 +2513,19 @@
 			"filesCategory": "Fil",
 			"revealInMac": "Vis i Finder"
 		},
+		"vs/workbench/contrib/format/browser/formatActionsMultiple": {
+			"formatDocument.label.multiple": "Formater dokument med...",
+			"formatSelection.label.multiple": "Formater utvalg med..."
+		},
+		"vs/workbench/contrib/format/browser/formatActionsNone": {
+			"formatDocument.label.multiple": "Formater dokument"
+		},
+		"vs/workbench/contrib/format/browser/formatModified": {
+			"formatChanges": "Formater endrede linjer"
+		},
+		"vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution": {
+			"imageCarouselConfigurationTitle": "Forhåndsvisning av bilder"
+		},
 		"vs/workbench/contrib/inlayHints/browser/inlayHintsAccessibilty": {
 			"read.title": "Les linje med innebygde hint",
 			"stop.title": "Stopp lesing av innebygde hint"
@@ -1909,6 +2559,10 @@
 		},
 		"vs/workbench/contrib/keybindings/browser/keybindings.contribution": {
 			"toggleKeybindingsLog": "Slå av/på feilsøking av hurtigtaster"
+		},
+		"vs/workbench/contrib/keybindings/electron-browser/systemWideKeybindings.contribution": {
+			"systemWideKeybindings.registrationFailed": "Noen systemomfattende hurtigtaster kunne ikke registreres ({0}). Operativsystemet eller et annet program bruker kanskje allerede tastekombinasjonen.",
+			"systemWideKeybindings.whenIgnored": "«when»-vilkåret ignoreres for systemomfattende hurtigtaster ({0}). De er alltid aktive mens {1} kjører."
 		},
 		"vs/workbench/contrib/languageDetection/browser/languageDetection.contribution": {
 			"detectlang": "Gjenkjenn språk fra innholdet"
@@ -2066,6 +2720,7 @@
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution": {
 			"audioPreview.displayName": "Forhåndsvisning av lyd",
 			"imagePreview.displayName": "Forhåndsvisning av bilde",
+			"mediaPreviewConfigurationTitle": "Forhåndsvisning av medier",
 			"videoPreview.displayName": "Forhåndsvisning av video"
 		},
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewActions": {
@@ -2106,6 +2761,12 @@
 			"merge.dev.saveContentsToFolder": "Lagre tilstanden til fletteeditoren i mappe",
 			"mergeEditor": "Fletteeditor (utvikler)"
 		},
+		"vs/workbench/contrib/mergeEditor/browser/mergeEditorInput": {
+			"name": "Fletter: {0}"
+		},
+		"vs/workbench/contrib/mergeEditor/browser/view/conflictActions": {
+			"remove": "Fjern {0}"
+		},
 		"vs/workbench/contrib/mergeEditor/electron-browser/devCommands": {
 			"merge.dev.openSelectionInTemporaryMergeEditor": "Åpne utvalget i midlertidig fletteeditor",
 			"merge.dev.openState": "Åpne tilstanden til fletteeditoren fra JSON",
@@ -2135,6 +2796,14 @@
 			"goToPreviousChange": "Gå til forrige endring",
 			"openMultiDiffEditorLayoutDebug": "Åpne feilsøkingstilstand for oppsettet i multidiff-editoren",
 			"toggleFileList": "Slå av/på filliste"
+		},
+		"vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput": {
+			"name": "Diff-editor for flere filer",
+			"nameWithFiles": "{0} ({1} filer)",
+			"nameWithOneFile": "{0} (1 fil)"
+		},
+		"vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor": {
+			"multiDiffEditorConfigurationTitle": "Diff-editor for flere filer"
 		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
 			"deleteLayout": "Slett oppsett...",
@@ -2320,6 +2989,9 @@
 		"vs/workbench/contrib/notebook/browser/controller/variablesActions": {
 			"notebookActions.openVariablesView": "Variabler"
 		},
+		"vs/workbench/contrib/notebook/browser/notebook.contribution": {
+			"notebookConfigurationTitle": "Notatblokk"
+		},
 		"vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl": {
 			"workbench.notebook.clearNotebookKernelsMRUCache": "Tøm bufferen for sist brukte notatblokkjerner"
 		},
@@ -2378,7 +3050,8 @@
 			"onboarding.tryout.copyLink": "Kopier lenke til funksjonseksempel"
 		},
 		"vs/workbench/contrib/outline/browser/outline.contribution": {
-			"name": "Disposisjon"
+			"name": "Disposisjon",
+			"outlineConfigurationTitle": "Disposisjon"
 		},
 		"vs/workbench/contrib/outline/browser/outlinePane": {
 			"loading": "Laster inn dokumentsymboler for «{0}»...",
@@ -2401,7 +3074,11 @@
 			"cycles": "Skriv ut tjenestesykluser",
 			"emitter": "Skriv ut emitterprofiler",
 			"insta.trace": "Skriv ut tjenestesporinger",
+			"performanceConfigurationTitle": "Ytelse",
 			"show.label": "Oppstartsytelse"
+		},
+		"vs/workbench/contrib/performance/electron-browser/performance.contribution": {
+			"experimental.rendererProfiling": "Profiler trege gjengivelsesprosesser automatisk når innstillingen er aktivert."
 		},
 		"vs/workbench/contrib/preferences/browser/keybindingsEditor": {
 			"addKeybindingLabel": "Legg til hurtigtast",
@@ -2409,6 +3086,10 @@
 			"editKeybindingLabel": "Endre hurtigtast",
 			"recordKeysLabel": "Registrer tastetrykk",
 			"sortByPrecedeneLabel": "Sorter etter prioritet (høyest først)"
+		},
+		"vs/workbench/contrib/preferences/browser/keybindingsEditorContribution": {
+			"defineKeybinding.kbLayoutErrorMessage": "Du kan ikke bruke denne tastekombinasjonen med gjeldende tastaturoppsett.",
+			"defineKeybinding.kbLayoutLocalMessage": "**{0}** med gjeldende tastaturoppsett."
 		},
 		"vs/workbench/contrib/preferences/browser/preferences.contribution": {
 			"clearHistory": "Tøm søkehistorikk for hurtigtaster",
@@ -2446,18 +3127,79 @@
 		"vs/workbench/contrib/preferences/browser/preferencesActions": {
 			"configureLanguageBasedSettings": "Konfigurer språkspesifikke innstillinger..."
 		},
+		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"userSettings": "Bruker",
+			"workspaceSettings": "Arbeidsområde"
+		},
 		"vs/workbench/contrib/preferences/browser/settingsEditor2": {
 			"clearInput": "Tøm søkefeltet for innstillinger",
 			"filterInput": "Filtrer innstillinger"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
-			"policyFilterLink": "Vis policyinnstillinger"
+			"experimentalLabel": "Eksperimentelt",
+			"policyFilterLink": "Vis policyinnstillinger",
+			"user": "Bruker",
+			"workspace": "Arbeidsområde"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
-			"chatMcp": "MCP"
+			"accessibility": "Tilgjengelighet",
+			"accessibility.signals": "Tilgjengelighetssignaler",
+			"appearance": "Utseende",
+			"application": "Program",
+			"breadcrumbs": "Brødsmulesti",
+			"chatMcp": "MCP",
+			"comments": "Kommentarer",
+			"commonlyUsed": "Ofte brukt",
+			"cursor": "Markør",
+			"debug": "Feilsøking",
+			"diffEditor": "Diff-editor",
+			"editorManagement": "Administrasjon av editorer",
+			"experimental": "Eksperimentelt",
+			"extensions": "Utvidelser",
+			"features": "Funksjoner",
+			"fileExplorer": "Utforsker",
+			"files": "Filer",
+			"find": "Søk",
+			"font": "Skrift",
+			"formatting": "Formatering",
+			"keyboard": "Tastatur",
+			"mergeEditor": "Fletteeditor",
+			"minimap": "Minikart",
+			"multiDiffEditor": "Diff-editor for flere filer",
+			"network": "Nettverk",
+			"newWindow": "Nytt vindu",
+			"notebook": "Notatblokk",
+			"other": "Annet",
+			"output": "Utdata",
+			"problems": "Problemer",
+			"proxy": "Proxy",
+			"scm": "Kildekontroll",
+			"screencastMode": "Skjermopptaksmodus",
+			"search": "Søk",
+			"security": "Sikkerhet",
+			"settings": "Innstillingseditor",
+			"suggestions": "Forslag",
+			"task": "Oppgave",
+			"telemetry": "Telemetri",
+			"terminal": "Terminal",
+			"testing": "Testing",
+			"textEditor": "Teksteditor",
+			"timeline": "Tidslinje",
+			"update": "Oppdatering",
+			"window": "Vindu",
+			"workbench": "Arbeidsbenk",
+			"workspace": "Arbeidsområde",
+			"zenMode": "Zen-modus"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsSearchMenu": {
+			"experimental": "Eksperimentelt"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsTree": {
+			"extensions": "Utvidelser",
 			"settingsContextMenuTitle": "Flere handlinger..."
+		},
+		"vs/workbench/contrib/preferences/browser/settingsWidgets": {
+			"okButton": "OK"
 		},
 		"vs/workbench/contrib/processExplorer/browser/processExplorer.contribution": {
 			"miOpenProcessExplorerer": "Å&&pne prosessutforskeren",
@@ -2529,6 +3271,7 @@
 			"open in external terminal": "Åpne i ekstern terminal",
 			"open in integrated terminal": "Åpne i integrert terminal",
 			"scmChanges": "Endringer",
+			"scmConfigurationTitle": "Kildekontroll",
 			"scmGraph": "Graf",
 			"scmRepositories": "Repositorier",
 			"source control": "Kildekontroll",
@@ -2671,6 +3414,9 @@
 			"search.placeHolder": "Søk",
 			"search.replace.placeHolder": "Erstatt"
 		},
+		"vs/workbench/contrib/search/common/search": {
+			"searchConfigurationTitle": "Søk"
+		},
 		"vs/workbench/contrib/searchEditor/browser/searchEditor": {
 			"searchScope.excludes": "filer som skal utelates",
 			"searchScope.includes": "filer som skal inkluderes"
@@ -2769,6 +3515,14 @@
 		"vs/workbench/contrib/snippets/browser/commands/surroundWithSnippet": {
 			"label": "Omslutt med kodesnutt..."
 		},
+		"vs/workbench/contrib/snippets/browser/snippetCodeActionProvider": {
+			"more": "Mer..."
+		},
+		"vs/workbench/contrib/snippets/browser/snippetsFile": {
+			"source.userSnippet": "Brukerkodesnutt",
+			"source.userSnippetGlobal": "Global brukerkodesnutt",
+			"source.workspaceSnippetGlobal": "Kodesnutt for arbeidsområdet"
+		},
 		"vs/workbench/contrib/surveys/browser/survey.contribution": {
 			"openSurvey": "Åpne undersøkelse"
 		},
@@ -2798,6 +3552,7 @@
 			"miRunningTask": "Vis kjørende opp&&gaver...",
 			"miTerminateTask": "Avslutt &&oppgave...",
 			"tasks": "Oppgaver",
+			"tasksConfigurationTitle": "Oppgaver",
 			"workbench.action.tasks.openUserTasks": "Åpne brukeroppgaver",
 			"workbench.action.tasks.openWorkspaceFileTasks": "Åpne oppgaver for arbeidsområdet"
 		},
@@ -2861,6 +3616,23 @@
 			"miRunActiveFile": "Kjør &&aktiv fil",
 			"miRunSelectedText": "Kjør merket tek&&st",
 			"miSplitTerminal": "&&Del terminal"
+		},
+		"vs/workbench/contrib/terminal/common/terminalConfiguration": {
+			"cwd": "terminalens gjeldende arbeidsmappe.",
+			"cwdFolder": "terminalens gjeldende arbeidsmappe. Vises i arbeidsområder med flere rotmapper eller, hvis det bare er én rotmappe, når arbeidsmappen er en annen enn ved oppstart. I Windows vises den bare når skallintegrasjon er aktivert.",
+			"host": "navnet på den eksterne agentverten som terminalen kjører på.",
+			"local": "angir en lokal terminal i et eksternt arbeidsområde.",
+			"process": "navnet på terminalprosessen.",
+			"progress": "fremdriftsstatusen som rapporteres av sekvensen `OSC 9;4`.",
+			"separator": "et skilletegn {0} som bare vises når det er variabler med verdier eller fast tekst på begge sider.",
+			"sequence": "navnet prosessen har gitt terminalen.",
+			"shellCommand": "kommandoen som kjøres ifølge skallintegrasjonen. Dette krever også at kommandolinjen kan identifiseres med høy sikkerhet, noe som ikke fungerer med alle rammeverk for ledetekster.",
+			"shellPromptInput": "hele inndataene ved ledeteksten i skallet slik de rapporteres av skallintegrasjonen.",
+			"shellType": "den registrerte skalltypen.",
+			"task": "angir at terminalen er knyttet til en oppgave.",
+			"terminalIntegratedConfigurationTitle": "Integrert terminal",
+			"workspaceFolder": "arbeidsområdet terminalen ble startet i.",
+			"workspaceFolderName": "verdien for `name` i arbeidsområdet terminalen ble startet i."
 		},
 		"vs/workbench/contrib/terminal/common/terminalStrings": {
 			"moveIntoNewWindow": "Flytt terminal til nytt vindu",
@@ -2974,6 +3746,9 @@
 			"workbench.action.terminal.resetSuggestWidgetSize": "Tilbakestill størrelsen på forslagskontrollen",
 			"workbench.action.terminal.showSuggestOnType": "Vis IntelliSense mens du skriver. Dette aktiverer hurtigforslag for kommandoer og argumenter, og innstillingene for forslag ved utløsertegn."
 		},
+		"vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration": {
+			"terminalSuggestProvidersConfigurationTitle": "Forslagsleverandører for terminalen"
+		},
 		"vs/workbench/contrib/terminalContrib/voice/browser/terminalVoiceActions": {
 			"voiceCategory": "Stemme",
 			"workbench.action.terminal.startDictation": "Start diktering i terminalen",
@@ -2985,15 +3760,30 @@
 			"fontZoomReset": "Tilbakestill skriftstørrelsen"
 		},
 		"vs/workbench/contrib/testing/browser/codeCoverageDecorations": {
+			"coverage.branchCovered": "Antall ganger gren {0} i {1} ble kjørt: {2}.",
+			"coverage.branchCoveredYes": "Gren {0} i {1} ble kjørt.",
+			"coverage.branchNotCovered": "Gren {0} i {1} ble ikke dekket.",
+			"coverage.branches": "{0} av {1} grener i {2} ble dekket.",
+			"coverage.declExecutedCount": "Antall ganger `{0}` ble kjørt: {1}.",
+			"coverage.declExecutedNo": "`{0}` ble ikke kjørt.",
+			"coverage.declExecutedYes": "`{0}` ble kjørt.",
 			"coverage.toggleInline": "Slå av/på innebygd dekning",
+			"testing.coverageForTestAvailable": "Antall tester som kjørte kode i denne filen: {0}",
 			"testing.goToNextMissedLine": "Gå til neste udekkede linje",
 			"testing.goToNextMissedLineDesc": "Naviger til neste linje som ikke dekkes av tester.",
 			"testing.goToPreviousMissedLine": "Gå til forrige udekkede linje",
 			"testing.goToPreviousMissedLineDesc": "Naviger til forrige linje som ikke dekkes av tester.",
+			"testing.hideInlineCoverage": "Skjul på linjen",
+			"testing.rerun": "Kjør på nytt",
+			"testing.showInlineCoverage": "Vis på linjen",
 			"testing.toggleCoverageInExplorerDesc": "Slå av/på visning av testdekning i filutforskeren.",
 			"testing.toggleCoverageInExplorerTitle": "Slå av/på dekning i utforskeren",
+			"testing.toggleInlineCoverage": "Slå av/på visning på linjen",
 			"testing.toggleToolbarDesc": "Slå av/på den faste dekningslinjen i editoren.",
 			"testing.toggleToolbarTitle": "Vis verktøylinjen for testdekning"
+		},
+		"vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils": {
+			"testing.coverageForTest": "Viser «{0}»"
 		},
 		"vs/workbench/contrib/testing/browser/testCoverageView": {
 			"testing.changeCoverageFilter": "Filtrer dekning etter test"
@@ -3048,6 +3838,12 @@
 			"testing.toggleTestingPeekHistory": "Slå av/på testhistorikk i kikkevisningen",
 			"testing.toggleTestingPeekHistory.description": "Viser eller skjuler historikken over testkjøringer i kikkevisningen"
 		},
+		"vs/workbench/contrib/testing/common/configuration": {
+			"testConfigurationTitle": "Testing"
+		},
+		"vs/workbench/contrib/testing/common/constants": {
+			"testGroup.debug": "Feilsøking"
+		},
 		"vs/workbench/contrib/themes/browser/themes.contribution": {
 			"browseColorThemeInMarketPlace.label": "Bla gjennom fargetemaer i markedsplassen",
 			"generateColorTheme.label": "Generer fargetema fra gjeldende innstillinger",
@@ -3059,7 +3855,8 @@
 			"tryNewDefaultThemes": "Prøv nye standardtemaer"
 		},
 		"vs/workbench/contrib/timeline/browser/timeline.contribution": {
-			"filterTimeline": "Filtrer tidslinje"
+			"filterTimeline": "Filtrer tidslinje",
+			"timelineConfigurationTitle": "Tidslinje"
 		},
 		"vs/workbench/contrib/timeline/browser/timelinePane": {
 			"refresh": "Oppdater",
@@ -3085,6 +3882,13 @@
 			"title": "Kikk på typehierarki",
 			"title.subtypes": "Vis undertyper",
 			"title.supertypes": "Vis supertyper"
+		},
+		"vs/workbench/contrib/typeHierarchy/browser/typeHierarchyPeek": {
+			"empt.subtypes": "Ingen undertyper av «{0}»",
+			"empt.supertypes": "Ingen supertyper av «{0}»",
+			"subtypes": "Undertyper av «{0}»",
+			"supertypes": "Supertyper av «{0}»",
+			"title.loading": "Laster inn..."
 		},
 		"vs/workbench/contrib/update/browser/update": {
 			"checkingForUpdates": "Ser etter oppdateringer for {0}...",
@@ -3193,7 +3997,13 @@
 			"reset workspaces": "Tilbakestill tilknytninger mellom arbeidsområder og profiler"
 		},
 		"vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor": {
+			"empty profile": "Ingen",
+			"extensions": "Utvidelser",
+			"none": "Ingen",
 			"userDataProfiles": "Profiler"
+		},
+		"vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditorModel": {
+			"replace": "Erstatt"
 		},
 		"vs/workbench/contrib/userDataSync/electron-browser/userDataSync.contribution": {
 			"Open Backup folder": "Åpne mappen for lokale sikkerhetskopier"
@@ -3488,6 +4298,7 @@
 			"zoomReset": "Tilbakestill zoom"
 		},
 		"vs/workbench/electron-browser/desktop.contribution": {
+			"application.shellEnvironmentResolutionTimeout": "Angir hvor mange sekunder programmet skal bruke på å finne skallmiljøet før det gir opp når det ikke er startet fra en terminal. Se [dokumentasjonen](https://go.microsoft.com/fwlink/?linkid=2149667) for mer informasjon.",
 			"mergeAllWindowTabs": "Slå sammen alle vinduer",
 			"miExit": "&&Avslutt",
 			"moveWindowTabToNewWindow": "Flytt vindusfane til nytt vindu",
@@ -3569,6 +4380,16 @@
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
 			"restartExtensionHost": "Start utvidelsesverten på nytt"
 		},
+		"vs/workbench/services/keybinding/browser/keybindingService": {
+			"invalid.keybindings": "Ugyldig `contributes.{0}`: {1}",
+			"nonempty": "forventet en verdi som ikke er tom.",
+			"optstring": "egenskapen `{0}` kan utelates, men må være av typen `string` hvis den angis",
+			"requirestring": "egenskapen `{0}` er obligatorisk og må være av typen `string`"
+		},
+		"vs/workbench/services/keybinding/common/keybindingEditing": {
+			"errorInvalidConfiguration": "Kan ikke skrive til konfigurasjonsfilen for hurtigtaster. Den inneholder et objekt som ikke er av typen Array. Åpne filen, rett opp feilen og prøv på nytt.",
+			"parseErrors": "Kan ikke skrive til konfigurasjonsfilen for hurtigtaster. Åpne filen, rett opp feil og advarsler og prøv på nytt."
+		},
 		"vs/workbench/services/label/common/labelService": {
 			"workspaceNameVerbose": "{0} (arbeidsområde)"
 		},
@@ -3584,8 +4405,42 @@
 		"vs/workbench/services/preferences/browser/keybindingsEditorInput": {
 			"keybindingsInputName": "Hurtigtaster"
 		},
+		"vs/workbench/services/preferences/browser/keybindingsEditorModel": {
+			"default": "System",
+			"user": "Bruker"
+		},
 		"vs/workbench/services/preferences/common/preferencesEditorInput": {
 			"settingsEditor2InputName": "Innstillinger"
+		},
+		"vs/workbench/services/preferences/common/preferencesValidation": {
+			"invalidTypeError": "Innstillingen har ugyldig type. Forventet {0}. Rett opp i JSON.",
+			"validations.arrayIncorrectType": "Feil type. Forventet en tabell.",
+			"validations.booleanIncorrectType": "Feil type. Forventet «boolean».",
+			"validations.colorFormat": "Ugyldig fargeformat. Bruk #RGB, #RGBA, #RRGGBB eller #RRGGBBAA.",
+			"validations.exclusiveMax": "Verdien må være mindre enn {0}.",
+			"validations.exclusiveMin": "Verdien må være større enn {0}.",
+			"validations.expectedInteger": "Verdien må være et heltall.",
+			"validations.expectedNumeric": "Verdien må være et tall.",
+			"validations.invalidStringEnumValue": "Verdien godtas ikke. Gyldige verdier: {0}.",
+			"validations.max": "Verdien må være mindre enn eller lik {0}.",
+			"validations.maxLength": "Verdien kan ha høyst {0} tegn.",
+			"validations.min": "Verdien må være større enn eller lik {0}.",
+			"validations.minLength": "Verdien må ha minst {0} tegn.",
+			"validations.multipleOf": "Verdien må være et multiplum av {0}.",
+			"validations.objectIncorrectType": "Feil type. Forventet et objekt.",
+			"validations.objectPattern": "Egenskapen {0} er ikke tillatt.\n",
+			"validations.propertyNamePattern": "Egenskapsnavnet må samsvare med mønsteret `{0}`.",
+			"validations.regex": "Verdien må samsvare med det regulære uttrykket `{0}`.",
+			"validations.stringArrayIncorrectType": "Feil type. Forventet en tabell med strenger.",
+			"validations.stringArrayItemEnum": "Verdien {0} er ikke blant {1}",
+			"validations.stringArrayItemPattern": "Verdien {0} må samsvare med det regulære uttrykket {1}.",
+			"validations.stringArrayMaxItem": "Tabellen kan ha høyst {0} elementer",
+			"validations.stringArrayMinItem": "Tabellen må ha minst {0} elementer",
+			"validations.stringArrayUniqueItems": "Tabellen inneholder duplikater",
+			"validations.stringIncorrectEnumOptions": "Alle alternativene i opplistingen skal være strenger, men ett av dem er ikke en streng. Meld fra til utvikleren av utvidelsen.",
+			"validations.stringIncorrectType": "Feil type. Forventet «string».",
+			"validations.uriEmpty": "Forventet en URI.",
+			"validations.uriSchemeMissing": "Forventet en URI med et skjema."
 		},
 		"vs/workbench/services/progress/browser/progressService": {
 			"cancel": "Avbryt",
@@ -3601,6 +4456,9 @@
 			"makeWriteableButtonLabel": "&&Lagre likevel",
 			"overwriteIrreversible": "Det finnes allerede en fil eller mappe med navnet «{0}» i mappen «{1}». Hvis du erstatter den, overskrives det eksisterende innholdet.",
 			"replaceButtonLabel": "&&Erstatt"
+		},
+		"vs/workbench/services/userDataProfile/browser/extensionsResource": {
+			"extensions": "Utvidelser"
 		},
 		"vs/workbench/services/userDataProfile/common/userDataProfile": {
 			"profiles": "Profiler"
