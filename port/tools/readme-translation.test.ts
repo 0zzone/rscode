@@ -234,3 +234,31 @@ test('static lifetimes keep their enclosing symbol and editor action preconditio
 	expect(sites.find(site => site.status === 'missing lookup')?.symbol).toBe('label');
 	expect(sites.find(site => site.english === 'a && b')?.status).toBe('false positive');
 });
+
+test('protocol values and menu groups leave same-named UI labels in scope', () => {
+	const sites = inventory(index, empty, units, [
+		{ file: 'app/main_thread_commands.rs', text: 'fn route() { rpc("$showMessage"); }' },
+		{ file: 'app/diagnostics.rs', text: 'const CONFIG_FILE_PATTERNS: &[&str] = &["Copy Path"]; fn label() { show("Copy Path"); }' },
+		{ file: 'app/timeline_view.rs', text: 'fn timeline_menus() { add(MenuId::TimelineTitle, entry, title, "Copy Path", 0., Some("when")); }' },
+		{ file: 'app/outline_actions.rs', text: 'fn outline_menus() { add("id", "' + files + '#copy", "Copy Path", "navigation", 0.); }' },
+	]);
+	expect(sites.find(site => site.english === '$showMessage')?.status).toBe('invariant');
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => site.status)).toEqual([
+		'invariant', 'missing lookup', 'false positive', 'lookup',
+	]);
+});
+
+test('two routed tooltip callers replace one mapping arm without claiming another command', () => {
+	const sites = inventory(index, empty, units, [
+		{ file: 'app/view.rs', text: 'fn toolbar() { action_hover("Copy Path", "files.copy", opts); action_hover("Copy Path", "other", opts); peek_action("copy", "Copy Path", "files.copy", cx); }' },
+		{ file: 'app/hover.rs', text: 'fn action_title() { match pair { ("files.copy", "Copy Path") => "' + files + '#copy" } }' },
+	]);
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => site.status)).toEqual(['lookup', 'missing lookup', 'lookup']);
+});
+
+test('watermark titles keep the key on their own row and skip removed chat', () => {
+	const sites = inventory(index, empty, units, [{ file: 'app/editor_group_watermark.rs', text:
+		'const OTHER_ENTRIES: &[Entry] = &[("Copy Path", "cmd", "icon", "' + files + '#copy"), ("Chat", "cmd2", "icon", "' + chat + '#chat")];' }]);
+	expect(sites.filter(site => site.status === 'lookup').map(site => site.english)).toEqual(['Copy Path']);
+	expect(sites.some(site => site.english === 'Chat')).toBe(false);
+});

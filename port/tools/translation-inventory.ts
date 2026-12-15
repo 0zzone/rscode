@@ -1,3 +1,7 @@
+import { editorInvariant } from './translation-editor-review.ts';
+import { shellInvariant } from './translation-shell-review.ts';
+import { terminalInvariant } from './translation-terminal-review.ts';
+
 // Offline companion to readme-translation.ts. Source order is significant: two equal labels can
 // have different lookup paths. Keys on unrouted sites are possible upstream matches, not proof.
 export type Key = { module: string; key: string };
@@ -187,6 +191,22 @@ const keyboardTables: Record<string, string[]> = {
 const menubar = 'vs/platform/menubar/electron-main/menubar#';
 const paletteFile = 'native/crates/app/src/command_palette/reference-commands.json';
 
+const invariantTables: Record<string, string> = {
+	'search_editor/serialize_search_configuration': 'Search Editor file header',
+	'search_editor/extract_search_query_from_lines': 'Search Editor file header',
+	'extensions_model/CATEGORIES': 'extension manifest category',
+	'explorer/EXCLUDED_NAMES': 'excluded filesystem name',
+	'in_place_replace/VALUE_SETS': 'programming language keyword',
+	'webview/SIZES': 'CSS size',
+	'terminal/lang_variable': 'terminal LANG locale component',
+	'snippet/KNOWN_VARIABLE_NAMES': 'snippet variable',
+	'codecs/WEBM_CODECS': 'WebM codec identifier or standard name',
+	'codecs/MP4_AUDIO_SAMPLE_ENTRIES': 'MP4 codec identifier or standard name',
+	'codecs/ISO_BASE_MEDIA_BOX_TYPES': 'ISO media box identifier',
+	'diagnostics/CONFIG_FILE_PATTERNS': 'configuration file pattern',
+	'configuration_migration/SUGGEST_FILTERED_TYPES': 'stored suggestion type',
+};
+
 export function inventory(index: Index, reference: Reference, units: string[], sources: Source[], pack?: Contents): Site[] {
 	const included = includedKeys(units);
 	const sites: Site[] = [];
@@ -197,6 +217,8 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 	const ids = new Set(reference.commandPalette.map(item => item.id));
 	const registered = new Set<string>();
 	const mainLabels = new Map<string, string>();
+	const tooltipKeys = new Map<string, string>();
+	const usedTooltips = new Set<string>();
 	const menuOverrides = new Map<string, string>();
 	const seen = new Set<string>();
 	const constants = new Map<string, Set<string>>();
@@ -231,6 +253,11 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 		registrations.set(source.file, names);
 		const module = source.file.split('/').pop()!.replace(/\.rs$/, '');
 		for (const { location, english, at, end, prefix } of literals(source, names)) {
+			if (location.symbol === 'action_title') {
+				const command = prefix.match(/^\s*"([^"]+)"\s*,\s*$/)?.[1];
+				const key = source.text.slice(end, end + 512).match(/^\s*\)\s*=>\s*"(vs\/[^"]+#[^"]+)"/)?.[1];
+				if (command && key) tooltipKeys.set(command + '\t' + english, key);
+			}
 			if (location.symbol === 'build_workbench_menus') {
 				const menu = prefix.match(/^MenuId::(\w+),\s*$/)?.[1];
 				const key = source.text.slice(end, end + 512).match(/^\)\s*=>\s*crate::nls::localize_key\(Some\("(vs\/[^"]+#[^"]+)"\), title\)/)?.[1];
@@ -262,6 +289,19 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// Match parser inputs by declaration so identical UI labels still need a lookup.
+			const invariant = invariantTables[surface + '/' + symbol]
+				?? editorInvariant(source.file, symbol, english)
+				?? shellInvariant(source.file, symbol, english)
+				?? terminalInvariant(source.file, symbol, english);
+			if (invariant || (/^\$[a-z]\w+$/.test(english) && (surface.startsWith('main_thread') || /^(REGISTER|TOKEN_METHODS|handle_terminal_request)$/.test(symbol)))) {
+				add(location, surface, english, undefined, false, dynamic, invariant ?? 'extension host RPC method', 'invariant');
+				continue;
+			}
+			if (((surface === 'settings_editor' && symbol === 'SEARCH_SUGGESTIONS') || (surface === 'settings_editor_view' && symbol === 'FILTER_ACTIONS')) && english.startsWith('@')) {
+				add(location, surface, english, undefined, false, false, 'Settings query syntax', 'invariant');
+				continue;
+			}
 			// src/cli.ts resolves the help formatter in English before --locale is parsed.
 			// argv/tests.rs help_matches_upstream_text compares the complete output with a pack installed.
 			if (surface === 'argv' && /^(HELP_CATEGORIES|CLI_DATA_DIR|PROFILE|OPTIONS|CHAT_OPTIONS|build_help_message|build_stdin_message|build_version_message)$/.test(symbol)) {
@@ -298,13 +338,44 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 				add(location, scope ?? surface, english, key, !!key, false, 'composite_label');
 				continue;
 			}
-			// customize_layout.rs and quick_access.rs store the owning key before each label.
+			if ((surface === 'color_picker' && symbol === 'color_picker_insert_button' && /^(Insert|Replace)$/.test(english))
+				|| (surface === 'extension_features' && symbol === 'runtime_status_markdown' && /^(Activated on Startup: |Activated by |Not yet activated$)/.test(english))) {
+				add(location, surface, english, undefined, false, dynamic, 'literal in VS Code 1.150.0 color picker or extensionFeaturesTab', 'invariant');
+				continue;
+			}
+			if ((surface === 'extensions_model' && symbol === 'filter_local_of_every_store'
+				|| surface === 'extensions_view' && /^(view_query|register_extensions_view_commands)$/.test(symbol)) && /^(?:\(\?i\))?@[a-z]/i.test(english)) {
+				add(location, surface, english, undefined, false, dynamic, 'extension search query', 'invariant');
+				continue;
+			}
+			// Picker, outline and task tables store the owning key before each label.
 			if ((surface === 'customize_layout' && symbol === 'SECTIONS')
+				|| (surface === 'language_status' && symbol === 'limit_statuses')
+				|| (surface === 'appearance_customization' && symbol === 'PRESET_COLORS')
+				|| (surface === 'terminal_contrib' && symbol === 'SIGNALS' && frame?.arg === 2)
+				|| (source.file.endsWith('/tasks/templates.rs') && /description_key:\s*"vs\//.test(prefix))
+				|| (surface === 'task_service' && symbol === 'wait_on_exit')
+				|| (surface === 'outline_actions' && (symbol === 'NOTEBOOK_OUTLINE_FILTERS' || (symbol === 'outline_menus' && call === 'add' && frame?.arg === 2)))
 				|| (surface === 'goto_symbol' && frame?.arg === 1)
 				|| (surface === 'quick_access' && (symbol === 'HELP_ENTRIES' || symbol === 'PROVIDER_HELP'))) {
-				const key = prefix.match(/"(vs\/[^"]+#[^"]+)"\s*,\s*$/)?.[1];
+				const key = prefix.match(/"(vs\/[^"]+#[^"]+)"\s*,\s*(?:(?:description|english):\s*)?$/)?.[1];
 				if (key) {
 					add(location, surface, english, key, true, false, 'keyed picker label');
+					continue;
+				}
+			}
+			// Labels paired with a key in the same tuple. Never follow a comma into another row.
+			const watermark = surface === 'editor_group_watermark' && /^(SHOW_COMMANDS|OPEN_CHAT|EMPTY_WINDOW_ENTRIES|OTHER_ENTRIES)$/.test(symbol);
+			const group = surface === 'code_actions' && /^(GROUPS|UNCATEGORIZED)$/.test(symbol);
+			if ((watermark && frame?.arg === 0) || (group && frame?.arg === 1)
+				|| (surface === 'editor_status' && symbol === 'INDENTATION_ACTIONS' && frame?.arg === 1)
+				|| (surface === 'editor_placeholder' && symbol === 'editor_placeholder' && frame?.arg === 0)) {
+				const tail = source.text.slice(end, end + 512);
+				const key = (watermark ? /^\s*,\s*"[^"]+",\s*"[^"]+",\s*"(vs\/[^"]+#[^"]+)"/
+					: group ? /^\s*,\s*(?:None|Some\("[^"]+"\)),\s*"(vs\/[^"]+#[^"]+)"/
+					: /^\s*,\s*"(vs\/[^"]+#[^"]+)"/).exec(tail)?.[1];
+				if (key) {
+					add(location, surface, english, key, true, false, 'keyed editor label');
 					continue;
 				}
 			}
@@ -327,6 +398,26 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 						status: 'review', reason: 'core schema key absent from upstream message index' });
 				}
 				continue;
+			}
+			// Follow known title/command layouts to the exact action_title arm. Count
+			// each caller, keeping the arm as a fallback only for unresolved callers.
+			if (tooltipKeys.size && symbol !== 'action_title') {
+				const forward = call === 'action_hover' || call === 'action_hover_placed_at' || call === 'peek_action'
+					|| (surface === 'workbench' && symbol === 'title_bar')
+					|| (surface === 'open_editors_view' && symbol === 'open_editors_title_actions')
+					|| (surface === 'explorer_actions' && symbol === 'explorer_title_actions')
+					|| /HoverContent::Action\s*\{\s*title:\s*$/.test(source.text.slice(Math.max(0, at - 64), at));
+				const reversed = (surface === 'multi_diff_editor_view' && symbol === 'TITLE_ACTIONS')
+					|| (surface === 'diff_editor_view' && symbol === 'diff_title_actions');
+				const command = forward ? source.text.slice(end, end + 256).match(/^\s*,\s*(?:command:\s*)?"([^"]+)"/)?.[1]
+					: reversed ? prefix.match(/"([^"]+)",\s*"[^"]+",\s*$/)?.[1] : undefined;
+				const pair = command + '\t' + english;
+				const key = command && tooltipKeys.get(pair);
+				if (key) {
+					usedTooltips.add(pair);
+					add(location, 'Action Tooltip', english, key, true, false, 'tooltip for ' + command);
+					continue;
+				}
 			}
 			// hover.rs action_title looks up the key selected by (command, title). This route
 			// belongs to the tooltip only, even when a context menu shares both strings.
@@ -371,6 +462,12 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			}
 			// menus.rs WORKBENCH_MENUS has (menu, submenu, id, title, ...). Only the owning
 			// MenuId can route this title through menu_group_actions, never another scope.
+			// In SCM and Timeline the third field is a localized title and the fourth is a group.
+			if ((((symbol === 'timeline_menus' && call === 'add') || symbol === 'SCM_MENUS') && frame?.arg === 3)
+				|| (symbol === 'timeline_menus' && call === 'Some' && parent?.call === 'add' && parent.arg === 5)) {
+				add(location, surface, english, undefined, false, false, 'menu group or context expression', 'false positive');
+				continue;
+			}
 			const titleArg = symbol === 'APPEARANCE_TOGGLES' ? 2 : 3;
 			const menu = frame?.arg === titleArg && prefix.match(/^\s*MenuId::(\w+)\s*,/)?.[1]
 				|| prefix.match(/^\s*menu:\s*MenuId::(\w+),[^{}]*title:\s*$/)?.[1];
@@ -431,5 +528,6 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			}
 		}
 	}
-	return sites;
+	return sites.filter(site => !site.reason.startsWith('action_title ')
+		|| !usedTooltips.has(site.reason.slice('action_title '.length) + '\t' + site.english));
 }

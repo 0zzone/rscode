@@ -142,29 +142,29 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-**RSCode checks the selected language pack at 6088 of 7696 detected UI sites (79.1%).** A command in the palette and the same command in a menu count separately. Across 5423 distinct English messages, 4599 have at least one lookup.
+**RSCode checks the selected language pack at 7005 of 7647 detected UI sites (91.6%).** A command in the palette and the same command in a menu count separately. Across 5560 distinct English messages, 5282 have at least one lookup.
 
-These estimates match the port against VS Code 1.150.0 and skip features marked removed or inapplicable in the ledger. The [offline inventory](port/tools/readme-translation.ts) flags 1608 possible missing lookups. Another 4988 unmatched strings await review and are excluded from both percentages. Run `bun port/tools/readme-translation.ts --inventory` to see each use.
+These estimates match the port against VS Code 1.150.0 and skip features marked removed or inapplicable in the ledger. The [offline inventory](port/tools/readme-translation.ts) flags 642 possible missing lookups. Another 3119 unmatched strings await review and are excluded from both percentages. Run `bun port/tools/readme-translation.ts --inventory` to see each use.
 
 Pack coverage shows how many lookup sites have a translation. Estimated UI coverage divides the same count by all matched sites, including those still in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).
 
 | Language | Version | Pack coverage | Estimated UI coverage |
 |---|---|---:|---|
-| 中文(繁體) (zh-tw) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| 中文(简体) (zh-cn) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| 日本語 (ja) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| 한국어 (ko) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| Deutsch (de) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| français (fr) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| español (es) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| русский (ru) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| italiano (it) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| português (Brasil) (pt-br) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| Türkçe (tr) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| čeština (cs) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| polski (pl) | 1.148.0 | 6035 / 6088 (99.1%) | `███████████████░░░░░` 78.4% |
-| norsk bokmål (nb) | 1.0.0 | 5694 / 6088 (93.5%) | `██████████████░░░░░░` 74% |
-| Tiếng Việt (vi) | 1.0.0 | 5699 / 6088 (93.6%) | `██████████████░░░░░░` 74.1% |
+| 中文(繁體) (zh-tw) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| 中文(简体) (zh-cn) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| 日本語 (ja) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| 한국어 (ko) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| Deutsch (de) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| français (fr) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| español (es) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| русский (ru) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| italiano (it) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| português (Brasil) (pt-br) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| Türkçe (tr) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| čeština (cs) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| polski (pl) | 1.148.0 | 6940 / 7005 (99.1%) | `██████████████████░░` 90.8% |
+| norsk bokmål (nb) | 1.0.0 | 7005 / 7005 (100%) | `██████████████████░░` 91.6% |
+| Tiếng Việt (vi) | 1.0.0 | 7005 / 7005 (100%) | `██████████████████░░` 91.6% |
 <!-- translation:end -->
 
 ## Cost
