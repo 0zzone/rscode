@@ -1129,7 +1129,8 @@ impl Workbench {
             (None, Some(home)) => (path.iter().skip(home.iter().count()).collect(), Some("~".into())),
             // On Windows the walk ends at `/c:/`, an item of its own: the drive, without the root separator.
             (None, None) if cfg!(windows) => (path.components().filter(|component| !matches!(component, std::path::Component::RootDir)).collect(), None),
-            (None, None) => (path.iter().skip(1).collect(), None),
+            // commands.test.ts uses sc:a and sc:b. Only an absolute path starts with a root to skip.
+            (None, None) => (path.iter().skip(usize::from(path.has_root())).collect(), None),
         };
         let is_relative = root.is_some() || folder.is_some();
         let mut segments: Vec<String> = root.into_iter().chain(relative.iter().map(|segment| segment.to_string_lossy().into_owned())).collect();
@@ -1147,7 +1148,7 @@ impl Workbench {
         let (notebook_path, notebook_items) = self.notebook_breadcrumbs_of(editor, foreground, line_height).unzip();
         let (scheme, path) = self.breadcrumbs_resource(editor, notebook_path.clone());
         let (segments, is_relative, has_root_folder) = self.breadcrumb_file_segments(&scheme, &path);
-        let file = segments.len() - 1;
+        let file_count = segments.len();
         let symbol_items: Vec<(Option<Div>, String)> = match notebook_items {
             Some(items) => items,
             None => self
@@ -1163,10 +1164,10 @@ impl Workbench {
                 })
                 .collect(),
         };
-        let last = file + symbol_items.len();
+        let item_count = file_count + symbol_items.len();
         let file_items = segments.into_iter().enumerate().map(|(index, segment)| {
             // The 16px before each item is the item's own ::before; folders have no icon in Seti, the file does.
-            let file_icon = match (index == file && !inline, &notebook_path) {
+            let file_icon = match (index + 1 == file_count && !inline, &notebook_path) {
                 (false, _) => None,
                 (true, Some(path)) => self.file_icons.as_ref().and_then(|icons| icons.file_icon(path, self.languages.language_of(path, ""), self.theme.kind, 13., line_height, foreground)),
                 (true, None) => self.document_icon(editor, line_height, foreground),
@@ -1238,9 +1239,9 @@ impl Workbench {
                 .when_some(icon, |item, icon| item.child(icon))
                 .child(segment)
                 .map(|item| match inline {
-                    true => item.when(root_folder, |item| item.child(div().text_size(px(13. * 0.9)).child("\u{a0}\u{2022}\u{a0}"))).when(index == last, |item| item.pr(px(4.))),
+                    true => item.when(root_folder, |item| item.child(div().text_size(px(13. * 0.9)).child("\u{a0}\u{2022}\u{a0}"))).when(index + 1 == item_count, |item| item.pr(px(4.))),
                     // editortitlecontrol.css: the last item hides its separator and ends in 8px of padding.
-                    false => item.when(index < last, |item| item.child(self.breadcrumb_separator(foreground, hoverable.then_some(focus_foreground)))).when(index == last, |item| item.pr(px(8.))),
+                    false => item.when(index + 1 < item_count, |item| item.child(self.breadcrumb_separator(foreground, hoverable.then_some(focus_foreground)))).when(index + 1 == item_count, |item| item.pr(px(8.))),
                 })
         });
         div()
