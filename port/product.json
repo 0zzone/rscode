@@ -8,6 +8,7 @@
 	"linuxIconName": "rscode",
 	"urlProtocol": "rscode",
 	"updateUrl": "https://github.com/rokartur/rscode/releases",
+	"downloadUrl": "https://github.com/rokartur/rscode/releases/latest",
 	"releaseNotesUrl": "https://github.com/rokartur/rscode/releases",
 	"release": 1,
 	"extensionEnabledApiProposals": {

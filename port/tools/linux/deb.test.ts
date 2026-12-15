@@ -1,7 +1,8 @@
 import { afterEach, expect, setDefaultTimeout, test } from 'bun:test';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
+import { fakeFolder, fakeVscodeSrc, stable } from './fixture.ts';
 
 // port/tools/linux/deb runs dpkg-deb and dpkg-shlibdeps (dpkg-dev), which macOS lacks.
 const skip = !Bun.which('dpkg-deb') || !Bun.which('dpkg-shlibdeps');
@@ -13,40 +14,6 @@ const dirs: string[] = [];
 afterEach(() => {
 	for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
-
-function write(path: string, text: string, mode = 0o644) {
-	mkdirSync(dirname(path), { recursive: true });
-	writeFileSync(path, text, { mode });
-}
-
-// The upstream files the script reads, with their placeholders (VS Code 1.150.0 resources/linux, resources/completions).
-function fakeVscodeSrc(dir: string) {
-	write(join(dir, 'resources/linux/code.desktop'), '[Desktop Entry]\nName=@@NAME_LONG@@\nExec=@@EXEC@@ %F\nIcon=@@ICON@@\nStartupWMClass=@@DESKTOP_NAME@@\nMimeType=application/x-@@NAME@@-workspace;\n');
-	write(join(dir, 'resources/linux/code-url-handler.desktop'), '[Desktop Entry]\nName=@@NAME_LONG@@ - URL Handler\nExec=@@EXEC@@ --open-url %U\nIcon=@@ICON@@\nMimeType=x-scheme-handler/@@URLPROTOCOL@@;\n');
-	write(join(dir, 'resources/linux/code-workspace.xml'), '<mime-type type="application/x-@@NAME@@-workspace"><comment>@@NAME_LONG@@ Workspace</comment></mime-type>\n');
-	write(join(dir, 'resources/linux/debian/prerm.template'), '#!/usr/bin/env bash\nupdate-alternatives --remove editor /usr/bin/@@NAME@@');
-	write(join(dir, 'resources/completions/bash/code'), 'complete -F _@@APPNAME@@ @@APPNAME@@\n');
-	write(join(dir, 'resources/completions/zsh/_code'), '#compdef @@APPNAME@@\n');
-}
-
-// A package-linux folder: an ELF named applicationName (a copy of the system's `true`), bin/<applicationName>, the
-// icon, and resources/app/product.json with the fields the script reads.
-function fakeFolder(dir: string, product: Record<string, unknown> | null) {
-	mkdirSync(dir, { recursive: true });
-	copyFileSync(realpathSync(realTrue()), join(dir, 'rscode'));
-	write(join(dir, 'bin/rscode'), '#!/usr/bin/env sh\nexit 0\n', 0o755);
-	write(join(dir, 'rscode.png'), 'png');
-	write(join(dir, 'resources/app/package.json'), '{}');
-	if (product) {
-		write(join(dir, 'resources/app/product.json'), JSON.stringify(product));
-	}
-}
-
-function realTrue() {
-	return ['/usr/bin/true', '/bin/true'].find(existsSync)!;
-}
-
-const stable = { version: '1.150.0', release: 1, quality: 'stable', applicationName: 'rscode', nameLong: 'RSCode', nameShort: 'RSCode', linuxDesktopName: 'com.rokartur.rscode', linuxIconName: 'rscode', urlProtocol: 'rscode' };
 
 // `umask` runs the script under that umask, as a hardened shell or CI image may set it.
 function build(product: Record<string, unknown> | null = stable, umask?: string) {
