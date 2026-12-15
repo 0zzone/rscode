@@ -3932,6 +3932,7 @@
 			"collapse": "Skjul alle",
 			"copy": "Kopier",
 			"copyAll": "Kopier alt",
+			"debugFocusConsole": "Fokuser på feilsøkingskonsollen",
 			"paste": "Lim inn",
 			"repl.action.find": "Feilsøkingskonsoll: Flytt fokus til søkefeltet",
 			"showing filtered repl lines": "Viser {0} av {1}",

@@ -3934,6 +3934,7 @@
 			"collapse": "Thu gọn tất cả",
 			"copy": "Sao chép",
 			"copyAll": "Sao chép tất cả",
+			"debugFocusConsole": "Chuyển tiêu điểm đến bảng điều khiển gỡ lỗi",
 			"paste": "Dán",
 			"repl.action.find": "Bảng điều khiển gỡ lỗi: Chuyển tiêu điểm đến ô tìm kiếm",
 			"showing filtered repl lines": "Đang hiển thị {0} trong số {1}",

@@ -3,6 +3,11 @@ use serde_json::json;
 use super::*;
 
 #[test]
+fn index_accepts_a_translator_comment_before_the_key() {
+    assert!(INDEX.lines().any(|line| line == "vs/workbench/contrib/debug/browser/repl\tdebugFocusConsole\tFocus on Debug Console View"));
+}
+
+#[test]
 fn index_maps_english_messages_to_the_pack() {
     let index = "vs/a\tinstalled\tInstalled\nvs/b\tinstalled\tInstalled\nvs/c\tquote\tSay \\\"hi\\\"\\n\n";
     let contents = json!({ "vs/b": { "installed": "Installé" }, "vs/c": { "quote": "Dis « salut »" } });
