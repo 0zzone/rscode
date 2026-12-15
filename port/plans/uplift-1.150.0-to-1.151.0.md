@@ -105,9 +105,9 @@ The larger items: named layouts get settings per layout with a Layout tab in the
 
 ### M15 Terminal
 
-- [ ] rscode#702: Link ranges of wrapped wide characters (#352446, about 280 lines): UTF-16 link offsets map to the rows and cells xterm renders, so a wrapped file name is clickable through its last character. Check: `port/tools/cargo-test -p app terminal_links` with terminalLinkHelpers.test.ts cases.
-- [ ] rscode#703: Appearance customization (#352304, about 1,800 lines, experimental `workbench.appearanceCustomization.enabled`): the terminal tab menu item becomes Edit Tab..., which opens an Appearance editor (`AppearanceEditorInput`, a modal editor with name, color and icon and a Save button); `workbench.appearanceCustomization.layout` goes away. The session group half is skipped. Check: `port/tools/cargo-test -p app appearance_customization` with appearanceCustomization.test.ts and terminalActions.test.ts cases.
-- [ ] rscode#704: npm audit terminal quick fixes (#352910): arrives with the extension; the port's terminal quick fix side answers it. Check: run `npm audit` in a project with a vulnerability.
+- [x] rscode#702: Link ranges of wrapped wide characters (#352446, about 280 lines): UTF-16 link offsets map to the rows and cells xterm renders, so a wrapped file name is clickable through its last character. Check: `port/tools/cargo-test -p app terminal_links` with terminalLinkHelpers.test.ts cases.
+- [x] rscode#703: Appearance customization (#352304, about 1,800 lines, experimental `workbench.appearanceCustomization.enabled`): the terminal tab menu item becomes Edit Tab..., which opens an Appearance editor (`AppearanceEditorInput`, a modal editor with name, color and icon and a Save button); `workbench.appearanceCustomization.layout` goes away. The session group half is skipped. Check: `port/tools/cargo-test -p app appearance_customization` with appearanceCustomization.test.ts and terminalActions.test.ts cases.
+- [x] rscode#704: npm audit terminal quick fixes (#352910): arrives with the extension; the port's terminal quick fix side answers it. Check: run `npm audit` in a project with a vulnerability.
 - n/a: the terminal decoration menu leak (#352274), the port registers no menu items per decoration.
 
 ### M16 Debug
