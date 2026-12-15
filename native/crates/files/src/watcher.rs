@@ -1456,7 +1456,6 @@ mod tests {
         assert_eq!(delivered, [file.as_os_str()]);
     }
 
-    /// nodejsWatcherLib.ts `onWatchedPathDeleted(requestResource)`: a watched folder's own deletion names the folder.
     #[test]
     fn file_changes_reach_every_subscriber_until_it_drops() {
         let changes = FileChanges::default();
@@ -1473,6 +1472,7 @@ mod tests {
         assert_eq!(heard_second.try_iter().collect::<Vec<_>>(), [vec![change("/w/a.txt", Updated)], vec![change("/w/b.txt", Added)]]);
     }
 
+    /// nodejsWatcherLib.ts `onWatchedPathDeleted(requestResource)`: a watched folder's own deletion names the folder.
     #[test]
     fn a_deleted_watched_folder_reports_its_own_path() {
         let dir = std::env::temp_dir().join(format!("files-watch-own-folder-{}", std::process::id()));

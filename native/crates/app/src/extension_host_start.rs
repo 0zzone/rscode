@@ -231,9 +231,7 @@ fn run_extension_host(
     let _ = status.unbounded_send(format!("{HANDSHAKE_PREFIX}{}", host.child.id()));
     let mut session = Session::new(host);
     let folders: Vec<WorkspaceFolder> = workspace.iter().flat_map(|workspace| workspace.folders.clone()).collect();
-    let watched = workspace_watches(&folders, &settings.lock().unwrap());
-    let watched: Vec<PathBuf> = watched.into_iter().map(|(folder, _)| folder).collect();
-    session.files = Some(MainThreadFiles::new(&watched, &file_changes, &extensions, settings.clone(), waker.clone(), watch_errors));
+    session.files = Some(MainThreadFiles::new(&file_changes, &extensions, settings.clone(), waker.clone(), watch_errors));
     session.workspace = Some(MainThreadWorkspace::new(folders, settings.clone(), &app_root, waker));
     session.configuration = Some(MainThreadConfiguration::new(settings, development.is_some()));
     session.storage = Some(storage);
