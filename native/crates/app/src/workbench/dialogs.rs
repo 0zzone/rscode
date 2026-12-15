@@ -139,13 +139,14 @@ mod tests {
         let details = about_details(&("Test OS".into(), "test-arch".into(), "1.0".into()));
         let lines: Vec<&str> = details.lines().collect();
         let release = crate::product::get("release").as_u64().unwrap();
-        assert_eq!(lines[0], format!("Version: 1.151.0.{release}"));
+        let version = format!("1.151.0.{release}");
+        assert_eq!(lines[0], format!("Version: {version}"));
         assert_eq!(&lines[1..], ["Commit: Unknown", "Date: Unknown", "OS: Test OS test-arch 1.0"]);
         let _pack = crate::nls::test_pack::set(serde_json::json!({
             "vs/platform/dialogs/electron-browser/dialog": { "aboutDetail": "System: {10}\nElectron: {3}\nWersja: {0}" }
         }));
         let localized = about_details(&("Test OS".into(), "test-arch".into(), "1.0".into()));
-        assert_eq!(localized, format!("System: Test OS test-arch 1.0\nWersja: 1.150.0.{release}"));
+        assert_eq!(localized, format!("System: Test OS test-arch 1.0\nWersja: {version}"));
     }
 
     #[cfg(unix)]
