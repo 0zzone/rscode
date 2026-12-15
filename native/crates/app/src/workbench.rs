@@ -1620,6 +1620,13 @@ impl Workbench {
             }
         }
         actions.extend(editor_action_items);
+        // namedLayouts.contribution.ts: while named layouts are enabled the layout control is one button, whose menu
+        // (`NamedLayoutsMenu`) lists the layouts, in place of the toggles and Customize Layout...; Turn Off Always on
+        // Top stays ahead of it.
+        let named_layouts_control = layout_control_enabled && self.named_layouts_control();
+        if named_layouts_control {
+            layout_actions.retain(|(_, _, command)| *command == "workbench.action.disableWindowAlwaysOnTop");
+        }
         if !auxiliary && layout_control_enabled {
             for (name, title, command) in layout_actions.into_iter().filter(|(_, _, command)| !editor_actions || *command != "workbench.action.customizeLayout") {
                 let action = self.icon(name, 22., 16., foreground)
@@ -1629,6 +1636,23 @@ impl Workbench {
                     .on_click(cx.listener(move |workbench, _, window, cx| drop(workbench.execute_command(command, Vec::new(), window, cx))))
                     .child(self.action_hover(title, command, HoverOptions::instant()));
                 actions.push(title_item(actions_bar, command, action, cx));
+            }
+            if named_layouts_control {
+                // `SubmenuEntryActionViewItem`: a left mouse down opens the menu under the button, as Enter and Space do.
+                let title = self.layout_control_title();
+                let control = self.icon("layout", 22., 16., foreground)
+                    .id("named-layouts-control")
+                    .debug_selector(|| "named-layouts-control".to_owned())
+                    .cursor_pointer()
+                    .child(output_view::bounds_tracker(self.named_layouts.control_bounds.clone()))
+                    .child(self.hover_target("named-layouts-control", HoverContent::Text(title), HoverOptions::instant()))
+                    .on_mouse_down(MouseButton::Left, cx.listener(|workbench, _, window, cx| workbench.show_named_layouts_menu(window, cx)))
+                    .on_click(cx.listener(|workbench, event: &ClickEvent, window, cx| {
+                        if event.is_keyboard() {
+                            workbench.show_named_layouts_menu(window, cx);
+                        }
+                    }));
+                actions.push(title_item(actions_bar, "named-layouts-control", control, cx));
             }
         }
         // titlebarPart.ts: the global actions (`MenuId.TitleBar`, the bell) come after the layout controls.
@@ -1659,7 +1683,7 @@ impl Workbench {
         }
         // The toolbar's overflow ends it: the editor actions' secondary ones, Customize Layout and the other global groups.
         let global_overflow = !compact && !self.title_bar_global_secondary_actions(&self.key_context(window)).is_empty();
-        if editor_actions && (layout_control_enabled || self.editors.active_index().is_some()) || global_overflow {
+        if editor_actions && (layout_control_enabled && !named_layouts_control || self.editors.active_index().is_some()) || global_overflow {
             let more = self.editor_title_more_button(foreground, true, cx);
             actions.push(title_item(actions_bar, "more", more, cx));
         }

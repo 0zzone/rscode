@@ -115,6 +115,9 @@ pub struct SettingsEditor {
     sash_hover: Option<Task<()>>,
     searching: Option<Task<()>>,
     writing: Option<Task<()>>,
+    /// `ISettingUpdateDestination.layoutResource`: the named layout active when the pending value was typed, whose
+    /// settings it is written to, also if another layout or none becomes active before it is written.
+    writing_layout: Option<String>,
 }
 
 impl SettingsEditor {
@@ -156,6 +159,7 @@ impl SettingsEditor {
             sash_hover: None,
             searching: None,
             writing: None,
+            writing_layout: None,
         }
     }
 
@@ -406,7 +410,9 @@ impl Workbench {
         }
         if let Some((target, folder)) = target {
             let has_workspace = self.settings.lock().unwrap().workspace.is_some();
-            if target == Target::UserLocal || has_workspace {
+            // `toAvailableSettingsTarget`: the user settings for the settings of a named layout while none is active.
+            let target = if target == Target::Layout && self.active_layout_settings_id().is_none() { Target::UserLocal } else { target };
+            if target == Target::UserLocal || target == Target::Layout || has_workspace {
                 self.settings_editor.target = target;
                 self.settings_editor.folder = folder;
             }
@@ -496,6 +502,10 @@ impl Workbench {
     pub(super) fn settings_editor_configuration_changed(&mut self, cx: &mut Context<Self>) {
         if !self.settings_editor.open {
             return;
+        }
+        // `onLayoutSettingsChanged`: the Layout tab hides once no named layout is active, and the User tab shows.
+        if self.settings_editor.target == Target::Layout && self.active_layout_settings_id().is_none() {
+            self.settings_editor.target = Target::UserLocal;
         }
         self.refresh_settings_model();
         self.render_settings(cx);
@@ -651,6 +661,7 @@ impl Workbench {
         if input.value == before {
             return;
         }
+        self.settings_editor.writing_layout = self.active_layout_settings_id();
         self.settings_editor.writing = Some(cx.spawn_in(window, async move |workbench, cx| {
             cx.background_executor().timer(SLOW_UPDATE_DELAY).await;
             let _ = workbench.update(cx, |workbench, cx| workbench.settings_write_now(cx));
@@ -677,17 +688,27 @@ impl Workbench {
 
     /// `updateChangedSetting`: the default value in the user tab resets the setting instead of writing it.
     fn write_setting_value(&mut self, index: usize, value: Option<Value>, manual_reset: bool, cx: &mut Context<Self>) {
+        let layout = self.settings_editor.writing_layout.take().or_else(|| self.active_layout_settings_id());
         let editor = &self.settings_editor;
         let key = editor.model.settings[index].key.clone();
         let (target, folder) = (editor.target, editor.folder.clone());
         let language = parse_query(&editor.search.value).language_filter;
         let workspace_target = matches!(target, Target::Workspace | Target::WorkspaceFolder);
-        let manual = workspace_target || language.is_some();
+        // A value in the layout is kept also if it equals the default value, so that it takes precedence over the values
+        // of other scopes.
+        let manual = workspace_target || target == Target::Layout || language.is_some();
+        // A change of the settings of a named layout is dropped if another named layout, or none, became active meanwhile.
+        if target == Target::Layout && layout != self.active_layout_settings_id() {
+            return;
+        }
         let primitive = value.as_ref().is_some_and(|value| !value.is_object() && !value.is_array());
         let value = if !manual && !manual_reset && primitive && value.as_ref() == Some(&editor.inspections[index].default_value) { None } else { value };
         let before = self.model_creation_options();
         let overrides: Vec<String> = language.into_iter().collect();
-        let result = self.settings.lock().unwrap().update_value(&key, value.as_ref(), target, folder.as_deref(), &overrides);
+        let result = match target {
+            Target::Layout => self.settings.lock().unwrap().update_layout_value(&key, value.as_ref(), layout.as_deref(), &overrides),
+            _ => self.settings.lock().unwrap().update_value(&key, value.as_ref(), target, folder.as_deref(), &overrides),
+        };
         match result {
             Ok(change) if !change.is_empty() => self.configuration_changed(&change, before, cx),
             Ok(_) => {}
@@ -994,6 +1015,8 @@ impl Workbench {
         let workspace = settings.workspace.as_ref();
         let has_workspace = workspace.is_some();
         let multi_root = workspace.is_some_and(|workspace| workspace.file.is_some() && !workspace.folders.is_empty());
+        // Shown only while a named layout is active, whose settings take precedence over all other scopes.
+        let layout_name = settings.layout_settings().map(|layout| layout.name.clone());
         drop(settings);
         let count = editor.results.as_ref().map(Vec::len).filter(|&count| count > 0);
         let label = |name: &str, target: Target| match count.filter(|_| editor.target == target) {
@@ -1038,6 +1061,19 @@ impl Workbench {
                     }),
                 ))
             })
+            .when_some(layout_name, |tabs, name| {
+                let tooltip = format!("Settings of the active layout {name}. They take precedence over user and workspace settings in this window.");
+                let layout = tab("settings-tab-layout", label(&format!("Layout [{name}]"), Target::Layout), editor.target == Target::Layout)
+                    .relative()
+                    .child(self.hover_target("settings-tab-layout-hover", HoverContent::Text(tooltip), HoverOptions::mouse()))
+                    .on_click(cx.listener(|workbench, _, _, cx| workbench.set_settings_target(Target::Layout, None, cx)));
+                tabs.child(layout)
+            })
+    }
+
+    /// `layoutSettings.resource`: the named layout whose settings the Layout tab shows.
+    fn active_layout_settings_id(&self) -> Option<String> {
+        self.settings.lock().unwrap().layout_settings().map(|layout| layout.id.clone())
     }
 
     /// `.settings-toc-wrapper`: the TOC tree at the split's first view width, rows 22px with their counts in search mode.
@@ -1831,10 +1867,14 @@ fn is_list_control(kind: ValueType) -> bool {
     matches!(kind, ValueType::Array | ValueType::Exclude | ValueType::Include | ValueType::Object | ValueType::BooleanObject)
 }
 
-/// `getLabel` of an overridden scope: `User`, `Workspace`, or `<language> > <scope>`.
+/// `getLabel` of an overridden scope: `User`, `Workspace`, `Layout`, or `<language> > <scope>`.
 fn scope_label(scope: &str) -> String {
     let (target, language) = scope.split_once(':').unwrap_or((scope, ""));
-    let target = if target == "workspace" { "Workspace" } else { "User" };
+    let target = match target {
+        "workspace" => "Workspace",
+        "layout" => "Layout",
+        _ => "User",
+    };
     if language.is_empty() { target.to_string() } else { format!("{language} > {target}") }
 }
 

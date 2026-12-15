@@ -572,6 +572,8 @@ impl Workbench {
         self.host_context(window, &mut context);
         self.layout_context(&mut context);
         self.named_layouts_context(&mut context);
+        // contextkeys.ts `TitleBarVisibleContext`: the main window's title bar is visible.
+        context.insert("titleBarVisible".into(), json!(self.shows_custom_title_bar(window)));
         if let Some(alignment) = self.quick_input_alignment(window) {
             context.insert("quickInputAlignment".into(), json!(alignment));
         }
