@@ -4,12 +4,14 @@
 
 On 2026-12-15 the combined debug build at 536eb8103a8 ran both suites on the Studio host lane with the compiled extensions from VS Code 1.151.0 (b0a88f1ae0e), the Bun host, `SHELL=/bin/bash` and no test filter. The run used `port/tools/api-tests` with its release build step replaced by the prebuilt debug executable. All 413 folder tests and four workspace tests were reached. The combined build at 853151d204d repeated the run with M9, M12, M13 and M15 included. Both suites reached the same counts, exit codes and durations. The 41 failing test names were identical.
 
+The table shows the next run at 01de0690f7b with M10 and M11 included. The same 41 tests failed. The only new pending test was `active editor not always correct... #49125`. The two earlier folder runs took 131 s each, with 326 passing and 46 pending.
+
 | Suite | Passing | Pending | Failing |
 |---|---:|---:|---:|
-| api-folder, all (exit 1 after 131 s) | 326 | 46 | 41 |
+| api-folder, all (exit 1 after 124 s) | 325 | 47 | 41 |
 | Chat, browser tools, run_in_terminal, lm, integrated browser and browser CDP | 3 | 19 | 40 |
 | `env.remoteName` (requires the removed GitHub sign-in extension) | 0 | 0 | 1 |
-| api-folder within the scope of `port/results/api-tests-reference.md` | 323 | 27 | 0 |
+| api-folder within the scope of `port/results/api-tests-reference.md` | 322 | 28 | 0 |
 | api-workspace (exit 0 after 1 s) | 4 | 0 | 0 |
 
 The command suite had stopped after `vscode.diff` opened a relative URI and the breadcrumb widget subtracted one from the empty path count. With the fix, all six command cases passed. This run also includes the three `ExtensionContext.withLock` tests.
