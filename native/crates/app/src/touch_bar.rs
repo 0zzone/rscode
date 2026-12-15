@@ -58,3 +58,21 @@ unsafe extern "C-unwind" fn remove_observer(this: *mut AnyObject, cmd: Sel, obse
     }
     eprintln!("[touch bar] ignored a stale Touch Bar finder observer (rscode#337)");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use objc2_foundation::NSObject;
+
+    #[test]
+    fn non_finder_observer_still_raises_nsrange_exception() {
+        ignore_stale_finder_observers();
+        let target = NSObject::new();
+        let observer = NSObject::new();
+        let key_path = NSString::from_str("nextResponder");
+        let res = objc2::exception::catch(std::panic::AssertUnwindSafe(|| unsafe {
+            let _: () = msg_send![&*target, removeObserver: &*observer, forKeyPath: &*key_path, context: std::ptr::null_mut::<c_void>()];
+        }));
+        assert!(res.is_err(), "expected NSRangeException for non-finder observer");
+    }
+}
