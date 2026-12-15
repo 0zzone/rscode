@@ -5,6 +5,41 @@
 	],
 	"version": "1.0.0",
 	"contents": {
+		"vs/base/browser/ui/toolbar/toolbar": {
+			"moreActions": "Flere handlinger..."
+		},
+		"vs/base/common/date": {
+			"date.fromNow.days.plural": "{0} dager",
+			"date.fromNow.days.plural.ago": "for {0} dager siden",
+			"date.fromNow.days.singular": "{0} dag",
+			"date.fromNow.days.singular.ago": "for {0} dag siden",
+			"date.fromNow.hours.plural": "{0} t",
+			"date.fromNow.hours.plural.ago": "for {0} t siden",
+			"date.fromNow.hours.singular": "{0} t",
+			"date.fromNow.hours.singular.ago": "for {0} t siden",
+			"date.fromNow.in": "om {0}",
+			"date.fromNow.minutes.plural": "{0} min",
+			"date.fromNow.minutes.plural.ago": "for {0} min siden",
+			"date.fromNow.minutes.singular": "{0} min",
+			"date.fromNow.minutes.singular.ago": "for {0} min siden",
+			"date.fromNow.months.plural": "{0} md.",
+			"date.fromNow.months.plural.ago": "for {0} md. siden",
+			"date.fromNow.months.singular": "{0} md.",
+			"date.fromNow.months.singular.ago": "for {0} md. siden",
+			"date.fromNow.now": "nå",
+			"date.fromNow.seconds.plural": "{0} sek",
+			"date.fromNow.seconds.plural.ago": "for {0} sek siden",
+			"date.fromNow.seconds.singular": "{0} sek",
+			"date.fromNow.seconds.singular.ago": "for {0} sek siden",
+			"date.fromNow.weeks.plural": "{0} uker",
+			"date.fromNow.weeks.plural.ago": "for {0} uker siden",
+			"date.fromNow.weeks.singular": "{0} uke",
+			"date.fromNow.weeks.singular.ago": "for {0} uke siden",
+			"date.fromNow.years.plural": "{0} år",
+			"date.fromNow.years.plural.ago": "for {0} år siden",
+			"date.fromNow.years.singular": "{0} år",
+			"date.fromNow.years.singular.ago": "for {0} år siden"
+		},
 		"vs/editor/browser/editorExtensions": {
 			"miRedo": "Gjø&&r om",
 			"miSelectAll": "&&Merk alt",
@@ -54,6 +89,10 @@
 		"vs/editor/contrib/find/browser/findController": {
 			"miFind": "&&Søk",
 			"miReplace": "Ers&&tatt"
+		},
+		"vs/editor/contrib/find/browser/findWidget": {
+			"label.matchesLocation": "{0} av {1}",
+			"label.noResults": "Ingen treff"
 		},
 		"vs/editor/contrib/gotoError/browser/gotoError": {
 			"markerAction.next.label": "Gå til neste problem (feil, advarsel, informasjon)",
@@ -138,11 +177,22 @@
 			"chatSession.markAllAsDone": "Merk alle som ferdige"
 		},
 		"vs/platform/dialogs/common/dialogs": {
-			"cancelButton": "Avbryt"
+			"cancelButton": "Avbryt",
+			"okButton": "&&OK"
 		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Utvidelser",
 			"preferences": "Innstillinger"
+		},
+		"vs/platform/files/common/files": {
+			"sizeB": "{0} B",
+			"sizeGB": "{0} GB",
+			"sizeKB": "{0} kB",
+			"sizeMB": "{0} MB",
+			"sizeTB": "{0} TB"
+		},
+		"vs/platform/hover/browser/updatableHoverWidget": {
+			"iconLabel.loading": "Laster inn..."
 		},
 		"vs/platform/languagePacks/common/languagePacks": {
 			"currentDisplayLanguage": " (gjeldende)"
@@ -176,8 +226,14 @@
 			"miRestartToUpdate": "Start på nytt for å &&oppdatere",
 			"miSwitchWindow": "Bytt &&vindu..."
 		},
+		"vs/platform/quickinput/browser/quickInput": {
+			"quickInput.back": "Tilbake"
+		},
 		"vs/workbench/api/browser/mainThreadFileSystemEventService": {
 			"label": "Tilbakestill valget for «Filoperasjonen må forhåndsvises»"
+		},
+		"vs/workbench/api/browser/mainThreadWebviews": {
+			"errorMessage": "Det oppstod en feil under innlasting av visningen: {0}"
 		},
 		"vs/workbench/browser/actions/developerActions": {
 			"inspect context keys": "Inspiser kontekstnøkler",
@@ -426,6 +482,7 @@
 			"navigate.prev.label": "Forrige endring",
 			"pinEditor": "Fest editor",
 			"reopenWith": "Åpne editor på nytt med...",
+			"textEditor": "Teksteditor",
 			"unlockGroupAction": "Lås opp gruppe",
 			"unpinEditor": "Løsne editor"
 		},
@@ -762,10 +819,31 @@
 			"miOpenBrowser": "&&Nettleser"
 		},
 		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution": {
+			"Discard": "Forkast refaktorering",
+			"apply": "Bruk refaktorering",
+			"continue": "&&Fortsett",
+			"detail": "Trykk på «Fortsett» for å forkaste den forrige refaktoreringen og fortsette med den gjeldende.",
+			"groupByType": "Grupper endringer etter type",
+			"overlap": "En annen refaktorering forhåndsvises allerede.",
 			"panel": "Forhåndsvisning av refaktorering"
 		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane": {
+			"cancel": "Forkast",
+			"empty.msg": "Utfør en kodehandling, for eksempel å gi nytt navn, for å forhåndsvise endringene her.",
+			"ok": "Bruk"
+		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview": {
+			"default": "Annet"
+		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree": {
+			"detail.create": "(opprettes)",
+			"detail.del": "(slettes)",
+			"detail.rename": "(får nytt navn)"
+		},
 		"vs/workbench/contrib/callHierarchy/browser/callHierarchy.contribution": {
-			"title": "Kikk på kallhierarki"
+			"title": "Kikk på kallhierarki",
+			"title.incoming": "Vis innkommende kall",
+			"title.outgoing": "Vis utgående kall"
 		},
 		"vs/workbench/contrib/chat/browser/actions/chatAccessibilityActions": {
 			"chat.category": "Chat",
@@ -1116,6 +1194,13 @@
 			"stopDictation": "Stopp diktering i editoren",
 			"voiceCategory": "Stemme"
 		},
+		"vs/workbench/contrib/codeEditor/browser/find/simpleFindWidget": {
+			"label.closeButton": "Lukk",
+			"label.find": "Søk",
+			"label.nextMatchButton": "Neste treff",
+			"label.previousMatchButton": "Forrige treff",
+			"placeholder.find": "Søk"
+		},
 		"vs/workbench/contrib/codeEditor/browser/inspectKeybindings": {
 			"workbench.action.inspectKeyMap": "Inspiser tastetilordninger",
 			"workbench.action.inspectKeyMapJSON": "Inspiser tastetilordninger (JSON)"
@@ -1171,6 +1256,9 @@
 			"comments.previousCommentingRange": "Gå til forrige kommenteringsområde",
 			"comments.toggleCommenting": "Slå av/på kommentering i editoren",
 			"commentsCategory": "Kommentarer"
+		},
+		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
+			"builtinProviderDisplayName": "Innebygd"
 		},
 		"vs/workbench/contrib/debug/browser/breakpointsView": {
 			"activateBreakpoints": "Slå av/på aktivering av stoppunkter",
@@ -1465,6 +1553,9 @@
 			"interactive.input.focus": "Fokuser på inndataeditoren",
 			"interactiveWindow": "Interaktivt vindu"
 		},
+		"vs/workbench/contrib/interactive/browser/replInputHintContentWidget": {
+			"emptyHintText": "Trykk på {0} for å kjøre."
+		},
 		"vs/workbench/contrib/issue/browser/issueTroubleshoot": {
 			"title.stop": "Stopp feilsøking av problem",
 			"troubleshootIssue": "Feilsøk problem..."
@@ -1490,10 +1581,48 @@
 			"list.resizeColumn": "Endre kolonnestørrelse"
 		},
 		"vs/workbench/contrib/localHistory/browser/localHistoryCommands": {
+			"confirmDeleteAllDetail": "Denne handlingen kan ikke angres!",
+			"confirmDeleteAllMessage": "Vil du slette alle oppføringer for alle filer i den lokale historikken?",
+			"confirmDeleteDetail": "Denne handlingen kan ikke angres!",
+			"confirmDeleteMessage": "Vil du slette oppføringen fra {1} i den lokale historikken for «{0}»?",
+			"confirmDeleteMultipleMessage": "Vil du slette {0} oppføringer i den lokale historikken?",
+			"confirmRestoreDetail": "Hvis du gjenoppretter innholdet, går alle ulagrede endringer tapt.",
+			"confirmRestoreMessage": "Vil du gjenopprette innholdet i «{0}»?",
+			"createLocalHistoryEntryTitle": "Opprett oppføring i lokal historikk",
+			"createLocalHistoryPlaceholder": "Skriv inn det nye navnet på oppføringen i den lokale historikken for «{0}»",
+			"deleteAllButtonLabel": "&&Slett alle",
+			"deleteButtonLabel": "&&Slett",
 			"localHistory.category": "Lokal historikk",
+			"localHistory.compareWithFile": "Sammenlign med fil",
+			"localHistory.compareWithPrevious": "Sammenlign med forrige",
+			"localHistory.compareWithSelected": "Sammenlign med valgte",
 			"localHistory.create": "Opprett oppføring",
+			"localHistory.delete": "Slett",
 			"localHistory.deleteAll": "Slett alle",
-			"localHistory.restoreViaPicker": "Finn oppføring som skal gjenopprettes"
+			"localHistory.open": "Vis innhold",
+			"localHistory.rename": "Gi nytt navn",
+			"localHistory.restore": "Gjenopprett innhold",
+			"localHistory.restoreViaPicker": "Finn oppføring som skal gjenopprettes",
+			"localHistory.restoreViaPickerMenu": "Lokal historikk: Finn oppføring som skal gjenopprettes...",
+			"localHistory.selectForCompare": "Velg for sammenligning",
+			"localHistoryCompareToFileEditorLabel": "{0} ({1} • {2}) ↔ {3}",
+			"localHistoryCompareToPreviousEditorLabel": "{0} ({1} • {2}) ↔ {3} ({4} • {5})",
+			"localHistoryEditorLabel": "{0} ({1} • {2})",
+			"localHistoryRestore.source": "Fil gjenopprettet",
+			"renameLocalHistoryEntryTitle": "Gi nytt navn til oppføring i lokal historikk",
+			"renameLocalHistoryPlaceholder": "Skriv inn det nye navnet på oppføringen i den lokale historikken",
+			"restoreButtonLabel": "&&Gjenopprett",
+			"restoreViaPicker.entryPlaceholder": "Velg oppføringen du vil åpne i den lokale historikken",
+			"restoreViaPicker.filePlaceholder": "Velg filen du vil vise lokal historikk for",
+			"unableToRestore": "Kunne ikke gjenopprette «{0}»."
+		},
+		"vs/workbench/contrib/localHistory/browser/localHistoryTimeline": {
+			"localHistory": "Lokal historikk"
+		},
+		"vs/workbench/contrib/localHistory/electron-browser/localHistoryCommands": {
+			"openContainer": "Åpne overordnet mappe",
+			"revealInMac": "Vis i Finder",
+			"revealInWindows": "Vis i Filutforsker"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
 			"available": "Tilgjengelig",
@@ -1544,13 +1673,44 @@
 			"mcp": "MCP-servere",
 			"mcp-installed": "MCP-servere – installert"
 		},
+		"vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor": {
+			"imagePreview.ariaLabel": "Forhåndsvisning av bilde: {0}",
+			"imagePreview.gitLfs": "Bildet er lagret med Git LFS og kan ikke forhåndsvises.",
+			"imagePreview.loadError": "Det oppstod en feil under innlasting av bildet.",
+			"mediaPreview.openInTextEditor": "Åpne i teksteditor"
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput": {
+			"audioPreview.gitLfs": "Lydfilen er lagret med Git LFS og kan ikke forhåndsvises.",
+			"audioPreview.loadError": "Det oppstod en feil under innlasting av lydfilen.",
+			"audioPreview.unsupportedCodec": "Lydfilen bruker kodeken {0}, som ikke støttes i forhåndsvisningen av lyd.",
+			"audioPreview.unsupportedUnknownCodec": "Lydfilen bruker en kodek som ikke støttes i forhåndsvisningen av lyd.",
+			"mediaPreview.openExternally": "Åpne fil",
+			"mediaPreview.openInTextEditor": "Åpne i teksteditor",
+			"videoPreview.fullscreenDescription": "Bruk fullskjermknappen i spilleren for å vise videoen i et flytende dialogvindu. Trykk på Esc for å gå tilbake til den innebygde spilleren.",
+			"videoPreview.gitLfs": "Videofilen er lagret med Git LFS og kan ikke forhåndsvises.",
+			"videoPreview.loadError": "Det oppstod en feil under innlasting av videofilen.",
+			"videoPreview.unsupportedAudioCodec": "Lyden i videoen bruker kodeken {0}, som ikke støttes i forhåndsvisningen av video.",
+			"videoPreview.unsupportedUnknownAudioCodec": "Lyden i videoen bruker en kodek som ikke støttes i forhåndsvisningen av video.",
+			"videoPreview.unsupportedUnknownVideoCodec": "Videoen bruker en kodek som ikke støttes i forhåndsvisningen av video.",
+			"videoPreview.unsupportedVideoCodec": "Videoen bruker kodeken {0}, som ikke støttes i forhåndsvisningen av video."
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution": {
+			"audioPreview.displayName": "Forhåndsvisning av lyd",
+			"imagePreview.displayName": "Forhåndsvisning av bilde",
+			"videoPreview.displayName": "Forhåndsvisning av video"
+		},
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewActions": {
 			"imagePreview": "Forhåndsvisning av bilde",
 			"imagePreview.reopenAsPreview": "Åpne på nytt som forhåndsvisning av bilde",
 			"imagePreview.reopenAsText": "Åpne på nytt som kildetekst",
 			"imagePreview.selectZoomLevel": "Velg zoomnivå",
+			"imagePreview.selectZoomLevelPlaceholder": "Velg zoomnivå",
 			"imagePreview.zoomIn": "Zoom inn",
 			"imagePreview.zoomOut": "Zoom ut"
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar": {
+			"imagePreview.zoomFit": "Hele bildet",
+			"imagePreview.zoomPercent": "{0} %"
 		},
 		"vs/workbench/contrib/mergeEditor/browser/commands/commands": {
 			"merge.acceptAllInput1": "Godta alle innkommende endringer fra venstre",
@@ -1565,6 +1725,7 @@
 			"mergeEditor.acceptMerge": "Fullfør fletting",
 			"mergeEditor.compareInput1WithBase": "Sammenlign inndata 1 med basis",
 			"mergeEditor.compareInput2WithBase": "Sammenlign inndata 2 med basis",
+			"mergeEditor.compareWithBase": "Sammenlign med basisversjonen",
 			"mergeEditor.resetChoice": "Tilbakestill valget for «Lukk med konflikter»",
 			"mergeEditor.resetResultToBaseAndAutoMerge": "Tilbakestill resultatet",
 			"mergeEditor.toggleBetweenInputs": "Bytt mellom inndataene i fletteeditoren",
@@ -1631,6 +1792,16 @@
 			"notebookActions.chatExplainCellError": "Forklar cellefeil",
 			"notebookActions.chatFixCellError": "Rett cellefeil"
 		},
+		"vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController": {
+			"notebook.cell.status.executing": "Kjører",
+			"notebook.cell.status.failed": "Mislyktes",
+			"notebook.cell.status.pending": "Venter",
+			"notebook.cell.status.success": "Vellykket"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders": {
+			"notebook.cell.status.language": "Velg språkmodus for cellen",
+			"notebook.cell.status.searchLanguageExtensions": "Ukjent cellespråk. Klikk for å søke etter utvidelser for «{0}»"
+		},
 		"vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard": {
 			"notebook.cell.output.selectAll": "Merk alt",
 			"notebookActions.copy": "Kopier celle",
@@ -1641,6 +1812,15 @@
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/find/notebookFind": {
 			"notebookActions.findInNotebook": "Søk i notatblokken"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget": {
+			"notebook.find.filter.filterAction": "Søkefiltre",
+			"notebook.find.filter.findInCodeInput": "Kildekode i kodeceller",
+			"notebook.find.filter.findInCodeOutput": "Utdata fra kodeceller",
+			"notebook.find.filter.findInMarkupInput": "Markdown-kilde",
+			"notebook.find.filter.findInMarkupPreview": "Gjengitt Markdown",
+			"placeholder.find": "Søk",
+			"placeholder.replace": "Erstatt"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/format/formatting": {
 			"format.title": "Formater notatblokk"
@@ -1671,10 +1851,29 @@
 		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookInlineVariables": {
 			"clearAllInlineValues": "Fjern alle innebygde verdier"
 		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource": {
+			"notebook.indexedChildrenLimitReached": "Visningsgrensen er nådd"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesTree": {
+			"notebook.ReplVariables": "REPL-variabler",
+			"notebook.notebookVariables": "Variabler i notatblokken"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline": {
+			"filter": "Filtrer oppføringer",
+			"toggleCodeCellSymbols": "Symboler i kodeceller",
+			"toggleCodeCells": "Kodeceller",
+			"toggleShowMarkdownHeadersOnly": "Bare Markdown-overskrifter"
+		},
 		"vs/workbench/contrib/notebook/browser/contrib/troubleshoot/layout": {
 			"workbench.notebook.clearNotebookEdtitorTypeCache": "Tøm bufferen for editortyper for notatblokk",
 			"workbench.notebook.inspectLayout": "Inspiser notatblokkoppsett",
 			"workbench.notebook.toggleLayoutTroubleshoot": "Slå av/på feilsøking av notatblokkoppsett"
+		},
+		"vs/workbench/contrib/notebook/browser/controller/cellOperations": {
+			"notebookActions.joinSelectedCells": "Kan ikke slå sammen celler av ulike typer"
+		},
+		"vs/workbench/contrib/notebook/browser/controller/cellOutputActions": {
+			"imageFiles": "Bildefiler"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/chat/cellChatActions": {
 			"notebook.apply1": "Godta og kjør"
@@ -1683,15 +1882,20 @@
 			"notebookActions.category": "Notatblokk"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/editActions": {
+			"autoDetect": "Gjenkjenn automatisk",
 			"changeLanguage": "Endre cellespråk",
 			"clearAllCellsOutputs": "Fjern alle utdata",
 			"clearCellOutputs": "Fjern celleutdata",
 			"commentSelectedCells": "Kommenter merkede celler",
 			"detectLanguage": "Godta gjenkjent språk for cellen",
+			"languageDescription": "({0}) – gjeldende språk",
+			"languageDescriptionConfigured": "({0})",
+			"languagesPicks": "språk (identifikator)",
 			"notebookActions.deleteCell": "Slett celle",
 			"notebookActions.editCell": "Rediger celle",
 			"notebookActions.quitEdit": "Stopp redigering av celle",
 			"notebookActions.quitEditAllCells": "Stopp redigering av alle celler",
+			"pickLanguageToConfigure": "Velg språkmodus",
 			"selectNotebookIndentation": "Velg innrykk"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/executeActions": {
@@ -1719,7 +1923,11 @@
 			"notebookActions.insertCodeCellBelow": "Sett inn kodecelle under",
 			"notebookActions.insertCodeCellBelowAndFocusContainer": "Sett inn kodecelle under og fokuser på beholderen",
 			"notebookActions.insertMarkdownCellAbove": "Sett inn Markdown-celle over",
-			"notebookActions.insertMarkdownCellBelow": "Sett inn Markdown-celle under"
+			"notebookActions.insertMarkdownCellBelow": "Sett inn Markdown-celle under",
+			"notebookActions.menu.insertCode": "Kode",
+			"notebookActions.menu.insertCode.ontoolbar": "Kode",
+			"notebookActions.menu.insertMarkdown": "Markdown",
+			"notebookActions.menu.insertMarkdown.ontoolbar": "Markdown"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/layoutActions": {
 			"notebook.saveMimeTypeOrder": "Lagre visningsrekkefølgen for MIME-typer",
@@ -1737,6 +1945,43 @@
 		"vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions": {
 			"notebook.cell.toggleLineNumbers.title": "Vis linjenumre i celler",
 			"notebook.toggleLineNumbers": "Slå av/på linjenumre i notatblokken"
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput": {
+			"curruentActiveMimeType": "Aktiv nå",
+			"installJupyterPrompt": "Installer flere gjengivere fra markedsplassen",
+			"pickMimeType": "Endre visning",
+			"promptChooseMimeType.placeHolder": "Velg MIME-type for visning av gjeldende utdata",
+			"promptChooseMimeTypeInSecure.placeHolder": "Velg MIME-type for visning av gjeldende utdata",
+			"unavailableRenderInfo": "gjengiver ikke tilgjengelig"
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/codeCellRunToolbar": {
+			"notebook.moreRunActionsLabel": "Mer..."
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/foldedCellHint": {
+			"hiddenCellsLabel": "1 skjult celle",
+			"hiddenCellsLabelPlural": "{0} skjulte celler"
+		},
+		"vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView": {
+			"notebook.emptyMarkdownPlaceholder": "Tom Markdown-celle. Dobbeltklikk eller trykk på Enter for å redigere.",
+			"notebook.error.rendererFallbacksExhausted": "Kunne ikke gjengi innholdet for «$0»",
+			"notebook.error.rendererNotFound": "Fant ingen gjengiver for «$0»",
+			"webview title": "Innhold i nettvisningen for notatblokken"
+		},
+		"vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory": {
+			"empty": "tom celle"
+		},
+		"vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy": {
+			"current1": "Valgt nå",
+			"current2": "{0} – valgt nå",
+			"installSuggestedKernel": "Installer eller aktiver foreslåtte utvidelser",
+			"prompt.placeholder.change": "Bytt kjerne for «{0}»",
+			"prompt.placeholder.select": "Velg kjerne for «{0}»",
+			"searchForKernels": "Se etter kjerneutvidelser på markedsplassen",
+			"select": "Velg kjerne",
+			"selectAnotherKernel": "Velg en annen kjerne",
+			"selectAnotherKernel.more": "Velg en annen kjerne...",
+			"selectKernel.placeholder": "Skriv for å velge en kjernekilde",
+			"selectKernelFromExtension": "Velg kjerne fra {0}"
 		},
 		"vs/workbench/contrib/notebook/browser/viewParts/notebookKernelView": {
 			"notebookActions.selectKernel": "Velg notatblokkjerne",
@@ -1818,6 +2063,9 @@
 			"clearInput": "Tøm søkefeltet for innstillinger",
 			"filterInput": "Filtrer innstillinger"
 		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"policyFilterLink": "Vis policyinnstillinger"
+		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
 			"chatMcp": "MCP"
 		},
@@ -1871,12 +2119,22 @@
 			"repl.focusLastReplOutput": "Fokuser på siste REPL-kjøring",
 			"repl.input.focus": "Fokuser på inndataeditoren"
 		},
+		"vs/workbench/contrib/scm/browser/activity": {
+			"scmPendingChangesBadge": "{0} ventende endringer",
+			"status.scm": "Kildekontroll"
+		},
 		"vs/workbench/contrib/scm/browser/quickDiffWidget": {
 			"miGotoNextChange": "&&Neste endring",
 			"miGotoPreviousChange": "Fo&&rrige endring"
 		},
 		"vs/workbench/contrib/scm/browser/scm.contribution": {
+			"manageWorkspaceTrustAction": "Administrer tillit til arbeidsområdet",
 			"miViewSCM": "K&&ildekontroll",
+			"no history items": "Den valgte leverandøren av kildekontroll har ingen historikkoppføringer.",
+			"no open repo": "Ingen leverandører av kildekontroll er registrert.",
+			"no open repo in an untrusted workspace": "Ingen av de registrerte leverandørene av kildekontroll fungerer i begrenset modus.",
+			"open in external terminal": "Åpne i ekstern terminal",
+			"open in integrated terminal": "Åpne i integrert terminal",
 			"scmChanges": "Endringer",
 			"scmGraph": "Graf",
 			"scmRepositories": "Repositorier",
@@ -1884,6 +2142,46 @@
 			"source control graph": "Graf for kildekontroll",
 			"source control repositories": "Repositorier for kildekontroll",
 			"source control view": "Kildekontroll"
+		},
+		"vs/workbench/contrib/scm/browser/scmHistory": {
+			"incomingChanges": "Innkommende endringer",
+			"outgoingChanges": "Utgående endringer"
+		},
+		"vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
+			"all": "Alle",
+			"allHistoryItemRefs": "Alle referanser til historikkoppføringer",
+			"auto": "Automatisk",
+			"currentHistoryItemRef": "Referanser til gjeldende historikkoppføring",
+			"goToCurrentHistoryItem": "Gå til gjeldende historikkoppføring",
+			"incomingChanges": "Innkommende endringer",
+			"items": "{0} elementer",
+			"loadMore": "{0} Last inn flere...",
+			"openChanges": "Åpne endringer",
+			"openFile": "Åpne fil",
+			"outgoingChanges": "Utgående endringer",
+			"referencePicker": "Velger for referanser til historikkoppføringer",
+			"refreshGraph": "Oppdater",
+			"scmGraphHistoryItemRef": "Velg én eller flere referanser til historikkoppføringer som skal vises. Skriv for å filtrere",
+			"scmGraphViewOutdated": "Klikk på Oppdater ({0}) for å oppdatere grafen.",
+			"setListViewMode": "Vis som liste",
+			"setTreeViewMode": "Vis som tre"
+		},
+		"vs/workbench/contrib/scm/browser/scmViewPane": {
+			"collapse all": "Skjul alle repositorier",
+			"expand all": "Utvid alle repositorier",
+			"repositories": "Repositorier",
+			"repositoryMultiSelectionMode": "Velg flere repositorier",
+			"repositorySingleSelectionMode": "Velg ett repositorium",
+			"repositorySortByDiscoveryTime": "Sorter etter når repositoriene ble oppdaget",
+			"repositorySortByName": "Sorter etter navn",
+			"repositorySortByPath": "Sorter etter bane",
+			"setListViewMode": "Vis som liste",
+			"setTreeViewMode": "Vis som tre",
+			"showStructuralDiff": "Vis strukturelle forskjeller",
+			"sortAction": "Vis og sorter",
+			"sortChangesByName": "Sorter endringer etter navn",
+			"sortChangesByPath": "Sorter endringer etter bane",
+			"sortChangesByStatus": "Sorter endringer etter status"
 		},
 		"vs/workbench/contrib/scrollLocking/browser/scrollLocking": {
 			"synchronizeScrolling": "Synkroniser rulling mellom editorer",
@@ -2294,11 +2592,33 @@
 			"toggleLightDarkThemes.label": "Bytt mellom lyst og mørkt tema",
 			"tryNewDefaultThemes": "Prøv nye standardtemaer"
 		},
+		"vs/workbench/contrib/timeline/browser/timeline.contribution": {
+			"filterTimeline": "Filtrer tidslinje"
+		},
 		"vs/workbench/contrib/timeline/browser/timelinePane": {
-			"timeline": "Tidslinje"
+			"refresh": "Oppdater",
+			"timeline": "Tidslinje",
+			"timeline.compareSelected": "Sammenlign valgte",
+			"timeline.compareSelectedLabel": "{0} ({1}) ↔ {2} ({3})",
+			"timeline.editorCannotProvideTimeline": "Den aktive editoren kan ikke vise tidslinjeinformasjon.",
+			"timeline.loadMore": "Last inn flere",
+			"timeline.loading": "Laster inn tidslinjen for {0}...",
+			"timeline.loadingMore": "Laster inn...",
+			"timeline.loadingWorkspace": "Laster inn tidslinjen for arbeidsområdet...",
+			"timeline.noLocalHistoryYet": "Den lokale historikken registrerer de siste endringene når du lagrer dem, med mindre filen er utelatt eller for stor.",
+			"timeline.noSCM": "Kildekontroll er ikke konfigurert.",
+			"timeline.noTimelineInfo": "Ingen tidslinjeinformasjon er tilgjengelig.",
+			"timeline.noTimelineInfoFromEnabledSources": "Ingen tidslinjeinformasjon samsvarer med filtrene.",
+			"timeline.noTimelineSourcesEnabled": "Alle kilder til tidslinjen er filtrert bort.",
+			"timeline.showWorkspaceTimeline": "Fest tidslinjen for arbeidsområdet",
+			"timeline.toggleFollowActiveEditorCommand.follow": "Fest gjeldende tidslinje",
+			"timeline.toggleFollowActiveEditorCommand.unfollow": "Løsne gjeldende tidslinje",
+			"timeline.workspace": "Arbeidsområde"
 		},
 		"vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution": {
-			"title": "Kikk på typehierarki"
+			"title": "Kikk på typehierarki",
+			"title.subtypes": "Vis undertyper",
+			"title.supertypes": "Vis supertyper"
 		},
 		"vs/workbench/contrib/update/browser/update.contribution": {
 			"checkForUpdates": "Se etter oppdateringer...",
@@ -2308,6 +2628,9 @@
 			"restartToUpdate": "Start på nytt for å oppdatere",
 			"showReleaseNotesCurrentFile": "Åpne gjeldende fil som produktmerknader",
 			"showUpdateInfo": "Vis oppdateringsinformasjon"
+		},
+		"vs/workbench/contrib/update/browser/updateTitleBarEntry": {
+			"updateIndicator.update": "Oppdater"
 		},
 		"vs/workbench/contrib/url/browser/trustedDomains": {
 			"trustedDomain.manageTrustedDomain": "Administrer klarerte domener"
@@ -2415,6 +2738,20 @@
 			"showPreviousTab": "Vis forrige vindusfane",
 			"toggleWindowTabsBar": "Slå av/på fanelinjen for vinduer"
 		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.configureDefault": "Konfigurer standard",
+			"editorResolver.conflictingDefaults": "Flere standardeditorer er tilgjengelige for ressursen.",
+			"editorResolver.keepDefault": "Behold {0}",
+			"editorResolver.largeFileFallback": "Filen ble åpnet i teksteditoren fordi den er større enn {0}, som er grensen for {1}. Bruk «Åpne editor på nytt med» for å åpne den i {1} likevel."
+		},
+		"vs/workbench/services/editor/browser/openWithEditorPicker": {
+			"promptOpenWith.configureDefault": "Konfigurer standardeditor for «{0}»...",
+			"promptOpenWith.currentDefault": "Standard",
+			"promptOpenWith.currentDefaultAndActive": "Aktiv og standard",
+			"promptOpenWith.currentlyActive": "Aktiv",
+			"promptOpenWith.placeHolder": "Velg editor for «{0}»",
+			"promptOpenWith.updateDefaultPlaceHolder": "Velg ny standardeditor for «{0}»"
+		},
 		"vs/workbench/services/extensionManagement/browser/extensionBisect": {
 			"title.isBad": "Fortsett halveringssøk i utvidelser",
 			"title.start": "Start halveringssøk i utvidelser",
@@ -2450,6 +2787,14 @@
 			"focus view": "Fokuser på visningen {0}",
 			"show view": "Vis {0}",
 			"toggle view": "Slå av/på {0}"
+		},
+		"vs/workbench/services/workingCopy/common/workingCopyHistoryService": {
+			"default.source": "Fil lagret",
+			"moved.source": "Fil flyttet",
+			"renamed.source": "Filen fikk nytt navn"
+		},
+		"vs/workbench/services/workingCopy/common/workingCopyHistoryTracker": {
+			"undoRedo.source": "Angre / gjør om"
 		}
 	}
 }
