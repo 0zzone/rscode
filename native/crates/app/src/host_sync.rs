@@ -338,6 +338,9 @@ impl HostSync {
 
     /// The text of `editor`, shown or a model without an editor, changed: the change, then the dirty state and tabs when it flipped, the tabs also for an untitled model.
     pub fn send_model_change(&mut self, group: &EditorGroup, editor: &OpenEditor, change: &ContentChanged) {
+        if editor.document().too_large_for_syncing {
+            return;
+        }
         let document = &editor.document();
         let uri = document.uri();
         let changes: Vec<Value> = change
@@ -392,6 +395,9 @@ impl HostSync {
 
     /// `editor`, open or a model the host opened, was written to disk while `was_dirty`.
     pub fn send_saved(&mut self, group: &EditorGroup, editor: &OpenEditor, was_dirty: bool) {
+        if editor.document().too_large_for_syncing {
+            return;
+        }
         if was_dirty {
             self.send_dirty_state(group, editor, false);
         }
@@ -407,7 +413,7 @@ impl HostSync {
     /// mainThreadDocuments.ts `_updateReadonlyState` of each document the host has: `$acceptReadonlyStateChanged`
     /// where `readonly` (`isDocumentReadonly`) differs from what the host was told.
     pub fn send_readonly_states(&mut self, group: &EditorGroup, readonly: &dyn Fn(&OpenEditor) -> bool) {
-        for editor in group.all_editors() {
+        for editor in group.all_editors().filter(|editor| !editor.document().too_large_for_syncing) {
             let uri = editor.document().uri_string();
             let is_readonly = readonly(editor);
             if is_readonly == self.readonly_documents.contains(&uri) {
@@ -424,6 +430,9 @@ impl HostSync {
 
     /// The dirty state of `editor` flipped without a text change, then the tabs that show it.
     pub fn send_dirty_state(&mut self, group: &EditorGroup, editor: &OpenEditor, dirty: bool) {
+        if editor.document().too_large_for_syncing {
+            return self.send_tabs(group);
+        }
         self.send("ExtHostDocuments", "$acceptDirtyStateChanged", vec![editor.document().uri(), json!(dirty)]);
         self.send_tabs(group);
     }
@@ -503,7 +512,7 @@ impl HostSync {
 
     /// Tells the host where the cursor of the visible editor moved.
     pub fn send_selection(&self, editor: &OpenEditor, source: &str) {
-        if is_not_host_editor(editor) {
+        if is_not_host_editor(editor) || editor.document().too_large_for_syncing {
             return;
         }
         let selections = json!({ "selections": selections(editor), "source": source });
@@ -675,8 +684,10 @@ impl HostSync {
 /// `TextEditorSnapshot.id`: the code editor's id and the model's id.
 /// mainThreadDocumentsAndEditors.ts: a comment's reply editor is `isSimpleWidget`, its model a document but no text editor.
 /// An editor placeholder resolved no text model (textFileEditor.ts `handleSetInputError`).
+/// Not a model the host gets: an editor input of its own, a failed open, or a model over the sync limit
+/// (model.ts `shouldSynchronizeModel`).
 fn is_entry(editor: &OpenEditor) -> bool {
-    matches!(editor.document().scheme.as_str(), DIFF_EDITOR_SCHEME | MULTI_DIFF_EDITOR_SCHEME | crate::merge_editor::MERGE_EDITOR_SCHEME | NOTEBOOK_EDITOR_SCHEME | TERMINAL_EDITOR_SCHEME | crate::workbench::modal_editor_group::PREFERENCES_EDITOR_SCHEME) || editor.document().open_error.is_some()
+    editor.document().too_large_for_syncing || matches!(editor.document().scheme.as_str(), DIFF_EDITOR_SCHEME | MULTI_DIFF_EDITOR_SCHEME | crate::merge_editor::MERGE_EDITOR_SCHEME | NOTEBOOK_EDITOR_SCHEME | TERMINAL_EDITOR_SCHEME | crate::workbench::modal_editor_group::PREFERENCES_EDITOR_SCHEME) || editor.document().open_error.is_some()
 }
 fn is_not_host_editor(editor: &OpenEditor) -> bool {
     editor.document().scheme == crate::workbench::comments::INPUT_SCHEME
@@ -912,6 +923,7 @@ mod tests {
             word_pattern: None,
             block_comment: None,
             too_large_for_tokenization: false,
+            too_large_for_syncing: false,
             open_error: None,
             tokens: Default::default(),
         }
@@ -986,6 +998,39 @@ mod tests {
         let delta = &drain(&receiver)[0].args[0];
         assert_eq!(delta["newActiveEditor"], Value::Null);
         assert!(delta.get("addedEditors").is_none());
+    }
+
+    /// model.ts `shouldSynchronizeModel`: a model over the sync limit never reaches the host, nor its editor, its
+    /// cursor, saves or dirty state; its tab still does.
+    #[test]
+    fn a_model_over_the_sync_limit_stays_out_of_the_host() {
+        let (sender, receiver) = channel();
+        let mut sync = HostSync::new(sender);
+        let mut group = EditorGroup::default();
+        group.open(TextDocument { too_large_for_syncing: true, ..document("/w/huge.log", "log") }, false);
+        sync.send_changes(&group, &|editor| options(editor, &crate::default_settings().lock().unwrap(), 1), &|_| false);
+        let methods: Vec<_> = drain(&receiver).iter().map(|message| message.method).collect();
+        assert_eq!(methods, ["$acceptTabOperation"]);
+        assert!(!sync.has_document(group.active().unwrap()));
+        sync.send_selection(group.active().unwrap(), "keyboard");
+        sync.send_saved(&group, group.active().unwrap(), false);
+        assert!(drain(&receiver).is_empty());
+
+        // A small file opened beside it is synced as before.
+        group.open(document("/w/small.log", "log"), false);
+        sync.send_changes(&group, &|editor| options(editor, &crate::default_settings().lock().unwrap(), 1), &|_| false);
+        let sent = drain(&receiver);
+        let delta = &sent.iter().find(|message| message.method == "$acceptDocumentsAndEditorsDelta").unwrap().args[0];
+        assert_eq!(delta["addedDocuments"].as_array().unwrap().len(), 1);
+        assert_eq!(delta["addedDocuments"][0]["uri"]["path"], "/w/small.log");
+    }
+
+    #[test]
+    fn the_sync_limit_is_50_mb_of_utf16_units() {
+        assert!(!crate::editor::too_large_for_syncing(&"a".repeat(50 * 1024 * 1024)));
+        assert!(crate::editor::too_large_for_syncing(&"a".repeat(50 * 1024 * 1024 + 1)));
+        // 3 UTF-8 bytes, one UTF-16 unit each: 60 MB of bytes, 20 M units.
+        assert!(!crate::editor::too_large_for_syncing(&"日".repeat(20 * 1024 * 1024)));
     }
 
     #[test]

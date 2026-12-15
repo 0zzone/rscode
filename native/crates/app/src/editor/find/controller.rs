@@ -431,10 +431,9 @@ fn query_change(query: QueryOptions) -> NewFindState {
     NewFindState { match_case: Some(query.match_case), whole_word: Some(query.whole_word), is_regex: Some(query.is_regex), preserve_case: Some(query.preserve_case), ..Default::default() }
 }
 
-/// `TextModel.isTooLargeForSyncing`: the text is over `_MODEL_SYNC_LIMIT`, 50 MB.
+/// `TextModel.isTooLargeForSyncing`, decided when the model was created.
 fn too_large_for_syncing(editor: &OpenEditor) -> bool {
-    let length: usize = editor.document().lines.iter().map(|line| line.len() + 1).sum();
-    length > 50 * 1024 * 1024
+    editor.document().too_large_for_syncing
 }
 
 #[cfg(test)]
