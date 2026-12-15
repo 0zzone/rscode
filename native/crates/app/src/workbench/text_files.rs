@@ -735,7 +735,11 @@ impl Workbench {
     /// `files_changed`.
     pub fn start_file_watcher(&mut self, cx: &mut Context<Self>) {
         let (sender, mut receiver) = mpsc::unbounded::<Vec<Change>>();
-        let mut watcher = match Watcher::new(move |changes| drop(sender.unbounded_send(changes))) {
+        let file_changes = self.file_changes.clone();
+        let mut watcher = match Watcher::new(move |changes| {
+            file_changes.publish(&changes);
+            drop(sender.unbounded_send(changes));
+        }) {
             Ok(watcher) => watcher,
             Err(error) => return eprintln!("[File Watcher] {error}"),
         };

@@ -125,6 +125,55 @@ pub use notify::{Error as WatchError, ErrorKind as WatchErrorKind};
 /// the watcher's locks: it must not block or call back into the watcher.
 pub type OnError = Arc<dyn Fn(&WatchError) + Send + Sync>;
 
+/// fileService.ts `onDidFilesChange` of a window: the changes its workspace watcher (workspaceWatcher.ts) reports, for
+/// every part of the window that hears them. Upstream the extension host takes them from there
+/// (mainThreadFileSystemEventService.ts forwards `onDidFilesChange` as `$onFileEvent`) instead of watching the
+/// workspace again; a second recursive watch of each folder doubled inotify's watches and events.
+#[derive(Clone, Default)]
+pub struct FileChanges(Arc<Mutex<Subscribers>>);
+
+type Subscriber = Arc<dyn Fn(&[Change]) + Send + Sync>;
+
+#[derive(Default)]
+struct Subscribers {
+    next: u64,
+    listeners: Vec<(u64, Subscriber)>,
+}
+
+impl FileChanges {
+    /// `listener` hears every later `publish` until the subscription drops. It runs on the publisher's thread, the
+    /// watcher's: it must not block or call back into the watcher.
+    pub fn subscribe(&self, listener: impl Fn(&[Change]) + Send + Sync + 'static) -> FileChangesSubscription {
+        let mut subscribers = self.0.lock().unwrap();
+        subscribers.next += 1;
+        let id = subscribers.next;
+        subscribers.listeners.push((id, Arc::new(listener)));
+        FileChangesSubscription { changes: Arc::downgrade(&self.0), id }
+    }
+
+    pub fn publish(&self, changes: &[Change]) {
+        // Called outside the lock: a listener may subscribe or drop a subscription.
+        let listeners: Vec<Subscriber> = self.0.lock().unwrap().listeners.iter().map(|(_, listener)| listener.clone()).collect();
+        for listener in listeners {
+            listener(changes);
+        }
+    }
+}
+
+/// Ends its `FileChanges::subscribe` when dropped.
+pub struct FileChangesSubscription {
+    changes: Weak<Mutex<Subscribers>>,
+    id: u64,
+}
+
+impl Drop for FileChangesSubscription {
+    fn drop(&mut self) {
+        if let Some(changes) = self.changes.upgrade() {
+            changes.lock().unwrap().listeners.retain(|(id, _)| *id != self.id);
+        }
+    }
+}
+
 /// Watches folders and files by id; every batch of changes any watch covers goes to the callback, on the watcher's thread.
 pub struct Watcher {
     fs_events: Arc<Mutex<Backend>>,
@@ -503,8 +552,14 @@ fn mode(recursive: bool) -> RecursiveMode {
 /// parcel-bundler/watcher#76). notify follows them unless this is off, so a Wine `dosdevices/z:` link to `/`
 /// is watched as the whole disk, including `/proc` symlink loops. The path the watch was asked for is still
 /// followed when that path is itself a link. FSEvents ignores the flag.
-fn notify_backend(handler: Handler) -> notify::Result<Backend> {
-    let config = notify::Config::default().with_follow_symlinks(false);
+///
+/// It is told only the events the handler takes: creations, removals and modifications, as
+/// parcel's inotify backend watches (`IN_CREATE`, `IN_DELETE`, `IN_MODIFY`, `IN_ATTRIB`, the moves and the root's own
+/// deletion and move), never an open or a close. notify's default also asks inotify for every open and every close
+/// after a write (`Access` events, which `Handler` drops): a `git status` in a watched workspace opened every folder
+/// and many files below it, hundreds of events that woke notify's thread for nothing.
+fn notify_backend(handler: impl notify::EventHandler) -> notify::Result<Backend> {
+    let config = notify::Config::default().with_follow_symlinks(false).with_event_kinds(notify::EventKindMask::CORE);
     let watcher = <notify::RecommendedWatcher as notify::Watcher>::new(handler, config)?;
     Ok(Box::new(watcher))
 }
@@ -719,6 +774,27 @@ mod tests {
     /// A handler for `watcher`'s first backend, as `Watcher::new` gives notify, sending its changes to `sender`.
     fn handler_of(watcher: &Watcher, sender: Sender<Change>) -> Handler {
         Handler { sender, errors: watcher.errors.clone(), recursive_roots: watcher.recursive_roots.clone(), restarts: Arc::default(), backend: 0, restart_target: watcher.restart_target.clone() }
+    }
+
+    /// A file read in a watched folder raises nothing in notify's backend; a write still does.
+    #[test]
+    fn the_backend_hears_writes_not_reads() {
+        let dir = std::env::temp_dir().join(format!("rscode-watch-reads-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("read.txt");
+        std::fs::write(&file, "content").unwrap();
+        let (sender, receiver) = channel::<notify::Result<notify::Event>>();
+        let mut backend = notify_backend(sender).unwrap();
+        backend.watch(&dir, RecursiveMode::Recursive).unwrap();
+        let _ = std::fs::read_dir(&dir).unwrap().count();
+        let _ = std::fs::read_to_string(&file).unwrap();
+        let heard_read = receiver.recv_timeout(Duration::from_millis(300));
+        std::fs::write(dir.join("written.txt"), "new").unwrap();
+        let heard_write = receiver.recv_timeout(Duration::from_secs(2));
+        drop(backend);
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(heard_read.is_err(), "a read raised {heard_read:?}");
+        assert!(heard_write.is_ok(), "a write raised nothing");
     }
 
     #[test]
@@ -1381,6 +1457,22 @@ mod tests {
     }
 
     /// nodejsWatcherLib.ts `onWatchedPathDeleted(requestResource)`: a watched folder's own deletion names the folder.
+    #[test]
+    fn file_changes_reach_every_subscriber_until_it_drops() {
+        let changes = FileChanges::default();
+        let (first, heard_first) = channel::<Vec<Change>>();
+        let (second, heard_second) = channel::<Vec<Change>>();
+        let first = Mutex::new(first);
+        let second = Mutex::new(second);
+        let subscription = changes.subscribe(move |batch| first.lock().unwrap().send(batch.to_vec()).unwrap());
+        let _kept = changes.subscribe(move |batch| second.lock().unwrap().send(batch.to_vec()).unwrap());
+        changes.publish(&[change("/w/a.txt", Updated)]);
+        drop(subscription);
+        changes.publish(&[change("/w/b.txt", Added)]);
+        assert_eq!(heard_first.try_iter().collect::<Vec<_>>(), [vec![change("/w/a.txt", Updated)]]);
+        assert_eq!(heard_second.try_iter().collect::<Vec<_>>(), [vec![change("/w/a.txt", Updated)], vec![change("/w/b.txt", Added)]]);
+    }
+
     #[test]
     fn a_deleted_watched_folder_reports_its_own_path() {
         let dir = std::env::temp_dir().join(format!("files-watch-own-folder-{}", std::process::id()));
