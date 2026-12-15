@@ -78,6 +78,7 @@ mod explorer_actions;
 pub(crate) mod extension_bisect;
 pub(crate) mod extension_management;
 pub(crate) mod extension_host_restart;
+mod extension_locks;
 mod user_data_profile;
 mod profiles_editor_view;
 mod icon_label;
@@ -385,6 +386,7 @@ pub struct Workbench {
     pub extension_host_debug: exthost::extension_development::ExtensionHostDebug,
     /// Extension hosts started in this window: the exit of one that a restart replaced is not the window's.
     pub extension_host_starts: u32,
+    extension_locks: extension_locks::ExtensionLocks,
     /// The start of the host `stop_extension_host` last stopped, whose exit is expected.
     pub(crate) extension_host_stopped: Option<u32>,
     /// How `open_window` runs this window's hosts; `None` in a workbench a test builds, whose restart starts no host.
@@ -844,6 +846,7 @@ impl Workbench {
             development: None,
             extension_host_debug: Default::default(),
             extension_host_starts: 0,
+            extension_locks: Default::default(),
             extension_host_stopped: None,
             host_launch: None,
             proposed_api: exthost::proposed_api::ProposedApi::unbuilt(),
@@ -1245,7 +1248,8 @@ impl Workbench {
             async {}
         })
         .detach();
-        cx.on_release(|workbench, _| {
+        cx.on_release(|workbench, cx| {
+            workbench.extension_locks.dispose(cx);
             workbench.store_explorer_view_state();
             workbench.store_scm_repositories_view_state();
             workbench.store_scm_view_state();
