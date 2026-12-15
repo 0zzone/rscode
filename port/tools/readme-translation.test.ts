@@ -262,3 +262,12 @@ test('watermark titles keep the key on their own row and skip removed chat', () 
 	expect(sites.filter(site => site.status === 'lookup').map(site => site.english)).toEqual(['Copy Path']);
 	expect(sites.some(site => site.english === 'Chat')).toBe(false);
 });
+
+test('focus commands use the view template while removed view contributions stay out', () => {
+	const reference = { commandPalette: [
+		{ id: 'output.focus', title: 'Focus on Output View', description: 'Focus on Output View' },
+		{ id: 'copilot.focus', title: 'Focus on Chat View' },
+	], nlsKeys: { copilot: { Chat: chat + '#chat' } } };
+	const sites = inventory(index, reference, units, [{ file: 'app/views.rs', text: 'fn views() { register("output.focus"); register("copilot.focus"); }' }]);
+	expect(sites.filter(site => site.status === 'lookup').map(site => site.keys[0].key)).toEqual(['focus view', 'focus view']);
+});

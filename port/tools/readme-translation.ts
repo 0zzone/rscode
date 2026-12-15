@@ -57,7 +57,7 @@ if (import.meta.main) {
 		'',
 		`These estimates match the port against VS Code ${version} and skip features marked removed or inapplicable in the ledger. The [offline inventory](port/tools/readme-translation.ts) flags ${matched - routed.length} possible missing lookups. Another ${review} unmatched strings await review and are excluded from both percentages. Run \`bun port/tools/readme-translation.ts --inventory\` to see each use.`,
 		'',
-		'Pack coverage shows how many lookup sites have a translation. Estimated UI coverage divides the same count by all matched sites, including those still in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).',
+		'Pack coverage counts sites with a nonempty entry, even when the pack keeps the English wording. Estimated UI coverage divides that count by all matched sites. Both estimates cover the core UI and exclude extension-supplied text. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).',
 		'',
 		'| Language | Version | Pack coverage | Estimated UI coverage |',
 		'|---|---|---:|---|',
