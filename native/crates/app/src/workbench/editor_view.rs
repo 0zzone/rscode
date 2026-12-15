@@ -1539,12 +1539,23 @@ impl Workbench {
                         let minimap_width = minimap.as_ref().map_or(0., |minimap| minimap.width as f32);
                         let viewport = Viewport { width: width - metrics.content_left() - minimap_width, height, char_width: metrics.char_width, line_height: metrics.line_height, sticky_scroll_lines, top_whitespace, stop_rendering_line_after, vertical_scrollbar_width, horizontal_scrollbar_height };
                         let minimap = minimap.map(|minimap| (minimap, pixel_ratio as f64));
-                        laid_out.update(cx, |workbench, cx| {
-                            workbench.group_laid_out(group, |workbench| match drawn {
-                                Some(id) => workbench.with_code_editor(id, |workbench| workbench.editor_laid_out(viewport, minimap, cx)),
-                                None => workbench.editor_laid_out(viewport, minimap, cx),
-                            })
+                        let changed = laid_out.update(cx, |workbench, _| {
+                            let mut changed = false;
+                            workbench.group_laid_out(group, |workbench| {
+                                changed = match drawn {
+                                    Some(id) => workbench.with_code_editor(id, |workbench| workbench.editor_laid_out(viewport, minimap)),
+                                    None => workbench.editor_laid_out(viewport, minimap),
+                                }
+                            });
+                            changed
                         });
+                        // The part view drawing the editor (or the editor window) draws it again, the other parts
+                        // keep their frame.
+                        if changed {
+                            super::part_view::redraw_after_frame(window, cx);
+                            let ping = laid_out.read(cx).root_ping.clone();
+                            cx.defer(move |cx| ping.update(cx, |_, cx| cx.notify()));
+                        }
                     },
                     move |bounds, _, window, cx| {
                         if !inactive {
@@ -1779,7 +1790,8 @@ impl Workbench {
 
     /// The text area got its size: the group's viewport follows it, which can clamp the scroll position and
     /// change the visible lines; the lines drawn widen the scrollable content (`ViewLines._ensureMaxLineWidth`).
-    pub(super) fn editor_laid_out(&mut self, viewport: Viewport, minimap: Option<(MinimapLayoutInfo, f64)>, cx: &mut Context<Self>) {
+    /// Returns whether the editor draws differently now, which only the view that drew it shows.
+    pub(super) fn editor_laid_out(&mut self, viewport: Viewport, minimap: Option<(MinimapLayoutInfo, f64)>) -> bool {
         let resized = self.editors.viewport != viewport;
         let font_changed = (self.editors.viewport.char_width, self.editors.viewport.line_height) != (viewport.char_width, viewport.line_height);
         let minimap_changed = self.minimap.info != minimap;
@@ -1815,9 +1827,7 @@ impl Workbench {
         if (resized || moved) && self.editors.drawn.is_none() {
             self.host.send_visible_ranges(&self.editors);
         }
-        if resized || moved || widened || minimap_changed || rewrapped {
-            cx.notify();
-        }
+        resized || moved || widened || minimap_changed || rewrapped
     }
 
     /// The wheel scrolls the editor in `StandardWheelEvent` units: 40 browser pixels or one line per notch. With
@@ -1994,6 +2004,8 @@ impl Workbench {
                 }
                 let hovered_slider = move |window: &Window| sliders.iter().any(|slider| slider.contains(&window.mouse_position()));
                 let painted_hover = hovered_slider(window);
+                // The view this paints in draws the slider's hover again, not the whole window.
+                let painted_in = window.current_view();
                 let workbench_moved = workbench.clone();
                 window.on_mouse_event(move |event: &MouseMoveEvent, phase, window, cx| {
                     if phase != DispatchPhase::Bubble {
@@ -2003,7 +2015,7 @@ impl Workbench {
                         let along = if drag.axis == Axis::Vertical { event.position.y } else { event.position.x };
                         workbench_moved.update(cx, |workbench, cx| workbench.drag_slider(drag, f32::from(along), cx));
                     } else if hovered_slider(window) != painted_hover {
-                        window.refresh();
+                        cx.notify(painted_in);
                     }
                 });
                 let workbench_released = workbench.clone();
@@ -2731,7 +2743,7 @@ impl Workbench {
         let before = (editor.selections.clone(), editor.folding.hidden().to_vec());
         if editor.click_fold_control(line, icon, modifiers.alt, middle || modifiers.shift) {
             let moved = editor.selections != before.0;
-            self.cursor_position_changed(Cursor { moved, source: "mouse", reveal: Reveal::CenterIfOutside(Position::new(line, 0)) }, cx);
+            self.editor_cursor_changed(Cursor { moved, source: "mouse", reveal: Reveal::CenterIfOutside(Position::new(line, 0)) }, cx);
             self.folds_changed(&before.1);
         }
     }
@@ -2956,7 +2968,7 @@ impl Workbench {
                 }
             };
             let moved = editor.selections != before;
-            self.cursor_position_changed(Cursor { moved, source: "mouse", reveal: if reveal { shown } else { Reveal::Nothing } }, cx);
+            self.editor_cursor_changed(Cursor { moved, source: "mouse", reveal: if reveal { shown } else { Reveal::Nothing } }, cx);
             return;
         }
         match click_count {
@@ -2970,7 +2982,7 @@ impl Workbench {
             _ if select && (column_selection || modifiers.alt) => {
                 let shown = editor.column_select_to_pointer(line, mouse_column(visible), true);
                 let moved = editor.selections != before;
-                self.cursor_position_changed(Cursor { moved, source: "mouse", reveal: if reveal { shown } else { Reveal::Nothing } }, cx);
+                self.editor_cursor_changed(Cursor { moved, source: "mouse", reveal: if reveal { shown } else { Reveal::Nothing } }, cx);
                 return;
             }
             _ if select => editor.move_to_select(position),
@@ -2979,7 +2991,7 @@ impl Workbench {
         let moved = editor.selections != before;
         // `NavigationCommandRevealType.None` leaves the scroll.
         let reveal = if reveal { Reveal::All } else { Reveal::Nothing };
-        self.cursor_position_changed(Cursor { moved, source: "mouse", reveal }, cx);
+        self.editor_cursor_changed(Cursor { moved, source: "mouse", reveal }, cx);
     }
 
     /// `editor.multiCursorModifier`: any value but `ctrlCmd` is Alt (editorOptions.ts `_multiCursorModifierFromString`).
@@ -2994,7 +3006,7 @@ impl Workbench {
         let before = editor.selections.clone();
         let reveal = editor.column_select_to_pointer(line, mouse_column(visible), extend);
         let moved = editor.selections != before;
-        self.cursor_position_changed(Cursor { moved, source: "mouse", reveal }, cx);
+        self.editor_cursor_changed(Cursor { moved, source: "mouse", reveal }, cx);
     }
 
     /// Runs an editor command; false when its precondition does not hold.
@@ -3007,7 +3019,7 @@ impl Workbench {
             return false;
         };
         let moved = editor.selections != before;
-        self.cursor_position_changed(Cursor { moved, source, reveal }, cx);
+        self.editor_cursor_changed(Cursor { moved, source, reveal }, cx);
         self.folds_changed(&hidden_before);
         true
     }

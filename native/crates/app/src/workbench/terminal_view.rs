@@ -89,6 +89,8 @@ pub struct TerminalView {
     cursor_blinking: bool,
     cursor_blink_off: bool,
     cursor_blink_running: bool,
+    /// The view that drew the Terminal view last: the panel's part view, or the part's it moved to.
+    drawn_in: Option<gpui::EntityId>,
     /// The Cmd+trackpad zoom's fraction of a step not applied yet.
     pub(super) zoom_remainder: f32,
     /// Set once a terminal was created: `terminalHasBeenCreated`.
@@ -224,6 +226,7 @@ impl TerminalView {
             cursor_blinking: false,
             cursor_blink_off: false,
             cursor_blink_running: false,
+            drawn_in: None,
             zoom_remainder: 0.,
             find: super::terminal_find::TerminalFind::new(cx),
             has_been_created: false,
@@ -242,6 +245,10 @@ impl TerminalView {
             initial_hint_dismissed: Default::default(),
             more_actions_bounds: Default::default(),
         }
+    }
+
+    pub(super) fn drawn_in(&self) -> Option<gpui::EntityId> {
+        self.drawn_in
     }
 
     pub(super) fn active_instance_id(&self) -> Option<u32> {
@@ -581,6 +588,7 @@ impl Workbench {
                 if workbench.terminal_view.groups.is_empty() {
                     workbench.create_terminal(None, false, window, cx);
                 }
+                workbench.terminal_view.drawn_in = Some(window.current_view());
                 workbench.terminal_body(window, cx).into_any_element()
             },
             actions: |workbench, _, cx| workbench.terminal_title_actions(cx).into_any_element(),
@@ -961,12 +969,21 @@ impl Workbench {
         self.task_output(id, &processed.text, cx);
         self.record_terminal_history(id, &processed.shell_events);
         let finished = processed.shell_events.iter().any(|event| matches!(event, crate::terminal::shell_integration::ShellEvent::CommandFinished(_)));
+        // A running command's output (`ExecutionData`) goes to the host alone; a command's start or end decorates.
+        let command_changed = processed.shell_events.iter().any(|event| !matches!(event, crate::terminal::shell_integration::ShellEvent::ExecutionData(_)));
         self.terminal_output_to_host(id, processed);
         if finished {
             self.terminal_command_finished_quick_fixes(id, cx);
         }
+        let notifications = self.terminal_view.instance(id).is_some_and(|instance| !instance.osc99_sequences.is_empty());
         self.terminal_osc99(id, window, cx);
-        cx.notify();
+        // xterm.js draws its own canvas: plain output changes the terminal alone. A task's output feeds its problem
+        // matchers (Problems, the status bar), a command's start or end its decorations and the host, a
+        // notification sequence a toast.
+        match notifications || command_changed || self.runs_task(id) {
+            true => cx.notify(),
+            false => self.notify_terminal_parts(id, cx),
+        }
         input_changed
     }
 
@@ -1060,11 +1077,16 @@ impl Workbench {
                 let running = workbench.update(cx, |workbench, cx| {
                     let view = &mut workbench.terminal_view;
                     view.cursor_blink_off = view.cursor_blinking && !view.cursor_blink_off;
-                    if view.cursor_blinking {
-                        cx.notify();
-                    }
                     view.cursor_blink_running = !view.instances.is_empty();
-                    view.cursor_blink_running
+                    let running = view.cursor_blink_running;
+                    // The focused terminal's cursor: the view that draws it.
+                    if view.cursor_blinking {
+                        match view.active_instance_id() {
+                            Some(id) => workbench.notify_terminal_parts(id, cx),
+                            None => cx.notify(),
+                        }
+                    }
+                    running
                 });
                 if !matches!(running, Ok(true)) {
                     break;
@@ -1348,6 +1370,7 @@ impl Workbench {
         let mac_option_is_meta = self.setting("terminal.integrated.macOptionIsMeta") == true;
         let Some(instance) = self.terminal_view.active_instance_mut() else { return false };
         let application_cursor = instance.term.mode().contains(TermMode::APP_CURSOR);
+        let shown = instance.id;
         match keys::evaluate(keystroke, application_cursor, mac_option_is_meta) {
             // A task terminal whose process ended closes on any key (`waitOnExit`).
             KeyResult::Send(_) if instance.waiting_on_exit => {
@@ -1367,7 +1390,7 @@ impl Workbench {
             KeyResult::None => return false,
         }
         self.sync_terminals_to_host();
-        cx.notify();
+        self.notify_terminal_parts(shown, cx);
         true
     }
 

@@ -168,7 +168,8 @@ impl Workbench {
                 commenting.ranges = ranges;
                 // `update(editor, infos, cursorLine)`: the cursor's line is emphasized until the pointer moves.
                 commenting.hover_line = commenting.hover_line.or(Some(cursor_line));
-                cx.notify();
+                // The ranges show in the editor's gutter.
+                workbench.notify_active_editor_parts(cx);
             });
         }));
     }

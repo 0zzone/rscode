@@ -154,7 +154,7 @@ fn live_views() -> Vec<Rc<Offscreen>> {
 fn upload_painted(cx: &mut App) {
     for view in live_views() {
         let Some(handle) = view.state.borrow().window.filter(|_| view.state.borrow().damage.is_some()) else { continue };
-        let _ = handle.update(cx, |_, window, _| view.upload(window));
+        let _ = handle.update(cx, |_, window, cx| view.upload(window, cx));
     }
 }
 
@@ -169,6 +169,8 @@ pub struct Offscreen {
 struct OffscreenState {
     /// The GPUI window the view was last placed in.
     window: Option<AnyWindowHandle>,
+    /// The GPUI view whose paint paints the texture, which draws again for a new texture.
+    painted_in: Option<gpui::EntityId>,
     /// GPUI's scale over GTK's: GTK pixels per GPUI pixel, the page's zoom.
     zoom: f64,
     /// The part of the view GPUI shows, in device pixels from the view's origin, and the texture holding it.
@@ -247,6 +249,7 @@ impl Offscreen {
         let mut element = canvas(
             move |_, window, _| hit.iter().map(|rect| window.insert_hitbox(*rect, HitboxBehavior::BlockMouse)).collect::<Vec<Hitbox>>(),
             move |_, hitboxes, window, _| {
+                view.state.borrow_mut().painted_in = Some(window.current_view());
                 if let Some((texture, _)) = view.state.borrow().texture {
                     let shown = view.state.borrow().shown;
                     let logical = |pixels: DevicePixels| px(pixels.0 as f32 / scale);
@@ -322,7 +325,7 @@ impl Offscreen {
     }
 
     /// Copies what GTK painted inside the shown part into the texture.
-    fn upload(&self, window: &mut Window) {
+    fn upload(&self, window: &mut Window, cx: &mut App) {
         let mut state = self.state.borrow_mut();
         let Some(damage) = state.damage.take() else { return };
         let shown = state.shown;
@@ -340,7 +343,11 @@ impl Offscreen {
                 window.remove_dynamic_texture(texture);
             }
             state.texture = window.create_dynamic_texture(shown.size, &bytes, stride).ok().map(|texture| (texture, shown.size));
-            window.refresh();
+            // The view painting the texture paints the new one; the rest of the window is as it was.
+            match state.painted_in {
+                Some(view) => cx.notify(view),
+                None => window.refresh(),
+            }
             return;
         }
         let (texture, _) = state.texture.expect("not rebuilt");

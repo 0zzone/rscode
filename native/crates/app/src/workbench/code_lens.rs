@@ -290,7 +290,10 @@ impl Workbench {
                 workbench.put_code_lenses_in_cache();
                 workbench.release_code_lens_lists(old);
                 workbench.resolve_code_lenses_soon(cx);
-                cx.notify();
+                match workbench.code_lenses.model_id {
+                    Some(id) => workbench.notify_editor_parts(Some(id), cx),
+                    None => cx.notify(),
+                }
             });
         }));
     }

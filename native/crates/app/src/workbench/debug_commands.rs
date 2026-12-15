@@ -766,7 +766,7 @@ mod tests {
                 let focus = super::super::debug_service::DebugFocus { session: Some("s".into()), thread: Some(1), frame: Some(3) };
                 workbench.set_debug_focus(focus, super::super::debug_service::Reveal::TakingFocus, window, cx);
                 if !laid_out {
-                    workbench.editor_laid_out(viewport, None, cx);
+                    _ = workbench.editor_laid_out(viewport, None);
                 }
                 workbench.editors.active().unwrap().scroll.top
             })

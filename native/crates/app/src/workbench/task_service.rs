@@ -781,6 +781,11 @@ impl Workbench {
         (!matchers.is_empty()).then(|| ProblemCollector::new(matchers, &WorkbenchMarkers(self)))
     }
 
+    /// Whether terminal `terminal` runs a task, whose output its problem matchers read.
+    pub(super) fn runs_task(&self, terminal: u32) -> bool {
+        self.tasks.active.iter().any(|active| active.terminal == terminal)
+    }
+
     /// Task terminal output for its problem collector.
     pub(super) fn task_output(&mut self, terminal: u32, text: &str, cx: &mut Context<Self>) {
         let Some(index) = self.tasks.active.iter().position(|active| active.terminal == terminal) else { return };
