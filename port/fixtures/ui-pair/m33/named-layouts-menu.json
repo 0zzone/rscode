@@ -1,5 +1,5 @@
 [
-	{ "wait": 4000 },
+	{ "wait": 9500 },
 	{ "click": [600, 300], "foreground": true },
 	{ "wait": 600 },
 	{ "hotkey": ["cmd", "shift", "p"], "foreground": true },
@@ -15,5 +15,16 @@
 	{ "shot": "title-bar" },
 	{ "click": [1001, 18], "foreground": true },
 	{ "wait": 1000 },
-	{ "shot": "menu" }
+	{ "shot": "menu" },
+	{ "key": "escape", "foreground": true },
+	{ "wait": 1000 },
+	{ "hotkey": ["cmd", ","], "foreground": true },
+	{ "wait": 2400 },
+	{ "shot": "layout-ui" },
+	{ "click": [303, 186], "foreground": true },
+	{ "wait": 1700 },
+	{ "shot": "layout-tab" },
+	{ "click": [815, 108], "foreground": true },
+	{ "wait": 1700 },
+	{ "shot": "layout-json" }
 ]
