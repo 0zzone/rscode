@@ -588,7 +588,7 @@ pub fn word_occurrences(lines: &[String], word: &str) -> Vec<(usize, Range<usize
 pub fn line_overflow(text: &str, limit: Option<usize>) -> Option<(usize, usize, String)> {
     let limit = limit.filter(|limit| text.len() > *limit)?;
     let (byte, _) = text.char_indices().nth(limit)?;
-    Some((limit, byte, format!("Show more ({})", overflowing_char_count(text[byte..].chars().count()))))
+    Some((limit, byte, crate::nls::localize_args("vs/editor/common/viewLayout/viewLineRenderer#showMore", "Show more ({0})", &[&overflowing_char_count(text[byte..].chars().count())])))
 }
 
 /// viewLines.css .mtkoverflow: the label in the editor font, 4px padding and a 1px border on both sides.
@@ -599,7 +599,7 @@ pub fn show_more_width(label: &str, char_width: f32) -> f32 {
 /// viewLineRenderer.ts `renderOverflowingCharCount`.
 fn overflowing_char_count(count: usize) -> String {
     match count {
-        0..1024 => format!("{count} chars"),
+        0..1024 => crate::nls::localize_args("vs/editor/common/viewLayout/viewLineRenderer#overflow.chars", "{0} chars", &[&count.to_string()]),
         1024..1_048_576 => format!("{:.1} KB", count as f64 / 1024.),
         _ => format!("{:.1} MB", count as f64 / 1024. / 1024.),
     }
