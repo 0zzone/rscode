@@ -3,7 +3,7 @@
 //! and the changes of the workspace folder, of extension watchers and of extension providers (`$onFileEvent`).
 
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::mpsc::{Receiver, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -598,6 +598,8 @@ fn source_targets(files: &[SourceTarget]) -> Value {
 
 #[cfg(test)]
 mod tests {
+    use std::path::PathBuf;
+
     use config::registry::Registry;
 
     use super::*;
