@@ -289,3 +289,16 @@ fn clicking_a_text_setting_input_focuses_it_and_writes_typed_text(cx: &mut TestA
     cx.simulate_click(input.center(), gpui::Modifiers::none());
     assert!(workbench.update_in(cx, |workbench, window, _| workbench.settings_editor.value_focus.is_focused(window)));
 }
+
+#[test]
+fn translated_filter_preserves_query_and_copied_setting_json() {
+    let _pack = crate::nls::test_pack::set(serde_json::json!({
+        "vs/workbench/contrib/preferences/browser/settingsSearchMenu": { "modifiedSettingsSearch": "Zmienione" }
+    }));
+    let actions = super::filter_menu_actions("@modified");
+    let crate::menus::MenuAction::Command { id, title, checked, .. } = &actions[0] else { panic!() };
+    assert_eq!(title, "Zmienione");
+    assert!(*checked);
+    assert_eq!(super::apply_filter_action("font", id), "font @modified");
+    assert_eq!(super::setting_as_json("editor.fontFamily", &serde_json::json!("Modified")), r#""editor.fontFamily": "Modified""#);
+}
