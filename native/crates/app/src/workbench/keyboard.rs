@@ -700,7 +700,8 @@ impl Workbench {
             };
             context.insert("activeEditor".into(), json!(pane));
             // contextkeys.ts `applyAvailableEditorIds`; every use reads it as a boolean, so the showing editor's id stands in for the list.
-            if let Some((_, editor_id)) = self.active_editor_type() {
+            // `getAvailableEditorIds`: none while an untitled file's contents belong to its editor (`canSwitchUntitledEditor`).
+            if let Some((_, editor_id)) = self.active_editor_type().filter(|(resource, editor_id)| self.can_switch_untitled_editor(resource, editor_id)) {
                 context.insert("activeEditorAvailableEditorIds".into(), json!(editor_id));
             }
             self.webview_editor_context(&mut context);

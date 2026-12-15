@@ -991,4 +991,31 @@ mod tests {
         assert_eq!(css_color(gpui::Rgba { r: 1., g: 1., b: 1., a: 0.333 }), "rgba(255, 255, 255, 0.33)");
         assert_eq!(font_ligatures(&json!(false)), "\"liga\" off, \"calt\" off");
     }
+
+    /// themeing.test.ts "Webview find colors" (1.151.0, #352678): both high contrast themes export the find match
+    /// backgrounds and foregrounds, and a customization wins.
+    #[test]
+    fn high_contrast_themes_export_the_find_colors_and_respect_customizations() {
+        let folder = std::path::Path::new(env!("VSCODE_SRC")).join("extensions/theme-defaults");
+        let extension = exthost::scan::scan_extension(&folder, true).unwrap();
+        let keys = ["findMatchBackground", "findMatchForeground", "findMatchHighlightBackground", "findMatchHighlightForeground"];
+        for id in ["Default High Contrast", "Default High Contrast Light"] {
+            let mut theme = crate::theme::load_theme(std::slice::from_ref(&extension), id).unwrap();
+            let styles = |theme: &Theme| theme_data(theme, id, &json!({}), false, false)["styles"].clone();
+            let defaults = styles(&theme);
+            assert!(keys.iter().all(|key| defaults[format!("vscode-editor-{key}")].is_string()), "{id}: {defaults}");
+            theme.set_customizations(
+                &json!({
+                    "editor.findMatchBackground": "#123456",
+                    "editor.findMatchForeground": "#ffffff",
+                    "editor.findMatchHighlightBackground": "#23456780",
+                    "editor.findMatchHighlightForeground": "#eeeeee",
+                }),
+                &json!({}),
+            );
+            let customized = styles(&theme);
+            let values: Vec<_> = keys.iter().map(|key| customized[format!("vscode-editor-{key}")].as_str().unwrap().to_owned()).collect();
+            assert_eq!(values, ["#123456", "#ffffff", "rgba(35, 69, 103, 0.5)", "#eeeeee"], "{id}");
+        }
+    }
 }

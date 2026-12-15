@@ -457,6 +457,8 @@ pub struct Workbench {
     goto_symbol: goto_symbol::GotoSymbol,
     definition_link: goto_definition_link::DefinitionLink,
     text_selection: text_selection::TextSelection,
+    /// The button of the last press on rendered markdown with links, which the link's click reads (markdown_view.rs).
+    markdown_link_button: std::rc::Rc<std::cell::Cell<gpui::MouseButton>>,
     document_highlights: document_highlights::DocumentHighlights,
     document_symbols: document_symbols::DocumentSymbols,
     references_peek: references_peek::ReferencesPeek,
@@ -904,6 +906,7 @@ impl Workbench {
             goto_symbol: Default::default(),
             definition_link: Default::default(),
             text_selection: Default::default(),
+            markdown_link_button: std::rc::Rc::new(std::cell::Cell::new(gpui::MouseButton::Left)),
             document_highlights: Default::default(),
             document_symbols: Default::default(),
             references_peek: references_peek::ReferencesPeek::new(cx),

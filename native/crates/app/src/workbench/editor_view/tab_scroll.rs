@@ -16,6 +16,9 @@ use super::TabRow;
 
 /// multiEditorTabsControl.ts `TAB_WIDTH.fit`: with less room than this left beside them, sticky tabs scroll too.
 const TAB_WIDTH_FIT: f32 = 120.;
+/// multieditortabscontrol.css `--tab-sizing-fit-max-width` (1.151.0, #350299): a Fit tab is as wide as its label up
+/// to this, and truncates past it.
+pub(in crate::workbench) const FIT_TAB_MAX_WIDTH: f32 = 400.;
 /// `--modern-ui-connected-tab-shoulder-radius` and `--modern-ui-connected-tab-cap-radius`: 6px plus the stroke.
 pub(in crate::workbench) const CONNECTED_TAB_RADIUS: f32 = 7.;
 /// multiEditorTabsControl.ts `MOUSE_WHEEL_EVENT_THRESHOLD` (ms) and `MOUSE_WHEEL_DISTANCE_THRESHOLD`.
@@ -34,6 +37,27 @@ pub(in crate::workbench) struct TabScroll {
     laid_out: Rc<RefCell<Vec<u32>>>,
     /// The active tab and the bar's widths the last reveal ran for.
     revealed: Rc<Cell<Option<(u32, f32, f32)>>>,
+    /// The widest a Fit tab of the bar may be, `updateFitTabMaxWidth` from the last layout's widths.
+    pub(in crate::workbench) fit_max_width: Rc<Cell<Option<f32>>>,
+}
+
+/// multiEditorTabsControl.ts `updateFitTabMaxWidth` without wrapping and the max-width rules of
+/// multieditortabscontrol.css and connectedEditorTabs.css (1.151.0, #350299): a Fit tab is at most 400px and at most
+/// the bar's width less the Add Tab button and the sticky tabs (which count only while 120px stays beside them); a
+/// connected tab outside the upper bar also leaves room for both its shoulders, so revealing it shows its Close action.
+/// `None` before the bar was laid out.
+pub(in crate::workbench) fn fit_tab_max_width(area_width: f32, add_tab_width: f32, sticky_width: f32, connected_shoulders: bool) -> Option<f32> {
+    if area_width <= 0. {
+        return None;
+    }
+    let mut available = area_width - add_tab_width - sticky_width;
+    if sticky_width > 0. && available < TAB_WIDTH_FIT {
+        available += sticky_width;
+    }
+    if connected_shoulders {
+        available -= 2. * CONNECTED_TAB_RADIUS;
+    }
+    Some(FIT_TAB_MAX_WIDTH.min(available.max(0.)))
 }
 
 /// connectedTabClipping.ts `updateConnectedTabClipping` for the active connected tab, in its own coordinates.
@@ -91,6 +115,12 @@ impl Workbench {
             false => tabs.start,
         };
         scroll.sticky_width.set(if fixed > tabs.start { sticky_width } else { 0. });
+        let place = if upper { AddTabPlace::UpperBar } else { AddTabPlace::AfterLastTab { gap: 0. } };
+        let add_tab = self.add_tab_button(group, place, window, cx);
+        // The button's width with its margins, as the last frame measured it.
+        let add_tab_width = if add_tab.is_some() { self.tab_wrap(group).add_tab_width.get() } else { 0. };
+        let all_sticky_width: f32 = tabs.clone().filter_map(|index| self.sticky_tab_width(index)).sum();
+        scroll.fit_max_width.set(fit_tab_max_width(scroll.area_width.get(), add_tab_width, all_sticky_width, !upper && self.connected_editor_tabs()));
         let scrolled = fixed..tabs.end;
         let ids: Vec<u32> = scrolled.clone().map(|index| self.editors.editors[index].model_id).collect();
         let clip = match !upper && scrolled.contains(&active) && *scroll.laid_out.borrow() == ids {
@@ -110,8 +140,6 @@ impl Workbench {
         let has_left_neighbor = active > tabs.start;
         let last = active + 1 == tabs.end;
         let (measured, laid_out) = (scroll.clone(), scroll.clone());
-        let place = if upper { AddTabPlace::UpperBar } else { AddTabPlace::AfterLastTab { gap: 0. } };
-        let add_tab = self.add_tab_button(group, place, window, cx);
         let end = tabs.end;
         div()
             .relative()
@@ -316,6 +344,78 @@ mod tests {
         });
         cx.run_until_parked();
         assert_eq!(workbench.read_with(cx, |workbench, _| workbench.tab_scroll(workbench.editors.id, false).laid_out.borrow().len()), 30);
+    }
+
+    /// multiEditorTabsControl.test.ts "fit tabs cap exceptionally long labels while preserving normal widths and
+    /// scrolling" (1.151.0, #350299), for the pill and connected styles: the long tab is 400px wide, the normal ones
+    /// keep their label's width, and in a narrow window the long tab stays within the bar, which scrolls.
+    #[gpui::test]
+    fn fit_tabs_cap_exceptionally_long_labels_while_preserving_normal_widths_and_scrolling(cx: &mut TestAppContext) {
+        let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
+        let themes = scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
+        let theme = load_theme(&[themes], "Dark Modern").unwrap();
+        let dir = std::env::temp_dir().join(format!("code-gpui-fit-tab-cap-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("User")).unwrap();
+        let long_name = format!("an-exceptionally-long-filename-{}.ts", "with-more-details-".repeat(12));
+        let settings_service = config::service::Settings::load(config::registry::Registry::with_extensions(&[]), dir.join("User"), None);
+        let settings_service = std::sync::Arc::new(std::sync::Mutex::new(settings_service));
+        let (workbench, cx) = cx.add_window_view(|window, cx| {
+            let mut workbench = Workbench::new(theme, app_root.clone(), None, Languages::new(&[]), settings_service, HostSync::new(std::sync::mpsc::channel().0), cx);
+            for name in ["short.ts", "a-normal-filename-with-details.ts", long_name.as_str()] {
+                let path = dir.join(name);
+                std::fs::write(&path, "text").unwrap();
+                workbench.open_file(path, true, window, cx);
+            }
+            workbench
+        });
+        let widths = |workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext| {
+            workbench.read_with(cx, |workbench, _| {
+                let scroll = workbench.tab_scroll(workbench.editors.id, false);
+                let tabs: Vec<f32> = (0..3).map(|index| f32::from(scroll.handle.bounds_for_item(index).unwrap().size.width)).collect();
+                (tabs, f32::from(scroll.handle.bounds().size.width), f32::from(scroll.handle.max_offset().x))
+            })
+        };
+        for style in ["pill", "connected"] {
+            cx.simulate_resize(gpui::size(px(1600.), px(900.)));
+            workbench.update(cx, |workbench, cx| {
+                workbench.update_setting("workbench.experimental.modernUIEditorTabStyle", json!(style));
+                cx.notify();
+            });
+            cx.run_until_parked();
+            // Two frames: the bar's widths come from the last layout.
+            workbench.update(cx, |_, cx| cx.notify());
+            cx.run_until_parked();
+            let (tabs, bar, _) = widths(&workbench, cx);
+            assert!((tabs[2] - FIT_TAB_MAX_WIDTH).abs() < 1. / 32., "{style}: the long tab is capped: {tabs:?} in {bar}");
+            assert!(tabs[0] < tabs[1] && tabs[1] < tabs[2], "{style}: the normal tabs are narrower: {tabs:?}");
+
+            cx.simulate_resize(gpui::size(px(240.), px(900.)));
+            cx.run_until_parked();
+            workbench.update(cx, |_, cx| cx.notify());
+            cx.run_until_parked();
+            let (tabs, bar, overflow) = widths(&workbench, cx);
+            assert!(tabs[2] <= bar + 1. / 32., "{style}: the long tab stays within the bar: {tabs:?} in {bar}");
+            assert!(overflow > 0., "{style}: the bar scrolls");
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    /// multiEditorTabsControl.test.ts "fit tabs reserve sticky tabs, connected terminal space, and Add Tab from their
+    /// viewport-based maximum" (1.151.0, #350299), on `updateFitTabMaxWidth`'s arithmetic.
+    #[test]
+    fn fit_tabs_reserve_sticky_tabs_connected_shoulders_and_add_tab_from_their_maximum() {
+        // A wide bar: the cap.
+        assert_eq!(fit_tab_max_width(1200., 30., 0., false), Some(FIT_TAB_MAX_WIDTH));
+        // A narrow bar: its width less the Add Tab button and the sticky tabs.
+        assert_eq!(fit_tab_max_width(300., 30., 56., false), Some(214.));
+        // Less than 120px beside the sticky tabs: they no longer count.
+        assert_eq!(fit_tab_max_width(200., 30., 56., false), Some(170.));
+        // A connected tab leaves room for both shoulders.
+        assert_eq!(fit_tab_max_width(300., 0., 0., true), Some(300. - 2. * CONNECTED_TAB_RADIUS));
+        // Never negative; not before the first layout.
+        assert_eq!(fit_tab_max_width(10., 30., 0., true), Some(0.));
+        assert_eq!(fit_tab_max_width(0., 30., 0., false), None);
     }
 
     #[test]
