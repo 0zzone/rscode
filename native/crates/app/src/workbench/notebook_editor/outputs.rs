@@ -83,12 +83,15 @@ impl Workbench {
     /// `resolveMimeTypes`: the output's mimes with their renderers (notebook/renderers.rs `output_mime_types`), in
     /// the display order Change Presentation left, with the renderers it picked first.
     pub(in crate::workbench) fn output_presentations(&self, view_type: &str, output: &notebook::Output) -> Vec<(String, Option<Renderer>)> {
+        self.output_presentations_with(view_type, output, &renderers::renderers(&self.extensions))
+    }
+
+    pub(in crate::workbench) fn output_presentations_with(&self, view_type: &str, output: &notebook::Output, renderers: &[Renderer]) -> Vec<(String, Option<Renderer>)> {
         let setting = self.setting("notebook.displayOrder");
         let display_order: Vec<String> = match &self.notebook_views.mime_order {
             Some((from, order)) if *from == setting => order.clone(),
             _ => setting.as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_owned).collect(),
         };
-        let renderers = renderers::renderers(&self.extensions);
         let mimes: Vec<&str> = output.items.iter().map(|item| item.mime.as_str()).collect();
         let preferred = |mime: &str| self.notebook_views.preferred_renderers.get(&(view_type.to_owned(), mime.to_owned())).map(String::as_str);
         renderers::output_mime_types(&display_order, &mimes, &renderers, preferred).into_iter().map(|(mime, renderer)| (mime.to_owned(), renderer.cloned())).collect()
