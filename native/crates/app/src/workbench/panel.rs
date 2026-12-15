@@ -140,6 +140,7 @@ impl Workbench {
             Outcome::done()
         });
         self.panel.views.push(view);
+        *self.movable_views_cache.borrow_mut() = None;
     }
 
     /// panelActions.ts and auxiliaryBarActions.ts.
@@ -288,7 +289,7 @@ impl Workbench {
         if !self.panel_view_visible(id) {
             return;
         }
-        let container = match self.moved_panel_view(id).and_then(|view| self.movable_views().into_iter().find(|movable| movable.id == view)) {
+        let container = match self.moved_panel_view(id).and_then(|view| self.movable_view(view)) {
             Some(view) => self.view_container(&view),
             None => id,
         };

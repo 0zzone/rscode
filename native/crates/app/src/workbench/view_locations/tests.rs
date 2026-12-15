@@ -2,7 +2,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use exthost::scan::scan_extension;
-use gpui::{TestAppContext, VisualTestContext};
+use gpui::{IntoElement, TestAppContext, VisualTestContext};
 use serde_json::{Value, json};
 use storage::Storage;
 
@@ -852,6 +852,67 @@ fn a_drop_on_a_tab_clears_its_delayed_open(cx: &mut TestAppContext) {
     wait(400, cx);
     assert_eq!(workbench.read_with(cx, |workbench, _| workbench.active_container_in(Part::Panel)), Some(output));
     cx.simulate_mouse_up(tab, gpui::MouseButton::Left, gpui::Modifiers::none());
+}
+
+#[gpui::test]
+fn movable_views_list_is_built_once_until_the_inputs_change(cx: &mut TestAppContext) {
+    let (workbench, cx) = open(Arc::new(Mutex::new(Storage::in_memory())), cx);
+    let (ids, builds) = workbench.update(cx, |workbench, _| {
+        let first = workbench.movable_views();
+        let builds = workbench.movable_views_builds();
+        let again = workbench.movable_views();
+        let _ = workbench.movable_view(OUTLINE_VIEW);
+        let _ = workbench.views_in(EXPLORER_CONTAINER);
+        (first.iter().map(|view| view.id).collect::<Vec<_>>(), (builds, workbench.movable_views_builds(), again.len()))
+    });
+    assert!(ids.len() > 15, "built-ins plus panel views: {ids:?}");
+    assert_eq!(builds.0, builds.1, "the list is not rebuilt while its inputs are unchanged");
+    assert_eq!(builds.2, ids.len());
+}
+
+#[gpui::test]
+fn registering_a_panel_view_rebuilds_the_movable_views_list(cx: &mut TestAppContext) {
+    let (workbench, cx) = open(Arc::new(Mutex::new(Storage::in_memory())), cx);
+    let before = workbench.update(cx, |workbench, _| (workbench.movable_views().len(), workbench.movable_views_builds()));
+    workbench.update(cx, |workbench, _| {
+        workbench.register_panel_view(crate::workbench::panel::PanelView {
+            id: "workbench.view.cacheTest",
+            view_id: "workbench.view.cacheTest",
+            title: "Cache Test",
+            open: |_, _, _| {},
+            render: |_, _, _| gpui::div().into_any_element(),
+            actions: |_, _, _| gpui::div().into_any_element(),
+            visible: |_| true,
+            badge: |_| None,
+        });
+    });
+    let after = workbench.update(cx, |workbench, _| {
+        let views = workbench.movable_views();
+        (views.len(), workbench.movable_views_builds(), views.iter().any(|view| view.id == "workbench.view.cacheTest"))
+    });
+    assert_eq!(after.0, before.0 + 1);
+    assert!(after.2, "the registered panel view is in the rebuilt list");
+    assert!(after.1 > before.1, "registering rebuilds the list once");
+}
+
+#[gpui::test]
+fn setting_tree_views_rebuilds_the_movable_views_list(cx: &mut TestAppContext) {
+    let (workbench, cx) = open(Arc::new(Mutex::new(Storage::in_memory())), cx);
+    let before = workbench.update(cx, |workbench, _| (workbench.movable_views().len(), workbench.movable_views_builds()));
+    // One contributed explorer view, as extension scans deliver it: no extension host needed.
+    let extension = exthost::scan::ScannedExtension {
+        id: "test.cache".into(),
+        location: "/ext/cache".into(),
+        description: json!({ "contributes": { "views": { "explorer": [{ "id": "test.cache.view", "name": "Cache Test View" }] } } }).into(),
+    };
+    workbench.update(cx, |workbench, cx| workbench.set_tree_views(std::slice::from_ref(&extension), cx));
+    let after = workbench.update(cx, |workbench, _| {
+        let views = workbench.movable_views();
+        (views.len(), workbench.movable_views_builds(), views.iter().any(|view| view.id == "test.cache.view"))
+    });
+    assert_eq!(after.0, before.0 + 1);
+    assert!(after.2, "the contributed view is in the rebuilt list");
+    assert!(after.1 > before.1, "setting the tree views rebuilds the list once");
 }
 
 /// compositeBar.ts `onDrop`: the end is the last of `visibleItems`, an unpinned one too; the line is on the last drawn item.

@@ -598,6 +598,9 @@ pub struct Workbench {
     /// StorageScope.PROFILE of the current profile, shared with the extension host's MainThreadStorage.
     pub(crate) profile_storage: Arc<Mutex<Storage>>,
     view_customizations_cache: view_locations::CustomizationsCache,
+    /// `movable_views` as last built, cleared by `register_panel_view` and `set_tree_views`. `RefCell` as
+    /// `moved_view_panes`: reads happen from `&self`.
+    movable_views_cache: std::cell::RefCell<Option<Rc<[view_locations::MovableView]>>>,
     /// StorageScope.APPLICATION: the default profile's storage, the same as `profile_storage` in that profile.
     application_storage: Arc<Mutex<Storage>>,
     /// StorageScope.WORKSPACE of the opened folder, shared with the extension host's MainThreadStorage.
@@ -1005,6 +1008,7 @@ impl Workbench {
             host_model_release: None,
             profile_storage: Arc::new(Mutex::new(Storage::in_memory())),
             view_customizations_cache: Default::default(),
+            movable_views_cache: Default::default(),
             application_storage: Arc::new(Mutex::new(Storage::in_memory())),
             workspace_storage: Arc::new(Mutex::new(Storage::in_memory())),
             user_data_profiles: Default::default(),
