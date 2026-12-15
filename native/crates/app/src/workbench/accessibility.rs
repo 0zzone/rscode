@@ -146,7 +146,7 @@ impl Workbench {
         }
     }
 
-    pub(super) fn accessibility_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn accessibility_context(&self, context: &mut crate::contextkey::KeyContext) {
         context.insert("accessibilityModeEnabled".into(), json!(self.is_screen_reader_optimized()));
         self.accessible_view_context(context);
     }

@@ -199,7 +199,7 @@ impl Workbench {
     }
 
     /// The service's and codeCoverageDecorations.ts's testingContextKeys.ts keys.
-    pub(super) fn testing_coverage_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn testing_coverage_context(&self, context: &mut crate::contextkey::KeyContext) {
         let selected = self.selected_coverage();
         let file = self.editors.active().and_then(|editor| self.file_coverage(&editor.document().uri()));
         let per_test = match &file {

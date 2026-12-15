@@ -3,7 +3,6 @@
 //! `renderInputBox` with `InlineEditInputBox`, and the undo and redo of the file edits they apply
 //! (explorerService.ts `applyBulkEdit`, files.contribution.ts `UndoCommand.addImplementation(110, 'explorer')`).
 
-use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -338,7 +337,7 @@ impl Workbench {
     }
 
     /// The Explorer's context keys (explorerView.ts `setContextKeys`, `onFocusChanged`, `itemsCopied`).
-    pub(super) fn explorer_context(&self, window: &Window, context: &mut HashMap<String, Value>) {
+    pub(super) fn explorer_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let Some(tree) = self.folder.as_ref() else { return };
         // The find widget is inside the tree's element, so the tree keeps the list's focus keys.
         let input_focused = self.explorer.input_focus.is_focused(window) || self.explorer.find.focus.is_focused(window);
@@ -346,7 +345,7 @@ impl Workbench {
         context.insert("foldersViewVisible".into(), json!(true));
         // The electron-browser externalTerminal contribution registers `terminal.explorerKind`, default `integrated`;
         // core-settings.json holds the browser registry, without it.
-        context.entry("config.terminal.explorerKind".into()).or_insert(json!("integrated"));
+        context.insert_if_absent("config.terminal.explorerKind".into(), json!("integrated"));
         context.insert("filesExplorerFocus".into(), json!(focused));
         context.insert("explorerViewletFocus".into(), json!(focused));
         // The Explorer is the only view of the side bar.
@@ -407,7 +406,7 @@ impl Workbench {
 
     /// explorerView.ts `resourceContext` (contextkeys.ts `ResourceContextKey`) of the focused row, in the view's scope:
     /// while the Explorer has focus it replaces the editor's resource keys, and no focused row clears them.
-    fn explorer_resource_context(&self, stat: Option<&Path>, context: &mut HashMap<String, Value>) {
+    fn explorer_resource_context(&self, stat: Option<&Path>, context: &mut crate::contextkey::KeyContext) {
         let keys = ["resource", "resourceScheme", "resourceFilename", "resourceDirname", "resourcePath", "resourceLangId", "resourceExtname", "resourceSet", "isFileSystemResource"];
         for key in keys {
             context.remove(key);
@@ -1713,7 +1712,7 @@ fn tree_exists(workbench: &WeakEntity<Workbench>, cx: &AsyncWindowContext, path:
 
 /// contextkeys.ts `AbstractResourceContextKey.set` of a resource of another scheme: its URI, `uriToPath` (the URI's
 /// path), `basename`/`extname` of the path, and `fileService.hasProvider`.
-fn non_file_resource_context(resource: &Resource, language: Option<&str>, has_provider: bool, context: &mut HashMap<String, Value>) {
+fn non_file_resource_context(resource: &Resource, language: Option<&str>, has_provider: bool, context: &mut crate::contextkey::KeyContext) {
     let uri = Uri { scheme: resource.scheme.clone(), authority: resource.authority.clone(), path: resource.path.clone(), query: resource.query.clone(), fragment: String::new() };
     let name = resource.basename();
     context.insert("resource".into(), json!(uri.to_string(false)));

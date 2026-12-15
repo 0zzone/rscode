@@ -3,7 +3,6 @@
 //! focused element sees it. Multi-chord mode, its status messages and the context keys live here too.
 
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -514,15 +513,15 @@ impl Workbench {
     /// `key_context` with `listScrollAtBoundary`, which only keybindings read (listCommands.ts,
     /// widgetNavigationCommands.ts). A draw that read it would depend on the focused list's scroll offset, so every
     /// part that evaluates a menu's `when` drew again on each frame of an Explorer scroll.
-    pub fn keybinding_context(&self, window: &Window) -> HashMap<String, Value> {
+    pub fn keybinding_context(&self, window: &Window) -> crate::contextkey::KeyContext {
         let mut context = self.key_context(window);
         self.list_scroll_context(window, &mut context);
         context
     }
 
     /// The context keys the keybindings' `when` clauses see: the keys extensions set, then the focused part's.
-    pub fn key_context(&self, window: &Window) -> HashMap<String, Value> {
-        let mut context = self.settings.lock().unwrap().configuration.context_keys();
+    pub fn key_context(&self, window: &Window) -> crate::contextkey::KeyContext {
+        let mut context = crate::contextkey::KeyContext::new(self.settings.lock().unwrap().configuration.context_keys());
         context.insert("isEditContextSupported".into(), json!(crate::webview::EDIT_CONTEXT_SUPPORTED));
         context.extend(self.context_keys.clone());
         // update.ts CONTEXT_UPDATE_STATE.
@@ -542,7 +541,7 @@ impl Workbench {
         context.insert("galleryFilterCapabilities".into(), json!("_Tag_ExtensionId_Category_ExtensionName_Target_Featured_SearchText_ExcludeWithFlags_"));
         // list.contribution.ts `ListContext`; listSupportsKeyboardNavigation is the deprecated name.
         for key in ["listSupportsTypeNavigation", "listSupportsKeyboardNavigation"] {
-            context.entry(key.into()).or_insert(json!(true));
+            context.insert_if_absent(key.into(), json!(true));
         }
         let editor_focused = self.editor_focus.is_focused(window);
         // The sticky lines, the hover, the find widget and the code action widget are part of the editor's DOM, so their focus is the editor's but not its text's.

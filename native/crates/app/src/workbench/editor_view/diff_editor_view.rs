@@ -515,7 +515,7 @@ impl Workbench {
 
     /// The context keys of an active diff editor (editor.ts `TextCompareEditorActiveContext` and the diff
     /// editor's own `isInDiffEditor`).
-    pub(in crate::workbench) fn insert_diff_editor_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(in crate::workbench) fn insert_diff_editor_context(&self, context: &mut crate::contextkey::KeyContext) {
         let Some(input) = self.editors.active_diff() else { return };
         if let Some(custom) = &input.custom {
             // webviewEditor.ts `WebviewEditor.ID`, sideBySideEditor.ts `SideBySideEditor.ID`.

@@ -198,7 +198,7 @@ impl Workbench {
     }
 
     /// `editorHasCodeActionsProvider` and `supportedCodeAction` of the active editor.
-    pub(super) fn code_actions_context(&self, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn code_actions_context(&self, context: &mut crate::contextkey::KeyContext) {
         let Some(editor) = self.editors.active() else { return };
         let uri = editor.document().uri();
         let language = editor.document().language_id.clone();

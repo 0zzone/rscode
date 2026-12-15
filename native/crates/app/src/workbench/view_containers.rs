@@ -3,7 +3,6 @@
 //! view, their side bar, the panel tabs of panel containers (panel.rs), and the `<view id>.focus` and
 //! `workbench.view.extension.<id>` commands.
 
-use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -457,7 +456,7 @@ impl Workbench {
     }
 
     /// viewDescriptorService.ts `<view id>.active` of the contributed views.
-    pub(super) fn view_containers_context(&self, context: &mut HashMap<String, Value>) {
+    pub(super) fn view_containers_context(&self, context: &mut crate::contextkey::KeyContext) {
         for container in &self.tree_views.containers {
             let enabled = self.views_in(container.id).iter().any(|view| self.view_when_holds(view));
             context.insert(format!("viewContainer.{}.enabled", container.id), json!(enabled));
