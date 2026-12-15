@@ -6,7 +6,7 @@
 use std::rc::Rc;
 
 use gpui::{Context, Window};
-use regex::{Regex, RegexBuilder};
+use regex::Regex;
 use serde_json::{Value, json};
 
 use super::Workbench;
@@ -18,9 +18,9 @@ use crate::terminal::quick_fix::{Fix, OutputMatch, OutputMatcher, QuickFix, dedu
 
 /// `MAX_LENGTH` of mainThreadTerminalService.ts `$registerQuickFixProvider`: an extension reads at most 40 lines.
 const MAX_EXTENSION_LINES: usize = 40;
-/// Size limit for extension `outputMatcher.lineMatcher` patterns with large bounded quantifiers (such as
-/// `extensions/npm`'s `vulnerabilit(?:y|ies)([\s\S]{0,2000})`).
-const EXTENSION_REGEX_SIZE_LIMIT: usize = 32 * 1024 * 1024;
+/// extensions/npm/package.json. Expanding this bounded Unicode wildcard exceeds the regex
+/// compiler's size limit. Match the prefix and count the tail in JavaScript UTF-16 units.
+const NPM_AUDIT_PATTERN: &str = r"vulnerabilit(?:y|ies)([\s\S]{0,2000})";
 
 #[derive(Default)]
 pub(super) struct TerminalQuickFixes {
@@ -43,7 +43,47 @@ struct Selector {
     id: String,
     command_line: Regex,
     output: OutputMatcher,
+    audit_tail: bool,
     explain: bool,
+}
+
+impl Selector {
+    fn matching(entry: &Value, command: &str, exit_code: Option<i32>) -> Option<Self> {
+        if !exit_result_matches(entry["commandExitResult"] == "error", exit_code) {
+            return None;
+        }
+        let command_line = Regex::new(entry["commandLineMatcher"].as_str()?).ok()?;
+        if !command_line.is_match(command) {
+            return None;
+        }
+        let output = &entry["outputMatcher"];
+        let pattern = output["lineMatcher"].as_str()?;
+        let audit_tail = pattern == NPM_AUDIT_PATTERN;
+        let line_matcher = Regex::new(if audit_tail { "vulnerabilit(?:y|ies)" } else { pattern }).ok()?;
+        Some(Self {
+            id: entry["id"].as_str()?.to_owned(),
+            command_line,
+            output: OutputMatcher {
+                line_matcher,
+                anchor_bottom: output["anchor"] == "bottom",
+                offset: output["offset"].as_i64().unwrap_or(0),
+                length: (output["length"].as_u64().unwrap_or(1) as usize).min(MAX_EXTENSION_LINES),
+            },
+            audit_tail,
+            explain: entry["kind"] == "explain",
+        })
+    }
+
+    fn match_output(&self, lines: Vec<String>) -> Option<OutputMatch> {
+        let text = lines.join("\n");
+        if !self.audit_tail {
+            return OutputMatch::from_captures(&self.output.line_matcher, &text, lines);
+        }
+        let prefix = self.output.line_matcher.find(&text)?;
+        let tail = String::from_utf16_lossy(&text[prefix.end()..].encode_utf16().take(2000).collect::<Vec<_>>());
+        let whole = format!("{}{tail}", prefix.as_str());
+        Some(OutputMatch { groups: vec![Some(whole), Some(tail)], named: Vec::new(), lines })
+    }
 }
 
 impl Workbench {
@@ -71,12 +111,13 @@ impl Workbench {
         // `registerMarker()`: the light bulb goes on the cursor's line, the next prompt.
         let line = instance.term.cursor().point.line.0 as i64 + instance.term.history_size() as i64;
         let builtin = instance.builtin_quick_fixes(&command);
-        let selectors = self.terminal_quick_fix_selectors(&command.command, command.exit_code);
-        let Some(instance) = self.terminal_view.instance(id) else { return };
+        let selectors = self.extensions.iter()
+            .flat_map(|extension| extension.description["contributes"]["terminalQuickFixes"].as_array().into_iter().flatten())
+            .filter_map(|entry| Selector::matching(entry, &command.command, command.exit_code));
         let mut requests = Vec::new();
         for selector in selectors {
             let Some(lines) = instance.lines_for_command(&command, &selector.output) else { continue };
-            let Some(output) = OutputMatch::from_captures(&selector.output.line_matcher, &lines.join("\n"), lines.clone()) else { continue };
+            let Some(output) = selector.match_output(lines) else { continue };
             requests.push((selector, output));
         }
         if !command.command.is_empty() {
@@ -118,39 +159,6 @@ impl Workbench {
             });
         })
         .detach();
-    }
-
-    /// `contributes.terminalQuickFixes` of the running extensions matching `command_line` and `exit_code`, an output
-    /// matcher capped at 40 lines.
-    fn terminal_quick_fix_selectors(&self, command_line: &str, exit_code: Option<i32>) -> Vec<Selector> {
-        let mut selectors = Vec::new();
-        for extension in &self.extensions {
-            for entry in extension.description["contributes"]["terminalQuickFixes"].as_array().into_iter().flatten() {
-                let error = entry["commandExitResult"] == "error";
-                if !exit_result_matches(error, exit_code) {
-                    continue;
-                }
-                let output = &entry["outputMatcher"];
-                let (Some(id), Some(command_pattern), Some(line_matcher)) = (entry["id"].as_str(), entry["commandLineMatcher"].as_str(), output["lineMatcher"].as_str()) else { continue };
-                let Ok(command_re) = Regex::new(command_pattern) else { continue };
-                if !command_re.is_match(command_line) {
-                    continue;
-                }
-                let Ok(line_matcher) = RegexBuilder::new(line_matcher).size_limit(EXTENSION_REGEX_SIZE_LIMIT).build() else { continue };
-                selectors.push(Selector {
-                    id: id.to_owned(),
-                    command_line: command_re,
-                    output: OutputMatcher {
-                        line_matcher,
-                        anchor_bottom: output["anchor"] == "bottom",
-                        offset: output["offset"].as_i64().unwrap_or(0),
-                        length: (output["length"].as_u64().unwrap_or(1) as usize).min(MAX_EXTENSION_LINES),
-                    },
-                    explain: entry["kind"] == "explain",
-                });
-            }
-        }
-        selectors
     }
 
     /// `showMenu`: the action widget with a Quick Fix header and each fix, at the light bulb or (from the keyboard)
@@ -310,6 +318,18 @@ mod tests {
         assert!(!workbench.read_with(cx, |workbench, _| workbench.action_widget_visible()));
     }
 
+    #[test]
+    fn npm_audit_captures_at_most_2000_utf16_units_after_the_first_match() {
+        let entry = json!({ "id": "ms-vscode.npm-audit", "commandLineMatcher": "npm", "commandExitResult": "success", "outputMatcher": { "lineMatcher": NPM_AUDIT_PATTERN } });
+        let selector = Selector::matching(&entry, "npm install", Some(0)).unwrap();
+        assert!(selector.match_output(vec!["all clear".into()]).is_none());
+        for prefix in ["vulnerability", "vulnerabilities"] {
+            let tail = format!("\n{}!", "🙂".repeat(999));
+            let result = selector.match_output(vec![format!("3 {prefix}{tail}outside")]).unwrap();
+            assert_eq!(result.groups, [Some(format!("{prefix}{tail}")), Some(tail)]);
+        }
+    }
+
     /// extensions/npm/src/test/npmAuditQuickFix.test.ts (#352910): `ms-vscode.npm-audit` from the built-in npm
     /// extension activates on a succeeding npm command with vulnerability warnings, sends the captured output to
     /// `$provideTerminalQuickFixes`, offers the returned audit commands in the widget and runs the chosen fix.
@@ -396,7 +416,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(folder.join("package.json"), r#"{"name":"audit-fixture","version":"1.0.0","dependencies":{"lodash":"4.17.15"}}"#).unwrap();
-        let npm_run = std::process::Command::new("npm").args(["install", "--no-fund"]).current_dir(&folder).output().expect("npm install runs");
+        let npm_run = std::process::Command::new("npm").args(["install", "--ignore-scripts", "--no-fund"]).current_dir(&folder).output().expect("npm install runs");
         assert!(npm_run.status.success(), "npm install failed: {}", String::from_utf8_lossy(&npm_run.stderr));
         let mut combined = String::from_utf8_lossy(&npm_run.stdout).into_owned();
         combined.push_str(&String::from_utf8_lossy(&npm_run.stderr));
@@ -416,18 +436,10 @@ mod tests {
             .iter()
             .find(|entry| entry["id"] == "ms-vscode.npm-audit")
             .expect("ms-vscode.npm-audit contribution");
-        let output_cfg = &entry["outputMatcher"];
-        let command_re = Regex::new(entry["commandLineMatcher"].as_str().unwrap()).unwrap();
-        let line_matcher = RegexBuilder::new(output_cfg["lineMatcher"].as_str().unwrap()).size_limit(EXTENSION_REGEX_SIZE_LIMIT).build().unwrap();
-        let matcher = OutputMatcher {
-            line_matcher,
-            anchor_bottom: output_cfg["anchor"] == "bottom",
-            offset: output_cfg["offset"].as_i64().unwrap_or(0),
-            length: (output_cfg["length"].as_u64().unwrap_or(1) as usize).min(MAX_EXTENSION_LINES),
-        };
-        let lines = instance.lines_for_command(command, &matcher).expect("lines for command");
-        let command_match = command_re.captures(&command.command).expect("commandLineMatcher matches");
-        let output_match = OutputMatch::from_captures(&matcher.line_matcher, &lines.join("\n"), lines.clone()).expect("outputMatcher matches");
+        let selector = Selector::matching(entry, &command.command, command.exit_code).expect("npm install matches");
+        let lines = instance.lines_for_command(command, &selector.output).expect("lines for command");
+        let command_match = selector.command_line.captures(&command.command).expect("commandLineMatcher matches");
+        let output_match = selector.match_output(lines).expect("outputMatcher matches");
         let match_result = json!({
             "commandLine": command.command,
             "commandLineMatch": command_match.iter().map(|group| group.map(|group| group.as_str())).collect::<Vec<_>>(),
