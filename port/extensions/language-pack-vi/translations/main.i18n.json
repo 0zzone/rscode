@@ -1251,15 +1251,34 @@
 			"terminal.integrated.automationProfile.linux": "Hồ sơ terminal dùng trên Linux cho các hoạt động tự động hóa như tác vụ và gỡ lỗi.",
 			"terminal.integrated.automationProfile.osx": "Hồ sơ terminal dùng trên macOS cho các hoạt động tự động hóa như tác vụ và gỡ lỗi.",
 			"terminal.integrated.automationProfile.windows": "Hồ sơ terminal dùng cho các hoạt động tự động hóa như tác vụ và gỡ lỗi. Hiện cài đặt này bị bỏ qua nếu đã đặt {0} (nay đã lỗi thời).",
+			"terminal.integrated.confirmIgnoreProcesses": "Các tên tiến trình cần bỏ qua khi dùng cài đặt {0}.",
 			"terminal.integrated.defaultProfile.linux": "Hồ sơ terminal mặc định trên Linux.",
 			"terminal.integrated.defaultProfile.osx": "Hồ sơ terminal mặc định trên macOS.",
-			"terminal.integrated.defaultProfile.windows": "Hồ sơ terminal mặc định trên Windows."
+			"terminal.integrated.defaultProfile.windows": "Hồ sơ terminal mặc định trên Windows.",
+			"terminal.integrated.inheritEnv": "Cho shell mới kế thừa môi trường từ VS Code. VS Code có thể nạp cấu hình shell đăng nhập để đảm bảo đã khởi tạo $PATH và các biến phát triển khác. Không có tác dụng trên Windows.",
+			"terminal.integrated.persistentSessionScrollback": "Số dòng tối đa được khôi phục khi kết nối lại với phiên terminal đã lưu. Tăng giá trị này giúp khôi phục thêm dòng trong lịch sử cuộn nhưng tốn thêm bộ nhớ và kéo dài thời gian kết nối với terminal khi khởi động. Cần khởi động lại để thay đổi có hiệu lực. Nên đặt giá trị nhỏ hơn hoặc bằng `#terminal.integrated.scrollback#`.",
+			"terminal.integrated.profile": "Các tùy chỉnh hồ sơ terminal cho {0} để thêm, xóa hoặc sửa cách khởi chạy terminal. Mỗi hồ sơ gồm đường dẫn bắt buộc, các đối số tùy chọn và các tùy chọn hiển thị khác.\n\nĐể ghi đè hồ sơ hiện có, dùng tên hồ sơ làm khóa, ví dụ:\n\n{1}\n\n{2}Đọc thêm về cách cấu hình hồ sơ{3}.",
+			"terminal.integrated.showLinkHover": "Hiện hộp thông tin khi di chuột lên liên kết trong đầu ra của terminal.",
+			"terminal.integrated.useWslProfiles": "Hiện các bản phân phối WSL trong danh sách thả xuống của terminal."
 		},
 		"vs/platform/terminal/common/terminalProfiles": {
 			"terminalAutomaticProfile": "Tự động xác định giá trị mặc định."
 		},
 		"vs/platform/update/common/update.config.contribution": {
-			"updateConfigurationTitle": "Cập nhật"
+			"default": "Bật kiểm tra bản cập nhật tự động. Code sẽ tự kiểm tra định kỳ.",
+			"deprecated": "Cài đặt này đã lỗi thời. Hãy dùng '{0}'.",
+			"enableEarlyStaging": "Chuẩn bị bản cập nhật đã tải xuống trên macOS ở chế độ nền trước khi khởi động lại để giảm thời gian khởi động lại và áp dụng bản cập nhật.",
+			"manual": "Tắt kiểm tra bản cập nhật tự động trong nền. Bạn vẫn có thể nhận bản cập nhật khi tự kiểm tra.",
+			"none": "Tắt cập nhật.",
+			"restartWhenIdle": "Tự khởi động lại để áp dụng bản cập nhật đã tải xuống sau khi màn hình bị khóa một phút và máy đang cắm điện. Máy sẽ được giữ thức cho đến lúc đó. Ứng dụng chỉ khởi động lại nếu có thể khôi phục nguyên trạng mọi cửa sổ, chẳng hạn khi không có tiến trình terminal, tác vụ, phiên gỡ lỗi, yêu cầu trò chuyện hoặc phiên tác tử nào đang chạy, và không lấy tiêu điểm từ ứng dụng khác. Chỉ hỗ trợ trên macOS.",
+			"showOutdatedBuildReminder": "Nhắc cập nhật khi phiên bản VS Code này đã ra mắt được hai tháng. Lời nhắc xuất hiện tối đa mỗi tháng một lần.",
+			"showPostInstallInfo": "Hiện chú giải trên thanh tiêu đề sau khi cài bản cập nhật thay vì mở trình xem ghi chú phát hành.",
+			"showReleaseHighlightsVideo": "Kèm video giới thiệu điểm nổi bật nếu có khi mở ghi chú phát hành. Video không tự phát và được lấy từ dịch vụ trực tuyến của Microsoft.",
+			"showReleaseNotes": "Hiện ghi chú phát hành sau khi cập nhật. Ghi chú được lấy từ dịch vụ trực tuyến của Microsoft.",
+			"start": "Chỉ kiểm tra bản cập nhật khi khởi động. Tắt kiểm tra tự động trong nền.",
+			"updateConfigurationTitle": "Cập nhật",
+			"updateMode": "Nhận bản cập nhật tự động. Các bản cập nhật được lấy từ dịch vụ trực tuyến của Microsoft.",
+			"updateTitleBar": "Hiện chỉ báo cập nhật trên thanh tiêu đề."
 		},
 		"vs/platform/windows/electron-main/windowsMainService": {
 			"allow": "&&Cho phép",
@@ -2175,6 +2194,7 @@
 			"activeRepositoryBranchName": "`${activeRepositoryBranchName}`: tên nhánh hiện hoạt trong kho lưu trữ hiện hoạt (ví dụ main).",
 			"activeRepositoryName": "`${activeRepositoryName}`: tên kho lưu trữ hiện hoạt (ví dụ vscode).",
 			"appName": "`${appName}`: ví dụ VS Code.",
+			"confirmBeforeClose": "Hiện hộp thoại xác nhận trước khi đóng cửa sổ hoặc thoát ứng dụng.",
 			"customEditorLabelDescriptionExample": "Ví dụ: `\"**/static/**/*.html\": \"${filename} - ${dirname} (${extname})\"` sẽ hiển thị tệp `WORKSPACE_FOLDER/static/folder/file.html` dưới dạng `file - folder (html)`.",
 			"dirty": "`${dirty}`: dấu hiệu cho biết trình soạn thảo hiện hoạt có thay đổi chưa lưu.",
 			"focusedView": "`${focusedView}`: tên chế độ xem đang nhận tiêu điểm.",
@@ -2188,11 +2208,17 @@
 			"rootNameShort": "`${rootNameShort}`: tên rút gọn của không gian làm việc, không kèm hậu tố (ví dụ myFolder, myRemoteFolder hoặc myWorkspace).",
 			"rootPath": "`${rootPath}`: đường dẫn đến không gian làm việc hoặc thư mục đang mở (ví dụ /Users/Development/myWorkspace).",
 			"separator": "`${separator}`: dấu phân cách có điều kiện (\" - \"), chỉ xuất hiện khi cả hai bên đều có biến mang giá trị hoặc văn bản cố định.",
+			"window.commandCenter": "Hiện trình khởi chạy lệnh cùng tiêu đề cửa sổ. Chỉ có hiệu lực khi {0} khác {1}.",
+			"window.confirmBeforeClose.always": "Luôn yêu cầu xác nhận.",
+			"window.confirmBeforeClose.keyboardOnly": "Chỉ yêu cầu xác nhận nếu dùng phím tắt.",
+			"window.confirmBeforeClose.never": "Không bao giờ yêu cầu xác nhận riêng.",
+			"windowDensityLayout": "Độ rộng khoảng cách giữa các thành phần trong giao diện làm việc. Áp dụng trong cửa sổ Tác tử và khi bật {0} trong cửa sổ trình soạn thảo.",
 			"workbench.editor.label.dirname": "`${dirname}`: tên thư mục chứa tệp (ví dụ `WORKSPACE_FOLDER/folder/file.txt -> folder`).",
 			"workbench.editor.label.extname": "`${extname}`: phần mở rộng của tệp (ví dụ `WORKSPACE_FOLDER/folder/file.txt -> txt`).",
 			"workbench.editor.label.filename": "`${filename}`: tên tệp không kèm phần mở rộng (ví dụ `WORKSPACE_FOLDER/folder/file.txt -> file`).",
 			"workbench.editor.label.nthdirname": "`${dirname(N)}`: tên thư mục cha cấp n của tệp (ví dụ `N=2: WORKSPACE_FOLDER/static/folder/file.txt -> WORKSPACE_FOLDER`). Dùng số âm để chọn thư mục tính từ đầu đường dẫn (ví dụ `N=-1: WORKSPACE_FOLDER/folder/file.txt -> WORKSPACE_FOLDER`). Nếu __Mục__ là mẫu đường dẫn tuyệt đối, thư mục đầu tiên (`N=-1`) là thư mục đầu tiên trong đường dẫn đó. Trong các trường hợp khác, đây là thư mục không gian làm việc.",
-			"workbench.editor.label.nthextname": "`${extname(N)}`: phần mở rộng thứ n của tệp, phân tách bằng dấu '.' (ví dụ `N=2: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext1`). Dùng số âm để đếm từ đầu chuỗi phần mở rộng (ví dụ `N=-1: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext2`)."
+			"workbench.editor.label.nthextname": "`${extname(N)}`: phần mở rộng thứ n của tệp, phân tách bằng dấu '.' (ví dụ `N=2: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext1`). Dùng số âm để đếm từ đầu chuỗi phần mở rộng (ví dụ `N=-1: WORKSPACE_FOLDER/folder/file.ext1.ext2.ext3 -> ext2`).",
+			"workbench.editor.tabHeight": "Chiều cao thẻ trình soạn thảo. Cũng áp dụng cho thanh điều khiển tiêu đề khi {0} khác {1}."
 		},
 		"vs/workbench/browser/workbench.zenMode.contribution": {
 			"miToggleZenMode": "Chế độ Zen",
@@ -3497,6 +3523,7 @@
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
 			"explorer.openInTerminalKind": "Loại terminal sẽ khởi chạy khi mở tệp từ trình khám phá trong terminal.",
 			"globalConsoleAction": "Mở Terminal ngoài mới",
+			"sourceControlRepositories.openInTerminalKind": "Loại terminal sẽ khởi chạy khi mở kho lưu trữ từ chế độ xem Kho mã nguồn trong terminal.",
 			"terminal.external.linuxExec": "Chọn terminal để chạy trên Linux.",
 			"terminal.external.osxExec": "Chọn ứng dụng terminal để chạy trên macOS.",
 			"terminal.external.windowsExec": "Chọn terminal để chạy trên Windows.",
@@ -5571,6 +5598,9 @@
 			"enableFileLinks.notRemote": "Chỉ bật khi không ở trong không gian làm việc từ xa.",
 			"enableFileLinks.off": "Luôn tắt.",
 			"enableFileLinks.on": "Luôn bật.",
+			"hideOnStartup.always": "Luôn ẩn terminal ngay cả khi có phiên đã lưu được khôi phục.",
+			"hideOnStartup.never": "Không bao giờ ẩn chế độ xem Terminal khi khởi động.",
+			"hideOnStartup.whenEmpty": "Chỉ ẩn terminal khi không có phiên đã lưu nào được khôi phục.",
 			"host": "tên máy chủ tác tử từ xa đang chạy terminal.",
 			"local": "cho biết đây là terminal cục bộ trong không gian làm việc từ xa.",
 			"process": "tên tiến trình terminal.",
@@ -5620,7 +5650,111 @@
 			"terminal.integrated.enableImages": "Bật hỗ trợ hình ảnh trong terminal. Chỉ hoạt động khi bật {0}. Linux và macOS hỗ trợ Sixel và giao thức hình ảnh nội dòng của iTerm. Mọi nền tảng đều hỗ trợ giao thức đồ họa kitty. Trên Windows, mọi giao thức hình ảnh đều yêu cầu ConPTY từ phiên bản v2 trở lên đi kèm Windows, xem thêm {1}. Hiện hình ảnh không được khôi phục khi tải lại cửa sổ hoặc kết nối lại. Tùy chọn này cũng bật chế độ trong suốt của terminal.",
 			"terminal.integrated.enableKittyKeyboardProtocol": "Bật giao thức bàn phím kitty để chương trình trong terminal có thể yêu cầu thông tin chi tiết hơn về thao tác bàn phím. Ví dụ, chương trình có thể xử lý `Shift+Enter`.",
 			"terminal.integrated.enableMultiLinePasteWarning": "Hiện hộp thoại cảnh báo khi dán nhiều dòng vào terminal.",
+			"terminal.integrated.enableMultiLinePasteWarning.always": "Luôn cảnh báo nếu văn bản có ký tự xuống dòng.",
+			"terminal.integrated.enableMultiLinePasteWarning.auto": "Bật cảnh báo nhưng không hiện trong các trường hợp sau:\n\n- Đã bật chế độ dán có đánh dấu (shell hỗ trợ sẵn việc dán nhiều dòng)\n- Hàm readline của shell xử lý thao tác dán (đối với pwsh)",
+			"terminal.integrated.enableMultiLinePasteWarning.never": "Không bao giờ hiện cảnh báo.",
+			"terminal.integrated.enablePersistentSessions": "Giữ lại phiên và lịch sử terminal của không gian làm việc khi tải lại cửa sổ.",
+			"terminal.integrated.enableVisualBell": "Hiện dấu hiệu trực quan bên cạnh tên terminal khi chuông reo.",
+			"terminal.integrated.enableWin32InputMode": "Bật chế độ nhập win32 để hỗ trợ nhập liệu bằng bàn phím tốt hơn trên Windows.",
+			"terminal.integrated.env.linux": "Đối tượng chứa các biến môi trường sẽ thêm vào tiến trình VS Code để terminal dùng trên Linux. Đặt thành `null` để xóa biến môi trường.",
+			"terminal.integrated.env.osx": "Đối tượng chứa các biến môi trường sẽ thêm vào tiến trình VS Code để terminal dùng trên macOS. Đặt thành `null` để xóa biến môi trường.",
+			"terminal.integrated.env.windows": "Đối tượng chứa các biến môi trường sẽ thêm vào tiến trình VS Code để terminal dùng trên Windows. Đặt thành `null` để xóa biến môi trường.",
+			"terminal.integrated.environmentChangesRelaunch": "Tự động khởi chạy lại terminal mà bạn chưa tương tác nếu có tiện ích mở rộng muốn bổ sung vào môi trường của terminal.",
+			"terminal.integrated.fastScrollSensitivity": "Hệ số nhân tốc độ cuộn khi nhấn `Alt`.",
+			"terminal.integrated.focusAfterRun": "Chọn chuyển tiêu điểm đến terminal, bộ đệm trợ năng hoặc giữ nguyên tiêu điểm sau khi chạy `Terminal: Run Selected Text In Active Terminal`.",
+			"terminal.integrated.focusAfterRun.accessible-buffer": "Luôn chuyển tiêu điểm đến bộ đệm trợ năng.",
+			"terminal.integrated.focusAfterRun.none": "Không làm gì.",
+			"terminal.integrated.focusAfterRun.terminal": "Luôn chuyển tiêu điểm đến terminal.",
+			"terminal.integrated.fontFamily": "Họ phông chữ của terminal. Mặc định dùng giá trị của {0}.",
+			"terminal.integrated.fontLigatures.enabled": "Bật chữ ghép trong terminal. Chữ ghép chỉ hoạt động nếu {0} đã cấu hình có hỗ trợ.",
+			"terminal.integrated.fontLigatures.fallbackLigatures": "Khi bật {0} nhưng không phân tích được {1} cụ thể, các chuỗi ký tự này sẽ luôn được vẽ cùng nhau. Nhờ vậy, bạn vẫn có thể dùng một tập chữ ghép cố định ngay cả khi phông chữ không được hỗ trợ.",
+			"terminal.integrated.fontLigatures.featureSettings": "Các tính năng phông chữ dùng khi bật chữ ghép, theo định dạng của thuộc tính CSS `font-feature-settings`. Một số ví dụ có thể hợp lệ tùy phông chữ:",
+			"terminal.integrated.fontRendering": "Cách khử răng cưa cho văn bản trong terminal trên màn hình có mật độ điểm ảnh cao.",
+			"terminal.integrated.fontRendering.grayscale": "Dùng thang xám để khử răng cưa, giúp chữ trông sắc nét hơn. Khi bật tăng tốc GPU, có thể cần chạy **Nhà phát triển: Tải lại cửa sổ** để có hiệu lực.",
+			"terminal.integrated.fontSize": "Cỡ chữ trong terminal tính bằng pixel.",
+			"terminal.integrated.fontWeight": "Độ đậm của văn bản thường trong terminal. Chấp nhận từ khóa \"normal\", \"bold\" hoặc số từ 1 đến 1000.",
+			"terminal.integrated.fontWeightBold": "Độ đậm của văn bản in đậm trong terminal. Chấp nhận từ khóa \"normal\", \"bold\" hoặc số từ 1 đến 1000.",
+			"terminal.integrated.gpuAcceleration": "Dùng GPU để kết xuất terminal.",
+			"terminal.integrated.gpuAcceleration.auto": "Để VS Code tự xác định trình kết xuất cho trải nghiệm tốt nhất.",
+			"terminal.integrated.gpuAcceleration.off": "Tắt tăng tốc GPU trong terminal. Khi tắt, terminal kết xuất chậm hơn nhiều nhưng có thể hoạt động ổn định trên mọi hệ thống.",
+			"terminal.integrated.gpuAcceleration.on": "Bật tăng tốc GPU trong terminal.",
+			"terminal.integrated.hideOnLastClosed": "Ẩn chế độ xem Terminal khi đóng terminal cuối cùng. Chỉ áp dụng khi đây là chế độ xem duy nhất đang hiển thị trong vùng chứa.",
+			"terminal.integrated.hideOnStartup": "Ẩn chế độ xem Terminal khi khởi động để tránh tạo terminal khi không có phiên được lưu giữ.",
+			"terminal.integrated.ignoreBracketedPasteMode": "Bỏ qua chế độ dán có đánh dấu ngay cả khi terminal đã được chuyển sang chế độ này, bỏ các chuỗi {0} và {1} khi dán. Hữu ích khi shell không tuân theo chế độ này, chẳng hạn trong shell con.",
+			"terminal.integrated.letterSpacing": "Khoảng cách chữ trong terminal. Đây là số nguyên biểu thị số pixel cần thêm giữa các ký tự.",
+			"terminal.integrated.lineHeight": "Chiều cao dòng trong terminal. Nhân số này với cỡ chữ của terminal để tính chiều cao dòng thực tế bằng pixel.",
+			"terminal.integrated.macOptionClickForcesSelection": "Buộc chọn theo dòng thông thường và không cho chọn theo cột khi giữ Option và nhấp trên macOS. Nhờ đó bạn có thể sao chép và dán bằng cách chọn thông thường của terminal, chẳng hạn khi bật chế độ chuột trong tmux.",
+			"terminal.integrated.macOptionIsMeta": "Dùng phím Option làm phím Meta trong terminal trên macOS.",
+			"terminal.integrated.middleClickBehavior": "Cách terminal phản hồi khi nhấp chuột giữa.",
+			"terminal.integrated.middleClickBehavior.default": "Chuyển tiêu điểm đến terminal theo mặc định của nền tảng. Trên Linux, thao tác này còn dán vùng chọn.",
+			"terminal.integrated.middleClickBehavior.paste": "Dán khi nhấp chuột giữa.",
+			"terminal.integrated.minimumContrastRatio": "Điều chỉnh màu chữ của từng ô để cố đạt tỷ lệ tương phản đã đặt. Theo #146406, tùy chọn này không áp dụng cho ký tự `powerline`. Ví dụ:\n\n- 1: Giữ nguyên màu chuẩn của chủ đề.\n- 4.5: [Đạt chuẩn WCAG AA (tối thiểu)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (mặc định).\n- 7: [Đạt chuẩn WCAG AAA (nâng cao)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast7.html).\n- 21: Trắng trên nền đen hoặc đen trên nền trắng.",
+			"terminal.integrated.mouseWheelScrollSensitivity": "Hệ số nhân cho `deltaY` của sự kiện cuộn bằng con lăn chuột.",
+			"terminal.integrated.persistentSessionReviveProcess": "Khi phải dừng tiến trình terminal (ví dụ khi đóng cửa sổ hoặc thoát ứng dụng), cài đặt này xác định khi nào cần khôi phục nội dung, lịch sử phiên terminal trước và tạo lại các tiến trình trong lần mở không gian làm việc tiếp theo.\n\nLưu ý:\n\n- Khả năng khôi phục thư mục làm việc hiện tại của tiến trình phụ thuộc vào sự hỗ trợ của shell.\n- Thời gian lưu phiên khi tắt có hạn nên việc lưu có thể bị hủy nếu kết nối từ xa có độ trễ cao.",
+			"terminal.integrated.persistentSessionReviveProcess.never": "Không bao giờ khôi phục bộ đệm terminal hoặc tạo lại tiến trình.",
+			"terminal.integrated.persistentSessionReviveProcess.onExit": "Khôi phục tiến trình sau khi đóng cửa sổ cuối cùng trên Windows/Linux hoặc khi chạy lệnh `workbench.action.quit` (từ bảng lệnh, phím tắt hoặc menu).",
+			"terminal.integrated.persistentSessionReviveProcess.onExitAndWindowClose": "Khôi phục tiến trình sau khi đóng cửa sổ cuối cùng trên Windows/Linux, khi chạy lệnh `workbench.action.quit` (từ bảng lệnh, phím tắt hoặc menu) hoặc khi đóng cửa sổ.",
+			"terminal.integrated.rescaleOverlappingGlyphs": "Co theo chiều ngang các ký tự chỉ chiếm một ô nhưng có nét lấn sang các ô tiếp theo. Trường hợp này thường gặp ở ký tự có chiều rộng không xác định rõ (như chữ số La Mã từ U+2160 trở đi) không có trong phông đơn cách. Biểu tượng cảm xúc không bao giờ bị co giãn.",
+			"terminal.integrated.rightClickBehavior": "Cách terminal phản hồi khi nhấp chuột phải.",
+			"terminal.integrated.rightClickBehavior.copyPaste": "Sao chép nếu có vùng chọn, nếu không thì dán.",
+			"terminal.integrated.rightClickBehavior.default": "Hiện menu ngữ cảnh.",
+			"terminal.integrated.rightClickBehavior.nothing": "Không làm gì và chuyển sự kiện cho terminal.",
+			"terminal.integrated.rightClickBehavior.paste": "Dán khi nhấp chuột phải.",
+			"terminal.integrated.rightClickBehavior.selectWord": "Chọn từ tại con trỏ và hiện menu ngữ cảnh.",
+			"terminal.integrated.scrollback": "Số dòng tối đa terminal giữ trong bộ đệm. Để đảm bảo hoạt động mượt mà, bộ nhớ được cấp phát trước dựa trên giá trị này. Giá trị càng lớn thì càng tốn nhiều bộ nhớ.",
+			"terminal.integrated.sendKeybindingsToShell": "Chuyển hầu hết phím tắt đến terminal thay vì giao diện làm việc, ghi đè {0}. Bạn cũng có thể dùng cài đặt đó để tinh chỉnh.",
+			"terminal.integrated.shellIntegration.decorationsEnabled": "Thêm dấu cho từng lệnh khi bật tích hợp shell.",
+			"terminal.integrated.shellIntegration.decorationsEnabled.both": "Hiện dấu ở lề (trái) và thước tổng quan (phải).",
+			"terminal.integrated.shellIntegration.decorationsEnabled.gutter": "Hiện dấu ở lề bên trái terminal.",
+			"terminal.integrated.shellIntegration.decorationsEnabled.never": "Ẩn các dấu.",
+			"terminal.integrated.shellIntegration.decorationsEnabled.overviewRuler": "Hiện dấu trên thước tổng quan bên phải terminal.",
+			"terminal.integrated.shellIntegration.enabled": "Tự động chèn mã tích hợp shell để hỗ trợ các tính năng như theo dõi lệnh nâng cao và phát hiện thư mục làm việc hiện tại.\n\nTính năng tích hợp shell chèn một tập lệnh khởi động vào shell để VS Code biết điều gì đang diễn ra trong terminal.\n\nCác shell được hỗ trợ:\n\n- Linux/macOS: bash, fish, pwsh, zsh\n - Windows: pwsh, git bash\n\nCài đặt này chỉ áp dụng khi tạo terminal nên bạn cần khởi động lại các terminal để thay đổi có hiệu lực.\n\n Lưu ý rằng việc chèn tập lệnh có thể không thành công nếu bạn đặt đối số tùy chỉnh trong hồ sơ terminal, bật {1}, dùng [biến `PROMPT_COMMAND` phức tạp trong bash](https://code.visualstudio.com/docs/editor/integrated-terminal#_complex-bash-promptcommand) hoặc cấu hình khác chưa được hỗ trợ. Để tắt các dấu, xem {0}.",
+			"terminal.integrated.shellIntegration.environmentReporting": "Báo cáo môi trường shell để các tính năng như {0} có thể sử dụng. Việc này có thể làm chậm quá trình hiển thị dấu nhắc shell.",
+			"terminal.integrated.shellIntegration.quickFixEnabled": "Khi bật tích hợp shell, bật bản sửa nhanh cho lệnh terminal dưới dạng biểu tượng bóng đèn hoặc tia sáng bên trái dấu nhắc.",
+			"terminal.integrated.shellIntegration.timeout": "Thời gian chờ tính bằng mili giây sau khi khởi chạy trước khi kết luận không có tích hợp shell. Giá trị mặc định {0} dùng thời gian chờ thay đổi tùy việc có bật chèn mã tích hợp shell hay không và cửa sổ có phải cửa sổ từ xa hay không. Giá trị từ 1 đến 499 được nâng lên 500 ms. Hãy cân nhắc đặt giá trị lớn nếu shell khởi động rất chậm.",
+			"terminal.integrated.showExitAlert": "Hiện cảnh báo \"Tiến trình terminal đã kết thúc với mã thoát\" khi mã thoát khác 0.",
+			"terminal.integrated.smoothScrolling": "Dùng hiệu ứng chuyển động khi cuộn terminal.",
+			"terminal.integrated.splitCwd": "Thư mục làm việc ban đầu của terminal tách ra.",
+			"terminal.integrated.splitCwd.inherited": "Trên macOS và Linux, terminal mới tách dùng thư mục làm việc của terminal cha. Trên Windows, tùy chọn này hoạt động như initial.",
+			"terminal.integrated.splitCwd.initial": "Terminal mới tách dùng thư mục làm việc ban đầu của terminal cha.",
+			"terminal.integrated.splitCwd.workspaceRoot": "Terminal mới tách dùng thư mục gốc của không gian làm việc làm thư mục làm việc. Nếu có nhiều thư mục gốc, bạn sẽ được chọn thư mục muốn dùng.",
+			"terminal.integrated.tabStopWidth": "Số ô giữa hai điểm dừng tab.",
+			"terminal.integrated.tabs.allowAgentCliTitle": "Cho phép các công cụ dòng lệnh có tác tử (như Claude Code, Codex, Command Code, GitHub Copilot CLI và Gemini CLI) đặt tiêu đề thẻ terminal qua chuỗi thoát. Khi tắt, dùng mẫu tiêu đề thẻ đã cấu hình.",
+			"terminal.integrated.tabs.defaultColor": "Mã màu của chủ đề dùng mặc định cho biểu tượng terminal.",
+			"terminal.integrated.tabs.defaultIcon": "Mã Codicon dùng mặc định cho biểu tượng terminal.",
+			"terminal.integrated.tabs.enableAnimation": "Cho phép hiệu ứng động cho trạng thái thẻ terminal (ví dụ tác vụ đang chạy).",
+			"terminal.integrated.tabs.enabled": "Hiện các thẻ terminal dưới dạng danh sách bên cạnh terminal. Khi tắt, dùng danh sách thả xuống.",
+			"terminal.integrated.tabs.focusMode": "Chọn nhấp đúp hay nhấp một lần vào thẻ để chuyển tiêu điểm đến terminal.",
+			"terminal.integrated.tabs.focusMode.doubleClick": "Chuyển tiêu điểm đến terminal khi nhấp đúp vào thẻ terminal.",
+			"terminal.integrated.tabs.focusMode.singleClick": "Chuyển tiêu điểm đến terminal khi nhấp vào thẻ terminal.",
+			"terminal.integrated.tabs.hideCondition": "Điều kiện ẩn chế độ xem thẻ terminal.",
+			"terminal.integrated.tabs.hideCondition.never": "Không bao giờ ẩn chế độ xem thẻ terminal.",
+			"terminal.integrated.tabs.hideCondition.singleGroup": "Ẩn chế độ xem thẻ terminal khi chỉ mở một nhóm terminal.",
+			"terminal.integrated.tabs.hideCondition.singleTerminal": "Ẩn chế độ xem thẻ terminal khi chỉ mở một terminal.",
+			"terminal.integrated.tabs.location": "Vị trí của thẻ terminal, bên trái hoặc bên phải các terminal.",
+			"terminal.integrated.tabs.location.left": "Hiện chế độ xem thẻ terminal bên trái terminal.",
+			"terminal.integrated.tabs.location.right": "Hiện chế độ xem thẻ terminal bên phải terminal.",
+			"terminal.integrated.tabs.separator": "Dấu phân cách dùng cho {0} và {1}.",
+			"terminal.integrated.tabs.showActions": "Hiện nút tách và kết thúc terminal cạnh nút tạo terminal mới.",
+			"terminal.integrated.tabs.showActions.always": "Luôn hiện các thao tác.",
+			"terminal.integrated.tabs.showActions.never": "Không bao giờ hiện các thao tác.",
+			"terminal.integrated.tabs.showActions.singleTerminal": "Hiện các thao tác khi chỉ mở một terminal.",
+			"terminal.integrated.tabs.showActions.singleTerminalOrNarrow": "Hiện các thao tác khi chỉ mở một terminal hoặc khi chế độ xem thẻ thu hẹp đến mức không hiện chữ.",
+			"terminal.integrated.tabs.showActiveTerminal": "Hiện thông tin về terminal hiện hoạt trong chế độ xem. Đặc biệt hữu ích khi không thấy tiêu đề trên thẻ.",
+			"terminal.integrated.tabs.showActiveTerminal.always": "Luôn hiện terminal hiện hoạt.",
+			"terminal.integrated.tabs.showActiveTerminal.never": "Không bao giờ hiện terminal hiện hoạt.",
+			"terminal.integrated.tabs.showActiveTerminal.singleTerminal": "Hiện terminal hiện hoạt khi chỉ mở một terminal.",
+			"terminal.integrated.tabs.showActiveTerminal.singleTerminalOrNarrow": "Hiện terminal hiện hoạt khi chỉ mở một terminal hoặc khi chế độ xem thẻ thu hẹp đến mức không hiện chữ.",
+			"terminal.integrated.textBlinking": "Cho phép văn bản nhấp nháy trong terminal.",
+			"terminal.integrated.unicodeVersion": "Phiên bản Unicode dùng để xác định chiều rộng ký tự trong terminal. Hãy thử đổi cài đặt này nếu biểu tượng cảm xúc hoặc ký tự rộng khác chiếm sai số ô, hoặc nếu phím Backspace xóa quá nhiều hay quá ít.",
+			"terminal.integrated.unicodeVersion.eleven": "Unicode phiên bản 11. Phiên bản này hỗ trợ tốt hơn các hệ thống hiện đại dùng phiên bản Unicode mới.",
+			"terminal.integrated.unicodeVersion.six": "Unicode phiên bản 6. Phiên bản cũ này có thể hoạt động tốt hơn trên hệ thống cũ.",
+			"terminal.integrated.windowsReparentConsoleWindow": "Đặt cửa sổ hiển thị terminal làm chủ sở hữu cửa sổ bảng điều khiển tương ứng để hộp thoại do ứng dụng dòng lệnh mở, như lời nhắc đăng nhập, hiện phía trước VS Code thay vì phía sau. Cần có {0}.",
+			"terminal.integrated.windowsUseConptyDll": "Dùng conpty.dll (v1.25.260303002) đi kèm VS Code thay cho bản đi kèm Windows.",
+			"terminal.integrated.wordSeparators": "Chuỗi chứa mọi ký tự được coi là dấu phân tách từ khi nhấp đúp để chọn từ và khi dùng cách phát hiện liên kết dự phòng 'word'. Vì chuỗi này dùng để phát hiện liên kết, nếu thêm ký tự như `:` được dùng để nhận diện liên kết, phần dòng và cột của liên kết như `file:10:5` sẽ bị bỏ qua.",
+			"terminalDescription": "Mô tả terminal hiển thị bên phải tiêu đề. Các biến được thay thế theo ngữ cảnh:",
 			"terminalIntegratedConfigurationTitle": "Terminal tích hợp",
+			"terminalTitle": "Tiêu đề terminal. Các biến được thay thế theo ngữ cảnh:",
 			"workspaceFolder": "không gian làm việc nơi khởi chạy terminal.",
 			"workspaceFolderName": "`name` của không gian làm việc nơi khởi chạy terminal."
 		},
@@ -5692,6 +5826,9 @@
 			"workbench.action.terminal.paste": "Dán vào Terminal đang hoạt động",
 			"workbench.action.terminal.pasteSelection": "Dán vùng chọn vào Terminal đang hoạt động"
 		},
+		"vs/workbench/contrib/terminalContrib/commandGuide/common/terminalCommandGuideConfiguration": {
+			"showCommandGuide": "Hiện đường dẫn hướng lệnh khi di chuột lên lệnh trong terminal."
+		},
 		"vs/workbench/contrib/terminalContrib/developer/browser/terminal.developer.contribution": {
 			"workbench.action.terminal.recordSession": "Ghi lại phiên Terminal",
 			"workbench.action.terminal.restartPtyHost": "Khởi động lại máy chủ Pty",
@@ -5717,11 +5854,20 @@
 			"workbench.action.terminal.goToRecentDirectory": "Đi tới thư mục gần đây...",
 			"workbench.action.terminal.runRecentCommand": "Chạy lệnh gần đây..."
 		},
+		"vs/workbench/contrib/terminalContrib/history/common/terminal.history": {
+			"terminal.integrated.shellIntegration.history": "Số lệnh gần đây cần giữ trong lịch sử lệnh terminal. Đặt thành 0 để tắt lịch sử lệnh terminal."
+		},
+		"vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration": {
+			"terminal.integrated.initialHint": "Hiện gợi ý thao tác có thể thực hiện khi terminal đầu tiên chưa có nội dung nhập nhận tiêu điểm. Chỉ hiện khi tắt {0}."
+		},
 		"vs/workbench/contrib/terminalContrib/links/browser/terminal.links.contribution": {
 			"workbench.action.terminal.openDetectedLink": "Mở liên kết đã phát hiện...",
 			"workbench.action.terminal.openLastLocalFileLink": "Mở liên kết tệp cục bộ gần nhất",
 			"workbench.action.terminal.openLastUrlLink": "Mở liên kết URL gần nhất",
 			"workbench.action.terminal.openLastUrlLink.description": "Mở liên kết URL/URI được phát hiện gần nhất trong Terminal"
+		},
+		"vs/workbench/contrib/terminalContrib/notification/common/terminalNotificationConfiguration": {
+			"terminal.integrated.enableNotifications": "Hiện thông báo do terminal gửi qua OSC 99. Thông báo xuất hiện bên trong ứng dụng thay vì trên màn hình nền. Không hỗ trợ âm thanh, biểu tượng và bộ lọc."
 		},
 		"vs/workbench/contrib/terminalContrib/quickAccess/browser/terminal.quickAccess.contribution": {
 			"quickAccessTerminal": "Chuyển Terminal đang hoạt động",
@@ -5730,6 +5876,9 @@
 		},
 		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminal.quickFix.contribution": {
 			"workbench.action.terminal.showQuickFixes": "Hiển thị sửa lỗi nhanh cho Terminal"
+		},
+		"vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration": {
+			"resizeDimensionsOverlay.enabled": "Hiện lớp phủ cho biết số cột và số hàng khi đổi kích thước terminal."
 		},
 		"vs/workbench/contrib/terminalContrib/sendSequence/browser/terminal.sendSequence.contribution": {
 			"sendSequence": "Gửi chuỗi"
@@ -5740,6 +5889,11 @@
 		"vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminal.stickyScroll.contribution": {
 			"stickyScroll": "Cuộn cố định",
 			"workbench.action.terminal.toggleStickyScroll": "Bật/tắt cuộn cố định"
+		},
+		"vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration": {
+			"stickyScroll.enabled": "Hiện lệnh hiện tại ở đầu terminal. Cần bật [tích hợp shell]({0}). Xem {1}.",
+			"stickyScroll.ignoredCommands": "Danh sách lệnh không kích hoạt tính năng ghim khi cuộn. Khi phát hiện một lệnh trong danh sách này, lớp phủ ghim khi cuộn sẽ bị ẩn.",
+			"stickyScroll.maxLineCount": "Số dòng ghim tối đa được hiển thị. Dù đặt giá trị nào, các dòng ghim cũng không chiếm quá 40% vùng xem."
 		},
 		"vs/workbench/contrib/terminalContrib/suggest/browser/terminal.suggest.contribution": {
 			"workbench.action.terminal.changeSelectionMode.always": "Chế độ chọn: Luôn luôn (Tab hoặc Enter)",
@@ -5752,7 +5906,41 @@
 			"workbench.action.terminal.showSuggestOnType": "Hiển thị IntelliSense khi gõ. Thao tác này sẽ bật cài đặt gợi ý nhanh cho lệnh và đối số, cũng như gợi ý khi gõ ký tự kích hoạt."
 		},
 		"vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration": {
-			"terminalSuggestProvidersConfigurationTitle": "Nguồn gợi ý cho terminal"
+			"runOnEnter.always": "Luôn chạy khi nhấn `Enter`.",
+			"runOnEnter.exactMatch": "Chạy khi nhấn `Enter` nếu đã gõ đầy đủ gợi ý.",
+			"runOnEnter.exactMatchIgnoreExtension": "Chạy khi nhấn `Enter` nếu đã gõ đầy đủ gợi ý hoặc đã gõ tên tệp không kèm phần mở rộng.",
+			"runOnEnter.never": "Không bao giờ chạy khi nhấn `Enter`.",
+			"suggest.cdPath": "Bật hỗ trợ $CDPATH để hiện các mục con của các thư mục trong biến $CDPATH bất kể thư mục làm việc hiện tại. Dùng dấu chấm phẩy để phân tách các mục trong $CDPATH trên Windows và dấu hai chấm trên các nền tảng khác.",
+			"suggest.cdPath.absolute": "Bật tính năng này và dùng đường dẫn tuyệt đối. Hữu ích khi shell không hỗ trợ sẵn `$CDPATH`.",
+			"suggest.cdPath.off": "Tắt tính năng này.",
+			"suggest.cdPath.relative": "Bật tính năng này và dùng đường dẫn tương đối.",
+			"suggest.enabled": "Bật gợi ý IntelliSense (còn gọi là tự động hoàn thành) trong terminal cho các shell được hỗ trợ ({0}). Cần bật {1} và đảm bảo tính năng này hoạt động hoặc [cài đặt thủ công](https://code.visualstudio.com/docs/terminal/shell-integration#_manual-installation-install).",
+			"suggest.inlineSuggestion": "Chọn có phát hiện gợi ý nội dòng của shell hay không và cách tính điểm cho gợi ý đó.",
+			"suggest.inlineSuggestion.alwaysOnTop": "Bật tính năng này và luôn đặt gợi ý nội dòng lên đầu.",
+			"suggest.inlineSuggestion.alwaysOnTopExceptExactMatch": "Bật tính năng này và sắp xếp gợi ý nội dòng mà không ép gợi ý đó lên đầu. Các kết quả khớp chính xác sẽ đứng trước gợi ý nội dòng.",
+			"suggest.inlineSuggestion.off": "Tắt tính năng này.",
+			"suggest.insertTrailingSpace": "Tự động chèn dấu cách và kích hoạt lại gợi ý sau khi chấp nhận gợi ý. Không bao giờ thêm dấu cách sau tên thư mục hoặc liên kết tượng trưng đến thư mục.",
+			"suggest.providersEnabledByDefault": "Chọn những gợi ý tự hiện khi gõ. Các nguồn cung cấp gợi ý được bật theo mặc định.",
+			"suggest.quickSuggestions": "Tự động hiện gợi ý khi gõ. Cài đặt {0} cũng quyết định việc kích hoạt gợi ý bằng ký tự đặc biệt.",
+			"suggest.runOnEnter": "Chạy ngay gợi ý khi dùng `Enter` (thay vì `Tab`) để chấp nhận kết quả.",
+			"suggest.showStatusBar": "Hiện thanh trạng thái gợi ý của terminal.",
+			"suggest.suggestOnTriggerCharacters": "Tự động hiện gợi ý khi gõ ký tự kích hoạt.",
+			"suggest.upArrowNavigatesHistory": "Dùng phím mũi tên lên để duyệt lịch sử lệnh khi tiêu điểm ở gợi ý đầu tiên và bạn chưa di chuyển trong danh sách. Khi đặt thành false, phím mũi tên lên sẽ chuyển tiêu điểm đến gợi ý cuối cùng.",
+			"terminal.integrated.selectionMode": "Cách chọn gợi ý trong terminal tích hợp.",
+			"terminal.integrated.selectionMode.always": "Luôn chọn một gợi ý khi IntelliSense tự kích hoạt. Dùng `Enter` hoặc `Tab` để chấp nhận gợi ý đầu tiên.",
+			"terminal.integrated.selectionMode.never": "Không chọn sẵn gợi ý khi IntelliSense tự kích hoạt. Phải di chuyển trong danh sách bằng `Down` rồi mới có thể dùng `Enter` hoặc `Tab` để chấp nhận gợi ý hiện hoạt.",
+			"terminal.integrated.selectionMode.partial": "Chọn sơ bộ một gợi ý khi IntelliSense tự kích hoạt. Bạn có thể dùng `Tab` để chấp nhận gợi ý đầu tiên. Chỉ sau khi dùng `Down` để di chuyển trong danh sách, bạn mới có thể dùng cả `Enter` để chấp nhận gợi ý hiện hoạt.",
+			"terminalSuggestProvidersConfigurationTitle": "Nguồn gợi ý cho terminal",
+			"terminalWindowsExecutableSuggestionSetting": "Các phần mở rộng của tệp lệnh thực thi trên Windows sẽ được đưa vào gợi ý trong terminal.\n\nCác phần mở rộng được đưa vào theo mặc định gồm:\n\n{0}.\n\nĐể loại trừ một phần mở rộng, đặt giá trị thành `false`.\n\nĐể đưa vào một phần mở rộng chưa có trong danh sách, hãy thêm và đặt giá trị thành `true`."
+		},
+		"vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration": {
+			"terminal.integrated.localEchoEnabled": "Thời điểm bật hiển thị tức thì nội dung nhập cục bộ. Ghi đè {0}.",
+			"terminal.integrated.localEchoEnabled.auto": "Chỉ bật cho terminal từ xa, chẳng hạn trong không gian làm việc từ xa hoặc trên máy chủ tác tử từ xa.",
+			"terminal.integrated.localEchoEnabled.off": "Luôn tắt.",
+			"terminal.integrated.localEchoEnabled.on": "Luôn bật.",
+			"terminal.integrated.localEchoExcludePrograms": "Tắt hiển thị tức thì nội dung nhập cục bộ khi tiêu đề terminal chứa bất kỳ tên chương trình nào trong danh sách này.",
+			"terminal.integrated.localEchoLatencyThreshold": "Ngưỡng độ trễ mạng tính bằng mili giây để terminal hiện ngay các chỉnh sửa cục bộ mà không chờ máy chủ xác nhận. Đặt thành '0' để luôn bật hoặc '-1' để tắt.",
+			"terminal.integrated.localEchoStyle": "Kiểu hiển thị văn bản nhập cục bộ hiện tức thì trong terminal, có thể là kiểu chữ hoặc màu RGB."
 		},
 		"vs/workbench/contrib/terminalContrib/voice/browser/terminalVoiceActions": {
 			"voiceCategory": "Giọng nói",
@@ -5763,6 +5951,9 @@
 			"fontZoomIn": "Tăng cỡ chữ",
 			"fontZoomOut": "Giảm cỡ chữ",
 			"fontZoomReset": "Đặt lại cỡ chữ"
+		},
+		"vs/workbench/contrib/terminalContrib/zoom/common/terminal.zoom": {
+			"terminal.integrated.mouseWheelZoom.mac": "Phóng to hoặc thu nhỏ chữ trong terminal khi giữ `Cmd` và xoay con lăn chuột."
 		},
 		"vs/workbench/contrib/testing/browser/codeCoverageDecorations": {
 			"coverage.branchCovered": "Đã thực thi nhánh {0} trong {1} {2} lần.",
@@ -5947,7 +6138,43 @@
 			"testing.toggleTestingPeekHistory.description": "Hiển thị hoặc ẩn lịch sử các lần chạy kiểm thử trong khung nhìn xem nhanh"
 		},
 		"vs/workbench/contrib/testing/common/configuration": {
-			"testConfigurationTitle": "Kiểm thử"
+			"testConfigurationTitle": "Kiểm thử",
+			"testing.ShowCoverageInExplorer": "Hiện độ bao phủ kiểm thử trong trình khám phá tệp.",
+			"testing.alwaysRevealTestOnStateChange": "Luôn hiện ca kiểm thử đã chạy khi bật {0}. Khi tắt cài đặt này, chỉ hiện ca kiểm thử thất bại.",
+			"testing.automaticallyOpenPeekView": "Thời điểm tự động mở khung xem nhanh lỗi.",
+			"testing.automaticallyOpenPeekView.failureAnywhere": "Tự động mở bất kể lỗi xảy ra ở đâu.",
+			"testing.automaticallyOpenPeekView.failureInVisibleDocument": "Tự động mở khi ca kiểm thử thất bại trong tài liệu đang hiển thị.",
+			"testing.automaticallyOpenPeekView.never": "Không bao giờ tự động mở.",
+			"testing.automaticallyOpenPeekViewDuringContinuousRun": "Tự động mở khung xem nhanh trong chế độ chạy liên tục.",
+			"testing.countBadge": "Huy hiệu số lượng trên biểu tượng Kiểm thử ở thanh hoạt động.",
+			"testing.countBadge.failed": "Hiện số ca kiểm thử thất bại.",
+			"testing.countBadge.off": "Tắt huy hiệu số lượng kiểm thử.",
+			"testing.countBadge.passed": "Hiện số ca kiểm thử đạt.",
+			"testing.countBadge.skipped": "Hiện số ca kiểm thử bị bỏ qua.",
+			"testing.coverageBarThresholds": "Màu dùng cho các tỷ lệ phần trăm trên thanh độ bao phủ kiểm thử.",
+			"testing.coverageMinimapEnabled": "Hiện chỉ báo độ bao phủ trên bản đồ thu nhỏ.",
+			"testing.coverageToolbarEnabled": "Hiện thanh công cụ độ bao phủ trong trình soạn thảo.",
+			"testing.defaultGutterClickAction": "Thao tác khi nhấp chuột trái vào dấu kiểm thử ở lề.",
+			"testing.defaultGutterClickAction.contextMenu": "Mở menu ngữ cảnh để xem thêm tùy chọn.",
+			"testing.defaultGutterClickAction.coverage": "Chạy ca kiểm thử và đo độ bao phủ.",
+			"testing.defaultGutterClickAction.debug": "Gỡ lỗi ca kiểm thử.",
+			"testing.defaultGutterClickAction.run": "Chạy ca kiểm thử.",
+			"testing.displayedCoveragePercent": "Tỷ lệ phần trăm hiển thị mặc định cho độ bao phủ kiểm thử.",
+			"testing.displayedCoveragePercent.minimum": "Giá trị nhỏ nhất trong các mức độ bao phủ câu lệnh, hàm và nhánh.",
+			"testing.displayedCoveragePercent.statement": "Độ bao phủ câu lệnh.",
+			"testing.displayedCoveragePercent.totalCoverage": "Độ bao phủ tổng hợp của câu lệnh, hàm và nhánh.",
+			"testing.followRunningTest": "Theo dõi ca kiểm thử đang chạy trong trình khám phá kiểm thử.",
+			"testing.gutterEnabled": "Hiện dấu kiểm thử ở lề trình soạn thảo.",
+			"testing.openTesting": "Thời điểm mở chế độ xem kiểm thử.",
+			"testing.openTesting.neverOpen": "Không bao giờ tự động mở các chế độ xem kiểm thử.",
+			"testing.openTesting.openExplorerOnTestStart": "Mở trình khám phá kiểm thử khi bắt đầu kiểm thử.",
+			"testing.openTesting.openOnTestFailure": "Mở chế độ xem kết quả kiểm thử khi có bất kỳ ca kiểm thử nào thất bại.",
+			"testing.openTesting.openOnTestStart": "Mở chế độ xem kết quả kiểm thử khi bắt đầu kiểm thử.",
+			"testing.resultsView.layout": "Bố cục của chế độ xem Kết quả kiểm thử.",
+			"testing.resultsView.layout.treeLeft": "Hiện cây các lần chạy kiểm thử bên trái và thông tin chi tiết bên phải.",
+			"testing.resultsView.layout.treeRight": "Hiện cây các lần chạy kiểm thử bên phải và thông tin chi tiết bên trái.",
+			"testing.saveBeforeTest": "Lưu mọi trình soạn thảo có thay đổi chưa lưu trước khi chạy ca kiểm thử.",
+			"testing.showAllMessages": "Hiện thông báo từ mọi lần chạy kiểm thử."
 		},
 		"vs/workbench/contrib/testing/common/constants": {
 			"testGroup.coverage": "Độ bao phủ",
@@ -5974,6 +6201,8 @@
 		"vs/workbench/contrib/timeline/browser/timeline.contribution": {
 			"files.openTimeline": "Mở dòng thời gian",
 			"filterTimeline": "Lọc dòng thời gian",
+			"timeline.pageOnScroll": "Tải trang tiếp theo khi cuộn đến cuối danh sách trong chế độ xem Dòng thời gian.",
+			"timeline.pageSize": "Số mục hiển thị ban đầu và mỗi lần tải thêm trong chế độ xem Dòng thời gian. Đặt thành `null` để tự chọn kích thước trang dựa trên diện tích hiển thị của chế độ xem.",
 			"timelineConfigurationTitle": "Dòng thời gian"
 		},
 		"vs/workbench/contrib/timeline/browser/timelinePane": {
@@ -6511,6 +6740,8 @@
 		},
 		"vs/workbench/electron-browser/desktop.contribution": {
 			"application.shellEnvironmentResolutionTimeout": "Thời gian chờ tối đa (tính bằng giây) để xác định môi trường shell khi ứng dụng không được khởi chạy từ terminal. Xem [tài liệu](https://go.microsoft.com/fwlink/?linkid=2149667) để biết thêm thông tin.",
+			"closeWhenEmpty": "Đóng cả cửa sổ khi đóng trình soạn thảo cuối cùng. Chỉ áp dụng cho cửa sổ không hiển thị thư mục nào.",
+			"confirmSaveUntitledWorkspace": "Hiện hộp thoại hỏi có lưu hay loại bỏ không gian làm việc chưa đặt tên đang mở trong cửa sổ khi chuyển sang không gian làm việc khác. Khi tắt hộp thoại, không gian làm việc chưa đặt tên luôn bị loại bỏ.",
 			"enableCrashReporterDeprecated": "Khi đặt thành false, ứng dụng sẽ không gửi dữ liệu đo từ xa bất kể giá trị của cài đặt mới. Cài đặt này đã lỗi thời vì được gộp vào {0}.",
 			"mergeAllWindowTabs": "Gộp tất cả cửa sổ",
 			"miExit": "&&Thoát",
@@ -6523,7 +6754,9 @@
 			"telemetry.enableCrashReporting": "Cho phép thu thập báo cáo sự cố để giúp cải thiện độ ổn định.\nCần khởi động lại để tùy chọn này có hiệu lực.",
 			"toggleWindowTabsBar": "Bật/tắt thanh thẻ cửa sổ",
 			"touchbar.enabled": "Bật các nút trên Touch Bar của bàn phím macOS nếu có.",
-			"touchbar.ignored": "Các mã định danh của mục cần ẩn trên Touch Bar (ví dụ `workbench.action.navigateBack`)."
+			"touchbar.ignored": "Các mã định danh của mục cần ẩn trên Touch Bar (ví dụ `workbench.action.navigateBack`).",
+			"window.clickThroughInactive": "Khi bật, nhấp vào cửa sổ không hoạt động sẽ vừa kích hoạt cửa sổ vừa kích hoạt phần tử dưới con trỏ chuột nếu phần tử đó cho phép nhấp. Khi tắt, lần nhấp đầu tiên chỉ kích hoạt cửa sổ và bạn cần nhấp lần nữa vào phần tử.",
+			"window.customTitleBarVisibility": "Thời điểm hiện thanh tiêu đề tùy chỉnh. Dùng `windowed` để ẩn thanh này ở chế độ toàn màn hình. Ngoài chế độ toàn màn hình, chỉ có thể ẩn thanh này bằng `never` khi đặt {0} thành `native`."
 		},
 		"vs/workbench/electron-browser/parts/dialogs/dialogHandler": {
 			"copy": "&&Sao chép",
@@ -6702,6 +6935,8 @@
 			"replaceButtonLabel": "&&Thay thế"
 		},
 		"vs/workbench/services/themes/common/themeConfiguration": {
+			"autoDetectHighContrast": "Tự động chuyển sang chủ đề tương phản cao nếu hệ điều hành đang dùng chủ đề tương phản cao. Chủ đề cần dùng do {0} và {1} quy định.",
+			"detectColorScheme": "Tự động chọn chủ đề màu theo chế độ màu của hệ thống. Dùng {0} nếu hệ thống ở chế độ tối, nếu không thì dùng {1}.",
 			"editorColors": "Ghi đè màu cú pháp và kiểu chữ trong trình soạn thảo do chủ đề màu đang chọn quy định.",
 			"semanticTokenColors": "Ghi đè màu và kiểu của token ngữ nghĩa trong trình soạn thảo do chủ đề màu đang chọn quy định."
 		},
