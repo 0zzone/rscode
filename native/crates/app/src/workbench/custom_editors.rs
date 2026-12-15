@@ -63,6 +63,8 @@ struct Provider {
     text: bool,
     supports_move: bool,
     supports_navigation: bool,
+    /// The proposed `customEditorOutline`: the provider resolves an outline for its custom editors.
+    supports_outline: bool,
     /// `supportsMultipleEditorsPerDocument`: else an editor of the resource is a singleton the open moves.
     supports_multiple_editors: bool,
     /// The proposed `customEditorDiffs` capabilities (extHostCustomEditors.ts).
@@ -100,6 +102,8 @@ pub(super) struct CustomEditor {
     /// The backup a restored editor creates its document from.
     pub(super) backup_id: Option<String>,
     pub(super) navigation: Navigation,
+    /// The outline the extension provides for a custom editor (customEditorInput.ts `outline`).
+    pub(super) outline: Option<super::custom_editor_outline::CustomOutline>,
     /// The part of a diff the panel shows over the diff editor's tab.
     pub(super) diff: Option<DiffPart>,
 }
@@ -164,6 +168,7 @@ impl Workbench {
                 }
                 let capabilities = arg(3);
                 let provider = Provider { extension: arg(0), options: arg(2), text: method == "$registerTextEditorProvider", supports_move: capabilities["supportsMove"] == true, supports_navigation: capabilities["supportsNavigation"] == true,
+                    supports_outline: capabilities["supportsOutline"] == true,
                     supports_multiple_editors: method == "$registerTextEditorProvider" || arg(4) == true,
                     supports_inline_diff: capabilities["supportsInlineDiff"] == true,
                     supports_side_by_side_diff: capabilities["supportsSideBySideDiff"] == true,
@@ -175,6 +180,7 @@ impl Workbench {
                 let view_type = arg(0).as_str().unwrap_or_default().to_owned();
                 self.webview_panels.custom_editors.providers.remove(&view_type);
                 self.dispose_custom_text_editor_navigations(&view_type, cx);
+                self.dispose_custom_editor_outlines(&view_type, cx);
             }
             "$onDidChangeCustomTextEditorSelection" => {
                 let Some(custom) = self.webview_panel_mut(arg(0).as_str().unwrap_or_default()).and_then(|panel| panel.custom.as_mut()) else { return Outcome::done() };
@@ -184,6 +190,10 @@ impl Workbench {
                     Navigation::None => {}
                 }
                 cx.notify();
+            }
+            "$onDidChangeCustomEditorOutline" => {
+                let (version, active) = (arg(1).as_i64().unwrap_or_default(), arg(3).as_i64().unwrap_or(-1));
+                self.custom_editor_outline_changed(arg(0).as_str().unwrap_or_default(), version, &arg(2), active, window, cx);
             }
             "$onDidEdit" => self.push_custom_document_edit(&arg(0), &view_type, arg(2).as_i64().unwrap_or_default(), arg(3).as_str(), cx),
             "$onContentChange" => self.change_custom_document_content(&arg(0), &view_type, cx),
@@ -814,7 +824,7 @@ impl Workbench {
         let multiple = provider.supports_multiple_editors;
         let title = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
         let backup_id = options["backupId"].as_str().map(str::to_owned);
-        let custom = CustomEditor { resource: resource.clone(), resolved: false, backup_id, navigation: Navigation::None, diff: None };
+        let custom = CustomEditor { resource: resource.clone(), resolved: false, backup_id, navigation: Navigation::None, outline: None, diff: None };
         let source = self.editors.id;
         let handle = if text {
             // The selection goes to the panel (`$revealCustomTextEditorRange`), not to the text model under it.
@@ -900,7 +910,7 @@ impl Workbench {
                 Some(panel) => panel.handle.clone(),
                 None => {
                     let diff = DiffPart { side, original: original_resource.clone(), modified: modified.clone(), joint, tab: tab_id };
-                    let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, diff: Some(diff) };
+                    let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, outline: None, diff: Some(diff) };
                     let handle = self.next_custom_editor_handle();
                     let mut panel = WebviewPanel::new(handle.clone(), DIFF_EDITOR_SCHEME.into(), tab_path.clone(), view_type, title, &extension, Value::Null, retain, Some(custom));
                     panel.find_enabled = find_enabled;
@@ -1031,7 +1041,7 @@ impl Workbench {
         self.copy_custom_editor_diff(source, copy);
         let Some(panel) = self.webview_panels.panels.iter().find(|panel| panel.editor == Some(source)) else { return };
         let resource = panel.custom.as_ref().expect("a custom text editor's panel").resource.clone();
-        let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, diff: None };
+        let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, outline: None, diff: None };
         let view_type = panel.view_type.clone();
         self.attach_custom_text_editor(copy, &view_type, custom).expect("the resource of an open panel");
     }
@@ -1052,7 +1062,7 @@ impl Workbench {
             })
             .collect();
         for (scheme, path, view_type, title, find_enabled, resource, diff) in sides {
-            let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, diff: Some(diff) };
+            let custom = CustomEditor { resource, resolved: false, backup_id: None, navigation: Navigation::None, outline: None, diff: Some(diff) };
             let (extension, retain) = self.custom_editor_provider(&view_type).expect("the provider of an open diff");
             let mut panel = WebviewPanel::new(self.next_custom_editor_handle(), scheme, path, &view_type, title, &extension, Value::Null, retain, Some(custom));
             panel.find_enabled = find_enabled;
@@ -1107,13 +1117,14 @@ impl Workbench {
                 _ => ("$resolveCustomEditor", vec![custom.resource.clone(), json!(panel.handle), json!(panel.view_type), init(panel, index), json!(column)]),
             };
             let navigate = (provider.text && provider.supports_navigation && custom.diff.is_none()).then(|| custom.resource.clone());
-            resolves.push((panel.handle.clone(), panel.view_type.clone(), creates, method, resolve, navigate));
+            let outline = (!provider.text && provider.supports_outline && custom.diff.is_none()).then(|| custom.resource.clone());
+            resolves.push((panel.handle.clone(), panel.view_type.clone(), creates, method, resolve, navigate, outline));
             self.webview_panels.panels[index].custom.as_mut().expect("checked above").resolved = true;
         }
         for index in paired {
             self.webview_panels.panels[index].custom.as_mut().expect("a diff side").resolved = true;
         }
-        for (handle, view_type, creates, method, resolve, navigate) in resolves {
+        for (handle, view_type, creates, method, resolve, navigate, outline) in resolves {
             let created: Vec<_> = creates.into_iter().map(|args| ((args[0].clone(), args[2].is_string()), self.host.call_cancellable("ExtHostCustomEditors", "$createCustomDocument", args))).collect();
             // mainThreadCustomEditors.ts resolves the editor once `$createCustomDocument` answered: the host's
             // `$resolveCustomEditor` looks the document up.
@@ -1139,6 +1150,10 @@ impl Workbench {
                     },
                     Err(error) => Err(error),
                 };
+                // `void this.resolveCustomEditorOutline(...)`: the open does not wait for the outline.
+                if let (Ok(_), Some(resource)) = (&result, outline) {
+                    let _ = workbench.update(cx, |workbench, cx| workbench.resolve_custom_editor_outline(&handle, &view_type, resource, cx));
+                }
                 if let (Ok(_), Some(resource)) = (&result, navigate) {
                     let Ok(navigation) = workbench.update(cx, |workbench, _| workbench.resolve_custom_text_editor_navigation(&handle, &view_type, resource)) else { return };
                     if let Some(navigation) = navigation {
@@ -1254,6 +1269,7 @@ impl Workbench {
                     let old_handle = std::mem::replace(&mut panel.handle, handle);
                     custom.resolved = false;
                     custom.navigation = Navigation::None;
+                    custom.outline = None;
                     panel.webview = None;
                     panel.first_load_messages = Some(Vec::new());
                     panel.html.clear();

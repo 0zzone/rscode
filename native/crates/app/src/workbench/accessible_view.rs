@@ -1178,7 +1178,7 @@ mod tests {
         let help = |cx: &mut gpui::VisualTestContext, proposals: Value, focused: bool| {
             workbench.update_in(cx, |workbench, window, cx| {
                 workbench.extensions = vec![extension(proposals)];
-                let custom = CustomEditor { resource: json!({ "scheme": "file", "path": "/w/a.pdf" }), resolved: true, backup_id: None, navigation: Navigation::None, diff: None };
+                let custom = CustomEditor { resource: json!({ "scheme": "file", "path": "/w/a.pdf" }), resolved: true, backup_id: None, navigation: Navigation::None, outline: None, diff: None };
                 let handle = workbench.add_custom_document_editor("test.pdfEditor", "a.pdf".into(), &Value::Null, false, Some(custom), false);
                 workbench.webview_panel_mut(&handle).unwrap().focused = focused;
                 drop(workbench.execute_command("editor.action.accessibilityHelp", Vec::new(), window, cx));

@@ -204,6 +204,7 @@ fn a_custom_editor_on_a_debug_memory_resource_has_breadcrumbs(cx: &mut TestAppCo
             resolved: true,
             backup_id: None,
             navigation: crate::workbench::custom_editors::Navigation::None,
+            outline: None,
             diff: None,
         };
         workbench.add_custom_document_editor("hexEditor.hexedit", "memory.bin".into(), &json!({}), false, Some(custom), false);
