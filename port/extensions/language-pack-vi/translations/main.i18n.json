@@ -1143,6 +1143,9 @@
 			"typeParameter": "tham số kiểu ({0})",
 			"variable": "biến ({0})"
 		},
+		"vs/editor/contrib/readOnlyMessage/browser/contribution": {
+			"editor.readonly": "Không thể chỉnh sửa trong trình soạn thảo ở chế độ chỉ đọc"
+		},
 		"vs/editor/contrib/rename/browser/rename": {
 			"enablePreview": "Cho phép xem trước thay đổi trước khi đổi tên.",
 			"no result": "Không có kết quả.",
@@ -7975,7 +7978,13 @@
 			"appRootWarning.banner": "Các tệp bạn lưu trong thư mục cài đặt ('{0}') có thể bị GHI ĐÈ hoặc XÓA VĨNH VIỄN mà không có cảnh báo khi cập nhật.",
 			"configure": "Cấu hình",
 			"learnMore": "Tìm hiểu thêm",
-			"restart": "Khởi động lại"
+			"loginButton": "&&Đăng nhập",
+			"password": "Mật khẩu",
+			"proxyAuthRequired": "Yêu cầu xác thực proxy",
+			"proxyDetail": "Proxy {0} yêu cầu tên người dùng và mật khẩu.",
+			"rememberCredentials": "Ghi nhớ thông tin đăng nhập của tôi",
+			"restart": "Khởi động lại",
+			"username": "Tên người dùng"
 		},
 		"vs/workbench/services/actions/common/menusExtensionPoint": {
 			"command name": "ID",
@@ -8153,6 +8162,12 @@
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
 			"restartExtensionHost": "Khởi động lại máy chủ tiện ích mở rộng",
 			"restartExtensionHost.reason": "Yêu cầu trực tiếp"
+		},
+		"vs/workbench/services/filesConfiguration/common/filesConfigurationService": {
+			"configuredReadonly": "Trình soạn thảo ở chế độ chỉ đọc vì tệp đã được đặt ở chế độ chỉ đọc trong phần cài đặt. [Bấm vào đây](command:{0}) để đặt cấu hình hoặc [chuyển đổi chế độ cho phiên này](command:{1}).",
+			"fileLocked": "Trình soạn thảo ở chế độ chỉ đọc do quyền truy cập tệp. [Bấm vào đây](command:{0}) để vẫn cho phép ghi.",
+			"providerReadonly": "Trình soạn thảo ở chế độ chỉ đọc vì hệ thống tệp chứa tệp này ở chế độ chỉ đọc.",
+			"sessionReadonly": "Trình soạn thảo ở chế độ chỉ đọc vì tệp đã được đặt ở chế độ chỉ đọc trong phiên này. [Bấm vào đây](command:{0}) để cho phép ghi."
 		},
 		"vs/workbench/services/keybinding/browser/keybindingService": {
 			"invalid.keybindings": "`contributes.{0}` không hợp lệ: {1}",
