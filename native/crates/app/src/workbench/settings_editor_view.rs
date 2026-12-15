@@ -524,6 +524,14 @@ impl Workbench {
         editor.results = model::search(&editor.model, &editor.groups, &filters, value_of, |language| languages.is_registered(language));
         editor.toc = model::toc_rows(&editor.model, editor.results.as_deref(), editor.target, &editor.expanded);
         editor.rows = tree_rows(&editor.model, editor.results.as_deref(), editor.category.as_deref(), editor.target);
+        // SettingsEditor2: a target can filter out the entire selected group,
+        // e.g. Commonly Used has no settings that a layout can override.
+        if editor.results.is_none() && editor.rows.is_empty() && let Some(first) = editor.toc.first() {
+            editor.category = Some(first.id.clone());
+            editor.toc_focused = Some(0);
+            editor.focused = None;
+            editor.rows = tree_rows(&editor.model, None, editor.category.as_deref(), editor.target);
+        }
         editor.focused = editor.focused.filter(|&index| index < editor.rows.len());
         editor.toc_focused = editor.toc_focused.filter(|&index| index < editor.toc.len());
         editor.tree.reset(editor.rows.len());

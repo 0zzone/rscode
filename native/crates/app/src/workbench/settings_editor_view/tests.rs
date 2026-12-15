@@ -326,7 +326,11 @@ fn the_layout_tab_shows_and_writes_the_settings_of_the_active_named_layout(cx: &
     set_active_layout(&workbench, Some("Debug"), cx);
     workbench.update(cx, |workbench, cx| workbench.set_settings_target(Target::Layout, None, cx));
     let overridable = workbench.read_with(cx, |workbench, _| {
-        let model = &workbench.settings_editor.model;
+        let editor = &workbench.settings_editor;
+        let model = &editor.model;
+        assert_eq!(editor.category.as_deref(), Some(editor.toc[0].id.as_str()));
+        assert_eq!(editor.toc[0].label, "Workbench");
+        assert!(editor.rows.iter().any(|row| matches!(row, Row::Setting(index, _) if model.settings[*index].key == "workbench.statusBar.visible")));
         let mut keys: Vec<String> = model.settings.iter().filter(|setting| crate::settings_editor::matches_scope(setting, Target::Layout)).map(|setting| setting.key.clone()).collect();
         keys.sort();
         keys
