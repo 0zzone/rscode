@@ -27,7 +27,8 @@
 			"editor.action.accessibleDiffViewer.prev": "Đi tới điểm khác biệt trước đó",
 			"revert": "Hoàn nguyên",
 			"showAllUnchangedRegions": "Hiển thị tất cả vùng không đổi",
-			"switchSide": "Chuyển bên"
+			"switchSide": "Chuyển bên",
+			"toggleCollapseUnchangedRegions": "Bật/tắt thu gọn các vùng không thay đổi"
 		},
 		"vs/editor/contrib/bracketMatching/browser/bracketMatching": {
 			"miGoToBracket": "Đi tới dấu &&ngoặc"
@@ -57,6 +58,8 @@
 			"miReplace": "Th&&ay thế"
 		},
 		"vs/editor/contrib/gotoError/browser/gotoError": {
+			"markerAction.next.label": "Đi tới vấn đề tiếp theo (lỗi, cảnh báo, thông tin)",
+			"markerAction.previous.label": "Đi tới vấn đề trước (lỗi, cảnh báo, thông tin)",
 			"miGotoNextProblem": "&&Vấn đề tiếp theo",
 			"miGotoPreviousProblem": "V&&ấn đề trước đó"
 		},
@@ -85,6 +88,10 @@
 		"vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget": {
 			"peekView.alternateTitle": "Tham chiếu"
 		},
+		"vs/editor/contrib/hover/browser/markdownHoverParticipant": {
+			"decreaseVerbosity": "Hiện ít chi tiết hơn khi di chuột",
+			"increaseVerbosity": "Hiện thêm chi tiết khi di chuột"
+		},
 		"vs/editor/contrib/linesOperations/browser/linesOperations": {
 			"miCopyLinesDown": "Sao chép dòng &&xuống",
 			"miCopyLinesUp": "&&Sao chép dòng lên",
@@ -99,6 +106,9 @@
 			"miInsertCursorAtEndOfEachLineSelected": "Thêm con t&&rỏ vào cuối dòng",
 			"miInsertCursorBelow": "Thê&&m con trỏ phía dưới",
 			"miSelectHighlights": "Ch&&ọn tất cả lần xuất hiện"
+		},
+		"vs/editor/contrib/peekView/browser/peekView": {
+			"label.close": "Đóng"
 		},
 		"vs/editor/contrib/smartSelect/browser/smartSelect": {
 			"miSmartSelectGrow": "Mở rộng &&vùng chọn",
@@ -129,9 +139,15 @@
 		"vs/platform/chat/common/sessionArchiveActions": {
 			"chatSession.markAllAsDone": "Đánh dấu tất cả là đã xong"
 		},
+		"vs/platform/dialogs/common/dialogs": {
+			"cancelButton": "Hủy"
+		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Tiện ích mở rộng",
 			"preferences": "Tùy chọn"
+		},
+		"vs/platform/languagePacks/common/languagePacks": {
+			"currentDisplayLanguage": " (hiện tại)"
 		},
 		"vs/platform/menubar/electron-main/menubar": {
 			"mAbout": "Giới thiệu về {0}",
@@ -302,6 +318,7 @@
 			"closeSecondarySideBar": "Ẩn thanh bên phụ",
 			"focusAuxiliaryBar": "Tập trung vào thanh bên phụ",
 			"maximizeAuxiliaryBar": "Phóng to thanh bên phụ",
+			"maximizeAuxiliaryBarTooltip": "Phóng to thanh bên phụ",
 			"nextAuxiliaryBarView": "Khung nhìn thanh bên phụ tiếp theo",
 			"openAndCloseAuxiliaryBar": "Mở/hiển thị và đóng/ẩn thanh bên phụ",
 			"previousAuxiliaryBarView": "Khung nhìn thanh bên phụ trước đó",
@@ -312,7 +329,12 @@
 		"vs/workbench/browser/parts/banner/bannerPart": {
 			"focusBanner": "Tập trung vào biểu ngữ"
 		},
+		"vs/workbench/browser/parts/compositeBarActions": {
+			"additionalViews": "Các dạng xem khác"
+		},
 		"vs/workbench/browser/parts/editor/auxiliaryEditorPart": {
+			"disableCompactAuxiliaryWindow": "Tắt chế độ thu gọn",
+			"enableCompactAuxiliaryWindow": "Bật chế độ thu gọn",
 			"toggleCompactAuxiliaryWindow": "Bật/tắt chế độ cửa sổ thu gọn"
 		},
 		"vs/workbench/browser/parts/editor/breadcrumbsControl": {
@@ -334,12 +356,15 @@
 			"closeEditor": "Đóng trình soạn thảo",
 			"closeEditorGroup": "Đóng nhóm trình soạn thảo",
 			"closeEditorsInGroup": "Đóng tất cả trình soạn thảo trong nhóm",
+			"closeGroupAction": "Đóng nhóm",
 			"closeOtherEditors": "Đóng các trình soạn thảo khác trong nhóm",
 			"closePinnedEditor": "Đóng trình soạn thảo đã ghim",
 			"closeRightEditors": "Đóng các trình soạn thảo bên phải trong nhóm",
 			"closeSavedEditors": "Đóng các trình soạn thảo đã lưu trong nhóm",
 			"copyEditorToNewWindow": "Sao chép trình soạn thảo sang cửa sổ mới",
+			"ignoreTrimWhitespace.label": "Hiện khác biệt về khoảng trắng ở đầu và cuối dòng",
 			"keepEditor": "Giữ trình soạn thảo",
+			"lockGroupAction": "Khóa nhóm",
 			"miClearRecentOpen": "&&Xóa danh sách đã mở gần đây...",
 			"miCopyEditorToNewWindow": "&&Sao chép trình soạn thảo sang cửa sổ mới",
 			"miEditorLayout": "&&Bố cục trình soạn thảo",
@@ -399,8 +424,11 @@
 			"miTwoRowsRightEditorLayout": "Ha&&i hàng bên phải",
 			"miTwoRowsRightEditorLayoutWithoutMnemonic": "Hai hàng bên phải",
 			"moveEditorToNewWindow": "Di chuyển trình soạn thảo sang cửa sổ mới",
+			"navigate.next.label": "Thay đổi tiếp theo",
+			"navigate.prev.label": "Thay đổi trước",
 			"pinEditor": "Ghim trình soạn thảo",
 			"reopenWith": "Mở lại trình soạn thảo bằng...",
+			"unlockGroupAction": "Mở khóa nhóm",
 			"unpinEditor": "Bỏ ghim trình soạn thảo"
 		},
 		"vs/workbench/browser/parts/editor/editorActions": {
@@ -527,6 +555,7 @@
 			"lockEditorGroup": "Khóa nhóm trình soạn thảo",
 			"moveModalEditorToWindow": "Mở trình soạn thảo modal trong cửa sổ mới",
 			"moveToMainWindow": "Mở trình soạn thảo modal trong cửa sổ chính",
+			"restoreModalEditorSize": "Khôi phục trình soạn thảo modal",
 			"splitEditorInGroup": "Chia trình soạn thảo trong nhóm",
 			"toggleEditorGroupLock": "Bật/tắt khóa nhóm trình soạn thảo",
 			"toggleJoinEditorInGroup": "Bật/tắt chia trình soạn thảo trong nhóm",
@@ -547,6 +576,13 @@
 			"changeLanguageMode.description": "Thay đổi chế độ ngôn ngữ của trình soạn thảo văn bản đang hoạt động.",
 			"changeMode": "Thay đổi chế độ ngôn ngữ"
 		},
+		"vs/workbench/browser/parts/notifications/notificationsActions": {
+			"clearNotification": "Xóa thông báo",
+			"clearNotifications": "Xóa tất cả thông báo",
+			"collapseNotification": "Thu gọn thông báo",
+			"expandNotification": "Mở rộng thông báo",
+			"hideNotificationsCenter": "Ẩn thông báo"
+		},
 		"vs/workbench/browser/parts/notifications/notificationsCommands": {
 			"acceptNotificationPrimaryAction": "Chấp nhận hành động chính của thông báo",
 			"clearAllNotifications": "Xóa tất cả thông báo",
@@ -555,7 +591,8 @@
 			"notifications": "Thông báo",
 			"showNotifications": "Hiển thị thông báo",
 			"toggleDoNotDisturbMode": "Bật/tắt chế độ Không làm phiền",
-			"toggleDoNotDisturbModeBySource": "Bật/tắt chế độ Không làm phiền theo nguồn..."
+			"toggleDoNotDisturbModeBySource": "Bật/tắt chế độ Không làm phiền theo nguồn...",
+			"toggleNotifications": "Bật/tắt thông báo"
 		},
 		"vs/workbench/browser/parts/panel/panelActions": {
 			"alignPanel": "Căn chỉnh bảng điều khiển",
@@ -565,6 +602,8 @@
 			"alignPanelRight": "Đặt căn chỉnh bảng điều khiển sang phải",
 			"closePanel": "Ẩn bảng điều khiển",
 			"focusPanel": "Chuyển tiêu điểm vào bảng điều khiển",
+			"maximizePanel": "Phóng to bảng",
+			"minimizePanel": "Khôi phục bảng",
 			"movePanelToSecondarySideBar": "Di chuyển khung nhìn bảng điều khiển sang thanh bên phụ",
 			"moveSidePanelToPanel": "Di chuyển khung nhìn thanh bên phụ sang bảng điều khiển",
 			"nextPanelView": "Khung nhìn bảng điều khiển tiếp theo",
@@ -1389,6 +1428,8 @@
 		"vs/workbench/contrib/files/browser/views/explorerView": {
 			"collapseExplorerFolders": "Thu gọn các thư mục trong Trình khám phá",
 			"collapseExplorerFoldersMetadata": "Thu gọn tất cả thư mục trong Trình khám phá.",
+			"createNewFile": "Tệp mới...",
+			"createNewFolder": "Thư mục mới...",
 			"refreshExplorer": "Làm mới Trình khám phá",
 			"refreshExplorerMetadata": "Buộc làm mới Trình khám phá."
 		},
@@ -1396,6 +1437,7 @@
 			"flipLayout": "Chuyển đổi bố cục trình soạn thảo dọc/ngang",
 			"miToggleEditorLayout": "Đả&&o bố cục",
 			"miToggleEditorLayoutWithoutMnemonic": "Đảo bố cục",
+			"newUntitledFile": "Tệp văn bản chưa đặt tên mới",
 			"openEditors": "Trình soạn thảo đang mở"
 		},
 		"vs/workbench/contrib/files/browser/workspaceWatcher": {
@@ -1456,9 +1498,13 @@
 			"localHistory.restoreViaPicker": "Tìm mục để khôi phục"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
+			"available": "Có sẵn",
+			"chooseLocale": "Chọn ngôn ngữ hiển thị",
 			"clearDisplayLanguage": "Xóa tùy chọn ngôn ngữ hiển thị",
 			"configureLocale": "Cấu hình ngôn ngữ hiển thị",
-			"configureLocaleDescription": "Thay đổi ngôn ngữ của VS Code dựa trên các gói ngôn ngữ đã cài đặt. Các ngôn ngữ phổ biến bao gồm tiếng Pháp, tiếng Trung, tiếng Tây Ban Nha, tiếng Nhật, tiếng Đức, tiếng Hàn và nhiều ngôn ngữ khác."
+			"configureLocaleDescription": "Thay đổi ngôn ngữ của VS Code dựa trên các gói ngôn ngữ đã cài đặt. Các ngôn ngữ phổ biến bao gồm tiếng Pháp, tiếng Trung, tiếng Tây Ban Nha, tiếng Nhật, tiếng Đức, tiếng Hàn và nhiều ngôn ngữ khác.",
+			"installed": "Đã cài đặt",
+			"moreInfo": "Thông tin thêm"
 		},
 		"vs/workbench/contrib/logs/common/logs.contribution": {
 			"show window log": "Hiển thị nhật ký cửa sổ"
@@ -1523,7 +1569,8 @@
 			"mergeEditor.compareInput2WithBase": "So sánh đầu vào 2 với cơ sở",
 			"mergeEditor.resetChoice": "Đặt lại lựa chọn cho 'Đóng khi có xung đột'",
 			"mergeEditor.resetResultToBaseAndAutoMerge": "Đặt lại kết quả",
-			"mergeEditor.toggleBetweenInputs": "Chuyển đổi giữa các đầu vào của trình soạn thảo hợp nhất"
+			"mergeEditor.toggleBetweenInputs": "Chuyển đổi giữa các đầu vào của trình soạn thảo hợp nhất",
+			"openfile": "Mở tệp"
 		},
 		"vs/workbench/contrib/mergeEditor/browser/commands/devCommands": {
 			"merge.dev.copyState": "Sao chép trạng thái trình soạn thảo hợp nhất dưới dạng JSON",
@@ -1543,6 +1590,7 @@
 			"ExpandAllDiffs": "Mở rộng tất cả Diff",
 			"collapseAllDiffs": "Thu gọn tất cả Diff",
 			"focusFileList": "Chuyển tiêu điểm đến danh sách tệp",
+			"goToFile": "Mở tệp",
 			"goToNextChange": "Đi tới thay đổi tiếp theo",
 			"goToPreviousChange": "Đi tới thay đổi trước đó",
 			"openMultiDiffEditorLayoutDebug": "Mở trạng thái gỡ lỗi bố cục trình soạn thảo nhiều Diff",
@@ -1726,6 +1774,13 @@
 			"insta.trace": "In dấu vết dịch vụ",
 			"show.label": "Hiệu năng khởi động"
 		},
+		"vs/workbench/contrib/preferences/browser/keybindingsEditor": {
+			"addKeybindingLabel": "Thêm phím tắt",
+			"clearInput": "Xóa nội dung tìm kiếm phím tắt",
+			"editKeybindingLabel": "Thay đổi phím tắt",
+			"recordKeysLabel": "Ghi lại phím bấm",
+			"sortByPrecedeneLabel": "Sắp xếp theo mức ưu tiên (cao nhất trước)"
+		},
 		"vs/workbench/contrib/preferences/browser/preferences.contribution": {
 			"clearHistory": "Xóa lịch sử tìm kiếm phím tắt",
 			"defineKeybinding.start": "Xác định phím tắt",
@@ -1761,8 +1816,15 @@
 		"vs/workbench/contrib/preferences/browser/preferencesActions": {
 			"configureLanguageBasedSettings": "Cấu hình cài đặt riêng theo ngôn ngữ..."
 		},
+		"vs/workbench/contrib/preferences/browser/settingsEditor2": {
+			"clearInput": "Xóa nội dung tìm kiếm cài đặt",
+			"filterInput": "Lọc cài đặt"
+		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
 			"chatMcp": "MCP"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsTree": {
+			"settingsContextMenuTitle": "Thao tác khác..."
 		},
 		"vs/workbench/contrib/processExplorer/browser/processExplorer.contribution": {
 			"miOpenProcessExplorerer": "&&Mở Trình khám phá tiến trình",
@@ -2332,6 +2394,8 @@
 		"vs/workbench/electron-browser/actions/windowActions": {
 			"closeOtherWindows": "Đóng các cửa sổ khác",
 			"closeWindow": "Đóng cửa sổ",
+			"disableWindowAlwaysOnTop": "Tắt chế độ luôn ở trên cùng",
+			"enableWindowAlwaysOnTop": "Bật chế độ luôn ở trên cùng",
 			"focusWindow": "Tập trung vào cửa sổ",
 			"miCloseWindow": "Đóng &&cửa sổ",
 			"miZoomIn": "Ph&&óng to",
@@ -2367,6 +2431,12 @@
 		},
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
 			"restartExtensionHost": "Khởi động lại máy chủ tiện ích mở rộng"
+		},
+		"vs/workbench/services/localization/electron-browser/localeService": {
+			"installing": "Đang cài đặt hỗ trợ ngôn ngữ {0}...",
+			"restart": "&&Khởi động lại",
+			"restartDisplayLanguageDetail1": "Để đổi ngôn ngữ hiển thị sang {0}, bạn cần khởi động lại {1}.",
+			"restartDisplayLanguageMessage1": "Khởi động lại {0} để chuyển sang {1}?"
 		},
 		"vs/workbench/services/notification/common/notificationService": {
 			"neverShowAgain": "Không hiển thị lại"

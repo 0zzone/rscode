@@ -25,7 +25,8 @@
 			"editor.action.accessibleDiffViewer.prev": "Gå til forrige forskjell",
 			"revert": "Tilbakestill",
 			"showAllUnchangedRegions": "Vis alle uendrede områder",
-			"switchSide": "Bytt side"
+			"switchSide": "Bytt side",
+			"toggleCollapseUnchangedRegions": "Veksle mellom å skjule og vise uendrede områder"
 		},
 		"vs/editor/contrib/bracketMatching/browser/bracketMatching": {
 			"miGoToBracket": "G&&å til parentes"
@@ -55,6 +56,8 @@
 			"miReplace": "Ers&&tatt"
 		},
 		"vs/editor/contrib/gotoError/browser/gotoError": {
+			"markerAction.next.label": "Gå til neste problem (feil, advarsel, informasjon)",
+			"markerAction.previous.label": "Gå til forrige problem (feil, advarsel, informasjon)",
 			"miGotoNextProblem": "Neste &&problem",
 			"miGotoPreviousProblem": "F&&orrige problem"
 		},
@@ -83,6 +86,10 @@
 		"vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget": {
 			"peekView.alternateTitle": "Referanser"
 		},
+		"vs/editor/contrib/hover/browser/markdownHoverParticipant": {
+			"decreaseVerbosity": "Vis færre detaljer ved pekerfølsom hjelp",
+			"increaseVerbosity": "Vis flere detaljer ved pekerfølsom hjelp"
+		},
 		"vs/editor/contrib/linesOperations/browser/linesOperations": {
 			"miCopyLinesDown": "Ko&&pier linje ned",
 			"miCopyLinesUp": "&&Kopier linje opp",
@@ -97,6 +104,9 @@
 			"miInsertCursorAtEndOfEachLineSelected": "Legg til markører &&ved linjeslutt",
 			"miInsertCursorBelow": "Legg &&til markør under",
 			"miSelectHighlights": "M&&erk alle forekomster"
+		},
+		"vs/editor/contrib/peekView/browser/peekView": {
+			"label.close": "Lukk"
 		},
 		"vs/editor/contrib/smartSelect/browser/smartSelect": {
 			"miSmartSelectGrow": "&&Utvid utvalg",
@@ -127,9 +137,15 @@
 		"vs/platform/chat/common/sessionArchiveActions": {
 			"chatSession.markAllAsDone": "Merk alle som ferdige"
 		},
+		"vs/platform/dialogs/common/dialogs": {
+			"cancelButton": "Avbryt"
+		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Utvidelser",
 			"preferences": "Innstillinger"
+		},
+		"vs/platform/languagePacks/common/languagePacks": {
+			"currentDisplayLanguage": " (gjeldende)"
 		},
 		"vs/platform/menubar/electron-main/menubar": {
 			"mAbout": "Om {0}",
@@ -300,6 +316,7 @@
 			"closeSecondarySideBar": "Skjul sekundært sidefelt",
 			"focusAuxiliaryBar": "Fokuser i sekundært sidefelt",
 			"maximizeAuxiliaryBar": "Maksimer sekundært sidefelt",
+			"maximizeAuxiliaryBarTooltip": "Maksimer sekundært sidefelt",
 			"nextAuxiliaryBarView": "Neste visning i sekundært sidefelt",
 			"openAndCloseAuxiliaryBar": "Åpne/vis og lukk/skjul sekundært sidefelt",
 			"previousAuxiliaryBarView": "Forrige visning i sekundært sidefelt",
@@ -310,7 +327,12 @@
 		"vs/workbench/browser/parts/banner/bannerPart": {
 			"focusBanner": "Fokuser på banneret"
 		},
+		"vs/workbench/browser/parts/compositeBarActions": {
+			"additionalViews": "Flere visninger"
+		},
 		"vs/workbench/browser/parts/editor/auxiliaryEditorPart": {
+			"disableCompactAuxiliaryWindow": "Slå av kompakt modus",
+			"enableCompactAuxiliaryWindow": "Slå på kompakt modus",
 			"toggleCompactAuxiliaryWindow": "Slå av/på kompakt vindusmodus"
 		},
 		"vs/workbench/browser/parts/editor/breadcrumbsControl": {
@@ -332,12 +354,15 @@
 			"closeEditor": "Lukk editor",
 			"closeEditorGroup": "Lukk editorgruppe",
 			"closeEditorsInGroup": "Lukk alle editorer i gruppen",
+			"closeGroupAction": "Lukk gruppe",
 			"closeOtherEditors": "Lukk andre editorer i gruppen",
 			"closePinnedEditor": "Lukk festet editor",
 			"closeRightEditors": "Lukk editorer til høyre i gruppen",
 			"closeSavedEditors": "Lukk lagrede editorer i gruppen",
 			"copyEditorToNewWindow": "Kopier editor til nytt vindu",
+			"ignoreTrimWhitespace.label": "Vis forskjeller i innledende og etterfølgende mellomrom",
 			"keepEditor": "Behold editor",
+			"lockGroupAction": "Lås gruppe",
 			"miClearRecentOpen": "&&Tøm nylig åpnede...",
 			"miCopyEditorToNewWindow": "Ko&&pier editor til nytt vindu",
 			"miEditorLayout": "E&&ditoroppsett",
@@ -397,8 +422,11 @@
 			"miTwoRowsRightEditorLayout": "To rader til &&høyre",
 			"miTwoRowsRightEditorLayoutWithoutMnemonic": "To rader til høyre",
 			"moveEditorToNewWindow": "Flytt editor til nytt vindu",
+			"navigate.next.label": "Neste endring",
+			"navigate.prev.label": "Forrige endring",
 			"pinEditor": "Fest editor",
 			"reopenWith": "Åpne editor på nytt med...",
+			"unlockGroupAction": "Lås opp gruppe",
 			"unpinEditor": "Løsne editor"
 		},
 		"vs/workbench/browser/parts/editor/editorActions": {
@@ -525,6 +553,7 @@
 			"lockEditorGroup": "Lås editorgruppe",
 			"moveModalEditorToWindow": "Åpne modal editor i nytt vindu",
 			"moveToMainWindow": "Åpne modal editor i hovedvinduet",
+			"restoreModalEditorSize": "Gjenopprett modal editor",
 			"splitEditorInGroup": "Del editor i gruppe",
 			"toggleEditorGroupLock": "Slå av/på lås for editorgruppe",
 			"toggleJoinEditorInGroup": "Slå av/på delt editor i gruppe",
@@ -545,6 +574,13 @@
 			"changeLanguageMode.description": "Endre språkmodus for den aktive teksteditoren.",
 			"changeMode": "Endre språkmodus"
 		},
+		"vs/workbench/browser/parts/notifications/notificationsActions": {
+			"clearNotification": "Fjern varsel",
+			"clearNotifications": "Fjern alle varsler",
+			"collapseNotification": "Skjul detaljer i varselet",
+			"expandNotification": "Utvid varsel",
+			"hideNotificationsCenter": "Skjul varsler"
+		},
 		"vs/workbench/browser/parts/notifications/notificationsCommands": {
 			"acceptNotificationPrimaryAction": "Godta primærhandlingen i varselet",
 			"clearAllNotifications": "Fjern alle varsler",
@@ -553,7 +589,8 @@
 			"notifications": "Varsler",
 			"showNotifications": "Vis varsler",
 			"toggleDoNotDisturbMode": "Slå av/på Ikke forstyrr-modus",
-			"toggleDoNotDisturbModeBySource": "Slå av/på Ikke forstyrr-modus etter kilde..."
+			"toggleDoNotDisturbModeBySource": "Slå av/på Ikke forstyrr-modus etter kilde...",
+			"toggleNotifications": "Vis eller skjul varsler"
 		},
 		"vs/workbench/browser/parts/panel/panelActions": {
 			"alignPanel": "Juster panel",
@@ -563,6 +600,8 @@
 			"alignPanelRight": "Sett paneljustering til høyre",
 			"closePanel": "Skjul panelet",
 			"focusPanel": "Fokuser i panelet",
+			"maximizePanel": "Maksimer panel",
+			"minimizePanel": "Gjenopprett panel",
 			"movePanelToSecondarySideBar": "Flytt panelvisninger til sekundært sidefelt",
 			"moveSidePanelToPanel": "Flytt visninger i sekundært sidefelt til panelet",
 			"nextPanelView": "Neste panelvisning",
@@ -759,10 +798,10 @@
 			"manageChat": "Administrer Copilot-innstillinger",
 			"openChat": "Åpne chat",
 			"openChatFeatureSettings": "Chatinnstillinger",
+			"openChatMode": "Åpne chat ({0})",
 			"resetTrustedTools": "Tilbakestill verktøybekreftelser",
 			"showCopilotUsageExtensions": "Vis utvidelser som bruker Copilot",
-			"toggleChat": "Slå av/på chat",
-			"openChatMode": "Åpne chat ({0})"
+			"toggleChat": "Slå av/på chat"
 		},
 		"vs/workbench/contrib/chat/browser/actions/chatCodeblockActions": {
 			"interactive.insertCodeBlock.label": "Sett inn ved markøren",
@@ -1186,6 +1225,7 @@
 			"disconnect": "Koble fra",
 			"disconnectSuspend": "Koble fra og sett på vent",
 			"nextDebugConsole": "Fokuser på neste feilsøkingskonsoll",
+			"openLaunchJson": "Åpne '{0}'",
 			"openLoadedScript": "Åpne innlastet skript...",
 			"pauseDebug": "Pause",
 			"prevDebugConsole": "Fokuser på forrige feilsøkingskonsoll",
@@ -1200,8 +1240,7 @@
 			"stepOutDebug": "Gå ut",
 			"stepOverDebug": "Gå over",
 			"stop": "Stopp",
-			"toggleExceptionBreakpoints": "Slå av/på unntaksstoppunkter",
-			"openLaunchJson": "Åpne '{0}'"
+			"toggleExceptionBreakpoints": "Slå av/på unntaksstoppunkter"
 		},
 		"vs/workbench/contrib/debug/browser/debugEditorActions": {
 			"addToWatch": "Legg til i overvåking",
@@ -1387,6 +1426,8 @@
 		"vs/workbench/contrib/files/browser/views/explorerView": {
 			"collapseExplorerFolders": "Skjul mapper i utforskeren",
 			"collapseExplorerFoldersMetadata": "Folder sammen alle mapper i utforskeren.",
+			"createNewFile": "Ny fil...",
+			"createNewFolder": "Ny mappe...",
 			"refreshExplorer": "Oppdater utforskeren",
 			"refreshExplorerMetadata": "Tvinger en oppdatering av utforskeren."
 		},
@@ -1394,6 +1435,7 @@
 			"flipLayout": "Bytt mellom loddrett og vannrett editoroppsett",
 			"miToggleEditorLayout": "&&Vend oppsett",
 			"miToggleEditorLayoutWithoutMnemonic": "Vend oppsett",
+			"newUntitledFile": "Ny tekstfil uten navn",
 			"openEditors": "Åpne editorer"
 		},
 		"vs/workbench/contrib/files/browser/workspaceWatcher": {
@@ -1454,9 +1496,13 @@
 			"localHistory.restoreViaPicker": "Finn oppføring som skal gjenopprettes"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
+			"available": "Tilgjengelig",
+			"chooseLocale": "Velg visningsspråk",
 			"clearDisplayLanguage": "Fjern innstillingen for visningsspråk",
 			"configureLocale": "Konfigurer visningsspråk",
-			"configureLocaleDescription": "Endrer språket i VS Code basert på installerte språkpakker. Vanlige språk er blant annet fransk, kinesisk, spansk, japansk, tysk og koreansk."
+			"configureLocaleDescription": "Endrer språket i VS Code basert på installerte språkpakker. Vanlige språk er blant annet fransk, kinesisk, spansk, japansk, tysk og koreansk.",
+			"installed": "Installert",
+			"moreInfo": "Mer informasjon"
 		},
 		"vs/workbench/contrib/logs/common/logs.contribution": {
 			"show window log": "Vis vinduslogg"
@@ -1521,7 +1567,8 @@
 			"mergeEditor.compareInput2WithBase": "Sammenlign inndata 2 med basis",
 			"mergeEditor.resetChoice": "Tilbakestill valget for «Lukk med konflikter»",
 			"mergeEditor.resetResultToBaseAndAutoMerge": "Tilbakestill resultatet",
-			"mergeEditor.toggleBetweenInputs": "Bytt mellom inndataene i fletteeditoren"
+			"mergeEditor.toggleBetweenInputs": "Bytt mellom inndataene i fletteeditoren",
+			"openfile": "Åpne fil"
 		},
 		"vs/workbench/contrib/mergeEditor/browser/commands/devCommands": {
 			"merge.dev.copyState": "Kopier tilstanden til fletteeditoren som JSON",
@@ -1541,6 +1588,7 @@
 			"ExpandAllDiffs": "Utvid alle differ",
 			"collapseAllDiffs": "Skjul alle differ",
 			"focusFileList": "Fokuser på fillisten",
+			"goToFile": "Åpne fil",
 			"goToNextChange": "Gå til neste endring",
 			"goToPreviousChange": "Gå til forrige endring",
 			"openMultiDiffEditorLayoutDebug": "Åpne feilsøkingstilstand for oppsettet i multidiff-editoren",
@@ -1724,6 +1772,13 @@
 			"insta.trace": "Skriv ut tjenestesporinger",
 			"show.label": "Oppstartsytelse"
 		},
+		"vs/workbench/contrib/preferences/browser/keybindingsEditor": {
+			"addKeybindingLabel": "Legg til hurtigtast",
+			"clearInput": "Tøm søkefeltet for hurtigtaster",
+			"editKeybindingLabel": "Endre hurtigtast",
+			"recordKeysLabel": "Registrer tastetrykk",
+			"sortByPrecedeneLabel": "Sorter etter prioritet (høyest først)"
+		},
 		"vs/workbench/contrib/preferences/browser/preferences.contribution": {
 			"clearHistory": "Tøm søkehistorikk for hurtigtaster",
 			"defineKeybinding.start": "Definer hurtigtast",
@@ -1740,6 +1795,8 @@
 			"openGlobalKeybindingsFile": "Åpne hurtigtaster (JSON)",
 			"openGlobalSettings": "Åpne brukerinnstillinger",
 			"openRawDefaultSettings": "Åpne standardinnstillinger (JSON)",
+			"openRemoteSettings": "Åpne eksterne innstillinger ({0})",
+			"openRemoteSettingsJSON": "Åpne eksterne innstillinger (JSON) ({0})",
 			"openSettings2": "Åpne innstillinger (brukergrensesnitt)",
 			"openUserSettingsJson": "Åpne brukerinnstillinger (JSON)",
 			"openWorkspaceSettings": "Åpne innstillinger for arbeidsområdet",
@@ -1752,15 +1809,20 @@
 			"settings.focusSettingsTOC": "Fokuser på innholdsfortegnelsen for innstillinger",
 			"settings.showContextMenu": "Vis hurtigmeny for innstillingen",
 			"settings.toggleAiSearch": "Slå av/på AI-søk i innstillinger",
-			"workbench.action.openSettingsJson.description": "Åpner JSON-filen som inneholder innstillingene for gjeldende brukerprofil",
-			"openRemoteSettings": "Åpne eksterne innstillinger ({0})",
-			"openRemoteSettingsJSON": "Åpne eksterne innstillinger (JSON) ({0})"
+			"workbench.action.openSettingsJson.description": "Åpner JSON-filen som inneholder innstillingene for gjeldende brukerprofil"
 		},
 		"vs/workbench/contrib/preferences/browser/preferencesActions": {
 			"configureLanguageBasedSettings": "Konfigurer språkspesifikke innstillinger..."
 		},
+		"vs/workbench/contrib/preferences/browser/settingsEditor2": {
+			"clearInput": "Tøm søkefeltet for innstillinger",
+			"filterInput": "Filtrer innstillinger"
+		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
 			"chatMcp": "MCP"
+		},
+		"vs/workbench/contrib/preferences/browser/settingsTree": {
+			"settingsContextMenuTitle": "Flere handlinger..."
 		},
 		"vs/workbench/contrib/processExplorer/browser/processExplorer.contribution": {
 			"miOpenProcessExplorerer": "Å&&pne prosessutforskeren",
@@ -2055,6 +2117,9 @@
 			"workbench.action.terminal.scrollToPreviousCommand": "Rull til forrige kommando",
 			"workbench.action.terminal.sizeToContentWidthInstance": "Slå av/på størrelse etter innholdsbredde"
 		},
+		"vs/workbench/contrib/terminal/electron-browser/terminalInstallActions": {
+			"installWithCopilot": "Installer kommandoen '{0}' og eventuelt 'copilot' i PATH"
+		},
 		"vs/workbench/contrib/terminalContrib/accessibility/browser/terminal.accessibility.contribution": {
 			"workbench.action.terminal.accessibleBufferGoToNextCommand": "Tilgjengelig buffer: Gå til neste kommando",
 			"workbench.action.terminal.accessibleBufferGoToPreviousCommand": "Tilgjengelig buffer: Gå til forrige kommando",
@@ -2320,13 +2385,15 @@
 			"toggleDevTools": "Slå av/på utviklerverktøy"
 		},
 		"vs/workbench/electron-browser/actions/installActions": {
-			"shellCommand": "Skallkommando",
 			"install": "Installer kommandoen '{0}' i PATH",
+			"shellCommand": "Skallkommando",
 			"uninstall": "Avinstaller kommandoen '{0}' fra PATH"
 		},
 		"vs/workbench/electron-browser/actions/windowActions": {
 			"closeOtherWindows": "Lukk andre vinduer",
 			"closeWindow": "Lukk vindu",
+			"disableWindowAlwaysOnTop": "Slå av Alltid øverst",
+			"enableWindowAlwaysOnTop": "Slå på Alltid øverst",
 			"focusWindow": "Fokuser på vinduet",
 			"miCloseWindow": "Lukk &&vindu",
 			"miZoomIn": "Zoom &&inn",
@@ -2363,6 +2430,12 @@
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
 			"restartExtensionHost": "Start utvidelsesverten på nytt"
 		},
+		"vs/workbench/services/localization/electron-browser/localeService": {
+			"installing": "Installerer språkstøtte for {0}...",
+			"restart": "Start på &&nytt",
+			"restartDisplayLanguageDetail1": "Du må starte {1} på nytt for å endre visningsspråket til {0}.",
+			"restartDisplayLanguageMessage1": "Vil du starte {0} på nytt for å bytte til {1}?"
+		},
 		"vs/workbench/services/notification/common/notificationService": {
 			"neverShowAgain": "Ikke vis igjen"
 		},
@@ -2377,9 +2450,6 @@
 			"focus view": "Fokuser på visningen {0}",
 			"show view": "Vis {0}",
 			"toggle view": "Slå av/på {0}"
-		},
-		"vs/workbench/contrib/terminal/electron-browser/terminalInstallActions": {
-			"installWithCopilot": "Installer kommandoen '{0}' og eventuelt 'copilot' i PATH"
 		}
 	}
 }

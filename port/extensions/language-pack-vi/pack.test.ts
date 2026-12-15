@@ -17,7 +17,11 @@ test('the manifest contributes the vscode translations of vi', () => {
 });
 
 test('every translation is text with at most one mnemonic', () => {
-	const broken = translations.filter(({ text }) => typeof text !== 'string' || text.trim() !== text || text === '' || text.split('&&').length > 2);
+	// languagePacks.ts appends this suffix directly to the locale.
+	const broken = translations.filter(({ id, text }) => {
+		const prefix = id === 'vs/platform/languagePacks/common/languagePacks#currentDisplayLanguage' ? ' ' : '';
+		return typeof text !== 'string' || !text.trim() || prefix + text.trim() !== text || text.split('&&').length > 2;
+	});
 	expect(broken).toEqual([]);
 });
 
