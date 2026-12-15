@@ -239,7 +239,7 @@ impl Workbench {
 /// Default Log Level button on the others when the default can be set.
 fn level_items(default: u8, current: u8, can_set_default: bool) -> Vec<(Item, u8)> {
     let mut items = Vec::new();
-    for &(level, _, _) in &LOG_LEVELS {
+    for &(level, _) in &LOG_LEVELS {
         let buttons = if can_set_default && level != default {
             let tooltip = localize_key(Some("vs/workbench/contrib/logs/common/logsActions#resetLogLevel"), "Set as Default Log Level");
             vec![Button { codicon: Some("check-all".into()), tooltip: Some(tooltip.into_owned()), ..Button::default() }]
@@ -254,17 +254,8 @@ fn level_items(default: u8, current: u8, can_set_default: bool) -> Vec<(Item, u8
 
 /// logsActions.ts `getLabel`.
 fn level_label(level: u8, current: Option<u8>) -> String {
-    // log.ts LogLevelToLocalizedString. Only the display label uses the language pack.
-    let label = match level {
-        0 => localize_key(Some("vs/platform/log/common/log#off"), "Off"),
-        1 => localize_key(Some("vs/platform/log/common/log#trace"), "Trace"),
-        2 => localize_key(Some("vs/platform/log/common/log#debug"), "Debug"),
-        3 => localize_key(Some("vs/platform/log/common/log#info"), "Info"),
-        4 => localize_key(Some("vs/platform/log/common/log#warn"), "Warning"),
-        5 => localize_key(Some("vs/platform/log/common/log#error"), "Error"),
-        _ => unreachable!("a log level"),
-    };
-    if current == Some(level) { format!("$(check) {label}") } else { label.into_owned() }
+    let label = crate::output::log_level_label(level);
+    if current == Some(level) { format!("$(check) {label}") } else { label }
 }
 
 /// logsDataCleaner.ts (sharedProcess): ten seconds after startup, the session folders of `<userData>/logs` but the
