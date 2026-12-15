@@ -70,6 +70,23 @@ fn workbench_open_reads_a_line_fragment_as_the_selection(cx: &mut TestAppContext
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// markdown-language-features openDocumentLink.ts (#352736): a middle-clicked link runs `_workbench.open` with
+/// `MODAL_GROUP` (-4) and the fragment's selection, which opens the file in the modal editor.
+#[gpui::test]
+fn workbench_open_with_the_modal_group_opens_the_modal_editor(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = workbench_in("workbench-open-modal", cx);
+    let selection = json!({ "startLineNumber": 3, "startColumn": 1, "endLineNumber": 3, "endColumn": 1 });
+    let outcome = workbench.update_in(cx, |workbench, window, cx| workbench.execute_command("_workbench.open", vec![file_uri(&dir.join("far.js")), json!([-4, { "selection": selection }])], window, cx));
+    assert!(matches!(outcome, crate::commands::Outcome::Ready(Ok(_))));
+    cx.run_until_parked();
+    let (modal, path, head) = workbench.read_with(cx, |workbench, _| {
+        let editor = workbench.editors.active().unwrap();
+        (workbench.modal_group_open(), editor.document().path.clone(), editor.selection().head)
+    });
+    assert_eq!((modal, path, head), (true, dir.join("far.js"), Position { line: 2, column: 0 }));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 #[gpui::test]
 fn decoration_types_set_and_remove_editor_decorations(cx: &mut TestAppContext) {
     let (dir, workbench, cx) = workbench_in("decorations", cx);

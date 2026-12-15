@@ -1008,8 +1008,8 @@ impl Workbench {
         let focus_inside = [input.focused, self.quick_inputs.hovered].into_iter().flatten().any(|other| input.rows.get(other).is_some_and(|other| other.section == row.section));
         let row_element = div()
             .id(("quick-input-row", row_index))
-            .role(gpui::Role::ListItem)
-            .aria_label(quick_pick_aria_label(row))
+            .role(gpui::Role::ListBoxOption)
+            .aria_label(row.item.aria_label.as_deref().map(str::to_owned).unwrap_or_else(|| quick_pick_aria_label(row)))
             .relative()
             .h(px(item_height(row)))
             // modernUI roundedCorners.css: list rows 4px, over quickInput.css's 3px.
@@ -1116,7 +1116,10 @@ impl Workbench {
             line.child(styled)
         };
         while index < chars.len() {
-            if let Some((name, length)) = icon_at(&chars[index..]) {
+            if chars[index] == '\\' && icon_at(&chars[index + 1..]).is_some() {
+                // iconLabels.ts renderLabelWithIcons: show the marker itself.
+                index += 1;
+            } else if let Some((name, length)) = icon_at(&chars[index..]) {
                 line = flush(line, &mut segment, &mut segment_highlights);
                 line = line.child(self.icon(&name, icon_size, icon_size, icon_color));
                 index += length;

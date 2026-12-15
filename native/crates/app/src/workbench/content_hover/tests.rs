@@ -757,6 +757,62 @@ fn alt_click_on_a_markdown_file_link_opens_it_to_the_side(cx: &mut TestAppContex
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// markdownRenderer.ts `getMarkdownLinkOpenOptions` (#352736): a middle click on a hover's file link opens it in the
+/// modal editor when `workbench.editor.openLinksInModalOnMiddleClick` is on, and in the active group when it is off.
+#[gpui::test]
+fn middle_click_on_a_markdown_file_link_opens_it_in_the_modal_editor(cx: &mut TestAppContext) {
+    let (workbench, cx, dir, messages) = open_with_provider(cx, "middle-link");
+    let target = dir.join("b.txt");
+    std::fs::write(&target, "b\n").unwrap();
+    let link = config::uri::Uri::file(&target.to_string_lossy()).to_string(false);
+    let range = json!({ "startLineNumber": 1, "startColumn": 1, "endLineNumber": 1, "endColumn": 5 });
+    let hover = json!({ "contents": [{ "value": format!("[bbbbbbbbbbbbbbbbbbbbbbbb]({link})") }], "range": range });
+    let file = dir.join("a.txt");
+    let middle_click = |cx: &mut gpui::VisualTestContext| {
+        workbench.update_in(cx, |workbench, window, cx| workbench.open_file(file.clone(), true, window, cx));
+        workbench.update_in(cx, |workbench, window, cx| _ = workbench.execute_command("editor.action.showHover", vec![], window, cx));
+        cx.run_until_parked();
+        answer_hovers(&messages, hover.clone(), cx);
+        assert!(workbench.read_with(cx, |workbench, _| workbench.content_hover.shown.is_some()), "the hover shows");
+        let bounds = cx.debug_bounds("content-hover").expect("the hover draws");
+        let on_link = bounds.origin + point(gpui::px(40.), gpui::px(12.));
+        cx.simulate_mouse_down(on_link, gpui::MouseButton::Middle, gpui::Modifiers::none());
+        cx.simulate_mouse_up(on_link, gpui::MouseButton::Middle, gpui::Modifiers::none());
+        cx.run_until_parked();
+        workbench.read_with(cx, |workbench, _| (workbench.modal_group_open(), workbench.editors.active().unwrap().document().path.clone()))
+    };
+    assert_eq!(middle_click(cx), (false, target.clone()), "off by default: the link opens in the active group");
+    workbench.update(cx, |workbench, _| workbench.update_user_setting("workbench.editor.openLinksInModalOnMiddleClick", json!(true)));
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.setting("workbench.editor.openLinksInModalOnMiddleClick")), json!(true));
+    assert_eq!(middle_click(cx), (true, target));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// markdownRenderer.ts getMarkdownLinkOpenOptions and codeEditorService.ts openCodeEditor: middle wins over Alt,
+/// and the editor resolver still picks the image preview.
+#[gpui::test]
+fn middle_click_on_a_markdown_image_link_opens_the_preview_in_the_modal_group(cx: &mut TestAppContext) {
+    let (workbench, cx, dir, _messages) = open(cx, "middle-image");
+    let image = dir.join("image.png");
+    std::fs::copy(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../port/fixtures/webviews/image.png"), &image).unwrap();
+    let link = config::uri::Uri::file(&image.to_string_lossy()).to_string(false);
+    workbench.update(cx, |workbench, _| workbench.update_user_setting("workbench.editor.openLinksInModalOnMiddleClick", json!(true)));
+    show_markdown(&workbench, cx, &format!("[Open the image preview]({link})"));
+    let on_link = cx.debug_bounds("content-hover").unwrap().origin + point(gpui::px(40.), gpui::px(12.));
+    cx.simulate_modifiers_change(gpui::Modifiers::alt());
+    cx.simulate_mouse_down(on_link, gpui::MouseButton::Middle, gpui::Modifiers::alt());
+    cx.simulate_mouse_up(on_link, gpui::MouseButton::Middle, gpui::Modifiers::alt());
+    cx.run_until_parked();
+    workbench.read_with(cx, |workbench, _| {
+        let preview = workbench.modal_active_editor().expect("the link opens in the modal group");
+        let panel = workbench.webview_panel(&preview.document().path).expect("an image preview");
+        assert_eq!(panel.view_type, crate::workbench::media_preview::IMAGE_PREVIEW_EDITOR_ID);
+        assert_eq!(panel.title, "image.png");
+        assert_eq!(workbench.groups_in_grid_order().len(), 1);
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// contentHoverController.ts `_onEditorScrollChanged`: a scroll of the editor hides its hover. The scroll notifies
 /// the editor part alone; the hide runs in `Workbench::render`, which has to run for it.
 #[gpui::test]

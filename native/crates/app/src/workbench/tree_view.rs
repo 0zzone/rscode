@@ -434,7 +434,7 @@ impl Workbench {
         cx.notify();
     }
 
-    /// `TreeViewDataProvider.getChildrenBatch`: `$getChildren` answers one `[index, ...items]` group per parent.
+    /// mainThreadTreeViews.ts `getChildrenBatch`: a parent gets `[index, ...items]`, an error, or no group on cancellation.
     fn fetch_tree_children(&mut self, id: String, parents: Option<Vec<String>>, cx: &mut Context<Self>) -> Task<()> {
         let tree = self.tree_views.trees.entry(id.clone()).or_default();
         let keys: Vec<Option<String>> = match &parents {
@@ -474,8 +474,15 @@ impl Workbench {
                     return;
                 };
                 let mut children: Vec<Vec<Value>> = vec![Vec::new(); keys.len()];
+                let mut errors = Vec::new();
                 for group in groups {
-                    let Value::Array(mut group) = group else { continue };
+                    let Value::Array(mut group) = group else {
+                        // `convertTransferChildren`: an ITreeChildrenErrorDto leaves just this parent's slot empty.
+                        if let Some(message) = group["message"].as_str() {
+                            errors.push(message.to_owned());
+                        }
+                        continue;
+                    };
                     let Some(index) = group.first().and_then(Value::as_u64).map(|index| index as usize).filter(|index| *index < keys.len()) else { continue };
                     group.remove(0);
                     children[index] = group;
@@ -483,6 +490,9 @@ impl Workbench {
                 let mut checked = Vec::new();
                 for (key, items) in keys.iter().zip(children) {
                     checked.extend(tree.set_children(key.as_deref(), items));
+                }
+                for message in errors {
+                    workbench.notify_error(message);
                 }
                 if !checked.is_empty() {
                     workbench.send_checkbox_states(&id, &checked);

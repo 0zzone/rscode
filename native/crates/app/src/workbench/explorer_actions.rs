@@ -466,6 +466,11 @@ impl Workbench {
                 }
             }
             Ok(_) => {}
+            Err(error) if settings.is_active_layout_setting(key) => {
+                let id = settings.layout_settings().expect("active layout").id.clone();
+                drop(settings);
+                self.layout_write_error(&id, error);
+            }
             Err(error) => eprintln!("writing {key}: {error}"),
         }
     }

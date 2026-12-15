@@ -1893,6 +1893,19 @@
 		"vs/workbench/browser/appearanceCustomization/appearanceCustomization": {
 			"appearance": "Giao diện"
 		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Màu",
+			"icon": "Biểu tượng",
+			"moreIcons": "Thêm biểu tượng"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Lưu"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Hủy",
+			"name": "Tên",
+			"resetToDefault": "Đặt lại về mặc định"
+		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
 			"activity bar position": "Vị trí thanh hoạt động",
 			"activity bar size": "Kích thước thanh hoạt động",
@@ -2963,6 +2976,7 @@
 			"editor.action.accessibleViewPrevious": "Hiển thị mục trước đó trong khung nhìn trợ năng"
 		},
 		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Trong một giây sau khi bạn dùng phím tắt mặc định Ctrl+K Ctrl+mũi tên (Cmd+K Cmd+mũi tên trên macOS) để chuyển tiêu điểm đến một nhóm trình soạn thảo hoặc Ctrl+K mũi tên (Cmd+K mũi tên trên macOS) để di chuyển nhóm, bạn có thể lặp lại thao tác theo hướng mũi tên bằng Ctrl+mũi tên (Cmd+mũi tên trên macOS) hoặc chỉ phím mũi tên tương ứng. Mỗi lần lặp lại bắt đầu tính lại một giây. Phím tắt đã gán lại không kích hoạt tính năng này.",
 			"editor.simpleFileDialogSelectInitialPath": "Trong hộp thoại tệp đơn giản, khi phát hiện trình đọc màn hình, hệ thống sẽ chọn sẵn đường dẫn đã điền để bạn có thể gõ đè lên đó. Dùng cài đặt files.simpleDialog.selectInitialPath để thay đổi hành vi này.",
 			"editorType.openToSideHelp": "Trong menu Mở lại trình soạn thảo bằng, giữ Alt để hiển thị các lựa chọn có nhãn (Mở bên cạnh) sau tên trình soạn thảo. Trên Windows và Linux, bạn cũng có thể dùng Shift. Menu hệ thống chọn phương án thay thế khi mở, còn menu tùy chỉnh cập nhật ngay khi đang mở. Bấm vào một mục hoặc nhấn Enter để thực hiện thao tác đang hiển thị. Nếu trình soạn thảo không hỗ trợ chia đôi, lựa chọn này sẽ không xuất hiện cho loại trình soạn thảo hiện tại. Khi bạn chuyển loại trình soạn thảo, vùng chọn sẽ được giữ nguyên nếu trình soạn thảo hỗ trợ."
 		},
@@ -5143,8 +5157,12 @@
 			"multiDiffEditor.experimental.variant.noCards": "Dùng giao diện thu gọn không có thẻ.",
 			"multiDiffEditorConfigurationTitle": "Trình so sánh nhiều tệp"
 		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Bố cục không tồn tại."
+		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
 			"activeLayout": "Đang dùng",
+			"activeLayoutControl": "Bố cục: {0}",
 			"createdLayout": "Đã tạo và chuyển sang bố cục {0}.",
 			"deleteActiveLayoutDetail": "Đây là bố cục đang dùng nên cửa sổ sẽ chuyển sang bố cục mặc định.",
 			"deleteLayout": "Xóa bố cục...",
@@ -5152,9 +5170,11 @@
 			"deleteLayoutConfirmation": "Bạn có muốn xóa bố cục {0} không?",
 			"deleteLayoutPlaceholder": "Chọn bố cục cần xóa",
 			"deletedLayout": "Đã xóa bố cục {0}.",
+			"layoutControl": "Bố cục",
 			"layoutName": "Tên bố cục",
 			"layoutNameEmpty": "Hãy nhập tên bố cục.",
 			"layoutNameExists": "Đã có bố cục mang tên {0}.",
+			"layoutNameIcon": "Tên bố cục không được chứa cú pháp biểu tượng như {0}.",
 			"layoutNoLongerExists": "Bố cục {0} không còn tồn tại.",
 			"namedLayouts.enabled": "Cho phép lưu bố cục cửa sổ dưới một tên và chuyển giữa các bố cục đã đặt tên. Mỗi bố cục lưu cách sắp xếp các thanh bên, bảng điều khiển, nhóm trình soạn thảo và các chế độ xem được ghim vào đó. Thay đổi khi đang dùng một bố cục đã đặt tên sẽ được lưu vào chính bố cục đó.",
 			"newLayout": "Bố cục mới...",
@@ -5174,7 +5194,8 @@
 			"switchedToDefaultLayout": "Đã chuyển sang bố cục {0}."
 		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
-			"defaultLayout": "Mặc định"
+			"defaultLayout": "Mặc định",
+			"unknownLayoutSettings": "Bố cục không tồn tại."
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands": {
 			"notebookActions.changeCellToCode": "Chuyển ô thành mã",
@@ -5707,6 +5728,8 @@
 		},
 		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
 			"folderSettings": "Thư mục",
+			"layoutSettingsTooltip": "Cài đặt của bố cục đang hoạt động {0}. Các cài đặt này được ưu tiên hơn cài đặt người dùng và không gian làm việc trong cửa sổ này.",
+			"layoutSettingsWithName": "Bố cục [{0}]",
 			"userSettings": "Người dùng",
 			"workspaceSettings": "Không gian làm việc"
 		},
@@ -5724,6 +5747,7 @@
 			"configuredIn": "Đã sửa đổi trong",
 			"defaultOverriddenLabel": "Giá trị mặc định đã thay đổi",
 			"experimentalLabel": "Thử nghiệm",
+			"layout": "Bố cục",
 			"policyDescription": "Tổ chức của bạn quản lý cài đặt này và bạn không thể thay đổi giá trị thực tế của nó.",
 			"policyFilterLink": "Xem cài đặt chính sách",
 			"previewLabel": "Xem trước",
@@ -6581,6 +6605,10 @@
 			"terminal": "Terminal"
 		},
 		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Chỉnh sửa thẻ...",
+			"editTerminalTabTitle": "Chỉnh sửa thẻ thiết bị đầu cuối",
+			"terminalMixedNames": "Nhiều tên",
+			"terminalNamePlaceholder": "Tên thiết bị đầu cuối",
 			"workbench.action.terminal.attachToSession": "Gắn vào phiên",
 			"workbench.action.terminal.clear": "Xóa",
 			"workbench.action.terminal.clearSelection": "Xóa vùng chọn",

@@ -78,6 +78,7 @@ mod explorer_actions;
 pub(crate) mod extension_bisect;
 pub(crate) mod extension_management;
 pub(crate) mod extension_host_restart;
+mod extension_locks;
 mod user_data_profile;
 mod profiles_editor_view;
 mod icon_label;
@@ -293,6 +294,8 @@ mod image_carousel;
 mod release_notes;
 pub(crate) mod webview_panels;
 mod custom_documents;
+mod custom_editor_outline;
+mod notebook_accessible_view;
 mod url_actions;
 pub(crate) mod url_handler;
 mod workspace_actions;
@@ -385,6 +388,7 @@ pub struct Workbench {
     pub extension_host_debug: exthost::extension_development::ExtensionHostDebug,
     /// Extension hosts started in this window: the exit of one that a restart replaced is not the window's.
     pub extension_host_starts: u32,
+    extension_locks: extension_locks::ExtensionLocks,
     /// The start of the host `stop_extension_host` last stopped, whose exit is expected.
     pub(crate) extension_host_stopped: Option<u32>,
     /// How `open_window` runs this window's hosts; `None` in a workbench a test builds, whose restart starts no host.
@@ -458,6 +462,8 @@ pub struct Workbench {
     goto_symbol: goto_symbol::GotoSymbol,
     definition_link: goto_definition_link::DefinitionLink,
     text_selection: text_selection::TextSelection,
+    /// The button of the last press on rendered markdown with links, which the link's click reads (markdown_view.rs).
+    markdown_link_button: std::rc::Rc<std::cell::Cell<gpui::MouseButton>>,
     document_highlights: document_highlights::DocumentHighlights,
     document_symbols: document_symbols::DocumentSymbols,
     references_peek: references_peek::ReferencesPeek,
@@ -610,8 +616,8 @@ pub struct Workbench {
     pub(crate) workspace_storage: Arc<Mutex<Storage>>,
     pub(crate) user_data_profiles: user_data_profile::UserDataProfiles,
     icon_select: icon_select_box::IconSelect,
-    /// The terminal Appearance item or panel the context menu shows.
-    appearance: Option<appearance_customization::Appearance>,
+    /// The terminal Edit Tab... Appearance editor modal (`workbench/browser/appearanceCustomization`).
+    pub(super) appearance_editor: appearance_customization::AppearanceEditor,
     part_grid: part_grid::PartGrid,
     part_views: HashMap<part_view::CachedPart, gpui::Entity<part_view::PartView>>,
     /// What each part last drew of the active editor (`part_view::notify_active_editor_parts`).
@@ -806,9 +812,11 @@ impl Render for Workbench {
             .children(hover.map(|hover| gpui::deferred(hover).with_priority(2)))
             .child(self.cross_window_drag(cx))
             .on_modifiers_changed(cx.listener(|workbench, event: &gpui::ModifiersChangedEvent, window, cx| {
+                workbench.repeat_modifiers_changed(event.modifiers);
                 workbench.hover_modifiers_changed(event.modifiers.alt, cx);
                 workbench.terminal_link_modifiers_changed(event.modifiers, cx);
                 workbench.menubar_modifiers_changed(event.modifiers, window, cx);
+                workbench.dialog_modifiers_changed(event.modifiers, cx);
                 // The debug toolbar's items swap to their alt commands while Alt is held.
                 if workbench.debug.state() != crate::debug::session::State::Inactive {
                     cx.notify();
@@ -820,6 +828,7 @@ impl Render for Workbench {
             }))
             .child(self.aria_live_region())
             .capture_any_mouse_down(cx.listener(|workbench, _, window, cx| {
+                workbench.cancel_keybinding_repeat();
                 workbench.user_activity(cx);
                 // menubar.ts: a press outside the focused bar is a focus out.
                 if workbench.menubar_focus.state == menubar::MenubarState::Focused {
@@ -862,6 +871,7 @@ impl Workbench {
             development: None,
             extension_host_debug: Default::default(),
             extension_host_starts: 0,
+            extension_locks: Default::default(),
             extension_host_stopped: None,
             host_launch: None,
             proposed_api: exthost::proposed_api::ProposedApi::unbuilt(),
@@ -917,6 +927,7 @@ impl Workbench {
             goto_symbol: Default::default(),
             definition_link: Default::default(),
             text_selection: Default::default(),
+            markdown_link_button: std::rc::Rc::new(std::cell::Cell::new(gpui::MouseButton::Left)),
             document_highlights: Default::default(),
             document_symbols: Default::default(),
             references_peek: references_peek::ReferencesPeek::new(cx),
@@ -1028,7 +1039,7 @@ impl Workbench {
             workspace_storage: Arc::new(Mutex::new(Storage::in_memory())),
             user_data_profiles: Default::default(),
             icon_select: Default::default(),
-            appearance: None,
+            appearance_editor: Default::default(),
             part_grid: part_grid::PartGrid::default(),
             part_views: HashMap::new(),
             parts_drawn: HashMap::new(),
@@ -1210,6 +1221,7 @@ impl Workbench {
         workbench.register_settings_import_commands();
         workbench.register_workspace_trust_commands();
         workbench.register_workspace_trust_editor_commands();
+        workbench.register_appearance_customization_commands();
         workbench.register_host_commands();
         workbench.register_activation_error_commands();
         workbench.register_extension_bisect_commands();
@@ -1249,11 +1261,13 @@ impl Workbench {
             }
             // A key a webview's page takes comes back as its `did-keydown` (webview::page_takes_keystroke).
             if crate::webview::page_takes_keystroke(&event.keystroke, window) {
+                let _ = entity.update(cx, |workbench, _| workbench.cancel_keybinding_repeat());
                 return;
             }
             let _ = entity.update(cx, |workbench, cx| {
                 workbench.user_activity(cx);
-                workbench.dispatch_key(&event.keystroke, window, cx)
+                let can_repeat = !crate::webview::PAGE_KEY.get() && !event.context_stack.iter().any(|context| context.contains("Webview"));
+                workbench.dispatch_key(&event.keystroke, can_repeat, window, cx)
             });
         })
         .detach();
@@ -1263,6 +1277,7 @@ impl Workbench {
             workbench.store_scm_view_state();
             workbench.store_editor_view_states();
             workbench.save_editor_part_state();
+            workbench.save_pending_comments();
             workbench.persist_terminal_state();
             workbench.store_editor_resolver_cache();
             workbench.store_active_side_bar_container();
@@ -1270,7 +1285,8 @@ impl Workbench {
             async {}
         })
         .detach();
-        cx.on_release(|workbench, _| {
+        cx.on_release(|workbench, cx| {
+            workbench.extension_locks.dispose(cx);
             workbench.store_explorer_view_state();
             workbench.store_scm_repositories_view_state();
             workbench.store_scm_view_state();
@@ -1646,6 +1662,13 @@ impl Workbench {
             }
         }
         actions.extend(editor_action_items);
+        // namedLayouts.contribution.ts: while named layouts are enabled the layout control is one button, whose menu
+        // (`NamedLayoutsMenu`) lists the layouts, in place of the toggles and Customize Layout...; Turn Off Always on
+        // Top stays ahead of it.
+        let named_layouts_control = layout_control_enabled && self.named_layouts_control();
+        if named_layouts_control {
+            layout_actions.retain(|(_, _, command)| *command == "workbench.action.disableWindowAlwaysOnTop");
+        }
         if !auxiliary && layout_control_enabled {
             for (name, title, command) in layout_actions.into_iter().filter(|(_, _, command)| !editor_actions || *command != "workbench.action.customizeLayout") {
                 let action = self.icon(name, 22., 16., foreground)
@@ -1655,6 +1678,23 @@ impl Workbench {
                     .on_click(cx.listener(move |workbench, _, window, cx| drop(workbench.execute_command(command, Vec::new(), window, cx))))
                     .child(self.action_hover(title, command, HoverOptions::instant()));
                 actions.push(title_item(actions_bar, command, action, cx));
+            }
+            if named_layouts_control {
+                // `SubmenuEntryActionViewItem`: a left mouse down opens the menu under the button, as Enter and Space do.
+                let title = self.layout_control_title();
+                let control = self.icon("layout", 22., 16., foreground)
+                    .id("named-layouts-control")
+                    .debug_selector(|| "named-layouts-control".to_owned())
+                    .cursor_pointer()
+                    .child(output_view::bounds_tracker(self.named_layouts.control_bounds.clone()))
+                    .child(self.hover_target("named-layouts-control", HoverContent::Text(title), HoverOptions::instant()))
+                    .on_mouse_down(MouseButton::Left, cx.listener(|workbench, _, window, cx| workbench.show_named_layouts_menu(window, cx)))
+                    .on_click(cx.listener(|workbench, event: &ClickEvent, window, cx| {
+                        if event.is_keyboard() {
+                            workbench.show_named_layouts_menu(window, cx);
+                        }
+                    }));
+                actions.push(title_item(actions_bar, "named-layouts-control", control, cx));
             }
         }
         // titlebarPart.ts: the global actions (`MenuId.TitleBar`, the bell) come after the layout controls.
@@ -1685,7 +1725,7 @@ impl Workbench {
         }
         // The toolbar's overflow ends it: the editor actions' secondary ones, Customize Layout and the other global groups.
         let global_overflow = global_context.as_ref().is_some_and(|context| !self.title_bar_global_secondary_actions(context).is_empty());
-        if editor_actions && (layout_control_enabled || self.editors.active_index().is_some()) || global_overflow {
+        if editor_actions && (layout_control_enabled && !named_layouts_control || self.editors.active_index().is_some()) || global_overflow {
             let more = self.editor_title_more_button(foreground, true, cx);
             actions.push(title_item(actions_bar, "more", more, cx));
         }

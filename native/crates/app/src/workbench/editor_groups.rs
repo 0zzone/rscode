@@ -422,6 +422,12 @@ impl Workbench {
         groups
     }
 
+    /// editorParts.ts `getGroups(GRID_APPEARANCE)` includes the modal part for editor lookups and host columns.
+    /// Keep it out of the grid used for splits and layout.
+    pub(super) fn groups_including_modal(&self) -> impl Iterator<Item = u32> {
+        self.groups_in_grid_order().into_iter().chain(self.modal_group_open().then_some(MODAL_GROUP))
+    }
+
     /// A part's groups in grid order.
     pub(super) fn part_groups(&self, part: u32) -> Vec<u32> {
         match self.editor_groups.part_grid(part) {

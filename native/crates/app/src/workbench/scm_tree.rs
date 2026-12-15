@@ -268,6 +268,15 @@ mod tests {
         assert_eq!(collapsed.len(), 5);
     }
 
+    /// resourceTree.test.ts: deleting a child does not remove a folder that has its own element.
+    #[test]
+    fn deleting_the_last_child_keeps_the_parent_resource() {
+        let paths: Vec<_> = resources(&["a/foo", "a/foo/x/file.txt", "b/bar.txt"]).iter().map(resource_path).collect();
+        let rows = |paths: &[PathBuf]| tree_rows(Path::new("/r"), paths, false, &|_| false);
+        assert!(rows(&paths).contains(&TreeRow::Resource { index: 1, depth: 3 }));
+        assert_eq!(rows(&paths[..1]), [TreeRow::Folder { path: "a".into(), label: "a".into(), depth: 0 }, TreeRow::Resource { index: 0, depth: 1 }]);
+    }
+
     /// A folder row's actions get `ResourceTree.collect` of its node: depth first in insertion order.
     #[test]
     fn a_folder_collects_its_resources_depth_first() {

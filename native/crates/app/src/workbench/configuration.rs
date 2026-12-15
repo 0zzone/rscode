@@ -231,7 +231,7 @@ impl Workbench {
             self.restore_color_theme(cx);
         }
         if affects(change, super::named_layouts::ENABLED_SETTING) {
-            self.named_layouts_enablement_changed();
+            self.named_layouts_enablement_changed(cx);
         }
         if affects(change, "workbench.iconTheme") {
             self.restore_file_icon_theme();

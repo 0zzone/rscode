@@ -1891,6 +1891,19 @@
 		"vs/workbench/browser/appearanceCustomization/appearanceCustomization": {
 			"appearance": "Utseende"
 		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget": {
+			"color": "Farge",
+			"icon": "Ikon",
+			"moreIcons": "Flere ikoner"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditor": {
+			"appearanceEditor.save": "Lagre"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceEditorWidget": {
+			"cancel": "Avbryt",
+			"name": "Navn",
+			"resetToDefault": "Tilbakestill til standard"
+		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
 			"activity bar position": "Plassering av aktivitetsfeltet",
 			"activity bar size": "Størrelse på aktivitetsfeltet",
@@ -2961,6 +2974,7 @@
 			"editor.action.accessibleViewPrevious": "Vis forrige i tilgjengelig visning"
 		},
 		"vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp": {
+			"editor.groupKeyRepeat": "Når du bruker standardsnarveien Ctrl+K Ctrl+pil (Cmd+K Cmd+pil på macOS) for å fokusere på en redigeringsgruppe eller Ctrl+K pil (Cmd+K pil på macOS) for å flytte den, kan du innen ett sekund gjenta handlingen i pilens retning med henholdsvis Ctrl+pil (Cmd+pil på macOS) eller bare pilen. Hver gjentakelse starter sekundet på nytt. Dette gjelder ikke endrede snarveier.",
 			"editor.simpleFileDialogSelectInitialPath": "Når en skjermleser oppdages, merkes den forhåndsutfylte banen i den enkle fildialogboksen slik at det du skriver, erstatter den. Du kan endre dette med innstillingen files.simpleDialog.selectInitialPath.",
 			"editorType.openToSideHelp": "Hold Alt inne i menyen Åpne editor på nytt med for å vise alternativer merket med (Åpne ved siden av) etter editornavnet. I Windows og Linux kan du også bruke Skift. Systemmenyer velger alternativet når menyen åpnes. Egendefinerte menyer oppdateres mens de er åpne. Klikk på et menyelement eller trykk på Enter for å utføre handlingen som vises. For editorer som ikke kan deles, er dette alternativet utilgjengelig for gjeldende type. Når du bytter editortype, beholdes utvalget hvis editoren støtter det."
 		},
@@ -5141,8 +5155,12 @@
 			"multiDiffEditor.experimental.variant.noCards": "Bruk den kompakte varianten uten kort.",
 			"multiDiffEditorConfigurationTitle": "Diff-editor for flere filer"
 		},
+		"vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider": {
+			"layoutSettingsNotFound": "Oppsettet finnes ikke."
+		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution": {
 			"activeLayout": "Aktivt",
+			"activeLayoutControl": "Oppsett: {0}",
 			"createdLayout": "Opprettet oppsettet {0} og byttet til det.",
 			"deleteActiveLayoutDetail": "Dette er det aktive oppsettet, så vinduet bytter til standardoppsettet.",
 			"deleteLayout": "Slett oppsett...",
@@ -5150,9 +5168,11 @@
 			"deleteLayoutConfirmation": "Vil du slette oppsettet {0}?",
 			"deleteLayoutPlaceholder": "Velg oppsettet du vil slette",
 			"deletedLayout": "Slettet oppsettet {0}.",
+			"layoutControl": "Oppsett",
 			"layoutName": "Navn på oppsett",
 			"layoutNameEmpty": "Gi oppsettet et navn.",
 			"layoutNameExists": "Det finnes allerede et oppsett med navnet {0}.",
+			"layoutNameIcon": "Et oppsettnavn kan ikke inneholde ikonsyntaks som {0}.",
 			"layoutNoLongerExists": "Oppsettet {0} finnes ikke lenger.",
 			"namedLayouts.enabled": "Avgjør om du kan lagre vindusoppsett med navn og bytte mellom dem. Et navngitt oppsett inneholder plasseringen av sidefeltene, panelet og editorgruppene samt visningene som er festet til dem. Endringer du gjør mens et navngitt oppsett er aktivt, lagres i det oppsettet.",
 			"newLayout": "Nytt oppsett...",
@@ -5172,7 +5192,8 @@
 			"switchedToDefaultLayout": "Byttet til oppsettet {0}."
 		},
 		"vs/workbench/contrib/namedLayouts/browser/namedLayoutsService": {
-			"defaultLayout": "Standard"
+			"defaultLayout": "Standard",
+			"unknownLayoutSettings": "Oppsettet finnes ikke."
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands": {
 			"notebookActions.changeCellToCode": "Endre celle til kode",
@@ -5705,6 +5726,8 @@
 		},
 		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
 			"folderSettings": "Mappe",
+			"layoutSettingsTooltip": "Innstillinger for det aktive oppsettet {0}. De har forrang fremfor bruker- og arbeidsområdeinnstillingene i dette vinduet.",
+			"layoutSettingsWithName": "Oppsett [{0}]",
 			"userSettings": "Bruker",
 			"workspaceSettings": "Arbeidsområde"
 		},
@@ -5722,6 +5745,7 @@
 			"configuredIn": "Endret i",
 			"defaultOverriddenLabel": "Standardverdien er endret",
 			"experimentalLabel": "Eksperimentelt",
+			"layout": "Oppsett",
 			"policyDescription": "Organisasjonen din administrerer denne innstillingen, og den faktiske verdien kan ikke endres.",
 			"policyFilterLink": "Vis policyinnstillinger",
 			"previewLabel": "Forhåndsvisning",
@@ -6579,6 +6603,10 @@
 			"terminal": "Terminal"
 		},
 		"vs/workbench/contrib/terminal/browser/terminalActions": {
+			"editTerminalTab": "Rediger fane...",
+			"editTerminalTabTitle": "Rediger terminalfane",
+			"terminalMixedNames": "Flere navn",
+			"terminalNamePlaceholder": "Terminalnavn",
 			"workbench.action.terminal.attachToSession": "Koble til økt",
 			"workbench.action.terminal.clear": "Tøm",
 			"workbench.action.terminal.clearSelection": "Fjern merking",

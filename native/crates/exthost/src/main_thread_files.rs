@@ -22,6 +22,10 @@ use crate::{Waker, WakingSender};
 use crate::scan::{ScannedExtension, file_uri};
 use crate::session::{CallResult, Session};
 use crate::settings_file_system;
+use config::service::layout::{LAYOUT_SETTINGS_SCHEME, layout_id};
+
+/// layoutSettingsFileSystemProvider.ts FileReadWrite | PathCaseSensitive.
+pub const LAYOUT_CAPABILITIES: u32 = files::PATH_CASE_SENSITIVE | 2;
 
 /// debug.ts `DEBUG_MEMORY_SCHEME`: the workbench's DebugMemoryFileSystemProvider.
 pub const DEBUG_MEMORY_SCHEME: &str = "vscode-debug-memory";
@@ -242,6 +246,10 @@ fn watch(fs: &mut Providers, watch_session: u64, uri: &Value, options: &Value, c
     if resource.scheme == DEBUG_MEMORY_SCHEME {
         return;
     }
+    if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+        files(fs.session).settings.lock().unwrap().watch_layout_file(&resource.path);
+        return;
+    }
     // A failed stat keeps the request recursive, as upstream ignores the error.
     let recursive = options["recursive"] == true && !files::stat(fs, &resource).is_ok_and(|stat| stat.file_type & files::DIRECTORY == 0);
     // settingsFilesystemProvider.ts `watch` is `Disposable.None`.
@@ -368,6 +376,7 @@ impl FileSystem for Providers<'_> {
         let registered = |main_thread: &MainThreadFiles| match scheme {
             "file" | files::user_data::SCHEME => Some(files::disk::CAPABILITIES),
             "vscode" => Some(settings_file_system::CAPABILITIES),
+            LAYOUT_SETTINGS_SCHEME => Some(LAYOUT_CAPABILITIES),
             DEBUG_MEMORY_SCHEME => Some(files::PATH_CASE_SENSITIVE | files::FILE_OPEN_READ_WRITE_CLOSE),
             _ => main_thread.providers.get(scheme).map(|provider| provider.capabilities),
         };
@@ -394,6 +403,14 @@ impl FileSystem for Providers<'_> {
             let default_settings = self.default_settings_content(resource);
             return settings_file_system::stat(&files(self.session).settings.lock().unwrap(), resource, default_settings);
         }
+        if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+            if layout_id(&resource.path).is_none() {
+                return Ok(Stat { file_type: files::DIRECTORY, ctime: 0, mtime: 0, size: 0, permissions: None });
+            }
+            let mut settings = files(self.session).settings.lock().unwrap();
+            let file = settings.layout_file(&resource.path).ok_or_else(|| files::provider_error(files::FILE_NOT_FOUND, "The layout does not exist."))?;
+            return Ok(Stat { file_type: files::FILE, ctime: file.ctime, mtime: file.mtime, size: file.content.len() as u64, permissions: None });
+        }
         if resource.scheme == DEBUG_MEMORY_SCHEME {
             let readonly = self.debug_memory("stat", resource, None)?["readonly"] == true;
             return Ok(Stat { file_type: files::FILE, ctime: 0, mtime: 0, size: 0, permissions: readonly.then_some(files::READONLY) });
@@ -410,7 +427,7 @@ impl FileSystem for Providers<'_> {
         if resource.scheme == files::user_data::SCHEME {
             return self.user_data().read_dir(resource);
         }
-        if resource.scheme == "vscode" {
+        if matches!(resource.scheme.as_str(), "vscode" | LAYOUT_SETTINGS_SCHEME) {
             return Ok(Vec::new());
         }
         if resource.scheme == DEBUG_MEMORY_SCHEME {
@@ -427,6 +444,12 @@ impl FileSystem for Providers<'_> {
     fn read_file(&mut self, resource: &Resource, cancelled: &dyn Fn() -> bool) -> files::Result<Vec<u8>> {
         if resource.scheme == "file" {
             return Disk.read_file(resource, cancelled);
+        }
+        if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+            if layout_id(&resource.path).is_none() {
+                return Err(files::provider_error(files::FILE_IS_A_DIRECTORY, "The resource is a folder."));
+            }
+            return files(self.session).settings.lock().unwrap().layout_file(&resource.path).map(|file| file.content.as_bytes().to_vec()).ok_or_else(|| files::provider_error(files::FILE_NOT_FOUND, "The layout does not exist."));
         }
         if resource.scheme == files::user_data::SCHEME {
             return self.user_data().read_file(resource, cancelled);
@@ -450,6 +473,12 @@ impl FileSystem for Providers<'_> {
         if resource.scheme == "file" {
             return Disk.write_file(resource, content, create, overwrite);
         }
+        if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+            if layout_id(&resource.path).is_none() {
+                return Err(files::provider_error(files::FILE_IS_A_DIRECTORY, "The resource is a folder."));
+            }
+            return files(self.session).settings.lock().unwrap().write_layout_file(&resource.path, &String::from_utf8_lossy(content)).map_err(|error| files::provider_error(files::FILE_NOT_FOUND, error));
+        }
         if resource.scheme == files::user_data::SCHEME {
             return self.user_data().write_file(resource, content, create, overwrite);
         }
@@ -464,6 +493,9 @@ impl FileSystem for Providers<'_> {
         if resource.scheme == "file" {
             return Disk.mkdir(resource);
         }
+        if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+            return Ok(());
+        }
         if resource.scheme == files::user_data::SCHEME {
             return self.user_data().mkdir(resource);
         }
@@ -477,6 +509,9 @@ impl FileSystem for Providers<'_> {
         if resource.scheme == "file" {
             return Disk.delete(resource, recursive, use_trash);
         }
+        if resource.scheme == LAYOUT_SETTINGS_SCHEME {
+            return Err(files::provider_error(files::NO_PERMISSIONS, "The settings of a layout are deleted with the layout."));
+        }
         if resource.scheme == files::user_data::SCHEME {
             return self.user_data().delete(resource, recursive, use_trash);
         }
@@ -489,6 +524,9 @@ impl FileSystem for Providers<'_> {
     fn rename(&mut self, from: &Resource, to: &Resource, overwrite: bool) -> files::Result<()> {
         if from.scheme == "file" {
             return Disk.rename(from, to, overwrite);
+        }
+        if from.scheme == LAYOUT_SETTINGS_SCHEME {
+            return Err(files::provider_error(files::NO_PERMISSIONS, "The settings of a layout cannot be moved."));
         }
         if from.scheme == files::user_data::SCHEME {
             return self.user_data().rename(from, to, overwrite);

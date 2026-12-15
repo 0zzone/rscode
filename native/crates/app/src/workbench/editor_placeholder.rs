@@ -17,8 +17,9 @@ impl Workbench {
         let error = editor.document().open_error.clone().expect("drawn for an editor with an open error");
         // A search editor's read error is no EditorOpenError: the generic actions, not Create File.
         let search_editor = editor.document().scheme == super::search_editor_view::SEARCH_EDITOR_SCHEME;
+        let retry_buttons = &[("Try Again", "vs/workbench/browser/parts/editor/editorPlaceholder#retry"), ("Show Logs", "vs/workbench/browser/parts/editor/editorPlaceholder#showLogs")];
         let (icon, color, label, buttons): (&str, &str, String, &[(&'static str, &'static str)]) = match error {
-            OpenError::NotFound if search_editor => ("error", "editorError.foreground", crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editorPlaceholder#unavailableResourceErrorEditorText"), "The editor could not be opened because the file was not found.").into_owned(), &[("Try Again", "vs/workbench/browser/parts/editor/editorPlaceholder#retry"), ("Show Logs", "vs/workbench/browser/parts/editor/editorPlaceholder#showLogs")]),
+            OpenError::NotFound if search_editor => ("error", "editorError.foreground", crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editorPlaceholder#unavailableResourceErrorEditorText"), "The editor could not be opened because the file was not found.").into_owned(), retry_buttons),
             OpenError::Binary(_) => ("warning", "editorWarning.foreground", crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/binaryEditor#binaryError"), "The file is not displayed in the text editor because it is either binary or uses an unsupported text encoding.").into_owned(), &[("Open Anyway", "vs/workbench/browser/parts/editor/binaryEditor#openAnyway")]),
             OpenError::TooLarge(size) => (
                 "warning",
@@ -27,7 +28,8 @@ impl Workbench {
                 &[("Open Anyway", "vs/workbench/common/editor#openLargeFile"), ("Configure Limit", "vs/workbench/common/editor#configureEditorLargeFileConfirmation")],
             ),
             OpenError::NotFound => ("error", "editorError.foreground", crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/editors/textFileEditor#unavailableResourceErrorEditorText"), "The editor could not be opened because the file was not found.").into_owned(), &[("Create File", "vs/workbench/contrib/files/browser/editors/textFileEditor#createFile")]),
-            OpenError::Failed => ("error", "editorError.foreground", crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editorPlaceholder#unknownErrorEditorTextWithError"), "The editor could not be opened due to an unexpected error. Please consult the log for more details.").into_owned(), &[("Try Again", "vs/workbench/browser/parts/editor/editorPlaceholder#retry"), ("Show Logs", "vs/workbench/browser/parts/editor/editorPlaceholder#showLogs")]),
+            OpenError::Failed => ("error", "editorError.foreground", crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editorPlaceholder#unknownErrorEditorTextWithError"), "The editor could not be opened due to an unexpected error. Please consult the log for more details.").into_owned(), retry_buttons),
+            OpenError::Info(message) => ("info", "editorInfo.foreground", message, retry_buttons),
         };
         let mut bar = div().flex();
         for (index, (label, key)) in buttons.iter().copied().enumerate() {
@@ -105,7 +107,10 @@ impl Workbench {
                 }
             }
             (Some(OpenError::Failed), "Try Again") => self.reopen_file_editor(&scheme, &path, false, false, cx),
+            (Some(OpenError::Failed | OpenError::Info(_)), "Show Logs") => drop(self.execute_command("workbench.action.showWindowLog", Vec::new(), window, cx)),
             (Some(OpenError::Failed), _) => drop(self.execute_command("workbench.action.showWindowLog", Vec::new(), window, cx)),
+            // `group.openEditor(input)`: a restored webview is resolved again (webview_panels.rs).
+            (Some(OpenError::Info(_)), _) => self.retry_webview_restore(&scheme, &path, cx),
             (None, _) => {}
         }
     }

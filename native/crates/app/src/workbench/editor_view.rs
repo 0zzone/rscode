@@ -29,6 +29,8 @@ pub(super) mod cursor_blink;
 pub(super) mod quick_diff;
 pub(super) mod quick_diff_widget;
 pub(super) mod sticky_scroll_view;
+#[cfg(test)]
+mod fit_tabs;
 pub(super) mod tab_scroll;
 pub(super) mod tab_wrap;
 pub(super) mod text_decorations;
@@ -139,7 +141,8 @@ impl Workbench {
                 None if self.playground_active() => part,
                 None if editor.document().scheme == super::modal_editor_group::PREFERENCES_EDITOR_SCHEME => part.children(preferences),
                 None if matches!(editor.document().scheme.as_str(), super::extension_editor::EXTENSION_EDITOR_SCHEME | super::welcome_page::WALKTHROUGH_SCHEME | super::disassembly_view::DISASSEMBLY_SCHEME) => part,
-                None if self.shows_webview(editor) => part.child(self.webview_editor_body(editor)),
+                // A restored webview whose extension is unavailable shows its error (webview_panels.rs).
+                None if self.shows_webview(editor) && editor.document().open_error.is_none() => part.child(self.webview_editor_body(editor)),
                 None if self.editors.active_tab().is_some_and(|tab| tab.document().scheme == crate::notebook::NOTEBOOK_EDITOR_SCHEME) => part.child(self.notebook_editor_body(window, cx)),
                 None if self.editors.active_multi_diff().is_some() => part,
                 None if editor.document().scheme == TERMINAL_EDITOR_SCHEME => part.child(self.terminal_editor_body(editor, window, cx)),
@@ -190,7 +193,10 @@ impl Workbench {
     fn tab_strip(&self, window: &Window, cx: &mut Context<Self>) -> Div {
         // multieditortabscontrol.css: .editor-actions is cursor default, its action items pointer (actionbar.css).
         // Centered above the strip's bottom border, as the tabs are.
-        let actions = self.editor_title_toolbar(window, cx).map(|actions| actions.cursor_default().h(px(TAB_STRIP_HEIGHT - 1.)).px(px(4.)).gap(px(4.)));
+        let actions = self.editor_title_toolbar(window, cx).map(|actions| actions.debug_selector(|| "editor-tab-toolbar".into()).cursor_default().h(px(TAB_STRIP_HEIGHT - 1.)).px(px(4.)).gap(px(4.)));
+        if self.wraps_tabs() && actions.is_none() {
+            self.tab_wrap(self.editors.id).toolbar_width.set(0.);
+        }
         if let Some(wrap) = self.tab_wrap_rows() {
             return self.wrapped_tab_strip(wrap, actions, window, cx);
         }
@@ -216,7 +222,7 @@ impl Workbench {
             .map(|lower| match connected {
                 true => lower.bg(self.tab_strip_background()),
                 // tabs.css: the pills' strip is editorGroupHeader.tabsBackground over the editor's, 2px in from the start.
-                false => lower.bg(self.pill_tab_strip_background()).pl(px(2.)),
+                false => lower.bg(self.pill_tab_strip_background()).when(!self.legacy_tab_sizing(), |bar| bar.pl(px(2.))),
             })
             .when(!two_bars, |lower| self.clip_to_part_corners(lower))
             .children(bottom_line)
@@ -242,9 +248,12 @@ impl Workbench {
     /// editorGroupView.ts `titleHeight.offset`: the height of the title's tabs, without the breadcrumbs under them.
     fn editor_title_offset(&self, show_tabs: &str) -> f32 {
         match show_tabs {
-            "multiple" if self.two_tab_bars() && self.connected_editor_tabs() => TAB_STRIP_HEIGHT + UPPER_TAB_BAR_HEIGHT,
-            "multiple" if self.two_tab_bars() => 2. * TAB_STRIP_HEIGHT,
-            "multiple" => self.tab_wrap_rows().map_or(TAB_STRIP_HEIGHT, |(rows, _)| self.wrapped_strip_height(rows.len())),
+            "multiple" => match self.wrapped_title_height(self.editors.id) {
+                Some(height) => height,
+                None if self.two_tab_bars() && self.connected_editor_tabs() => TAB_STRIP_HEIGHT + UPPER_TAB_BAR_HEIGHT,
+                None if self.two_tab_bars() => 2. * TAB_STRIP_HEIGHT,
+                None => TAB_STRIP_HEIGHT,
+            },
             "single" => SINGLE_TAB_TITLE_HEIGHT,
             _ => 0.,
         }
@@ -512,7 +521,13 @@ impl Workbench {
     /// modernUI.contribution.ts `useConnectedEditorTabs`: `workbench.experimental.modernUIEditorTabStyle` is `connected`,
     /// else the tabs are tabs.css pills.
     pub(super) fn connected_editor_tabs(&self) -> bool {
-        self.setting("workbench.experimental.modernUIEditorTabStyle") == json!("connected")
+        self.setting("workbench.experimental.modernUIEditorTabStyle") == "connected" && !self.legacy_tab_sizing()
+    }
+
+    /// multieditortabscontrol.css supplies the Legacy sizing rules. Modern tabs.css overrides
+    /// the Fit minimum and flex growth for both pills and connected tabs.
+    fn legacy_tab_sizing(&self) -> bool {
+        self.setting("workbench.experimental.modernUI") == false
     }
 
     /// multiRowEditorTabsControl.ts `two-tab-bars`: `workbench.editor.pinnedTabsOnSeparateRow` with both sticky and
@@ -643,9 +658,8 @@ impl Workbench {
         model.is_dirty() && !self.editor_is_saving(model)
     }
 
-    /// A tab sized to its label (tab.sizing fit): 8px before the label, 30.5px after it for the close action; `cut`
-    /// to a width, the label ends in an ellipsis as a sticky shrink tab's does.
-    fn tab(&self, index: usize, active: bool, row: TabRow, cut: Option<f32>, window: &Window, cx: &mut Context<Self>) -> Div {
+    /// A Fit tab keeps its intrinsic label and action padding until it reaches its maximum width.
+    fn tab(&self, index: usize, active: bool, row: TabRow, sizing: tab_scroll::TabWidth, window: &Window, cx: &mut Context<Self>) -> Div {
         let editor = &self.editors.editors[index];
         let upper = matches!(row, TabRow::Upper { .. });
         let wrapped = matches!(row, TabRow::Upper { wrapped: true, .. } | TabRow::Main { wrapped: true, .. });
@@ -666,8 +680,8 @@ impl Workbench {
             (None, false) => 3.5,
         };
         // Compact sticky tabs show only the icon and no actions, shrink ones cut the label.
-        let sticky_sizing = self.sticky_tab_width(index).or(cut);
-        let compact = sticky_sizing == Some(28.);
+        let sticky_sizing = self.sticky_tab_width(index);
+        let compact = matches!(sticky_sizing, Some(28. | 38.));
         let readonly = self.readonly(&editor.document().scheme, &editor.document().path).is_some();
         // modernTabColorCustomizations.ts: the group's tab colors with the user's legacy `tab.*` customizations.
         let colors = self.theme.editor_tab_colors(!self.editor_groups.drawing_inactive, !pill);
@@ -716,7 +730,8 @@ impl Workbench {
                     let rest = div().min_w_0().overflow_hidden().text_ellipsis().child(rest.to_string());
                     label.min_w_0().overflow_hidden().child(div().min_w_0().overflow_hidden().flex().child(div().flex_none().child(first.to_string())).child(rest))
                 }
-                None => label.child(self.editor_name(editor)),
+                // Clip only the painted name. Keep the editor's full name for the tab and screen reader.
+                None => label.min_w_0().overflow_hidden().child(div().min_w_0().overflow_hidden().text_ellipsis().child(self.editor_name(editor))),
             })
             .children(self.untitled_description(editor).map(|description| {
                 // iconlabel.css `.label-description`: 0.9em at 0.7 opacity (0.95 in light themes), 0.5em after the name.
@@ -737,7 +752,7 @@ impl Workbench {
         // A sticky shrink tab's `.monaco-icon-label` holds the name, lock and badge with 5px after them and clips them, so the
         // name gives way to the badge first (the reference shows "1, U" alone in an 80px tab).
         let (label, lock, badge) = match sticky_sizing {
-            Some(_) => (div().debug_selector(move || format!("tab-label-{index}")).flex().min_w_0().overflow_hidden().when(cut.is_none(), |label| label.pr(px(5.))).child(label).children(lock).children(badge), None, None),
+            Some(_) => (div().debug_selector(move || format!("tab-label-{index}")).flex().min_w_0().overflow_hidden().pr(px(5.)).child(label).children(lock).children(badge), None, None),
             None => (label, lock, badge),
         };
         // A dirty tab shows a filled circle where the close action goes, also when inactive, and the action itself
@@ -793,6 +808,8 @@ impl Workbench {
         let trailing = if pill || narrow { 28. } else { 30.5 };
         let tab = div()
             .id(("tab", index))
+            .debug_selector(move || format!("editor-tab-{index}"))
+            .when(window.is_a11y_active(), |tab| tab.role(gpui::Role::Tab).aria_label(self.editor_name(editor)).aria_selected(active))
             .relative()
             .h_full()
             .flex_none()
@@ -807,7 +824,11 @@ impl Workbench {
                 let divider = self.tab_divider().when_some(pill_top, |divider, top| divider.top(px(top + 4.)).mt_0());
                 tab.child(divider.debug_selector(move || format!("tab-divider-{index}")))
             })
-            .when_some(sticky_sizing, |tab, width| tab.w(px(width)))
+            .map(|tab| match sticky_sizing.map(tab_scroll::TabWidth::Exact).unwrap_or(sizing) {
+                tab_scroll::TabWidth::Exact(width) => tab.w(px(width)),
+                tab_scroll::TabWidth::Fit { min, max } => tab.min_w(px(min)).max_w(px(max)),
+                tab_scroll::TabWidth::Shrink => tab.max_w_full(),
+            })
             .map(|tab| match (file_icon, compact) {
                 (Some(icon), true) => tab.pl(px(5.)).child(icon.mt(px(content_top))),
                 (None, true) => tab.px(px(4.)).child(label.flex_1().justify_center()),
@@ -856,8 +877,12 @@ impl Workbench {
                 };
                 tab.child(div().absolute().top(px(close_top)).right(px(close_right)).when(!(active || dirty || sticky || close_focused), |close| close.opacity(0.).group_hover(tab_group.clone(), |close| close.opacity(1.))).child(close))
             });
+        let slot = || match (sticky_sizing, sizing) {
+            (None, tab_scroll::TabWidth::Shrink) => div().h_full().flex_initial().min_w(px(80.)),
+            _ => div().h_full().flex_none(),
+        };
         if !active || pill {
-            return div().h_full().flex_none().child(tab);
+            return slot().child(tab);
         }
         // connectedEditorTabs.css: an active tab in the upper bar is not connected to the editor, only a 24px fill inset 2px.
         // multiEditorTabsControl.ts `--tab-border-bottom-color`: the theme's active border, the connected surface where it
@@ -874,7 +899,7 @@ impl Workbench {
                 .bg(editor_background)
                 .when_some(strokes.custom_active_border_top, |fill, color| fill.border_t_1().border_color(color))
                 .when_some(active_border, |fill, color| fill.child(div().absolute().bottom_0().left(px(4.)).right(px(4.)).h(px(1.)).bg(color)));
-            return div().h_full().flex_none().relative().child(fill).child(tab);
+            return slot().relative().child(fill).child(tab);
         }
         // The fill starts in the part's top border row; its caps and shoulders are cornerRadius-medium plus the stroke.
         // connectedEditorTabs.css `--modern-ui-connected-tab-active-background`, its hover variant while hovered.
@@ -890,7 +915,7 @@ impl Workbench {
         let square_corner = first && self.compact_density();
         // connectedTabClipping.ts: a fill scrolled almost out of the bar is not drawn.
         if clip.hidden {
-            return div().h_full().flex_none().child(tab);
+            return slot().child(tab);
         }
         // A fill cut by the bar ends in a cap at the bar's edge, drawn over the label: at the start without its border
         // beside sticky tabs (`.connected-tab-left-clipped::before`), at the end 7px inside the bar before its shoulder
@@ -907,9 +932,7 @@ impl Workbench {
         // (`.tab.last-in-row + .tab.active`).
         let fill_left = if part_corner { PART_CONTENT_RADIUS } else if first && wrapped { -2. } else { clip.left };
         let rounded_left = !square_corner && !part_corner && !(first && wrapped);
-        div()
-            .h_full()
-            .flex_none()
+        slot()
             .relative()
             .when(part_corner, |tab| tab.child(div().absolute().left_0().top_0().w(content_radius).h(px(TAB_STRIP_HEIGHT)).bg(surface).rounded_tl(content_radius)))
             // connectedEditorTabs.css `.tab-connected-edge`: a 1px border on every side but the bottom.
@@ -1129,7 +1152,8 @@ impl Workbench {
             (None, Some(home)) => (path.iter().skip(home.iter().count()).collect(), Some("~".into())),
             // On Windows the walk ends at `/c:/`, an item of its own: the drive, without the root separator.
             (None, None) if cfg!(windows) => (path.components().filter(|component| !matches!(component, std::path::Component::RootDir)).collect(), None),
-            (None, None) => (path.iter().skip(1).collect(), None),
+            // commands.test.ts uses sc:a and sc:b. Only an absolute path starts with a root to skip.
+            (None, None) => (path.iter().skip(usize::from(path.has_root())).collect(), None),
         };
         let is_relative = root.is_some() || folder.is_some();
         let mut segments: Vec<String> = root.into_iter().chain(relative.iter().map(|segment| segment.to_string_lossy().into_owned())).collect();
@@ -1147,7 +1171,7 @@ impl Workbench {
         let (notebook_path, notebook_items) = self.notebook_breadcrumbs_of(editor, foreground, line_height).unzip();
         let (scheme, path) = self.breadcrumbs_resource(editor, notebook_path.clone());
         let (segments, is_relative, has_root_folder) = self.breadcrumb_file_segments(&scheme, &path);
-        let file = segments.len() - 1;
+        let file_count = segments.len();
         let symbol_items: Vec<(Option<Div>, String)> = match notebook_items {
             Some(items) => items,
             None => self
@@ -1163,10 +1187,10 @@ impl Workbench {
                 })
                 .collect(),
         };
-        let last = file + symbol_items.len();
+        let item_count = file_count + symbol_items.len();
         let file_items = segments.into_iter().enumerate().map(|(index, segment)| {
             // The 16px before each item is the item's own ::before; folders have no icon in Seti, the file does.
-            let file_icon = match (index == file && !inline, &notebook_path) {
+            let file_icon = match (index + 1 == file_count && !inline, &notebook_path) {
                 (false, _) => None,
                 (true, Some(path)) => self.file_icons.as_ref().and_then(|icons| icons.file_icon(path, self.languages.language_of(path, ""), self.theme.kind, 13., line_height, foreground)),
                 (true, None) => self.document_icon(editor, line_height, foreground),
@@ -1238,9 +1262,9 @@ impl Workbench {
                 .when_some(icon, |item, icon| item.child(icon))
                 .child(segment)
                 .map(|item| match inline {
-                    true => item.when(root_folder, |item| item.child(div().text_size(px(13. * 0.9)).child("\u{a0}\u{2022}\u{a0}"))).when(index == last, |item| item.pr(px(4.))),
+                    true => item.when(root_folder, |item| item.child(div().text_size(px(13. * 0.9)).child("\u{a0}\u{2022}\u{a0}"))).when(index + 1 == item_count, |item| item.pr(px(4.))),
                     // editortitlecontrol.css: the last item hides its separator and ends in 8px of padding.
-                    false => item.when(index < last, |item| item.child(self.breadcrumb_separator(foreground, hoverable.then_some(focus_foreground)))).when(index == last, |item| item.pr(px(8.))),
+                    false => item.when(index + 1 < item_count, |item| item.child(self.breadcrumb_separator(foreground, hoverable.then_some(focus_foreground)))).when(index + 1 == item_count, |item| item.pr(px(8.))),
                 })
         });
         div()
@@ -2452,6 +2476,8 @@ impl Workbench {
                 let highlights = gpui::combine_highlights(highlights, self.linked_editing_styles(editor, index, tab_size));
                 let highlights = text_decorations::overlay_text_decoration_styles(highlights.collect(), &self.text_decoration_styles(editor, &decorations, index, tab_size));
                 let runs = gpui::combine_highlights(highlights, find_colors);
+                let runs = gpui::combine_highlights(runs, self.search_editor_text_styles(editor, index, tab_size));
+                let runs = gpui::combine_highlights(runs, self.code_action_text_styles(editor, index, tab_size));
                 let runs = gpui::combine_highlights(runs, self.marker_text_styles(editor, index, tab_size));
                 let runs = gpui::combine_highlights(runs, self.definition_link_styles(editor, index, tab_size));
                 let mut show_more = None;

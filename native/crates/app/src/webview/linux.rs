@@ -36,7 +36,7 @@ use webkit2gtk::{
 };
 use x11::xlib;
 
-use super::{BRIDGE_SCRIPT, HOST_SITE, HTTP_LOOPBACK_ONLY_RULES, MESSAGE_HANDLER, RESOURCE_AUTHORITY, Resources, Response, Webview, is_subdomain, reason};
+use super::{BRIDGE_SCRIPT, PAGE_KEY, HOST_SITE, HTTP_LOOPBACK_ONLY_RULES, MESSAGE_HANDLER, RESOURCE_AUTHORITY, Resources, Response, Webview, is_subdomain, reason};
 
 /// The view of a webview, which `place` shows.
 pub type View = Rc<Offscreen>;
@@ -47,8 +47,6 @@ thread_local! {
     static SUPPORTED: OnceCell<bool> = const { OnceCell::new() };
     /// Every live view, for `pump_gtk` to upload what GTK painted and to hand keys to the one with the keyboard.
     static VIEWS: RefCell<Vec<Weak<Offscreen>>> = const { RefCell::new(Vec::new()) };
-    /// Set while a key the page left unhandled goes back through GPUI (`dispatch_page_keystroke`).
-    static PAGE_KEY: Cell<bool> = const { Cell::new(false) };
 }
 
 /// GTK lives on the thread that initialized it: GPUI's main thread, which unit tests do not run on.
@@ -97,13 +95,6 @@ pub fn pump_gtk(cx: &mut App) {
         }
     })
     .detach();
-}
-
-/// A key the host page left unhandled (`did-keydown`), dispatched in GPUI without going back to the view.
-pub fn dispatch_page_keystroke(window: &mut Window, keystroke: Keystroke, cx: &mut App) {
-    PAGE_KEY.set(true);
-    window.dispatch_keystroke(keystroke, cx);
-    PAGE_KEY.set(false);
 }
 
 /// Whether `keystroke`, which GPUI received in `window`, goes to the page of the webview with the keyboard there

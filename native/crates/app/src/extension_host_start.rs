@@ -116,7 +116,7 @@ impl Workbench {
                 let _ = session_ended.send(());
             })
             .expect("spawn exthost session thread");
-        serve_host_requests(requests, reply_sender, window, cx);
+        serve_host_requests(start, requests, reply_sender, window, cx);
         serve_main_thread_requests(main_thread_requests, window, cx);
         let (activated_sender, activated) = oneshot::channel();
         let mut activated_sender = Some(activated_sender);
@@ -135,9 +135,11 @@ impl Workbench {
                 }
                 if line.starts_with(HANDSHAKE_PREFIX) {
                     handshake_done = true;
-                    let _ = workbench.update(cx, |workbench, _| {
+                    let _ = workbench.update(cx, |workbench, cx| {
                         workbench.host.installed_extensions_registered = true;
                         workbench.store_custom_editors_memento();
+                        // Restored webviews whose extension is unavailable fail on the next render (webview_panels.rs).
+                        cx.notify();
                     });
                     if start == 1 {
                         perf::mark("code/didLoadExtensions");

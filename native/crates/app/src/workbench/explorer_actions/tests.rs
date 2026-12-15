@@ -952,7 +952,10 @@ fn keys_move_the_focus_expand_collapse_select_and_open(cx: &mut TestAppContext) 
 
     cx.simulate_keystrokes("end shift-up");
     assert_eq!(focused(&workbench, cx), Some(dir.join("sub/b.txt")));
-    assert_eq!(selected(cx), [dir.join("sub/b.txt")], "shift-up adds the row it moves to");
+    // listCommands.ts `expandMultiSelection`: End moved focus outside the selection.
+    assert_eq!(selected(cx), [dir.join("a.txt"), dir.join("sub/b.txt")], "shift-up starts a selection at the previously focused row");
+    cx.simulate_keystrokes("shift-down");
+    assert_eq!(selected(cx), [dir.join("a.txt")], "returning to the starting row shrinks the selection");
     cx.simulate_keystrokes("home");
     cx.simulate_keystrokes(&crate::keybindings::primary_keys("secondary-a"));
     assert_eq!(selected(cx), [dir.join("sub"), dir.join("sub/b.txt"), dir.join("a.txt")]);

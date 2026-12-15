@@ -148,7 +148,7 @@ fn evaluate_single_variable(
     config: &dyn Fn(&str) -> Option<Value>,
 ) -> Result<String, String> {
     let inner = &id[2..id.len() - 1];
-    let (variable, argument) = match inner.split_once(':') {
+    let (variable, argument) = match inner.split_once(':').filter(|_| inner != ":") {
         Some((name, arg)) => (name, Some(arg).filter(|arg| !arg.is_empty())),
         None => (inner, None),
     };
@@ -316,6 +316,7 @@ fn evaluate_single_variable(
             |path| path.to_string_lossy().into_owned(),
         )),
         "pathSeparator" | "/" => Ok("/".to_string()),
+        "pathListSeparator" | ":" => Ok(":".to_string()),
         _ => Ok(id.to_string()),
     }
 }
@@ -783,6 +784,7 @@ mod tests {
             ("${userHome}", "/Users/me"),
             ("${cwd}", "/VSCode/workspaceLocation"),
             ("${pathSeparator}${/}", "//"),
+            ("${pathListSeparator}${:}", "::"),
             ("${execPath}", "${execPath}"),
         ];
         for (text, expected) in cases {

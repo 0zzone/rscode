@@ -106,16 +106,11 @@ impl Workbench {
                     (Some(index), true) => (index + 1).min(last),
                     (Some(index), false) => index.saturating_sub(1),
                 };
-                // `expandMultiSelection`: moving back into the selection drops the row left, else the new row joins.
                 if focus == Some(next) {
                     return;
                 }
-                let key = rows[next].key.clone();
-                match self.search.selected.contains(&key) {
-                    true => self.search.selected.retain(|selected| Some(selected) != focus.map(|index| &rows[index].key)),
-                    false => self.search.selected.push(key.clone()),
-                }
-                self.search.focused = Some(key);
+                crate::list_tree::expand_multi_selection(&mut self.search.selected, focus.map(|index| &rows[index].key), &rows[next].key);
+                self.search.focused = Some(rows[next].key.clone());
                 self.search.scroll.scroll_to_item(next, gpui::ScrollStrategy::Top);
             }
             "list.selectAll" => self.select_all_search_rows(&rows),

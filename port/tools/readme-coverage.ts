@@ -29,6 +29,7 @@ const openRows: { id: string; gaps: number; issues: string[] }[] = [];
 const workNames: Record<string, string> = {
 	'M21 uplift': 'the VS Code 1.148.0 uplift',
 	'M29 uplift': 'the VS Code 1.150.0 uplift',
+	'M33 uplift': 'the VS Code 1.151.0 uplift',
 	'M23 Linux': 'Linux',
 	'M24 Windows': 'Windows',
 };

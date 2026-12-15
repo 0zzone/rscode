@@ -171,6 +171,7 @@ impl Workbench {
             return Ok(uri.clone());
         }
         let document = match (scheme, provider_content) {
+            (config::service::layout::LAYOUT_SETTINGS_SCHEME, _) => self.layout_settings_document(path).map_err(|error| serialized_error(&error))?,
             (_, Value::Array(_)) => {
                 let bytes: Vec<u8> = serde_json::from_value(provider_content.clone()).expect("bytes from main_thread.rs");
                 TextDocument::from_bytes(scheme, path, &bytes, requested, &self.languages, &self.settings.lock().unwrap())
@@ -446,15 +447,17 @@ impl Workbench {
             return shown;
         }
         let (scheme, ref path) = uri_parts(uri)?;
-        self.activate_column(&options["position"], Some((scheme, path)));
-        let revealed = self.reveal_group(options, |editor| editor.document().is(scheme, path));
-        if let Some(group) = revealed {
-            self.activate_group(group);
-        } else if !super::editor_groups::explicit_group(&options["position"]) {
-            self.enter_modal_group_for_all(window, cx);
-        }
-        if revealed.is_none() && !options["position"].as_i64().is_some_and(|column| column >= 0) {
-            self.leave_locked_group(scheme, path);
+        if !self.enter_requested_modal_group(&options["position"], window, cx) {
+            self.activate_column(&options["position"], Some((scheme, path)));
+            let revealed = self.reveal_group(options, |editor| editor.document().is(scheme, path));
+            if let Some(group) = revealed {
+                self.activate_group(group);
+            } else if !super::editor_groups::explicit_group(&options["position"]) {
+                self.enter_modal_group_for_all(window, cx);
+            }
+            if revealed.is_none() && !options["position"].as_i64().is_some_and(|column| column >= 0) {
+                self.leave_locked_group(scheme, path);
+            }
         }
         let pinned = options["pinned"] == json!(true);
         if let Some(index) = self.editors.editors.iter().position(|editor| editor.document().is(scheme, path)) {
@@ -466,6 +469,9 @@ impl Workbench {
             // editorGroupView.ts pins a dirty editor when it opens.
             let preview = !pinned && !self.editors.models[index].is_dirty();
             self.editors.show_model(index, preview);
+        } else if scheme == config::service::layout::LAYOUT_SETTINGS_SCHEME {
+            let document = self.layout_settings_document(path).map_err(|error| serialized_error(&error))?;
+            self.editors.open(document, !pinned);
         } else if on_disk(scheme) {
             let document = self.read_document(scheme, path).map_err(|error| serialized_error(&format!("Unable to read file '{}' ({error})", path.display())))?;
             self.editors.open(document, !pinned);
