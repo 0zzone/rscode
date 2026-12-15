@@ -103,7 +103,10 @@ fn profile_icon_picker_excludes_small_and_compact_codicon_variants() {
         "add", "add-small", "add-compact", "arrow-down", "arrow-small-down", "circle-filled", "circle-filled-compact", "circle-small-filled", "circle-small-filled-compact",
         "debug-stackframe-dot", "terminal-decoration-mark", "close", "close-small", "layout-density-compact",
     ];
-    let mut picker = IconSelectBox::new(IconTarget::Appearance(1));
+    let profile = IconSelectBox::new(IconTarget::NewProfile);
+    assert!(profile.rendered.contains(&"terminal"));
+    assert!(!profile.rendered.iter().any(|id| id.ends_with("-small") || id.ends_with("-compact")));
+    let mut picker = IconSelectBox::new(IconTarget::AppearanceEditor);
     let mut pickable: Vec<&str> = picker.rendered.iter().copied().filter(|id| icons.contains(id)).collect();
     pickable.sort();
     assert_eq!(pickable, ["add", "arrow-down", "circle-filled", "close", "layout-density-compact"]);
