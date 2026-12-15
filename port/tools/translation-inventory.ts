@@ -371,3 +371,21 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 	}
 	return sites;
 }
+
+// Bundled packs preserve the separators VS Code includes when joining two labels,
+// markdown lines or a message and a link. Other entries have no outer whitespace.
+export function validTranslation(id: string, text: string) {
+	if (typeof text !== 'string' || !text.trim() || text.split('&&').length > 2) return false;
+	const { module, key } = split(id);
+	const prefix = id === 'vs/platform/languagePacks/common/languagePacks#currentDisplayLanguage'
+		|| (module === 'vs/base/browser/ui/inputbox/inputBox' && /^history\.inputbox\.hint\.suffix\.(inparens|noparens)$/.test(key));
+	const newline = id === 'vs/workbench/services/preferences/common/preferencesValidation#validations.objectPattern'
+		|| (module === 'vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor'
+			&& /^(contents source description|default profile contents description|copy info|none info|default info)$/.test(key));
+	const space = id === 'vs/workbench/contrib/interactive/browser/replInputHintContentWidget#emptyHintText'
+		|| id === 'vs/workbench/contrib/comments/browser/reactionsAction#comment.toggleableReaction'
+		|| id === 'vs/workbench/contrib/mergeEditor/browser/view/editors/resultCodeEditorView#mergeEditor.remainingConflict'
+		|| (module === 'vs/workbench/contrib/search/browser/searchView'
+			&& /^(no(OpenEditor)?Results(Found|Includes|Excludes|IncludesExcludes)|searchCanceled|searchWithoutFolder)$/.test(key));
+	return (prefix ? ' ' : '') + text.trim() + (newline ? '\n' : space ? ' ' : '') === text;
+}
