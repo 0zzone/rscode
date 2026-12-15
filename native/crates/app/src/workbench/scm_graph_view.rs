@@ -544,7 +544,10 @@ fn current_refs(provider: &Provider) -> CurrentRefs {
 pub(super) fn refs_filter_label(filter: &RefsFilter, filter_refs: &[HistoryItemRef], current: &CurrentRefs) -> (String, String) {
     let names = |refs: Vec<&HistoryItemRef>| refs.iter().map(|reference| reference.name.as_str()).collect::<Vec<_>>().join(", ");
     match filter {
-        RefsFilter::All => (crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#all"), "All").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#allHistoryItemRefs"), "All history item references").into_owned()),
+        RefsFilter::All => (
+            crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#all"), "All").into_owned(),
+            crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#allHistoryItemRefs"), "All history item references").into_owned(),
+        ),
         RefsFilter::Auto => (crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#auto"), "Auto").into_owned(), names(current.iter().flatten().collect())),
         RefsFilter::Refs(ids) if ids.len() == 1 => {
             let name = filter_refs.first().map_or(ids[0].clone(), |reference| reference.name.clone());

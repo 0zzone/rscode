@@ -1076,12 +1076,19 @@ impl Workbench {
                 more.rounded(px(4.))
                     .cursor_pointer()
                     .hover(|icon| icon.bg(self.color("toolbar.hoverBackground")))
-                    .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, event: &MouseDownEvent, window, cx| {
-                        window.prevent_default();
-                        cx.stop_propagation();
-                        workbench.show_context_menu_actions(secondary.clone(), &context, Bounds::new(event.position, Default::default()), args.clone(), window, cx);
-                    }))
-                    .child(self.hover_target(gpui::SharedString::from(format!("scm-repository-more-hover-{menu:?}-{handle}")), HoverContent::Text(crate::nls::localize_key(Some("vs/base/browser/ui/toolbar/toolbar#moreActions"), "More Actions...").into_owned()), HoverOptions::action_item())),
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(move |workbench, event: &MouseDownEvent, window, cx| {
+                            window.prevent_default();
+                            cx.stop_propagation();
+                            workbench.show_context_menu_actions(secondary.clone(), &context, Bounds::new(event.position, Default::default()), args.clone(), window, cx);
+                        }),
+                    )
+                    .child(self.hover_target(
+                        gpui::SharedString::from(format!("scm-repository-more-hover-{menu:?}-{handle}")),
+                        HoverContent::Text(crate::nls::localize_key(Some("vs/base/browser/ui/toolbar/toolbar#moreActions"), "More Actions...").into_owned()),
+                        HoverOptions::action_item(),
+                    )),
             );
         }
         let count = provider.count();

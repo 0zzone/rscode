@@ -93,8 +93,18 @@ pub(super) fn ref_picker_items(mut refs: Vec<HistoryItemRef>, filter: &RefsFilte
         Entry::Item(Item { handle, label: reference.name.clone(), description: reference.description.clone(), icon, ..Item::default() })
     };
     let mut entries = vec![
-        Entry::Item(Item { handle: ALL, label: crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#all"), "All").into_owned(), description: Some(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#allHistoryItemRefs"), "All history item references").into_owned()), ..Item::default() }),
-        Entry::Item(Item { handle: AUTO, label: crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#auto"), "Auto").into_owned(), description: Some(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#currentHistoryItemRef"), "Current history item reference(s)").into_owned()), ..Item::default() }),
+        Entry::Item(Item {
+            handle: ALL,
+            label: crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#all"), "All").into_owned(),
+            description: Some(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#allHistoryItemRefs"), "All history item references").into_owned()),
+            ..Item::default()
+        }),
+        Entry::Item(Item {
+            handle: AUTO,
+            label: crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#auto"), "Auto").into_owned(),
+            description: Some(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scmHistoryViewPane#currentHistoryItemRef"), "Current history item reference(s)").into_owned()),
+            ..Item::default()
+        }),
     ];
     let picked = |reference: &HistoryItemRef| matches!(filter, RefsFilter::Refs(ids) if ids.contains(&reference.id));
     let mut selected = match filter {

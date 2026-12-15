@@ -53,8 +53,16 @@ fn workbench_contents(view: &str) -> Vec<ViewContent> {
         )],
         SCM_VIEW => vec![
             content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo"), "No source control providers registered.").into_owned(), "default", None),
-            content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo in an untrusted workspace"), "None of the registered source control providers work in Restricted Mode.").into_owned(), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
-            content(format!("[{}](command:workbench.trust.manage)", crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#manageWorkspaceTrustAction"), "Manage Workspace Trust")), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
+            content(
+                crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo in an untrusted workspace"), "None of the registered source control providers work in Restricted Mode.").into_owned(),
+                "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted",
+                None,
+            ),
+            content(
+                format!("[{}](command:workbench.trust.manage)", crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#manageWorkspaceTrustAction"), "Manage Workspace Trust")),
+                "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted",
+                None,
+            ),
         ],
         _ => Vec::new(),
     }

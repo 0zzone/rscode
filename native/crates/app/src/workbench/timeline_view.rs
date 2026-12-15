@@ -406,7 +406,8 @@ impl Workbench {
         let now = now_ms();
         // Items without a label are named after their resource, so they are described by their time instead.
         let describe = |item: &TimelineItem| if item.label_from_resource || item.label.is_empty() { from_now_ago(item.timestamp, now) } else { item.label.clone() };
-        let label = crate::nls::localize_args("vs/workbench/contrib/timeline/browser/timelinePane#timeline.compareSelectedLabel", "{0} ({1}) ↔ {2} ({3})", &[&uri_basename(&older_uri), &describe(older), &uri_basename(&newer_uri), &describe(newer)]);
+        let label =
+            crate::nls::localize_args("vs/workbench/contrib/timeline/browser/timelinePane#timeline.compareSelectedLabel", "{0} ({1}) ↔ {2} ({3})", &[&uri_basename(&older_uri), &describe(older), &uri_basename(&newer_uri), &describe(newer)]);
         self.execute_command("_workbench.diff", vec![older_uri, newer_uri, json!(label)], window, cx)
     }
 
@@ -419,11 +420,46 @@ impl Workbench {
             items.push(MenuItem { menu, entry, title, group: group.to_string(), order, when: when.and_then(Expr::deserialize) });
         };
         add(MenuId::TimelineTitle, command("timeline.refresh", None), crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#refresh"), "Refresh").into_owned(), "navigation", 99., None);
-        add(MenuId::TimelineTitle, command("timeline.toggleFollowActiveEditor", None), crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.toggleFollowActiveEditorCommand.follow"), "Pin Current Timeline").into_owned(), "navigation", 98., Some("timelineFollowActiveEditor"));
-        add(MenuId::TimelineTitle, command("timeline.toggleFollowActiveEditor", None), crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.toggleFollowActiveEditorCommand.unfollow"), "Unpin Current Timeline").into_owned(), "navigation", 98., Some("!timelineFollowActiveEditor"));
-        add(MenuId::TimelineTitle, Entry::Submenu { submenu: MenuId::TimelineFilterSubMenu, toggled: None }, crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timeline.contribution#filterTimeline"), "Filter Timeline").into_owned(), "navigation", 100., None);
-        add(MenuId::TimelineTitle, command("timeline.showWorkspaceTimeline", None), crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.showWorkspaceTimeline"), "Pin Workspace Timeline").into_owned(), "1_workspace", 0., Some("timelineHasWorkspaceProvider && !timelineForWorkspace"));
-        add(MenuId::TimelineItemContext, command("timeline.compareSelected", None), crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.compareSelected"), "Compare Selected").into_owned(), "3_compare", 0., Some("timelineCanCompareSelection"));
+        add(
+            MenuId::TimelineTitle,
+            command("timeline.toggleFollowActiveEditor", None),
+            crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.toggleFollowActiveEditorCommand.follow"), "Pin Current Timeline").into_owned(),
+            "navigation",
+            98.,
+            Some("timelineFollowActiveEditor"),
+        );
+        add(
+            MenuId::TimelineTitle,
+            command("timeline.toggleFollowActiveEditor", None),
+            crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.toggleFollowActiveEditorCommand.unfollow"), "Unpin Current Timeline").into_owned(),
+            "navigation",
+            98.,
+            Some("!timelineFollowActiveEditor"),
+        );
+        add(
+            MenuId::TimelineTitle,
+            Entry::Submenu { submenu: MenuId::TimelineFilterSubMenu, toggled: None },
+            crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timeline.contribution#filterTimeline"), "Filter Timeline").into_owned(),
+            "navigation",
+            100.,
+            None,
+        );
+        add(
+            MenuId::TimelineTitle,
+            command("timeline.showWorkspaceTimeline", None),
+            crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.showWorkspaceTimeline"), "Pin Workspace Timeline").into_owned(),
+            "1_workspace",
+            0.,
+            Some("timelineHasWorkspaceProvider && !timelineForWorkspace"),
+        );
+        add(
+            MenuId::TimelineItemContext,
+            command("timeline.compareSelected", None),
+            crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.compareSelected"), "Compare Selected").into_owned(),
+            "3_compare",
+            0.,
+            Some("timelineCanCompareSelection"),
+        );
         // localHistoryCommands.ts: the entry actions and the title's Find Entry to Restore.
         let single = "timelineItem == 'localHistory:item' && !listMultiSelection";
         let compare_with_selected = format!("{single} && localHistoryItemSelectedForCompare");
@@ -438,7 +474,13 @@ impl Workbench {
         for (id, title, group, order, when) in [
             ("compareWithFile", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.compareWithFile"), "Compare with File").into_owned(), "1_compare", 1., single),
             ("compareWithPrevious", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.compareWithPrevious"), "Compare with Previous").into_owned(), "1_compare", 2., single),
-            ("compareWithSelected", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.compareWithSelected"), "Compare with Selected").into_owned(), "2_compare_with", 1., &compare_with_selected),
+            (
+                "compareWithSelected",
+                crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.compareWithSelected"), "Compare with Selected").into_owned(),
+                "2_compare_with",
+                1.,
+                &compare_with_selected,
+            ),
             ("selectForCompare", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.selectForCompare"), "Select for Compare").into_owned(), "2_compare_with", 2., single),
             ("open", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.open"), "Show Contents").into_owned(), "3_contents", 1., single),
             ("restore", crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.restore"), "Restore Contents").into_owned(), "3_contents", 2., single),
@@ -448,7 +490,14 @@ impl Workbench {
         ] {
             add(MenuId::TimelineItemContext, command(&format!("workbench.action.localHistory.{id}"), None), title, group, order, Some(when));
         }
-        add(MenuId::TimelineTitle, command("workbench.action.localHistory.restoreViaPicker", None), crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.restoreViaPickerMenu"), "Local History: Find Entry to Restore...").into_owned(), "submenu", 1., Some("config.workbench.localHistory.enabled"));
+        add(
+            MenuId::TimelineTitle,
+            command("workbench.action.localHistory.restoreViaPicker", None),
+            crate::nls::localize_key(Some("vs/workbench/contrib/localHistory/browser/localHistoryCommands#localHistory.restoreViaPickerMenu"), "Local History: Find Entry to Restore...").into_owned(),
+            "submenu",
+            1.,
+            Some("config.workbench.localHistory.enabled"),
+        );
         for source in self.timeline.model.sources() {
             let excluded = JsRegex::new(&format!(r"\b{}\b", regex::escape(&source.id)), "").map(|regex| Expr::regex("timelineExcludeSources", regex).negate());
             add(MenuId::TimelineFilterSubMenu, command(&format!("timeline.toggleExcludeSource:{}", source.id), excluded), source.label.clone(), "navigation", 0., None);
@@ -938,7 +987,14 @@ impl Workbench {
         self.timeline_row("timeline-load-more".into(), LOAD_MORE_HANDLE, selected, tree_focused)
             .on_click(cx.listener(|workbench, event: &ClickEvent, window, cx| workbench.click_timeline_row(LOAD_MORE_HANDLE, event.modifiers(), event.click_count(), window, cx)))
             .child(div().w(px(22.)).flex_none())
-            .child(if loading { crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.loadingMore"), "Loading...") } else { crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.loadMore"), "Load more") }.into_owned())
+            .child(
+                if loading {
+                    crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.loadingMore"), "Loading...")
+                } else {
+                    crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timelinePane#timeline.loadMore"), "Load more")
+                }
+                .into_owned(),
+            )
             .when(page_on_scroll && !loading, |row| row.child(scrolled_to_end))
     }
 
