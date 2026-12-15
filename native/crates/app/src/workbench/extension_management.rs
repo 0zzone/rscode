@@ -825,12 +825,13 @@ fn notify_failure(workbench: &mut Workbench, message: String, cx: &mut Context<W
 /// The prompt of `installExtension` with a justification: its message, its detail and the install button's label.
 fn install_prompt(display_name: &str, publisher_display_name: &str, justification: &Value) -> (String, String, String) {
     let message = crate::nls::localize_args("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installExtensionMessage", "Would you like to install '{0}' extension from '{1}'?", &[display_name, publisher_display_name]);
-    let (detail, label) = match justification {
-        Value::String(reason) => (reason.clone(), crate::menus::mnemonic_menu_label(&localize_key(Some("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installButtonLabel"), "&&Install Extension"))),
-        _ => (
-            justification["reason"].as_str().unwrap_or_default().to_owned(),
-            justification["action"].as_str().map_or(crate::menus::mnemonic_menu_label(&localize_key(Some("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installButtonLabel"), "&&Install Extension")), |action| crate::nls::localize_args("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installButtonLabelWithAction", "Install Extension and {0}", &[action])),
-        ),
+    let (detail, action) = match justification {
+        Value::String(reason) => (reason.clone(), None),
+        _ => (justification["reason"].as_str().unwrap_or_default().to_owned(), justification["action"].as_str()),
+    };
+    let label = match action {
+        Some(action) => crate::nls::localize_args("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installButtonLabelWithAction", "&&Install Extension and {0}", &[action]),
+        None => localize_key(Some("vs/workbench/contrib/extensions/browser/extensionsWorkbenchService#installButtonLabel"), "&&Install Extension").into_owned(),
     };
     (message, detail, label)
 }
@@ -842,8 +843,8 @@ fn install_prompt_names_the_justification_action() {
     let (message, detail, label) = install_prompt("B", "A", &uri);
     assert_eq!(message, "Would you like to install 'B' extension from 'A'?");
     assert_eq!(detail, "This extension wants to open a URI:\ncode-oss://a.b/c");
-    assert_eq!(label, "Install Extension and Open URI");
-    assert_eq!(install_prompt("B", "A", &Value::from("why")).2, "Install Extension");
+    assert_eq!(label, "&&Install Extension and Open URI");
+    assert_eq!(install_prompt("B", "A", &Value::from("why")).2, "&&Install Extension");
 }
 
 #[cfg(test)]
