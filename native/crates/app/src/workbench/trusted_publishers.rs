@@ -114,7 +114,7 @@ impl Workbench {
     }
 
     /// `checkForTrustedPublishers` of the extensions, `others` the publishers of one extension's pack and dependencies:
-    /// `None` when every publisher is trusted, else the one dialog's answer, true once localize_key(Some("vs/workbench/services/extensionManagement/common/extensionManagementService#trust and install"), "Trust Publisher & &&Install")
+    /// `None` when every publisher is trusted, else the one dialog's answer, true once "Trust Publisher & Install"
     /// trusted every publisher it names. While extension tests run, DialogService.prompt refuses the dialog.
     pub(super) fn check_trusted_publishers(&mut self, extensions: &[GalleryExtension], others: Vec<Publisher>, cx: &mut Context<Self>) -> anyhow::Result<Option<oneshot::Receiver<bool>>> {
         let user_trusted = self.user_trusted_publishers();
@@ -366,6 +366,21 @@ mod tests {
             publisher_domain: verified.map(|verified| ("https://example.com".to_owned(), verified)),
             ..GalleryExtension::default()
         }
+    }
+
+    #[test]
+    fn publisher_trust_reorders_names_and_keeps_links() {
+        let _pack = crate::nls::test_pack::set(json!({
+            "vs/workbench/services/extensionManagement/common/extensionManagementService": {
+                "checkTwoTrustedPublishersTitle": "Czy ufasz {1} i {0}?",
+                "message1": "Wydawca {1} udostępnia {0}."
+            }
+        }));
+        let first = extension("alpha", "Alpha", None);
+        let second = extension("beta", "Beta {0}", None);
+        let publishers = [Publisher::of(&first), Publisher::of(&second)];
+        assert_eq!(title(&publishers), "Czy ufasz Beta {0} i Alpha?");
+        assert_eq!(details(&[&first], &[], &publishers[..1])[0], "Wydawca [Alpha](https://open-vsx.org/namespace/alpha) udostępnia [Deutsch Language Pack](https://open-vsx.org/extension/alpha/pack).");
     }
 
     #[test]
