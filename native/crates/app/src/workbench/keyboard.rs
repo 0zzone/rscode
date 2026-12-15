@@ -2,7 +2,7 @@
 //! down of the window resolves against the keybindings in the context of the focused part, before the
 //! focused element sees it. Multi-chord mode, its status messages and the context keys live here too.
 
-use std::cell::RefCell;
+use std::cell::{LazyCell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -21,6 +21,16 @@ use crate::editor::TextDocument;
 use crate::keybindings::{self, Chord, Item, Resolution, Resolver};
 use crate::system_wide_keybindings::{HotKeys, SystemWide};
 use crate::workbench::editor_options::{COLUMN_SELECTION, FOLDING, MULTI_CURSOR_MODIFIER};
+
+/// One dispatch, one snapshot, and only if a binding reads a `when` key. Most terminal input
+/// has no binding: cloning all settings and visiting every workbench part would delay the PTY write.
+struct DispatchContext<F>(LazyCell<crate::contextkey::KeyContext, F>);
+
+impl<F: FnOnce() -> crate::contextkey::KeyContext> crate::contextkey::Context for DispatchContext<F> {
+    fn value(&self, key: &str) -> Option<&Value> {
+        self.0.get(key)
+    }
+}
 
 /// The keybindings and the dispatch state of `AbstractKeybindingService`.
 pub struct Keybindings {
@@ -257,6 +267,20 @@ impl Workbench {
             return;
         }
         if chord.is_modifier_key() {
+            // KeyCode.Unknown also lands here. XKB can deliver a printable character with
+            // no US shortcut key (e.g. Russian Shift+3: "numerosign", "№"). The terminal
+            // consumes key_char directly; stop the platform text handler from sending it twice.
+            #[cfg(target_os = "linux")]
+            if chord.key == 0
+                && !is_lone_modifier_up(keystroke)
+                && self.keybindings.chords.is_empty()
+                && keystroke.modifiers.is_subset_of(&gpui::Modifiers::shift())
+                && keystroke.key_char.as_deref().is_some_and(|text| !text.is_ascii() && !text.chars().any(char::is_control))
+                && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx)
+            {
+                cx.stop_propagation();
+                return;
+            }
             self.log_keybinding("\\ Keyboard event cannot be dispatched in keydown phase.");
             if is_lone_modifier_up(keystroke) {
                 if keystroke.key == "alt" {
@@ -269,7 +293,7 @@ impl Workbench {
         let current: Vec<Chord> = self.keybindings.chords.iter().map(|(chord, _)| *chord).collect();
         let in_chord_mode = !current.is_empty();
         let mut log = Vec::new();
-        let resolution = self.keybindings.resolver.resolve_logged(&self.keybinding_context(window), &current, chord, &mut log);
+        let resolution = self.keybindings.resolver.resolve_logged(&DispatchContext(LazyCell::new(|| self.keybinding_context(window))), &current, chord, &mut log);
         for line in &log {
             self.log_keybinding(line);
         }
