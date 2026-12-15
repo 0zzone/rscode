@@ -39,17 +39,17 @@ impl Default for OutlineViewState {
     }
 }
 
-/// notebookOutline.ts `MenuId.NotebookOutlineFilter`: command, setting and title, in group order.
-const NOTEBOOK_OUTLINE_FILTERS: [(&str, &str, &str); 3] = [
-    ("notebook.outline.toggleShowMarkdownHeadersOnly", "notebook.outline.showMarkdownHeadersOnly", "Markdown Headers Only"),
-    ("notebook.outline.toggleCodeCells", "notebook.outline.showCodeCells", "Code Cells"),
-    ("notebook.outline.toggleCodeCellSymbols", "notebook.outline.showCodeCellSymbols", "Code Cell Symbols"),
+/// notebookOutline.ts `MenuId.NotebookOutlineFilter`: command, setting, localization key and title, in group order.
+const NOTEBOOK_OUTLINE_FILTERS: [(&str, &str, &str, &str); 3] = [
+    ("notebook.outline.toggleShowMarkdownHeadersOnly", "notebook.outline.showMarkdownHeadersOnly", "vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline#toggleShowMarkdownHeadersOnly", "Markdown Headers Only"),
+    ("notebook.outline.toggleCodeCells", "notebook.outline.showCodeCells", "vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline#toggleCodeCells", "Code Cells"),
+    ("notebook.outline.toggleCodeCellSymbols", "notebook.outline.showCodeCellSymbols", "vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline#toggleCodeCellSymbols", "Code Cell Symbols"),
 ];
 
 impl Workbench {
     pub(super) fn register_outline_actions(&mut self) {
         // notebookOutline.ts: the Filter Entries toggles flip their user setting.
-        for (id, setting, _) in NOTEBOOK_OUTLINE_FILTERS {
+        for (id, setting, _, _) in NOTEBOOK_OUTLINE_FILTERS {
             self.commands.register(id, move |workbench, _, _, cx| {
                 let shown = workbench.setting(setting) == true;
                 workbench.update_user_setting(setting, json!(!shown));
@@ -186,13 +186,13 @@ impl Workbench {
         // editor is active.
         if self.active_notebook_editor().is_some() {
             let mut filters = Vec::new();
-            for (index, (id, setting, title)) in NOTEBOOK_OUTLINE_FILTERS.into_iter().enumerate() {
+            for (index, (id, setting, key, title)) in NOTEBOOK_OUTLINE_FILTERS.into_iter().enumerate() {
                 if index == 1 {
                     filters.push(MenuAction::Separator);
                 }
-                filters.push(MenuAction::Command { id: id.into(), title: title.into(), enabled: true, checked: self.setting(setting) == true, alt: None });
+                filters.push(MenuAction::Command { id: id.into(), title: crate::nls::localize_key(Some(key), title).into_owned(), enabled: true, checked: self.setting(setting) == true, alt: None });
             }
-            let filter = self.outline_menu_button("filter", "Filter Entries".into(), filters, context.clone(), false, cx);
+            let filter = self.outline_menu_button("filter", crate::nls::localize_key(Some("vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline#filter"), "Filter Entries").into_owned(), filters, context.clone(), false, cx);
             bar = bar.child(self.action_bar_item(OUTLINE_VIEW, "filter", filter, cx));
         }
         // Keyed by slot: Collapse All and Expand All take turns.
