@@ -46,6 +46,11 @@ fn workbench_contents(view: &str) -> Vec<ViewContent> {
             ),
             content(format!("You have not yet opened a folder.\n{OPEN_FOLDER}"), "!editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)", Some("2_open")),
         ],
+        super::view_panes::SCM_HISTORY_VIEW => vec![content(
+            crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no history items"), "The selected source control provider does not have any source control history items.").into_owned(),
+            "scmHistoryItemCount == 0",
+            None,
+        )],
         SCM_VIEW => vec![
             content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo"), "No source control providers registered.").into_owned(), "default", None),
             content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo in an untrusted workspace"), "None of the registered source control providers work in Restricted Mode.").into_owned(), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
@@ -114,7 +119,10 @@ pub fn visible_contents(contents: &[ViewContent], context: &crate::contextkey::K
 impl Workbench {
     /// The view's `.welcome-view-content`, or `None` when no content shows.
     pub(super) fn view_welcome(&self, view: &str, window: &Window, cx: &mut Context<Self>) -> Option<Div> {
-        let context = self.key_context(window);
+        let mut context = self.key_context(window);
+        if view == super::view_panes::SCM_HISTORY_VIEW {
+            context.insert("scmHistoryItemCount".into(), serde_json::json!(self.scm_graph.view_models.len()));
+        }
         let contents = visible_contents(&view_contents(view, &self.extensions), &context);
         if contents.is_empty() {
             return None;
@@ -236,11 +244,15 @@ mod tests {
     fn scm_welcome_uses_the_pack_and_keeps_git_content_and_trust_command() {
         let _pack = crate::nls::test_pack::set(json!({
             "vs/workbench/contrib/scm/browser/scm.contribution": {
+                "no history items": "Brak historii.",
                 "no open repo": "Brak dostawców.",
                 "no open repo in an untrusted workspace": "Tryb ograniczony.",
                 "manageWorkspaceTrustAction": "Zarządzaj zaufaniem"
             }
         }));
+        let graph = view_contents(crate::workbench::view_panes::SCM_HISTORY_VIEW, &[]);
+        assert_eq!(visible_contents(&graph, &context(&[("scmHistoryItemCount", json!(0))]))[0].content, "Brak historii.");
+        assert!(visible_contents(&graph, &context(&[("scmHistoryItemCount", json!(1))])).is_empty());
         let contents = view_contents(SCM_VIEW, &[extension(json!([]), json!([{ "view": "scm", "contents": "Zainstaluj Git", "when": "git.missing" }]))]);
         let shown = |pairs: &[(&str, Value)]| visible_contents(&contents, &context(pairs)).into_iter().map(|content| content.content).collect::<Vec<_>>();
         assert_eq!(shown(&[("scm.providerCount", json!(0))]), ["Brak dostawców."]);
