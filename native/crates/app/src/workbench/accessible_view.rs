@@ -411,7 +411,7 @@ impl Workbench {
         });
         // editorAccessibilityHelp.ts `getEditorGroupKeyRepeatInfo` names the defaults even after a remap.
         let repeat = crate::nls::localize_key(Some("vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp#editor.groupKeyRepeat"), "For a second after the default shortcut Ctrl+K Ctrl+arrow (Cmd+K Cmd+arrow on macOS) focuses an editor group, or Ctrl+K arrow (Cmd+K arrow on macOS) moves one, Ctrl+arrow (Cmd+arrow on macOS) or an arrow alone, respectively, does so again in that arrow's direction, and each repeat restarts the second; a remapped shortcut does not start this.");
-        content.push(repeat.as_ref());
+        content.push(repeat.into_owned());
         content.extend([
             crate::nls::localize_args("vs/editor/common/standaloneStrings#codeFolding", "Use code folding to collapse blocks of code and focus on the code you're interested in via the Toggle Folding Command{0}.", &["<keybinding:editor.toggleFold>"]),
             crate::nls::localize_args("vs/editor/common/standaloneStrings#intellisense", "Use Intellisense to improve coding efficiency and reduce errors. Trigger suggestions{0}.", &["<keybinding:editor.action.triggerSuggest>"]),

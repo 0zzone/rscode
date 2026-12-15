@@ -27,6 +27,13 @@ pub struct DialogButton {
     pub detail: Option<String>,
 }
 
+#[cfg(test)]
+impl DialogButton {
+    pub(super) fn shown_label(&self) -> String {
+        parse_button_mnemonic(&self.label, cfg!(target_os = "macos")).label
+    }
+}
+
 /// dialog.ts `IButtonMnemonic`: the label without `&&` markers, and outside macOS its lowercase access key and where
 /// the key sits in the label.
 pub(super) struct ButtonMnemonic {
