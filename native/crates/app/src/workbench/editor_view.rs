@@ -3791,6 +3791,7 @@ fn schedule_background_tokenization(model: &crate::editor::SharedModel, cx: &mut
     let (jobs, scheduled) = {
         let model = model.borrow();
         let tokens = &model.document.tokens;
+        tokens.mark_drawn();
         (tokens.begin_tree_sitter_jobs(), tokens.begin_background_tokenization(&model.document.lines))
     };
     if jobs {
@@ -3806,6 +3807,12 @@ fn schedule_background_tokenization(model: &crate::editor::SharedModel, cx: &mut
             let Some(shared) = model.upgrade() else { return };
             let mut model = shared.borrow_mut();
             let document = &mut model.document;
+            if document.tokens.background_detached() {
+                // A shown model is drawn again and its run begins again; a hidden one waits until it is shown.
+                drop(model);
+                let _ = workbench.update(cx, |_, cx| cx.notify());
+                return;
+            }
             if !document.tokens.tokenize_in_background(&document.lines, Duration::from_millis(1)) {
                 break;
             }
