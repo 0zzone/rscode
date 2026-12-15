@@ -43,7 +43,7 @@ impl Workbench {
         let Some(editor) = self.editors.active() else { return Some(label_pick(&crate::nls::localize_key(Some("vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#cannotRunGotoSymbolWithoutEditor"), NO_EDITOR))) };
         let model_id = editor.model_id;
         if !self.has_document_symbol_provider(model_id) {
-            return Some(label_pick(NO_PROVIDER));
+            return Some(label_pick(&crate::nls::localize_key(Some("vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#cannotRunGotoSymbolWithoutSymbolProvider"), NO_PROVIDER)));
         }
         self.quick_access.goto_line.get_or_insert_with(|| GotoLineState::new(editor));
         if self.quick_access.symbols.as_ref().is_none_or(|state| state.input != id || state.model_id != model_id) {

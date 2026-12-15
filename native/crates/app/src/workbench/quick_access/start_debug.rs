@@ -110,7 +110,7 @@ impl Workbench {
         }
         for folder in folders {
             let label = match multi_root {
-                true => crate::nls::localize_args("vs/workbench/contrib/debug/browser/debugActionViewItems#addConfigTo", "Add Config ({0})...", &[&folder_name(&folder)]),
+                true => crate::nls::localize_args("vs/workbench/contrib/debug/browser/debugQuickAccess#addConfigTo", "Add Config ({0})...", &[&folder_name(&folder)]),
                 false => crate::nls::localize_key(Some("vs/workbench/contrib/debug/browser/debugQuickAccess#addConfiguration"), "Add Configuration...").into_owned(),
             };
             let label_highlights = matches_fuzzy_separate(filter, &label).unwrap_or_default();

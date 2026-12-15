@@ -77,7 +77,7 @@ impl Workbench {
         }
         let input = self.quick_inputs.get_mut(id).expect("the shown picker");
         input.buttons = match parsed.in_offset_mode {
-            true => vec![Button { handle: OFFSET_BUTTON, codicon: Some("index-zero".into()), tooltip: Some("Toggle Zero-Based Offset".into()), toggle: Some(zero_based), location: Some(3), ..Button::default() }],
+            true => vec![Button { handle: OFFSET_BUTTON, codicon: Some("index-zero".into()), tooltip: Some(crate::nls::localize_key(Some("vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess#gotoLineToggleButton"), "Toggle Zero-Based Offset").into_owned()), toggle: Some(zero_based), location: Some(3), ..Button::default() }],
             false => Vec::new(),
         };
         input.set_items(vec![Entry::Item(Item { handle: 0, label: parsed.label, ..Item::default() })]);
@@ -125,7 +125,7 @@ impl Workbench {
         let status = {
             let document = self.editors.active().expect("checked above").document();
             let line = &document.lines[position.line];
-            format!("Line {}, column {}: {line}", position.line + 1, crate::editor::utf16_column(line, position.column) + 1)
+            crate::nls::localize_args("vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess#gotoLocation.status", "Line {0}, column {1}: {2}", &[&(position.line + 1).to_string(), &(crate::editor::utf16_column(line, position.column) + 1).to_string(), line])
         };
         self.aria_status(&status);
     }
