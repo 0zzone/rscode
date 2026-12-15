@@ -338,7 +338,7 @@ pub(super) fn external_link_prompt(target: &Target, uri: &Uri) -> (String, bool)
         Target::Text(text) => text.clone(),
         Target::Uri(_) => formatted_link(uri),
     };
-    let custom = detail.chars().count() > MAX_NATIVE_DIALOG_DETAIL_LENGTH;
+    let custom = detail.encode_utf16().nth(MAX_NATIVE_DIALOG_DETAIL_LENGTH).is_some();
     (detail, custom)
 }
 
@@ -728,7 +728,9 @@ mod tests {
         let path = prompt(Target::Uri(long_path.clone()), &long_path);
         assert_eq!(at, (at_threshold, false));
         assert_eq!(above, (over, true));
-        assert_eq!(query.1, false);
+        let unicode = format!("{prefix}{}🙂", "a".repeat(999 - prefix.len()));
+        assert!(prompt(Target::Text(unicode), &long_path).1, "the native limit counts UTF-16 units");
+        assert!(!query.1);
         assert!(query.0.starts_with(&format!("{prefix}oauth?...")), "{}", query.0);
         assert_eq!(path, (long_path.to_string(true), true));
     }
