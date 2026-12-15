@@ -154,12 +154,12 @@ fn arguments(template: &str, formatted: &str) -> Option<Vec<String>> {
 }
 
 /// strings.ts `format`: each `{n}` of `message` replaced by argument n; one without an argument stays.
-fn format(message: &str, arguments: &[String]) -> String {
+fn format(message: &str, arguments: &[impl AsRef<str>]) -> String {
     let mut text = String::with_capacity(message.len());
     let mut copied = 0;
     for (start, end, index) in placeholders(message) {
         text.push_str(&message[copied..start]);
-        text.push_str(arguments.get(index).map_or(&message[start..end], String::as_str));
+        text.push_str(arguments.get(index).map_or(&message[start..end], AsRef::as_ref));
         copied = end;
     }
     text + &message[copied..]
