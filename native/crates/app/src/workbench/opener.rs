@@ -297,12 +297,16 @@ async fn validate(workbench: &WeakEntity<Workbench>, target: &Target, uri: &Uri,
     if is_url_domain_trusted(uri, &trusted) {
         return true;
     }
-    let detail = match target {
-        Target::Text(text) => text.clone(),
-        Target::Uri(_) => formatted_link(uri),
-    };
+    let (detail, custom) = external_link_prompt(target, uri);
     let buttons = ["Open", "Copy", "Configure Trusted Domains", "Cancel"];
-    let Ok(answer) = workbench.update_in(cx, |_, window, cx| dialog::show_message_box(window, crate::dialog::InTests::Refuse, PromptLevel::Info, &format!("Do you want {} to open the external website?", crate::product::name_long()), Some(&detail), &buttons, None, cx)) else {
+    let message = format!("Do you want {} to open the external website?", crate::product::name_long());
+    let Ok(answer) = workbench.update_in(cx, |_, window, cx| {
+        // A detail longer than 1,000 characters uses the custom dialog: a native message box does not scroll.
+        match custom {
+            true => dialog::show_message_box_custom(window, crate::dialog::InTests::Refuse, PromptLevel::Info, &message, Some(&detail), &buttons, cx),
+            false => dialog::show_message_box(window, crate::dialog::InTests::Refuse, PromptLevel::Info, &message, Some(&detail), &buttons, None, cx),
+        }
+    }) else {
         return false;
     };
     match answer.await {
@@ -322,6 +326,20 @@ async fn validate(workbench: &WeakEntity<Workbench>, target: &Target, uri: &Uri,
         }
         _ => false,
     }
+}
+
+/// trustedDomainsValidator.ts: a native message box grows without scrolling, so a longer detail uses the custom dialog.
+const MAX_NATIVE_DIALOG_DETAIL_LENGTH: usize = 1000;
+
+/// The confirmation's detail and whether it uses the custom dialog (`custom: detail.length > 1000`).
+/// A string link shows as typed; a `URI` shows `formattedLink`.
+pub(super) fn external_link_prompt(target: &Target, uri: &Uri) -> (String, bool) {
+    let detail = match target {
+        Target::Text(text) => text.clone(),
+        Target::Uri(_) => formatted_link(uri),
+    };
+    let custom = detail.chars().count() > MAX_NATIVE_DIALOG_DETAIL_LENGTH;
+    (detail, custom)
 }
 
 /// The link as the prompt shows it: the query and fragment shortened to keep it near 60 characters.
@@ -693,6 +711,43 @@ mod tests {
         assert_eq!(requested(None, json!({ "localhost:3000": "a" })), "a");
         assert_eq!(requested(None, json!({ "localhost:*": "default" })), "default");
         assert_eq!(requested(None, json!({ "example.com": "a", "localhost:3000": "missing" })), "none");
+    }
+
+    /// trustedDomainsValidator.test.ts: a detail longer than 1,000 characters uses the custom dialog; a URI's query is shortened first.
+    #[test]
+    fn open_external_long_link_uses_the_custom_dialog() {
+        let prefix = "https://example.com/";
+        let at_threshold = format!("{prefix}{}", "a".repeat(1000 - prefix.len()));
+        let over = format!("{prefix}{}", "a".repeat(1001 - prefix.len()));
+        let long_query = Uri::parse(&format!("{prefix}oauth?scope={}", "a".repeat(1500))).unwrap();
+        let long_path = Uri::parse(&format!("{prefix}{}", "a".repeat(1001))).unwrap();
+        let prompt = |target: Target, uri: &Uri| external_link_prompt(&target, uri);
+        let at = prompt(Target::Text(at_threshold.clone()), &Uri::parse(&at_threshold).unwrap());
+        let above = prompt(Target::Text(over.clone()), &Uri::parse(&over).unwrap());
+        let query = prompt(Target::Uri(long_query.clone()), &long_query);
+        let path = prompt(Target::Uri(long_path.clone()), &long_path);
+        assert_eq!(at, (at_threshold, false));
+        assert_eq!(above, (over, true));
+        assert_eq!(query.1, false);
+        assert!(query.0.starts_with(&format!("{prefix}oauth?...")), "{}", query.0);
+        assert_eq!(path, (long_path.to_string(true), true));
+    }
+
+    /// The long link's confirmation is the custom dialog, so its buttons stay on screen.
+    #[gpui::test]
+    fn open_external_long_link_opens_the_custom_dialog(cx: &mut gpui::TestAppContext) {
+        let app_root = std::path::Path::new(env!("VSCODE_SRC")).to_path_buf();
+        let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
+        let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root, None, crate::languages::Languages::new(&[]), crate::default_settings(), crate::host_sync::HostSync::new(std::sync::mpsc::channel().0), cx));
+        let open = |link: String, cx: &mut gpui::VisualTestContext| {
+            let options = OpenOptions { open_external: true, ..OpenOptions::default() };
+            workbench.update_in(cx, |workbench, window, cx| drop(workbench.open_link(Target::Text(link), options, window, cx)));
+            cx.run_until_parked();
+            workbench.read_with(cx, |workbench, _| workbench.dialogs.first().map(|shown| shown.dialog.detail.clone()))
+        };
+        let prefix = "https://example.com/";
+        let over = format!("{prefix}{}", "a".repeat(1001 - prefix.len()));
+        assert_eq!(open(over.clone(), cx), Some(Some(over)));
     }
 
     // trustedDomainsValidator.test.ts: a workspace command link asks for trust, a trusted workspace skips the domain prompt.
