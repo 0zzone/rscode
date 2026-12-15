@@ -22,7 +22,8 @@ test('every translation is text with at most one mnemonic', () => {
 		const prefix = id === 'vs/platform/languagePacks/common/languagePacks#currentDisplayLanguage'
 			|| id === 'vs/base/browser/ui/inputbox/inputBox#history.inputbox.hint.suffix.inparens'
 			|| id === 'vs/base/browser/ui/inputbox/inputBox#history.inputbox.hint.suffix.noparens' ? ' ' : '';
-		const suffix = id === 'vs/workbench/contrib/interactive/browser/replInputHintContentWidget#emptyHintText'
+		const suffix = id === 'vs/workbench/services/preferences/common/preferencesValidation#validations.objectPattern' ? '\n'
+			: id === 'vs/workbench/contrib/interactive/browser/replInputHintContentWidget#emptyHintText'
 			|| id === 'vs/workbench/contrib/comments/browser/reactionsAction#comment.toggleableReaction'
 			|| /^vs\/workbench\/contrib\/search\/browser\/searchView#(no(OpenEditor)?Results(Found|Includes|Excludes|IncludesExcludes)|searchCanceled|searchWithoutFolder)$/.test(id) ? ' ' : '';
 		return typeof text !== 'string' || !text.trim() || prefix + text.trim() + suffix !== text || text.split('&&').length > 2;

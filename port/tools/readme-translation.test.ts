@@ -173,3 +173,11 @@ test('editor and core schema tables use their explicit keys and retain unknown k
 		['missing pack entry', 'action'], ['lookup', 'copy'], ['review', 'missing'],
 	]);
 });
+
+test('removed session accessibility hints do not exclude persistent terminal sessions', () => {
+	const omitted = ['| workbench/contrib/sessions | workbench contribution |  | removed |  | decision |'];
+	const sites = inventory(new Map(), empty, omitted, [{ file: 'app/schema.rs', text: `
+		localize_key(Some("vs/workbench/contrib/accessibility/browser/accessibilityConfiguration#verbosity.sessionWorkspaceEditor"), "Workspace editor");
+		localize_key(Some("vs/workbench/contrib/terminal/common/terminalConfiguration#terminal.integrated.enablePersistentSessions"), "Persistent sessions");` }]);
+	expect(sites.map(site => site.english)).toEqual(['Persistent sessions']);
+});

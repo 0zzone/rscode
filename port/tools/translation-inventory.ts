@@ -29,6 +29,10 @@ function includedKeys(units: string[]) {
 			 (key === 'remote' && omitted.has('vs/workbench/contrib/remote')))) {
 			return false;
 		}
+		if (module === 'vs/workbench/contrib/accessibility/browser/accessibilityConfiguration'
+			&& omitted.has('vs/workbench/contrib/sessions') && /^verbosity\.(newSessionWelcome|sessions?[A-Z])/.test(key)) {
+			return false;
+		}
 		if (module.startsWith('vs/sessions/')) {
 			return !omitted.has('vs/workbench/browser/parts/sessions');
 		}
