@@ -125,8 +125,8 @@ The larger items: named layouts get settings per layout with a Layout tab in the
 
 ### M18 Extensions and the extension host
 
-- [ ] rscode#710: Tree views (#352406, #352575): `$getChildren` answers a per-item `ITreeChildrenErrorDto` so one failing item does not fail the others; an empty tree with a drop controller replaces the no-data-provider message once its provider arrives and accepts drops. Check: `port/tools/cargo-test -p app tree_view` with mainThreadTreeViews.test.ts and treeview.test.ts cases; api-tests `tree.test.ts`.
-- [ ] rscode#711: `ExtensionContext.withLock` (#352863, `mainThreadExtensionLocks.ts` on `mainthread/MainThreadExtensionService`): only `vscode-api-tests` uses it. Ported (Artur on rscode#665): one app-wide lock table in the Rust process. Check: api-tests `withLock.test.ts`.
+- [x] rscode#710: Tree views (#352406, #352575): `$getChildren` answers a per-item `ITreeChildrenErrorDto` so one failing item does not fail the others; an empty tree with a drop controller replaces the no-data-provider message once its provider arrives and accepts drops. Check: `port/tools/cargo-test -p app tree_view` with mainThreadTreeViews.test.ts and treeview.test.ts cases; api-tests `tree.test.ts`.
+- [x] rscode#711: `ExtensionContext.withLock` (#352863, `mainThreadExtensionLocks.ts` on `mainthread/MainThreadExtensionService`): only `vscode-api-tests` uses it. Ported (Artur on rscode#665): one app-wide lock table in the Rust process. Check: api-tests `withLock.test.ts`.
 
 ## 4. Skipped
 
