@@ -2796,9 +2796,13 @@ impl Workbench {
     /// longLinesHelper.ts: a press on the text at or past the cut renders every line whole from then on.
     fn show_long_line(&mut self, line: usize, visible: f32, char_width: f32, cx: &mut Context<Self>) {
         let editor = self.editors.active().expect("text is clickable only with an editor open");
-        let text = &editor.document().lines[line];
+        // The row that took this press keeps the line it was drawn with, so a press arriving before the frame after an
+        // edit that shortened the model names a line that is gone. longLinesHelper.ts reads the line off the live view
+        // model, which has no such line, so there is no cut to undo.
+        let document = editor.document();
+        let Some(text) = document.lines.get(line) else { return };
         let Some((limit, _, label)) = line_overflow(text, self.stop_rendering_line_after) else { return };
-        let tab_size = editor.document().indentation.tab_size;
+        let tab_size = document.indentation.tab_size;
         // The "Show more" span is text too; a press right of it is empty content.
         let span_end = column_x(text, limit, tab_size) + show_more_width(&label, char_width) / char_width;
         if column_at_visible(text, visible, tab_size) + 1 >= limit && visible < span_end {
@@ -3887,6 +3891,31 @@ mod tests {
         let settings = Arc::new(Mutex::new(settings));
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), None, Languages::new(&[]), settings, HostSync::new(std::sync::mpsc::channel().0), cx));
         (dir, workbench, cx)
+    }
+
+    /// longLinesHelper.ts reads the pressed line off the live view model. A row keeps the line it was drawn with, so a
+    /// press that arrives before the frame after an edit that shortened the model names a line that is gone, and
+    /// reading it would abort the app.
+    #[gpui::test]
+    fn a_press_on_a_cut_line_the_model_lost_renders_nothing_whole(cx: &mut TestAppContext) {
+        let (dir, workbench, cx) = workbench_in("long-line-stale", "{}", cx);
+        let file = dir.join("a.txt");
+        std::fs::write(&file, "aaaaaaaaaa\nbb\n").unwrap();
+        workbench.update_in(cx, |workbench, window, cx| workbench.open_file(file.clone(), true, window, cx));
+        cx.run_until_parked();
+        // A press past the cut on a line the model still has renders every line whole from then on.
+        workbench.update_in(cx, |workbench, _, cx| {
+            workbench.stop_rendering_line_after = Some(4);
+            workbench.show_long_line(0, 5., 7.2, cx);
+        });
+        assert_eq!(workbench.read_with(cx, |workbench, _| workbench.stop_rendering_line_after), None, "the press at the cut of a live line clears the limit");
+        // The same press on a row whose line the model no longer has leaves the limit alone.
+        workbench.update_in(cx, |workbench, _, cx| {
+            workbench.stop_rendering_line_after = Some(4);
+            workbench.show_long_line(9, 5., 7.2, cx);
+        });
+        assert_eq!(workbench.read_with(cx, |workbench, _| workbench.stop_rendering_line_after), Some(4), "a press on a line the model lost renders nothing whole");
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     /// Opens a file wrapped at column 20 with `editor.wrappingIndent` `indent`: its model id and the first view lines
