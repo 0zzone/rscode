@@ -7,6 +7,41 @@
 	],
 	"version": "1.0.0",
 	"contents": {
+		"vs/base/browser/ui/toolbar/toolbar": {
+			"moreActions": "Thao tác khác..."
+		},
+		"vs/base/common/date": {
+			"date.fromNow.days.plural": "{0} ngày",
+			"date.fromNow.days.plural.ago": "{0} ngày trước",
+			"date.fromNow.days.singular": "{0} ngày",
+			"date.fromNow.days.singular.ago": "{0} ngày trước",
+			"date.fromNow.hours.plural": "{0} giờ",
+			"date.fromNow.hours.plural.ago": "{0} giờ trước",
+			"date.fromNow.hours.singular": "{0} giờ",
+			"date.fromNow.hours.singular.ago": "{0} giờ trước",
+			"date.fromNow.in": "sau {0}",
+			"date.fromNow.minutes.plural": "{0} phút",
+			"date.fromNow.minutes.plural.ago": "{0} phút trước",
+			"date.fromNow.minutes.singular": "{0} phút",
+			"date.fromNow.minutes.singular.ago": "{0} phút trước",
+			"date.fromNow.months.plural": "{0} tháng",
+			"date.fromNow.months.plural.ago": "{0} tháng trước",
+			"date.fromNow.months.singular": "{0} tháng",
+			"date.fromNow.months.singular.ago": "{0} tháng trước",
+			"date.fromNow.now": "bây giờ",
+			"date.fromNow.seconds.plural": "{0} giây",
+			"date.fromNow.seconds.plural.ago": "{0} giây trước",
+			"date.fromNow.seconds.singular": "{0} giây",
+			"date.fromNow.seconds.singular.ago": "{0} giây trước",
+			"date.fromNow.weeks.plural": "{0} tuần",
+			"date.fromNow.weeks.plural.ago": "{0} tuần trước",
+			"date.fromNow.weeks.singular": "{0} tuần",
+			"date.fromNow.weeks.singular.ago": "{0} tuần trước",
+			"date.fromNow.years.plural": "{0} năm",
+			"date.fromNow.years.plural.ago": "{0} năm trước",
+			"date.fromNow.years.singular": "{0} năm",
+			"date.fromNow.years.singular.ago": "{0} năm trước"
+		},
 		"vs/editor/browser/editorExtensions": {
 			"miRedo": "&&Làm lại",
 			"miSelectAll": "&&Chọn tất cả",
@@ -56,6 +91,10 @@
 		"vs/editor/contrib/find/browser/findController": {
 			"miFind": "&&Tìm",
 			"miReplace": "Th&&ay thế"
+		},
+		"vs/editor/contrib/find/browser/findWidget": {
+			"label.matchesLocation": "{0} trên {1}",
+			"label.noResults": "Không có kết quả"
 		},
 		"vs/editor/contrib/gotoError/browser/gotoError": {
 			"markerAction.next.label": "Đi tới vấn đề tiếp theo (lỗi, cảnh báo, thông tin)",
@@ -140,11 +179,22 @@
 			"chatSession.markAllAsDone": "Đánh dấu tất cả là đã xong"
 		},
 		"vs/platform/dialogs/common/dialogs": {
-			"cancelButton": "Hủy"
+			"cancelButton": "Hủy",
+			"okButton": "&&OK"
 		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Tiện ích mở rộng",
 			"preferences": "Tùy chọn"
+		},
+		"vs/platform/files/common/files": {
+			"sizeB": "{0}B",
+			"sizeGB": "{0}GB",
+			"sizeKB": "{0}KB",
+			"sizeMB": "{0}MB",
+			"sizeTB": "{0}TB"
+		},
+		"vs/platform/hover/browser/updatableHoverWidget": {
+			"iconLabel.loading": "Đang tải..."
 		},
 		"vs/platform/languagePacks/common/languagePacks": {
 			"currentDisplayLanguage": " (hiện tại)"
@@ -178,8 +228,14 @@
 			"miRestartToUpdate": "Khởi động lại để &&cập nhật",
 			"miSwitchWindow": "Chuyển &&cửa sổ..."
 		},
+		"vs/platform/quickinput/browser/quickInput": {
+			"quickInput.back": "Quay lại"
+		},
 		"vs/workbench/api/browser/mainThreadFileSystemEventService": {
 			"label": "Đặt lại lựa chọn cho 'Thao tác tệp cần xem trước'"
+		},
+		"vs/workbench/api/browser/mainThreadWebviews": {
+			"errorMessage": "Đã xảy ra lỗi khi tải khung nhìn: {0}"
 		},
 		"vs/workbench/browser/actions/developerActions": {
 			"inspect context keys": "Kiểm tra khóa ngữ cảnh",
@@ -428,6 +484,7 @@
 			"navigate.prev.label": "Thay đổi trước",
 			"pinEditor": "Ghim trình soạn thảo",
 			"reopenWith": "Mở lại trình soạn thảo bằng...",
+			"textEditor": "Trình soạn thảo văn bản",
 			"unlockGroupAction": "Mở khóa nhóm",
 			"unpinEditor": "Bỏ ghim trình soạn thảo"
 		},
@@ -764,10 +821,31 @@
 			"miOpenBrowser": "&&Trình duyệt"
 		},
 		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution": {
+			"Discard": "Hủy tái cấu trúc",
+			"apply": "Áp dụng tái cấu trúc",
+			"continue": "&&Tiếp tục",
+			"detail": "Nhấn 'Tiếp tục' để hủy lần tái cấu trúc trước và tiếp tục lần tái cấu trúc hiện tại.",
+			"groupByType": "Nhóm các thay đổi theo loại",
+			"overlap": "Bạn đang xem trước một lần tái cấu trúc khác.",
 			"panel": "Xem trước tái cấu trúc"
 		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane": {
+			"cancel": "Hủy bỏ",
+			"empty.msg": "Thực hiện một thao tác trên mã, chẳng hạn như đổi tên, để xem trước các thay đổi tại đây.",
+			"ok": "Áp dụng"
+		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview": {
+			"default": "Khác"
+		},
+		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree": {
+			"detail.create": "(đang tạo)",
+			"detail.del": "(đang xóa)",
+			"detail.rename": "(đang đổi tên)"
+		},
 		"vs/workbench/contrib/callHierarchy/browser/callHierarchy.contribution": {
-			"title": "Xem nhanh phân cấp lời gọi"
+			"title": "Xem nhanh phân cấp lời gọi",
+			"title.incoming": "Hiển thị các lời gọi đến",
+			"title.outgoing": "Hiển thị các lời gọi đi"
 		},
 		"vs/workbench/contrib/chat/browser/actions/chatAccessibilityActions": {
 			"chat.category": "Chat",
@@ -1118,6 +1196,13 @@
 			"stopDictation": "Dừng đọc chính tả trong trình soạn thảo",
 			"voiceCategory": "Giọng nói"
 		},
+		"vs/workbench/contrib/codeEditor/browser/find/simpleFindWidget": {
+			"label.closeButton": "Đóng",
+			"label.find": "Tìm",
+			"label.nextMatchButton": "Kết quả tiếp theo",
+			"label.previousMatchButton": "Kết quả trước",
+			"placeholder.find": "Tìm"
+		},
 		"vs/workbench/contrib/codeEditor/browser/inspectKeybindings": {
 			"workbench.action.inspectKeyMap": "Kiểm tra ánh xạ phím",
 			"workbench.action.inspectKeyMapJSON": "Kiểm tra ánh xạ phím (JSON)"
@@ -1173,6 +1258,9 @@
 			"comments.previousCommentingRange": "Đi tới phạm vi bình luận trước",
 			"comments.toggleCommenting": "Bật/tắt bình luận trong trình soạn thảo",
 			"commentsCategory": "Bình luận"
+		},
+		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
+			"builtinProviderDisplayName": "Tích hợp sẵn"
 		},
 		"vs/workbench/contrib/debug/browser/breakpointsView": {
 			"activateBreakpoints": "Bật/tắt kích hoạt điểm ngắt",
@@ -1467,6 +1555,9 @@
 			"interactive.input.focus": "Chuyển tiêu điểm đến trình soạn thảo đầu vào",
 			"interactiveWindow": "Cửa sổ tương tác"
 		},
+		"vs/workbench/contrib/interactive/browser/replInputHintContentWidget": {
+			"emptyHintText": "Nhấn {0} để thực thi. "
+		},
 		"vs/workbench/contrib/issue/browser/issueTroubleshoot": {
 			"title.stop": "Dừng khắc phục sự cố",
 			"troubleshootIssue": "Khắc phục sự cố..."
@@ -1492,10 +1583,48 @@
 			"list.resizeColumn": "Thay đổi kích thước cột"
 		},
 		"vs/workbench/contrib/localHistory/browser/localHistoryCommands": {
+			"confirmDeleteAllDetail": "Không thể hoàn tác thao tác này!",
+			"confirmDeleteAllMessage": "Bạn có muốn xóa tất cả các mục của mọi tệp trong lịch sử cục bộ không?",
+			"confirmDeleteDetail": "Không thể hoàn tác thao tác này!",
+			"confirmDeleteMessage": "Bạn có muốn xóa mục lịch sử cục bộ của '{0}' vào lúc {1} không?",
+			"confirmDeleteMultipleMessage": "Bạn có muốn xóa {0} mục lịch sử cục bộ không?",
+			"confirmRestoreDetail": "Khi khôi phục, mọi thay đổi chưa lưu sẽ bị mất.",
+			"confirmRestoreMessage": "Bạn có muốn khôi phục nội dung của '{0}' không?",
+			"createLocalHistoryEntryTitle": "Tạo mục lịch sử cục bộ",
+			"createLocalHistoryPlaceholder": "Nhập tên mới cho mục lịch sử cục bộ của '{0}'",
+			"deleteAllButtonLabel": "&&Xóa tất cả",
+			"deleteButtonLabel": "&&Xóa",
 			"localHistory.category": "Lịch sử cục bộ",
+			"localHistory.compareWithFile": "So sánh với tệp",
+			"localHistory.compareWithPrevious": "So sánh với mục trước",
+			"localHistory.compareWithSelected": "So sánh với mục đã chọn",
 			"localHistory.create": "Tạo mục",
+			"localHistory.delete": "Xóa",
 			"localHistory.deleteAll": "Xóa tất cả",
-			"localHistory.restoreViaPicker": "Tìm mục để khôi phục"
+			"localHistory.open": "Hiển thị nội dung",
+			"localHistory.rename": "Đổi tên",
+			"localHistory.restore": "Khôi phục nội dung",
+			"localHistory.restoreViaPicker": "Tìm mục để khôi phục",
+			"localHistory.restoreViaPickerMenu": "Lịch sử cục bộ: Tìm mục để khôi phục...",
+			"localHistory.selectForCompare": "Chọn để so sánh",
+			"localHistoryCompareToFileEditorLabel": "{0} ({1} • {2}) ↔ {3}",
+			"localHistoryCompareToPreviousEditorLabel": "{0} ({1} • {2}) ↔ {3} ({4} • {5})",
+			"localHistoryEditorLabel": "{0} ({1} • {2})",
+			"localHistoryRestore.source": "Đã khôi phục tệp",
+			"renameLocalHistoryEntryTitle": "Đổi tên mục lịch sử cục bộ",
+			"renameLocalHistoryPlaceholder": "Nhập tên mới cho mục lịch sử cục bộ",
+			"restoreButtonLabel": "&&Khôi phục",
+			"restoreViaPicker.entryPlaceholder": "Chọn mục lịch sử cục bộ cần mở",
+			"restoreViaPicker.filePlaceholder": "Chọn tệp để xem lịch sử cục bộ",
+			"unableToRestore": "Không thể khôi phục '{0}'."
+		},
+		"vs/workbench/contrib/localHistory/browser/localHistoryTimeline": {
+			"localHistory": "Lịch sử cục bộ"
+		},
+		"vs/workbench/contrib/localHistory/electron-browser/localHistoryCommands": {
+			"openContainer": "Mở thư mục chứa tệp",
+			"revealInMac": "Hiển thị trong Finder",
+			"revealInWindows": "Hiển thị trong File Explorer"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
 			"available": "Có sẵn",
@@ -1546,13 +1675,44 @@
 			"mcp": "Máy chủ MCP",
 			"mcp-installed": "Máy chủ MCP - Đã cài đặt"
 		},
+		"vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor": {
+			"imagePreview.ariaLabel": "Xem trước hình ảnh: {0}",
+			"imagePreview.gitLfs": "Không thể xem trước hình ảnh vì ảnh được lưu bằng Git LFS.",
+			"imagePreview.loadError": "Đã xảy ra lỗi khi tải hình ảnh.",
+			"mediaPreview.openInTextEditor": "Mở trong trình soạn thảo văn bản"
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput": {
+			"audioPreview.gitLfs": "Không thể nghe thử tệp âm thanh vì tệp được lưu bằng Git LFS.",
+			"audioPreview.loadError": "Đã xảy ra lỗi khi tải tệp âm thanh.",
+			"audioPreview.unsupportedCodec": "Trình nghe thử không hỗ trợ codec {0} mà tệp âm thanh này sử dụng.",
+			"audioPreview.unsupportedUnknownCodec": "Tệp âm thanh này sử dụng codec mà trình nghe thử không hỗ trợ.",
+			"mediaPreview.openExternally": "Mở tệp",
+			"mediaPreview.openInTextEditor": "Mở trong trình soạn thảo văn bản",
+			"videoPreview.fullscreenDescription": "Dùng nút toàn màn hình của trình phát để xem video trong hộp thoại nổi. Nhấn Escape để quay lại trình phát nội tuyến.",
+			"videoPreview.gitLfs": "Không thể xem trước tệp video vì tệp được lưu bằng Git LFS.",
+			"videoPreview.loadError": "Đã xảy ra lỗi khi tải tệp video.",
+			"videoPreview.unsupportedAudioCodec": "Âm thanh của video này sử dụng codec {0} mà trình xem trước video không hỗ trợ.",
+			"videoPreview.unsupportedUnknownAudioCodec": "Âm thanh của video này sử dụng codec mà trình xem trước video không hỗ trợ.",
+			"videoPreview.unsupportedUnknownVideoCodec": "Video này sử dụng codec mà trình xem trước video không hỗ trợ.",
+			"videoPreview.unsupportedVideoCodec": "Video này sử dụng codec {0} mà trình xem trước video không hỗ trợ."
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution": {
+			"audioPreview.displayName": "Nghe thử âm thanh",
+			"imagePreview.displayName": "Xem trước hình ảnh",
+			"videoPreview.displayName": "Xem trước video"
+		},
 		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewActions": {
 			"imagePreview": "Xem trước hình ảnh",
 			"imagePreview.reopenAsPreview": "Mở lại dưới dạng xem trước hình ảnh",
 			"imagePreview.reopenAsText": "Mở lại dưới dạng văn bản nguồn",
 			"imagePreview.selectZoomLevel": "Chọn mức thu phóng",
+			"imagePreview.selectZoomLevelPlaceholder": "Chọn mức thu phóng",
 			"imagePreview.zoomIn": "Phóng to",
 			"imagePreview.zoomOut": "Thu nhỏ"
+		},
+		"vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar": {
+			"imagePreview.zoomFit": "Toàn bộ hình ảnh",
+			"imagePreview.zoomPercent": "{0}%"
 		},
 		"vs/workbench/contrib/mergeEditor/browser/commands/commands": {
 			"merge.acceptAllInput1": "Chấp nhận tất cả thay đổi đến từ bên trái",
@@ -1567,6 +1727,7 @@
 			"mergeEditor.acceptMerge": "Hoàn tất hợp nhất",
 			"mergeEditor.compareInput1WithBase": "So sánh đầu vào 1 với cơ sở",
 			"mergeEditor.compareInput2WithBase": "So sánh đầu vào 2 với cơ sở",
+			"mergeEditor.compareWithBase": "So sánh với bản gốc",
 			"mergeEditor.resetChoice": "Đặt lại lựa chọn cho 'Đóng khi có xung đột'",
 			"mergeEditor.resetResultToBaseAndAutoMerge": "Đặt lại kết quả",
 			"mergeEditor.toggleBetweenInputs": "Chuyển đổi giữa các đầu vào của trình soạn thảo hợp nhất",
@@ -1633,6 +1794,16 @@
 			"notebookActions.chatExplainCellError": "Giải thích lỗi ô",
 			"notebookActions.chatFixCellError": "Sửa lỗi ô"
 		},
+		"vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController": {
+			"notebook.cell.status.executing": "Đang thực thi",
+			"notebook.cell.status.failed": "Thất bại",
+			"notebook.cell.status.pending": "Đang chờ",
+			"notebook.cell.status.success": "Thành công"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders": {
+			"notebook.cell.status.language": "Chọn chế độ ngôn ngữ cho ô",
+			"notebook.cell.status.searchLanguageExtensions": "Không xác định được ngôn ngữ của ô. Bấm để tìm tiện ích mở rộng cho '{0}'"
+		},
 		"vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard": {
 			"notebook.cell.output.selectAll": "Chọn tất cả",
 			"notebookActions.copy": "Sao chép ô",
@@ -1643,6 +1814,15 @@
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/find/notebookFind": {
 			"notebookActions.findInNotebook": "Tìm trong Notebook"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget": {
+			"notebook.find.filter.filterAction": "Bộ lọc tìm kiếm",
+			"notebook.find.filter.findInCodeInput": "Mã nguồn của ô mã",
+			"notebook.find.filter.findInCodeOutput": "Đầu ra của ô mã",
+			"notebook.find.filter.findInMarkupInput": "Mã nguồn Markdown",
+			"notebook.find.filter.findInMarkupPreview": "Markdown đã kết xuất",
+			"placeholder.find": "Tìm",
+			"placeholder.replace": "Thay thế"
 		},
 		"vs/workbench/contrib/notebook/browser/contrib/format/formatting": {
 			"format.title": "Định dạng Notebook"
@@ -1673,10 +1853,29 @@
 		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookInlineVariables": {
 			"clearAllInlineValues": "Xóa tất cả giá trị nội tuyến"
 		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource": {
+			"notebook.indexedChildrenLimitReached": "Đã đạt giới hạn hiển thị"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesTree": {
+			"notebook.ReplVariables": "Biến REPL",
+			"notebook.notebookVariables": "Biến Notebook"
+		},
+		"vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline": {
+			"filter": "Lọc mục",
+			"toggleCodeCellSymbols": "Ký hiệu trong ô mã",
+			"toggleCodeCells": "Ô mã",
+			"toggleShowMarkdownHeadersOnly": "Chỉ hiển thị tiêu đề Markdown"
+		},
 		"vs/workbench/contrib/notebook/browser/contrib/troubleshoot/layout": {
 			"workbench.notebook.clearNotebookEdtitorTypeCache": "Xóa bộ nhớ đệm loại trình soạn thảo Notebook",
 			"workbench.notebook.inspectLayout": "Kiểm tra bố cục Notebook",
 			"workbench.notebook.toggleLayoutTroubleshoot": "Bật/tắt gỡ rối bố cục Notebook"
+		},
+		"vs/workbench/contrib/notebook/browser/controller/cellOperations": {
+			"notebookActions.joinSelectedCells": "Không thể gộp các ô khác loại"
+		},
+		"vs/workbench/contrib/notebook/browser/controller/cellOutputActions": {
+			"imageFiles": "Tệp hình ảnh"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/chat/cellChatActions": {
 			"notebook.apply1": "Chấp nhận và chạy"
@@ -1685,15 +1884,20 @@
 			"notebookActions.category": "Notebook"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/editActions": {
+			"autoDetect": "Tự động phát hiện",
 			"changeLanguage": "Đổi ngôn ngữ ô",
 			"clearAllCellsOutputs": "Xóa tất cả đầu ra",
 			"clearCellOutputs": "Xóa đầu ra ô",
 			"commentSelectedCells": "Chú thích các ô đã chọn",
 			"detectLanguage": "Chấp nhận ngôn ngữ được nhận diện cho ô",
+			"languageDescription": "({0}) - Ngôn ngữ hiện tại",
+			"languageDescriptionConfigured": "({0})",
+			"languagesPicks": "ngôn ngữ (mã định danh)",
 			"notebookActions.deleteCell": "Xóa ô",
 			"notebookActions.editCell": "Chỉnh sửa ô",
 			"notebookActions.quitEdit": "Dừng chỉnh sửa ô",
 			"notebookActions.quitEditAllCells": "Dừng chỉnh sửa tất cả các ô",
+			"pickLanguageToConfigure": "Chọn chế độ ngôn ngữ",
 			"selectNotebookIndentation": "Chọn thụt lề"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/executeActions": {
@@ -1721,7 +1925,11 @@
 			"notebookActions.insertCodeCellBelow": "Chèn ô mã bên dưới",
 			"notebookActions.insertCodeCellBelowAndFocusContainer": "Chèn ô mã bên dưới và chuyển tiêu điểm tới vùng chứa",
 			"notebookActions.insertMarkdownCellAbove": "Chèn ô Markdown bên trên",
-			"notebookActions.insertMarkdownCellBelow": "Chèn ô Markdown bên dưới"
+			"notebookActions.insertMarkdownCellBelow": "Chèn ô Markdown bên dưới",
+			"notebookActions.menu.insertCode": "Mã",
+			"notebookActions.menu.insertCode.ontoolbar": "Mã",
+			"notebookActions.menu.insertMarkdown": "Markdown",
+			"notebookActions.menu.insertMarkdown.ontoolbar": "Markdown"
 		},
 		"vs/workbench/contrib/notebook/browser/controller/layoutActions": {
 			"notebook.saveMimeTypeOrder": "Lưu thứ tự hiển thị loại MIME",
@@ -1739,6 +1947,43 @@
 		"vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions": {
 			"notebook.cell.toggleLineNumbers.title": "Hiển thị số dòng của ô",
 			"notebook.toggleLineNumbers": "Bật/tắt số dòng trong Notebook"
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput": {
+			"curruentActiveMimeType": "Đang dùng",
+			"installJupyterPrompt": "Cài đặt thêm trình kết xuất từ Marketplace",
+			"pickMimeType": "Thay đổi cách hiển thị",
+			"promptChooseMimeType.placeHolder": "Chọn kiểu MIME để kết xuất đầu ra hiện tại",
+			"promptChooseMimeTypeInSecure.placeHolder": "Chọn kiểu MIME để kết xuất đầu ra hiện tại",
+			"unavailableRenderInfo": "không có trình kết xuất"
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/codeCellRunToolbar": {
+			"notebook.moreRunActionsLabel": "Thêm..."
+		},
+		"vs/workbench/contrib/notebook/browser/view/cellParts/foldedCellHint": {
+			"hiddenCellsLabel": "Đã ẩn 1 ô",
+			"hiddenCellsLabelPlural": "Đã ẩn {0} ô"
+		},
+		"vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView": {
+			"notebook.emptyMarkdownPlaceholder": "Ô Markdown trống. Bấm đúp hoặc nhấn Enter để chỉnh sửa.",
+			"notebook.error.rendererFallbacksExhausted": "Không thể kết xuất nội dung cho '$0'",
+			"notebook.error.rendererNotFound": "Không tìm thấy trình kết xuất cho '$0'",
+			"webview title": "Nội dung webview của Notebook"
+		},
+		"vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory": {
+			"empty": "ô trống"
+		},
+		"vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy": {
+			"current1": "Đang chọn",
+			"current2": "{0} - Đang chọn",
+			"installSuggestedKernel": "Cài đặt/bật các tiện ích mở rộng được đề xuất",
+			"prompt.placeholder.change": "Đổi kernel cho '{0}'",
+			"prompt.placeholder.select": "Chọn kernel cho '{0}'",
+			"searchForKernels": "Tìm tiện ích mở rộng kernel trên Marketplace",
+			"select": "Chọn kernel",
+			"selectAnotherKernel": "Chọn kernel khác",
+			"selectAnotherKernel.more": "Chọn kernel khác...",
+			"selectKernel.placeholder": "Nhập để chọn nguồn kernel",
+			"selectKernelFromExtension": "Chọn kernel từ {0}"
 		},
 		"vs/workbench/contrib/notebook/browser/viewParts/notebookKernelView": {
 			"notebookActions.selectKernel": "Chọn kernel Notebook",
@@ -1820,6 +2065,9 @@
 			"clearInput": "Xóa nội dung tìm kiếm cài đặt",
 			"filterInput": "Lọc cài đặt"
 		},
+		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"policyFilterLink": "Xem cài đặt chính sách"
+		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
 			"chatMcp": "MCP"
 		},
@@ -1873,12 +2121,22 @@
 			"repl.focusLastReplOutput": "Chuyển tiêu điểm tới lần thực thi REPL gần nhất",
 			"repl.input.focus": "Chuyển tiêu điểm tới trình soạn thảo đầu vào"
 		},
+		"vs/workbench/contrib/scm/browser/activity": {
+			"scmPendingChangesBadge": "{0} thay đổi đang chờ xử lý",
+			"status.scm": "Kiểm soát nguồn"
+		},
 		"vs/workbench/contrib/scm/browser/quickDiffWidget": {
 			"miGotoNextChange": "Thay đổi tiế&&p theo",
 			"miGotoPreviousChange": "Thay đổi t&&rước"
 		},
 		"vs/workbench/contrib/scm/browser/scm.contribution": {
+			"manageWorkspaceTrustAction": "Quản lý độ tin cậy của không gian làm việc",
 			"miViewSCM": "Kiểm &&soát nguồn",
+			"no history items": "Nhà cung cấp dịch vụ kiểm soát nguồn đã chọn không có mục nào trong lịch sử.",
+			"no open repo": "Chưa có nhà cung cấp dịch vụ kiểm soát nguồn nào được đăng ký.",
+			"no open repo in an untrusted workspace": "Không có nhà cung cấp dịch vụ kiểm soát nguồn nào đã đăng ký hoạt động được ở chế độ hạn chế.",
+			"open in external terminal": "Mở trong Terminal ngoài",
+			"open in integrated terminal": "Mở trong Terminal tích hợp",
 			"scmChanges": "Thay đổi",
 			"scmGraph": "Đồ thị",
 			"scmRepositories": "Kho lưu trữ",
@@ -1886,6 +2144,46 @@
 			"source control graph": "Đồ thị kiểm soát nguồn",
 			"source control repositories": "Kho lưu trữ kiểm soát nguồn",
 			"source control view": "Kiểm soát nguồn"
+		},
+		"vs/workbench/contrib/scm/browser/scmHistory": {
+			"incomingChanges": "Thay đổi đến",
+			"outgoingChanges": "Thay đổi đi"
+		},
+		"vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
+			"all": "Tất cả",
+			"allHistoryItemRefs": "Tất cả tham chiếu đến các mục lịch sử",
+			"auto": "Tự động",
+			"currentHistoryItemRef": "Các tham chiếu đến mục lịch sử hiện tại",
+			"goToCurrentHistoryItem": "Đi đến mục lịch sử hiện tại",
+			"incomingChanges": "Thay đổi đến",
+			"items": "{0} mục",
+			"loadMore": "{0} Tải thêm...",
+			"openChanges": "Mở các thay đổi",
+			"openFile": "Mở tệp",
+			"outgoingChanges": "Thay đổi đi",
+			"referencePicker": "Bộ chọn tham chiếu đến mục lịch sử",
+			"refreshGraph": "Làm mới",
+			"scmGraphHistoryItemRef": "Chọn một hoặc nhiều tham chiếu đến mục lịch sử để xem, nhập để lọc",
+			"scmGraphViewOutdated": "Vui lòng dùng thao tác làm mới ({0}) để cập nhật đồ thị.",
+			"setListViewMode": "Xem dưới dạng danh sách",
+			"setTreeViewMode": "Xem dưới dạng cây"
+		},
+		"vs/workbench/contrib/scm/browser/scmViewPane": {
+			"collapse all": "Thu gọn tất cả kho lưu trữ",
+			"expand all": "Mở rộng tất cả kho lưu trữ",
+			"repositories": "Kho lưu trữ",
+			"repositoryMultiSelectionMode": "Chọn nhiều kho lưu trữ",
+			"repositorySingleSelectionMode": "Chọn một kho lưu trữ",
+			"repositorySortByDiscoveryTime": "Sắp xếp theo thời điểm phát hiện",
+			"repositorySortByName": "Sắp xếp theo tên",
+			"repositorySortByPath": "Sắp xếp theo đường dẫn",
+			"setListViewMode": "Xem dưới dạng danh sách",
+			"setTreeViewMode": "Xem dưới dạng cây",
+			"showStructuralDiff": "Hiển thị khác biệt về cấu trúc",
+			"sortAction": "Xem & sắp xếp",
+			"sortChangesByName": "Sắp xếp các thay đổi theo tên",
+			"sortChangesByPath": "Sắp xếp các thay đổi theo đường dẫn",
+			"sortChangesByStatus": "Sắp xếp các thay đổi theo trạng thái"
 		},
 		"vs/workbench/contrib/scrollLocking/browser/scrollLocking": {
 			"synchronizeScrolling": "Đồng bộ hóa cuộn giữa các trình soạn thảo",
@@ -2296,11 +2594,33 @@
 			"toggleLightDarkThemes.label": "Chuyển đổi giữa chủ đề sáng/tối",
 			"tryNewDefaultThemes": "Dùng thử các chủ đề mặc định mới"
 		},
+		"vs/workbench/contrib/timeline/browser/timeline.contribution": {
+			"filterTimeline": "Lọc dòng thời gian"
+		},
 		"vs/workbench/contrib/timeline/browser/timelinePane": {
-			"timeline": "Dòng thời gian"
+			"refresh": "Làm mới",
+			"timeline": "Dòng thời gian",
+			"timeline.compareSelected": "So sánh các mục đã chọn",
+			"timeline.compareSelectedLabel": "{0} ({1}) ↔ {2} ({3})",
+			"timeline.editorCannotProvideTimeline": "Trình soạn thảo đang hoạt động không thể cung cấp thông tin dòng thời gian.",
+			"timeline.loadMore": "Tải thêm",
+			"timeline.loading": "Đang tải dòng thời gian cho {0}...",
+			"timeline.loadingMore": "Đang tải...",
+			"timeline.loadingWorkspace": "Đang tải dòng thời gian của không gian làm việc...",
+			"timeline.noLocalHistoryYet": "Lịch sử cục bộ sẽ ghi lại các thay đổi gần đây mỗi khi bạn lưu, trừ khi tệp bị loại trừ hoặc quá lớn.",
+			"timeline.noSCM": "Chưa cấu hình tính năng kiểm soát nguồn.",
+			"timeline.noTimelineInfo": "Không có thông tin dòng thời gian.",
+			"timeline.noTimelineInfoFromEnabledSources": "Không có thông tin dòng thời gian nào khớp với bộ lọc.",
+			"timeline.noTimelineSourcesEnabled": "Bộ lọc đã loại bỏ tất cả các nguồn dữ liệu dòng thời gian.",
+			"timeline.showWorkspaceTimeline": "Ghim dòng thời gian của không gian làm việc",
+			"timeline.toggleFollowActiveEditorCommand.follow": "Ghim dòng thời gian hiện tại",
+			"timeline.toggleFollowActiveEditorCommand.unfollow": "Bỏ ghim dòng thời gian hiện tại",
+			"timeline.workspace": "Không gian làm việc"
 		},
 		"vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution": {
-			"title": "Xem nhanh phân cấp kiểu"
+			"title": "Xem nhanh phân cấp kiểu",
+			"title.subtypes": "Hiển thị các kiểu con",
+			"title.supertypes": "Hiển thị các kiểu cha"
 		},
 		"vs/workbench/contrib/update/browser/update.contribution": {
 			"checkForUpdates": "Kiểm tra bản cập nhật...",
@@ -2310,6 +2630,9 @@
 			"restartToUpdate": "Khởi động lại để cập nhật",
 			"showReleaseNotesCurrentFile": "Mở tệp hiện tại dưới dạng ghi chú phát hành",
 			"showUpdateInfo": "Hiển thị thông tin cập nhật"
+		},
+		"vs/workbench/contrib/update/browser/updateTitleBarEntry": {
+			"updateIndicator.update": "Cập nhật"
 		},
 		"vs/workbench/contrib/url/browser/trustedDomains": {
 			"trustedDomain.manageTrustedDomain": "Quản lý miền đáng tin cậy"
@@ -2417,6 +2740,20 @@
 			"showPreviousTab": "Hiển thị thẻ cửa sổ trước đó",
 			"toggleWindowTabsBar": "Bật/tắt thanh thẻ cửa sổ"
 		},
+		"vs/workbench/services/editor/browser/editorResolverService": {
+			"editorResolver.configureDefault": "Cấu hình trình soạn thảo mặc định",
+			"editorResolver.conflictingDefaults": "Có nhiều trình soạn thảo mặc định cho tài nguyên này.",
+			"editorResolver.keepDefault": "Giữ {0}",
+			"editorResolver.largeFileFallback": "Tệp này đã được mở trong trình soạn thảo văn bản vì kích thước tệp vượt quá giới hạn {0} của {1}. Nếu vẫn muốn mở tệp trong {1}, hãy dùng lệnh Mở lại trình soạn thảo bằng."
+		},
+		"vs/workbench/services/editor/browser/openWithEditorPicker": {
+			"promptOpenWith.configureDefault": "Cấu hình trình soạn thảo mặc định cho '{0}'...",
+			"promptOpenWith.currentDefault": "Mặc định",
+			"promptOpenWith.currentDefaultAndActive": "Đang hoạt động và mặc định",
+			"promptOpenWith.currentlyActive": "Đang hoạt động",
+			"promptOpenWith.placeHolder": "Chọn trình soạn thảo cho '{0}'",
+			"promptOpenWith.updateDefaultPlaceHolder": "Chọn trình soạn thảo mặc định mới cho '{0}'"
+		},
 		"vs/workbench/services/extensionManagement/browser/extensionBisect": {
 			"title.isBad": "Tiếp tục chia đôi tìm lỗi tiện ích mở rộng",
 			"title.start": "Bắt đầu chia đôi tìm lỗi tiện ích mở rộng",
@@ -2452,6 +2789,14 @@
 			"focus view": "Tập trung vào khung nhìn {0}",
 			"show view": "Hiển thị {0}",
 			"toggle view": "Bật/tắt {0}"
+		},
+		"vs/workbench/services/workingCopy/common/workingCopyHistoryService": {
+			"default.source": "Đã lưu tệp",
+			"moved.source": "Đã di chuyển tệp",
+			"renamed.source": "Đã đổi tên tệp"
+		},
+		"vs/workbench/services/workingCopy/common/workingCopyHistoryTracker": {
+			"undoRedo.source": "Hoàn tác / Làm lại"
 		}
 	}
 }
