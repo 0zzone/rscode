@@ -153,3 +153,11 @@ test('action_title keys apply to tooltips independently of shared context menu t
 	expect(sites.find(site => site.english === 'Terminal')).toMatchObject({ surface: 'Action Tooltip', issue: 775, status: 'missing pack entry' });
 	expect(portStrings(index, reference, units, [sources[0].text]).get('Copy Path')).toEqual({ routed: true, keys: [copy] });
 });
+
+test('keyboard layout names remain invariant while matching commands are still reviewed', () => {
+	const sites = inventory(new Map([['Delete', [{ module: files, key: 'delete' }]]]), { commandPalette: [], nlsKeys: {} }, [], [
+		{ file: 'app/keybindings/key_codes.rs', text: 'pub const KEY_CODES: [&str; 1] = ["Delete"];' },
+		{ file: 'app/actions.rs', text: 'fn delete() { button("Delete"); }' },
+	]);
+	expect(sites.map(site => site.status)).toEqual(['invariant', 'missing lookup']);
+});

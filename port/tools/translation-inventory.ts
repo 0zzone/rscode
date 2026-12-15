@@ -296,6 +296,12 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 				add(location, view, english, key, !!key, false, 'view title');
 				continue;
 			}
+			// Generated from vs/base/common/keyCodes.ts. These strings are key names and
+			// settings syntax, even if a command elsewhere uses the same word (e.g. Delete).
+			if (source.file.endsWith('/keybindings/key_codes.rs') && /^(KEY_CODES|SCAN_CODES|NATIVE_WINDOWS_KEY_CODES)$/.test(symbol)) {
+				add(location, surface, english, undefined, false, false, 'KeyCodeUtils or keyboard layout identifier', 'invariant');
+				continue;
+			}
 			if (ids.has(english) || /^(register|execute_command|command_id|id|icon|color|expect|panic!|debug!|trace!|eprintln!|println!)$/.test(call)
 				|| /\b(id|command|command_id|group|icon):\s*$/.test(before) || /^\s*(?:=>|\||:)/.test(after)
 				|| /(?:==|!=|\w\[|\.get\()\s*$/.test(before) || /^(?:file|untitled|vscode|https?)$/.test(english)
