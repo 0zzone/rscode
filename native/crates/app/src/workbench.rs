@@ -1800,6 +1800,7 @@ impl Workbench {
         let unpinned = self.unpinned_containers(layout::Part::SideBar);
         let containers = side_bar::VIEW_CONTAINERS.into_iter().filter(|(_, _, _, command, _)| !self.container_hidden_if_empty(command) && !unpinned.iter().any(|id| id == command) && self.container_location(command) == layout::Part::SideBar);
         let mut items: Vec<_> = containers.map(|(icon, _, title, command, view)| {
+            let title = activity_bar_menu::composite_label(command, title);
             let active = view.is_some_and(|view| self.side_bar_view == view) && self.side_bar_visible();
             let drag_icon = self.codicon_svg(icon);
             let icon = if active { self.active_view_icon(icon) } else { self.inactive_view_icon(icon, self.activity_item_foreground("activity", command, window, cx)) };

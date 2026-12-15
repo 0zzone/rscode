@@ -104,7 +104,13 @@ fn composite_arg(args: &[Value]) -> Option<&'static str> {
 
 /// Built-in composite titles use the view container's key. Only translated titles need interning.
 pub(super) fn composite_label(id: &str, title: &'static str) -> &'static str {
-    match crate::nls::localize_in(id, title) {
+    // These views are registered on demand, after the reference snapshot.
+    let localized = match id {
+        super::view_panes::FILE_VIEW => crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/explorerViewlet#folders"), title),
+        super::notebook_variables::NOTEBOOK_VARIABLES_VIEW => crate::nls::localize_key(Some("vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariables#notebookVariables"), title),
+        _ => crate::nls::localize_in(id, title),
+    };
+    match localized {
         std::borrow::Cow::Borrowed(title) => title,
         std::borrow::Cow::Owned(title) => super::tree_view::static_id(&title),
     }
@@ -115,7 +121,7 @@ impl Workbench {
     pub(super) fn activity_bar_containers(&self) -> Vec<(&'static str, &'static str)> {
         let mut containers: Vec<_> = VIEW_CONTAINERS.into_iter().filter(|(_, _, _, command, _)| !self.container_hidden_if_empty(command) && self.container_location(command) == super::layout::Part::SideBar).map(|(_, _, title, command, _)| (command, composite_label(command, title))).collect();
         if self.testing_container_shown() && self.container_location(super::view_locations::TESTING_CONTAINER) == super::layout::Part::SideBar {
-            containers.push(("workbench.view.testing", composite_label("workbench.view.testing", "Testing")));
+            containers.push((TESTING_ITEM, composite_label(TESTING_CONTAINER, "Testing")));
         }
         for container in &self.tree_views.containers {
             if self.container_location(container.id) == super::layout::Part::SideBar && !self.shown_views_of(&container.key).is_empty() {
@@ -452,7 +458,7 @@ impl Workbench {
     pub(super) fn activity_composite_item(&self, item: Stateful<Div>, bar: &'static str, id: &'static str, title: &'static str, icon: super::view_containers::IconSvg, active: bool, cx: &mut Context<Self>) -> Stateful<Div> {
         let foreground = self.color(if active { "modernActivityBarItem.activeForeground" } else { "activityBar.inactiveForeground" });
         let dragged = DraggedComposite { id: composite_container(id), label: title.into(), icon: Some(icon), foreground, background: self.color("modernActivityBar.background") };
-        let item = item.when(bar == "activity", |item| item.child(self.activity_item_focus_indicator(id, active, cx)));
+        let item = item.role(gpui::Role::Button).aria_label(title).when(bar == "activity", |item| item.child(self.activity_item_focus_indicator(id, active, cx)));
         let item = self.with_composite_menu(item, bar, id, Part::SideBar, cx).on_drag(dragged, |dragged, _, _, cx| cx.new(|_| dragged.clone()));
         self.with_composite_drop(item, bar, id, Part::SideBar, cx).group(super::ACTIVITY_ITEM_GROUP)
     }

@@ -772,6 +772,8 @@ impl Workbench {
         });
         div()
             .id(id)
+            .role(gpui::Role::Tab)
+            .aria_label(view.title)
             .relative()
             .h_full()
             .flex_none()

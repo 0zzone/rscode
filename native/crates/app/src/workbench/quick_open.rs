@@ -241,7 +241,7 @@ impl Workbench {
     /// `createAnythingPick`: the file icon, the Open to the Side button, and for a history entry the remove button,
     /// kept visible as a dirty dot.
     fn file_pick_entry(&self, pick: &FilePick, handle: i64, in_history: bool) -> Entry {
-        let mut buttons = vec![self.open_to_side_button()];
+        let mut buttons = vec![self.open_to_side_button("vs/workbench/contrib/search/browser/anythingQuickAccess#openToSide", "vs/workbench/contrib/search/browser/anythingQuickAccess#openToBottom")];
         if in_history {
             let dirty = self.editors.find("file", &pick.path).is_some_and(|index| self.editors.editors[index].is_dirty());
             let codicon = if dirty { "circle-filled" } else { "close" };
@@ -260,10 +260,10 @@ impl Workbench {
     }
 
     /// The pick button that opens to the side, after `workbench.editor.openSideBySideDirection`.
-    pub(super) fn open_to_side_button(&self) -> Button {
+    pub(super) fn open_to_side_button(&self, side_key: &str, bottom_key: &str) -> Button {
         let (codicon, tooltip) = match self.setting("workbench.editor.openSideBySideDirection") == "down" {
-            true => ("split-vertical", crate::nls::localize_key(Some("vs/workbench/contrib/search/browser/anythingQuickAccess#openToBottom"), "Open to the Bottom")),
-            false => ("split-horizontal", crate::nls::localize_key(Some("vs/workbench/contrib/search/browser/anythingQuickAccess#openToSide"), "Open to the Side")),
+            true => ("split-vertical", crate::nls::localize_key(Some(bottom_key), "Open to the Bottom")),
+            false => ("split-horizontal", crate::nls::localize_key(Some(side_key), "Open to the Side")),
         };
         Button { handle: 0, codicon: Some(codicon.into()), tooltip: Some(tooltip.into_owned()), ..Button::default() }
     }

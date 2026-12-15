@@ -61,7 +61,7 @@ impl Workbench {
         if accepts.is_empty() {
             return Some(label_pick(&if filter.is_empty() { crate::nls::localize_key(Some("vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#noSymbolResults"), "No editor symbols") } else { crate::nls::localize_key(Some("vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#noMatchingSymbolResults"), "No matching editor symbols") }));
         }
-        let button = self.open_to_side_button();
+        let button = self.open_to_side_button("vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#openToSide", "vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess#openToBottom");
         for entry in &mut entries {
             if let Entry::Item(item) = entry {
                 item.buttons = vec![button.clone()];
