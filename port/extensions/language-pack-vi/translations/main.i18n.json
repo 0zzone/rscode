@@ -856,7 +856,7 @@
 			"Info": "Thông tin",
 			"Warning": "Cảnh báo",
 			"change": "Vấn đề {0} trong số {1}",
-			"marker aria": "{0}: {1} tại {2}.",
+			"marker aria": "{0}: {1} tại {2}. ",
 			"problems": "Vấn đề {0} trong số {1}"
 		},
 		"vs/editor/contrib/gotoSymbol/browser/goToCommands": {
@@ -5417,7 +5417,7 @@
 			"extensions": "Tiện ích mở rộng",
 			"modified": "Cài đặt đã được cấu hình trong phạm vi hiện tại.",
 			"resetSettingLabel": "Đặt lại cài đặt",
-			"settingsContextMenuTitle": "Thao tác khác..."
+			"settingsContextMenuTitle": "Thao tác khác... "
 		},
 		"vs/workbench/contrib/preferences/browser/settingsWidgets": {
 			"addItem": "Thêm mục",
@@ -7228,7 +7228,7 @@
 			"closeAriaLabel": "Ẩn",
 			"gettingStarted.allStepsComplete": "Đã hoàn thành cả {0} bước!",
 			"gettingStarted.editingEvolved": "Soạn thảo thế hệ mới",
-			"gettingStarted.keyboardTip": "Mẹo: Dùng phím tắt",
+			"gettingStarted.keyboardTip": "Mẹo: Dùng phím tắt ",
 			"gettingStarted.someStepsComplete": "Đã hoàn thành {0} trong số {1} bước",
 			"goBack": "Quay lại",
 			"imageShowing": "Hình minh họa {0}",
@@ -7295,10 +7295,10 @@
 			"gettingStarted.beginner.description": "Xem tổng quan về các tính năng thiết yếu",
 			"gettingStarted.beginner.title": "Tìm hiểu kiến thức cơ bản",
 			"gettingStarted.beginner.walkthroughPageTitle": "Tính năng thiết yếu",
-			"gettingStarted.codeFolding.description.interpolated": "Dùng lệnh Bật/tắt gấp mã để gấp hoặc mở một đoạn mã.\n{0}\n Dùng lệnh Bật/tắt gấp mã đệ quy để gấp hoặc mở các đoạn mã lồng nhau.\n{1}",
+			"gettingStarted.codeFolding.description.interpolated": "Dùng lệnh Bật/tắt gấp mã để gấp hoặc mở một đoạn mã.\n{0}\n Dùng lệnh Bật/tắt gấp mã đệ quy để gấp hoặc mở các đoạn mã lồng nhau.\n{1}\n",
 			"gettingStarted.codeFolding.title": "Gấp các khối mã để tập trung vào phần mã bạn quan tâm.",
 			"gettingStarted.commandPaletteAccessibility.description.interpolated": "Chạy lệnh để thực hiện mọi tác vụ trong VS Code mà không cần dùng chuột.\n{0}",
-			"gettingStarted.commandPaletteAccessibility.title": "Làm việc hiệu quả hơn với bảng lệnh",
+			"gettingStarted.commandPaletteAccessibility.title": "Làm việc hiệu quả hơn với bảng lệnh ",
 			"gettingStarted.debug.description.interpolated": "Thiết lập cấu hình khởi chạy để rút ngắn chu trình chỉnh sửa, dựng, kiểm thử và gỡ lỗi.\n{0}",
 			"gettingStarted.debug.title": "Xem mã của bạn chạy",
 			"gettingStarted.dictation.description.interpolated": "Tính năng đọc chính tả cho phép bạn viết mã và văn bản bằng giọng nói. Để bật, hãy chạy lệnh Terminal: Bắt đầu đọc chính tả trong trình soạn thảo.\n{0}\n Để đọc chính tả trong Terminal, hãy dùng các lệnh Terminal: Bắt đầu đọc chính tả trong Terminal và Terminal: Dừng đọc chính tả trong Terminal.\n{1}\n{2}",

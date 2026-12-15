@@ -854,7 +854,7 @@
 			"Info": "Informasjon",
 			"Warning": "Advarsel",
 			"change": "{0} av {1} problem",
-			"marker aria": "{0}: {1} ved {2}.",
+			"marker aria": "{0}: {1} ved {2}. ",
 			"problems": "{0} av {1} problemer"
 		},
 		"vs/editor/contrib/gotoSymbol/browser/goToCommands": {
@@ -5415,7 +5415,7 @@
 			"extensions": "Utvidelser",
 			"modified": "Innstillingen er konfigurert på gjeldende nivå.",
 			"resetSettingLabel": "Tilbakestill innstilling",
-			"settingsContextMenuTitle": "Flere handlinger..."
+			"settingsContextMenuTitle": "Flere handlinger... "
 		},
 		"vs/workbench/contrib/preferences/browser/settingsWidgets": {
 			"addItem": "Legg til element",
@@ -7226,7 +7226,7 @@
 			"closeAriaLabel": "Skjul",
 			"gettingStarted.allStepsComplete": "Alle {0} trinn er fullført!",
 			"gettingStarted.editingEvolved": "En ny måte å redigere på",
-			"gettingStarted.keyboardTip": "Tips: Bruk hurtigtasten",
+			"gettingStarted.keyboardTip": "Tips: Bruk hurtigtasten ",
 			"gettingStarted.someStepsComplete": "{0} av {1} trinn fullført",
 			"goBack": "Gå tilbake",
 			"imageShowing": "Bilde som viser {0}",
@@ -7293,10 +7293,10 @@
 			"gettingStarted.beginner.description": "Få oversikt over de viktigste funksjonene",
 			"gettingStarted.beginner.title": "Lær det grunnleggende",
 			"gettingStarted.beginner.walkthroughPageTitle": "Grunnleggende funksjoner",
-			"gettingStarted.codeFolding.description.interpolated": "Fold inn eller ut en kodedel med kommandoen Veksle folding.\n{0}\n Bruk kommandoen Veksle folding rekursivt for å folde inn eller ut alle underliggende kodedeler også.\n{1}",
+			"gettingStarted.codeFolding.description.interpolated": "Fold inn eller ut en kodedel med kommandoen Veksle folding.\n{0}\n Bruk kommandoen Veksle folding rekursivt for å folde inn eller ut alle underliggende kodedeler også.\n{1}\n",
 			"gettingStarted.codeFolding.title": "Bruk kodefolding til å skjule kodeblokker og konsentrere deg om koden du er interessert i.",
 			"gettingStarted.commandPaletteAccessibility.description.interpolated": "Kjør kommandoer for å utføre oppgaver i VS Code uten å bruke musen.\n{0}",
-			"gettingStarted.commandPaletteAccessibility.title": "Jobb mer effektivt med kommandopaletten",
+			"gettingStarted.commandPaletteAccessibility.title": "Jobb mer effektivt med kommandopaletten ",
 			"gettingStarted.debug.description.interpolated": "Konfigurer oppstart slik at du raskere kan redigere, bygge, teste og feilsøke koden.\n{0}",
 			"gettingStarted.debug.title": "Se koden din i aksjon",
 			"gettingStarted.dictation.description.interpolated": "Med diktering kan du skrive kode og tekst med stemmen. Bruk kommandoen Stemme: Start diktering i editoren for å aktivere diktering.\n{0}\n I terminalen bruker du kommandoene Stemme: Start diktering i terminalen og Stemme: Stopp diktering i terminalen.\n{1}\n{2}",

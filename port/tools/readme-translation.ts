@@ -105,6 +105,28 @@ export function indexMessages(sources: Iterable<readonly [string, string]>) {
 	return messages;
 }
 
+// VS Code concatenates some strings directly with a link, shortcut or Markdown line.
+// Match their exact boundary whitespace without allowing arbitrary padding on other labels.
+const messageWhitespace = new Map<string, Map<string, [string, string]>>();
+export function validTranslation(id: string, text: string) {
+	if (typeof text !== 'string' || !text.trim() || text.split('&&').length > 2) return false;
+	const [module, key] = id.split('#');
+	let boundaries = messageWhitespace.get(module);
+	if (!boundaries) {
+		boundaries = new Map();
+		messageWhitespace.set(module, boundaries);
+		const path = join(vscodeSrc, 'src', module + '.ts');
+		if (existsSync(path)) {
+			for (const [message, keys] of indexMessages([[module, readFileSync(path, 'utf8')]])) {
+				if (message === message.trim()) continue;
+				for (const item of keys) boundaries.set(item.key, [message.slice(0, message.length - message.trimStart().length), message.slice(message.trimEnd().length)]);
+			}
+		}
+	}
+	const [prefix, suffix] = boundaries.get(key) ?? ['', ''];
+	return prefix + text.trim() + suffix === text;
+}
+
 // Keep each lookup tied to its own keys even when another surface uses the same English default.
 export function coverage(sites: ReturnType<typeof inventory>, pack?: Record<string, Record<string, string>>) {
 	const routed = sites.filter(site => site.status === 'lookup' || site.status === 'missing pack entry');
