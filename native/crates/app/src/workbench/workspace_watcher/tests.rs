@@ -1,4 +1,4 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use config::registry::Registry;
@@ -202,6 +202,7 @@ fn an_unexpected_watcher_error_offers_a_reload(cx: &mut TestAppContext) {
 #[gpui::test]
 fn a_folder_that_cannot_be_watched_ends_neither_the_window_nor_the_session(cx: &mut TestAppContext) {
     use std::os::unix::fs::PermissionsExt;
+    use std::path::PathBuf;
     use std::time::Duration;
 
     let root = std::env::temp_dir().join(format!("code-gpui-watch-denied-{}", std::process::id()));
@@ -237,8 +238,7 @@ fn a_folder_that_cannot_be_watched_ends_neither_the_window_nor_the_session(cx: &
     workbench.update(cx, |workbench, cx| workbench.start_file_watcher(cx));
     // extension_host_start.rs `run_session`: the session takes the workspace's changes from the window's watcher.
     let mut session = workbench.read_with(cx, |workbench, _| {
-        let folders: Vec<PathBuf> = workbench.workspace().unwrap().folders.iter().filter_map(|folder| folder.local_path().map(Path::to_path_buf)).collect();
-        exthost::main_thread_files::MainThreadFiles::new(&folders, &workbench.file_changes, &[], settings.clone(), exthost::Inbox::default().waker(), workbench.watch_errors.clone())
+        exthost::main_thread_files::MainThreadFiles::new(&workbench.file_changes, &[], settings, exthost::Inbox::default().waker(), workbench.watch_errors.clone())
     });
     let file = watched.join("a.txt");
     let mut seen = false;
