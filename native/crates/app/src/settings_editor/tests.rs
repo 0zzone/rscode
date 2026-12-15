@@ -288,7 +288,7 @@ fn search_uses_translated_core_descriptions_and_keeps_extension_text_and_values(
         "vs/workbench/contrib/preferences/browser/settingsLayout": { "font": "Czcionka", "chat": "Rozmowa" },
         "vs/workbench/contrib/terminal/common/terminalConfiguration": { "terminalTitle": "Tytuł terminala", "cwd": "bieżący katalog." },
         "vs/editor/common/config/editorOptions": { "fontSize": "Rozmiar czcionki w pikselach.", "wordWrap.off": "Bez zawijania" },
-        "vs/editor/common/config/editorConfigurationSchema": { "tabSize": "Tabulator. Zobacz {0}." }
+        "vs/editor/common/config/editorConfigurationSchema": { "editorConfigurationTitle": "Edytor tekstu", "tabSize": "Tabulator. Zobacz {0}." }
     }));
     let mut registry = Registry::core();
     registry.register_configuration("sample.extension", &json!({ "contributes": { "configuration": {
@@ -301,6 +301,7 @@ fn search_uses_translated_core_descriptions_and_keeps_extension_text_and_values(
     let model = Model::new(&groups, true, str::to_owned);
     assert_eq!(find_group(&model.root, "editor/font").unwrap().label, "Czcionka");
     assert!(!model.root.children.iter().any(|group| group.label == "Rozmowa"));
+    assert!(groups.iter().any(|group| group.id == "editor" && group.title == "Edytor tekstu"));
     let (matches, _) = local_search("pikselach", &model, &groups, |_| None).unwrap();
     let font = &model.settings[matches[0].index];
     assert_eq!(font.key, "editor.fontSize");

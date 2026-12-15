@@ -14,6 +14,49 @@ pub(super) fn messages(key: &str) -> Option<Messages> {
     Some(Messages { description, deprecation, options })
 }
 
+/// Configuration node titles for defaultSettings.json and localSearch's group match.
+pub(super) fn group_title(id: &str) -> Option<String> {
+    let title = match id {
+        "accessibility" => crate::nls::localize_key(Some("vs/workbench/contrib/accessibility/browser/accessibilityConfiguration#accessibilityConfigurationTitle"), "Accessibility"),
+        "application" => crate::nls::localize_key(Some("vs/workbench/common/configuration#applicationConfigurationTitle"), "Application"),
+        "breadcrumbs" => crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/breadcrumbs#title"), "Breadcrumb Navigation"),
+        "comments" => crate::nls::localize_key(Some("vs/workbench/contrib/comments/browser/comments.contribution#commentsConfigurationTitle"), "Comments"),
+        "debug" => crate::nls::localize_key(Some("vs/workbench/contrib/debug/browser/debug.contribution#debugConfigurationTitle"), "Debug"),
+        "editor" => crate::nls::localize_key(Some("vs/editor/common/config/editorConfigurationSchema#editorConfigurationTitle"), "Editor"),
+        "explorer" => crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/files.contribution#explorerConfigurationTitle"), "File Explorer"),
+        "extensions" => crate::nls::localize_key(Some("vs/workbench/contrib/extensions/browser/extensions.contribution#extensionsConfigurationTitle"), "Extensions"),
+        "externalTerminal" => crate::nls::localize_key(Some("vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution#terminalConfigurationTitle"), "External Terminal"),
+        "files" => crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/files.contribution#filesConfigurationTitle"), "Files"),
+        "http" => crate::nls::localize_key(Some("vs/platform/request/common/request#httpConfigurationTitle"), "HTTP"),
+        "imageCarousel" => crate::nls::localize_key(Some("vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution#imageCarouselConfigurationTitle"), "Images Preview"),
+        "keyboard" => crate::nls::localize_key(Some("vs/platform/keyboardLayout/common/keyboardConfig#keyboardConfigurationTitle"), "Keyboard"),
+        "mediaPreview" => crate::nls::localize_key(Some("vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution#mediaPreviewConfigurationTitle"), "Media Preview"),
+        "multiDiffEditor" => crate::nls::localize_key(Some("vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor#multiDiffEditorConfigurationTitle"), "Multi Diff Editor"),
+        "network" => crate::nls::localize_key(Some("vs/platform/meteredConnection/common/meteredConnection.config.contribution#networkConfigurationTitle"), "Network"),
+        "notebook" => crate::nls::localize_key(Some("vs/workbench/contrib/notebook/browser/notebook.contribution#notebookConfigurationTitle"), "Notebook"),
+        "outline" => crate::nls::localize_key(Some("vs/workbench/contrib/outline/browser/outline.contribution#outlineConfigurationTitle"), "Outline"),
+        "output" => crate::nls::localize_key(Some("vs/workbench/contrib/output/browser/output.contribution#output"), "Output"),
+        "performance" => crate::nls::localize_key(Some("vs/workbench/contrib/performance/browser/performance.contribution#performanceConfigurationTitle"), "Performance"),
+        "problems" => crate::nls::localize_key(Some("vs/workbench/common/configuration#problemsConfigurationTitle"), "Problems"),
+        "scm" => crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#scmConfigurationTitle"), "Source Control"),
+        "screencastMode" => crate::nls::localize_key(Some("vs/workbench/browser/actions/developerActions#screencastModeConfigurationTitle"), "Screencast Mode"),
+        "search" => crate::nls::localize_key(Some("vs/workbench/contrib/search/common/search#searchConfigurationTitle"), "Search"),
+        "security" => crate::nls::localize_key(Some("vs/workbench/common/configuration#securityConfigurationTitle"), "Security"),
+        "task" => crate::nls::localize_key(Some("vs/workbench/contrib/tasks/browser/task.contribution#tasksConfigurationTitle"), "Tasks"),
+        "telemetry" => crate::nls::localize_key(Some("vs/platform/telemetry/common/telemetryService#telemetryConfigurationTitle"), "Telemetry"),
+        "terminal" => crate::nls::localize_key(Some("vs/workbench/contrib/terminal/common/terminalConfiguration#terminalIntegratedConfigurationTitle"), "Integrated Terminal"),
+        "terminalSuggestProviders" => crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration#terminalSuggestProvidersConfigurationTitle"), "Terminal Suggest Providers"),
+        "testing" => crate::nls::localize_key(Some("vs/workbench/contrib/testing/common/configuration#testConfigurationTitle"), "Testing"),
+        "timeline" => crate::nls::localize_key(Some("vs/workbench/contrib/timeline/browser/timeline.contribution#timelineConfigurationTitle"), "Timeline"),
+        "update" => crate::nls::localize_key(Some("vs/platform/update/common/update.config.contribution#updateConfigurationTitle"), "Update"),
+        "window" => crate::nls::localize_key(Some("vs/workbench/common/configuration#windowConfigurationTitle"), "Window"),
+        "workbench" => crate::nls::localize_key(Some("vs/workbench/common/configuration#workbenchConfigurationTitle"), "Workbench"),
+        "zenMode" => crate::nls::localize_key(Some("vs/workbench/browser/workbench.zenMode.contribution#zenModeConfigurationTitle"), "Zen Mode"),
+        _ => return None,
+    };
+    Some(title.into_owned())
+}
+
 // workbench.contribution.ts and terminalConfiguration.ts concatenate separate messages.
 // The list markers and terminal variables are outside the calls to localize.
 pub(super) fn description_lines(key: &str, title: &str, text: &str) -> Vec<String> {

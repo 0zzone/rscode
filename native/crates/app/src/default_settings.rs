@@ -54,6 +54,14 @@ pub struct Setting {
 pub fn registered_groups(registry: &Registry, target: Target) -> Vec<SettingsGroup> {
     let mut groups = parse_properties(registry, target);
     groups.retain(|group| !group.settings.is_empty());
+    for group in &mut groups {
+        if group.extension_id.is_none() && !group.title.is_empty() && let Some(title) = messages::group_title(&group.id) {
+            if group.section_title.is_some() {
+                group.section_title = Some(title.clone());
+            }
+            group.title = title;
+        }
+    }
     sort_groups(&mut groups);
     for group in &mut groups {
         group.settings.sort_by(|a, b| locale_compare(&a.key, &b.key));
