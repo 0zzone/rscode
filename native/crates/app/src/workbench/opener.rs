@@ -130,6 +130,8 @@ impl Workbench {
                 workbench.window_activated(None, cx);
             } else {
                 workbench.cancel_keybinding_repeat();
+                // A window blur also hides the access keys of a dialog.
+                workbench.dialog_modifiers_changed(gpui::Modifiers::default(), cx);
             }
             cx.notify();
         })

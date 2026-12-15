@@ -156,6 +156,9 @@ impl Workbench {
         context.insert("panelPosition".into(), json!(arrangement.panel.name()));
         context.insert("panelAlignment".into(), json!(arrangement.alignment.name()));
         context.insert("auxiliaryBarVisible".into(), json!(self.is_part_visible(Part::AuxiliaryBar)));
+        // contextkeys.ts `SecondarySideBarVisibleContext`: `isSecondarySideBarVisible`, the auxiliary bar in a window
+        // without a chat part.
+        context.insert("secondarySideBarVisible".into(), json!(self.is_part_visible(Part::AuxiliaryBar)));
         context.insert("auxiliaryBarMaximized".into(), json!(self.is_auxiliary_bar_maximized()));
         context.insert("mainEditorAreaVisible".into(), json!(self.is_part_visible(Part::Editor)));
         context.insert("inZenMode".into(), json!(self.zen_mode.active));

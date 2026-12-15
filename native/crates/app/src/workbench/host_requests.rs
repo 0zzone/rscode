@@ -167,6 +167,7 @@ impl Workbench {
             return Ok(uri.clone());
         }
         let document = match (scheme, provider_content) {
+            (config::service::layout::LAYOUT_SETTINGS_SCHEME, _) => self.layout_settings_document(path).map_err(|error| serialized_error(&error))?,
             (_, Value::Array(_)) => {
                 let bytes: Vec<u8> = serde_json::from_value(provider_content.clone()).expect("bytes from main_thread.rs");
                 TextDocument::from_bytes(scheme, path, &bytes, requested, &self.languages, &self.settings.lock().unwrap())
@@ -459,6 +460,9 @@ impl Workbench {
             // editorGroupView.ts pins a dirty editor when it opens.
             let preview = !pinned && !self.editors.models[index].is_dirty();
             self.editors.show_model(index, preview);
+        } else if scheme == config::service::layout::LAYOUT_SETTINGS_SCHEME {
+            let document = self.layout_settings_document(path).map_err(|error| serialized_error(&error))?;
+            self.editors.open(document, !pinned);
         } else if on_disk(scheme) {
             let document = self.read_document(scheme, path).map_err(|error| serialized_error(&format!("Unable to read file '{}' ({error})", path.display())))?;
             self.editors.open(document, !pinned);
