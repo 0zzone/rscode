@@ -66,8 +66,8 @@ pub(super) const MODAL_WIDTH: f32 = 400.;
 const CHOICE_RADIUS: f32 = 4.;
 const SWATCH: f32 = 14.;
 /// Collapsed and expanded preferred content heights of `AppearanceEditor` (body + footer, without the 40px header).
-const COLLAPSED_CONTENT_HEIGHT: f32 = 264.;
-const EXPANDED_CONTENT_HEIGHT: f32 = 472.;
+const COLLAPSED_CONTENT_HEIGHT: f32 = 249.;
+const EXPANDED_CONTENT_HEIGHT: f32 = 457.;
 
 /// Which preset row an entry point (`Change Color...` / `Change Icon...`) targets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -686,6 +686,7 @@ impl Workbench {
             .flex()
             .flex_col()
             .text_size(px(13.))
+            .line_height(px(16.))
             .text_color(self.color("foreground"))
             .child(self.scrollable("appearance-editor-scroll", Some(&self.appearance_editor.scroll), body, cx).flex_1().min_h_0())
             .child(footer)
@@ -713,7 +714,7 @@ impl Workbench {
             .border_color(input_border)
             .bg(self.color("input.background"))
             .child(div().w(px(24.)).h(px(24.)).flex_none().flex().items_center().justify_center().child(self.icon(preview_icon, 16., 16., preview_color)))
-            .child(div().flex_1().min_w_0().pr(px(6.)).child(self.input_text(InputId::AppearanceName, InputLook { password: false, placeholder: Some(placeholder.into()), focused: name_focused }, cx)));
+            .child(div().flex().flex_1().min_w_0().h_full().pl(px(4.)).pr(px(6.)).child(self.input_text(InputId::AppearanceName, InputLook { password: false, placeholder: Some(placeholder.into()), focused: name_focused }, cx)));
 
         let name_section = div()
             .flex()
