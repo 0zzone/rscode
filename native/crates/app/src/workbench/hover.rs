@@ -51,6 +51,18 @@ fn action_title<'a>(command: &str, title: &'a str) -> std::borrow::Cow<'a, str> 
         ("editor.action.decreaseHoverVerbosityLevel", "Decrease Hover Verbosity") => "vs/editor/contrib/hover/browser/markdownHoverParticipant#decreaseVerbosity",
         ("editor.action.marker.next", "Go to Next Problem (Error, Warning, Info)") => "vs/editor/contrib/gotoError/browser/gotoError#markerAction.next.label",
         ("editor.action.marker.prev", "Go to Previous Problem (Error, Warning, Info)") => "vs/editor/contrib/gotoError/browser/gotoError#markerAction.previous.label",
+        ("editor.showOutgoingCalls", "Show Outgoing Calls") => "vs/workbench/contrib/callHierarchy/browser/callHierarchy.contribution#title.outgoing",
+        ("editor.showIncomingCalls", "Show Incoming Calls") => "vs/workbench/contrib/callHierarchy/browser/callHierarchy.contribution#title.incoming",
+        ("editor.showSubtypes", "Show Subtypes") => "vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution#title.subtypes",
+        ("editor.showSupertypes", "Show Supertypes") => "vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution#title.supertypes",
+        ("closeReferenceSearch", "Close") => "vs/editor/contrib/peekView/browser/peekView#label.close",
+        ("editor.closeCallHierarchy", "Close") => "vs/editor/contrib/peekView/browser/peekView#label.close",
+        ("editor.closeTypeHierarchy", "Close") => "vs/editor/contrib/peekView/browser/peekView#label.close",
+        ("merge.acceptAllInput1", "Accept All Incoming Changes from Left") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#merge.acceptAllInput1",
+        ("merge.acceptAllInput2", "Accept All Current Changes from Right") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#merge.acceptAllInput2",
+        ("mergeEditor.compareInput1WithBase", "Compare With Base") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#mergeEditor.compareWithBase",
+        ("mergeEditor.compareInput2WithBase", "Compare With Base") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#mergeEditor.compareWithBase",
+        ("mergeEditor.resetResultToBaseAndAutoMerge", "Reset Result") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#mergeEditor.resetResultToBaseAndAutoMerge",
         ("closeMarkersNavigation", "Close") => "vs/editor/contrib/peekView/browser/peekView#label.close",
         ("notification.clear", "Clear Notification") => "vs/workbench/browser/parts/notifications/notificationsActions#clearNotification",
         ("notification.collapse", "Collapse Notification") => "vs/workbench/browser/parts/notifications/notificationsActions#collapseNotification",
@@ -106,7 +118,6 @@ const PADDING_Y: f32 = 2.;
 const MAX_WIDTH: f32 = 700.;
 const TEXT_MAX_WIDTH: f32 = 500.;
 const STATUS_BAR_HEIGHT: f32 = 22.;
-const POLICY_ACTION: &str = "View policy settings";
 /// CompositeMouseTracker's `_eventDebounceDelay` and WorkbenchHoverDelegate's `timeLimit`.
 const MOUSE_OUT_DELAY: Duration = Duration::from_millis(200);
 /// `.with-pointer` has 3px corners; roundedCorners.css gives other hovers cornerRadius.large.
@@ -687,8 +698,8 @@ impl Workbench {
             HoverContent::Action { title, command } => self.keybindings.resolver.append_keybinding(&action_title(command, title), command, &self.key_context(window)),
             HoverContent::Composite { title, container } => self.composite_title(title, container, window),
             HoverContent::LanguageStatus => self.language_status_hover_text(),
-            HoverContent::Update => "Update".into(),
-            HoverContent::TreeItem { .. } => "Loading...".into(),
+            HoverContent::Update => crate::nls::localize_key(Some("vs/workbench/contrib/update/browser/updateTitleBarEntry#updateIndicator.update"), "Update").into_owned(),
+            HoverContent::TreeItem { .. } => crate::nls::localize_key(Some("vs/platform/hover/browser/updatableHoverWidget#iconLabel.loading"), "Loading...").into_owned(),
         }
     }
 
@@ -705,8 +716,10 @@ impl Workbench {
             HoverContent::Update => Some(self.update_tooltip(window, cx)),
             _ => None,
         };
-        let policy = matches!(hover.target.content, HoverContent::Policy(_));
-        let interactive_rows = language_status.is_some() || policy;
+        let policy = matches!(hover.target.content, HoverContent::Policy(_)).then(|| {
+            crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators#policyFilterLink"), "View policy settings")
+        });
+        let interactive_rows = language_status.is_some() || policy.is_some();
         let is_markdown = markdown.is_some();
         // Markdown is measured as it draws.
         let mut content_width = if is_markdown { 0. } else { text_width(&hover.text, false, window) };
@@ -723,8 +736,8 @@ impl Workbench {
             content_height = wrapped_lines(&hover.text, window) as f32 * LINE_HEIGHT;
         }
         // hoverWidget.css `.hover-row.status-bar`: a 1px top border over 22px lines, the action 8px in and 16px before the end.
-        if policy {
-            content_width = content_width.max(text_width(POLICY_ACTION, false, window) + 2. * PADDING_X);
+        if let Some(action) = &policy {
+            content_width = content_width.max(text_width(action, false, window) + 2. * PADDING_X);
             content_height += 1. + STATUS_BAR_HEIGHT;
         }
         if let Some((content_size, _)) = &language_status {
@@ -804,7 +817,7 @@ impl Workbench {
                 }
             })
             .when(wraps, |panel| panel.child(div().debug_selector(|| "workbench-hover-text".into()).when(overflows, |text| text.whitespace_normal()).child(hover.text.clone())))
-            .when(policy, |panel| panel.child(self.policy_status_bar(cx)))
+            .when_some(policy, |panel, label| panel.child(self.policy_status_bar(label, cx)))
             .when(preview, |panel| panel.child(
                 div()
                     .relative()
@@ -877,7 +890,7 @@ impl Workbench {
 
     /// hoverWidget.ts `HoverAction` in `.hover-row.status-bar`, over the panel's padding; hoverService.ts gives the row a top
     /// border of the hover border at half alpha.
-    fn policy_status_bar(&self, cx: &mut Context<Self>) -> impl IntoElement {
+    fn policy_status_bar(&self, label: std::borrow::Cow<'static, str>, cx: &mut Context<Self>) -> impl IntoElement {
         let mut separator = self.color("editorHoverWidget.border");
         separator.a *= 0.5;
         let action = div()
@@ -886,7 +899,7 @@ impl Workbench {
             .mr(px(16.))
             .cursor_pointer()
             .text_color(self.hover_link_color("textLink.foreground"))
-            .child(POLICY_ACTION)
+            .child(SharedString::from(label))
             .on_click(cx.listener(|workbench, _, window, cx| {
                 workbench.dismiss_hover(cx);
                 workbench.apply_settings_filter("@hasPolicy", window, cx);

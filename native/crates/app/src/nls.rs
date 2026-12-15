@@ -184,17 +184,17 @@ pub fn localize_in<'a>(scope: &str, english: &'a str) -> Cow<'a, str> {
     }
 }
 
-fn scoped<'a>(contents: &Value, scope: &str, english: &'a str) -> Cow<'a, str> {
+fn scoped<'a>(contents: &'a Value, scope: &str, english: &'a str) -> Cow<'a, str> {
     match crate::command_palette::REFERENCE["nlsKeys"][scope][english].as_str() {
         Some(key) => keyed(contents, key, english),
         None => Cow::Borrowed(english),
     }
 }
 
-fn keyed<'a>(contents: &Value, key: &str, english: &'a str) -> Cow<'a, str> {
+fn keyed<'a>(contents: &'a Value, key: &str, english: &'a str) -> Cow<'a, str> {
     let (module, key) = key.split_once('#').expect("a module#key");
     match contents[module][key].as_str().filter(|translated| !translated.is_empty()) {
-        Some(translated) => Cow::Owned(translated.to_owned()),
+        Some(translated) => Cow::Borrowed(translated),
         None => Cow::Borrowed(english),
     }
 }
@@ -202,7 +202,7 @@ fn keyed<'a>(contents: &Value, key: &str, english: &'a str) -> Cow<'a, str> {
 /// `localize`: the active language pack's text for an English workbench message.
 fn localize(english: &str) -> Cow<'_, str> {
     match TRANSLATIONS.get().and_then(|translations| translations.get(english)) {
-        Some(translated) => Cow::Owned(translated.clone()),
+        Some(translated) => Cow::Borrowed(translated),
         None => Cow::Borrowed(english),
     }
 }
