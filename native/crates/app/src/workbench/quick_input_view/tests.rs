@@ -459,5 +459,7 @@ fn quick_pick_accessible_name_preserves_translated_and_user_supplied_text() {
         detail: Some("folder/{0}.txt".into()),
         ..Item::default()
     })]);
-    assert_eq!(super::quick_pick_aria_label(&input.rows[0]), "file  Otwórz, Copy Path, folder/{0}.txt");
+    input.show();
+    let row = input.rows.first().expect("the visible picker has a row");
+    assert_eq!(super::quick_pick_aria_label(row), "file  Otwórz, Copy Path, folder/{0}.txt");
 }
