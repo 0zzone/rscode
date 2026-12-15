@@ -47,9 +47,9 @@ fn workbench_contents(view: &str) -> Vec<ViewContent> {
             content(format!("You have not yet opened a folder.\n{OPEN_FOLDER}"), "!editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)", Some("2_open")),
         ],
         SCM_VIEW => vec![
-            content("No source control providers registered.".into(), "default", None),
-            content("None of the registered source control providers work in Restricted Mode.".into(), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
-            content("[Manage Workspace Trust](command:workbench.trust.manage)".into(), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
+            content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo"), "No source control providers registered.").into_owned(), "default", None),
+            content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo in an untrusted workspace"), "None of the registered source control providers work in Restricted Mode.").into_owned(), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
+            content(format!("[{}](command:workbench.trust.manage)", crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#manageWorkspaceTrustAction"), "Manage Workspace Trust")), "scm.providerCount == 0 && isWorkspaceTrustEnabled && !isWorkspaceTrusted", None),
         ],
         _ => Vec::new(),
     }
@@ -230,6 +230,23 @@ mod tests {
         assert_eq!((contents[0].group.clone(), contents[0].order), (None, None));
         let warning = "The viewsWelcome contribution in 'vscode.git' requires 'enabledApiProposals: [\"contribViewsWelcome\"]' in order to use the 'group' proposed property.";
         assert!(crate::perf::messages("vscode.git").contains(&(crate::notifications::Severity::Warning, warning.to_owned())));
+    }
+
+    #[test]
+    fn scm_welcome_uses_the_pack_and_keeps_git_content_and_trust_command() {
+        let _pack = crate::nls::test_pack::set(json!({
+            "vs/workbench/contrib/scm/browser/scm.contribution": {
+                "no open repo": "Brak dostawców.",
+                "no open repo in an untrusted workspace": "Tryb ograniczony.",
+                "manageWorkspaceTrustAction": "Zarządzaj zaufaniem"
+            }
+        }));
+        let contents = view_contents(SCM_VIEW, &[extension(json!([]), json!([{ "view": "scm", "contents": "Zainstaluj Git", "when": "git.missing" }]))]);
+        let shown = |pairs: &[(&str, Value)]| visible_contents(&contents, &context(pairs)).into_iter().map(|content| content.content).collect::<Vec<_>>();
+        assert_eq!(shown(&[("scm.providerCount", json!(0))]), ["Brak dostawców."]);
+        assert_eq!(shown(&[("git.missing", json!(true))]), ["Zainstaluj Git"]);
+        assert_eq!(shown(&[("scm.providerCount", json!(0)), ("isWorkspaceTrustEnabled", json!(true)), ("isWorkspaceTrusted", json!(false))]),
+            ["Tryb ograniczony.", "[Zarządzaj zaufaniem](command:workbench.trust.manage)"]);
     }
 
     #[test]
