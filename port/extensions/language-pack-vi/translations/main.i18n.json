@@ -18,6 +18,10 @@
 		"vs/base/browser/ui/findinput/replaceInput": {
 			"label.preserveCaseToggle": "Giữ nguyên kiểu chữ hoa/thường"
 		},
+		"vs/base/browser/ui/icons/iconSelectBox": {
+			"iconSelect.placeholder": "Tìm kiếm biểu tượng",
+			"iconSelect.search": "Tìm kiếm biểu tượng"
+		},
 		"vs/base/browser/ui/inputbox/inputBox": {
 			"history.inputbox.hint.suffix.inparens": " ({0} để xem lịch sử)",
 			"history.inputbox.hint.suffix.noparens": " hoặc {0} để xem lịch sử"
@@ -2128,6 +2132,7 @@
 			"unpinEditor": "Bỏ ghim trình soạn thảo"
 		},
 		"vs/workbench/browser/parts/editor/editorActions": {
+			"clearButtonLabel": "&&Xóa",
 			"clearEditorHistory": "Xóa lịch sử trình soạn thảo",
 			"clearEditorHistoryWithoutConfirm": "Xóa lịch sử trình soạn thảo không cần xác nhận",
 			"clearRecentFiles": "Xóa danh sách đã mở gần đây...",
@@ -2136,6 +2141,8 @@
 			"closeEditorInAllGroups": "Đóng trình soạn thảo trong tất cả các nhóm",
 			"closeEditorsInOtherGroups": "Đóng trình soạn thảo trong các nhóm khác",
 			"closeEditorsToTheLeft": "Đóng các trình soạn thảo bên trái trong nhóm",
+			"confirmClearDetail": "Không thể hoàn tác hành động này!",
+			"confirmClearEditorHistoryMessage": "Bạn có muốn xóa lịch sử các trình soạn thảo đã mở gần đây không?",
 			"copyEditorGroupToNewWindow": "Sao chép nhóm trình soạn thảo sang cửa sổ mới",
 			"copyEditorToNewWindow": "Sao chép trình soạn thảo sang cửa sổ mới",
 			"duplicateActiveGroupDown": "Nhân đôi nhóm trình soạn thảo xuống dưới",
@@ -4490,6 +4497,7 @@
 			"saveFiles": "Lưu tất cả tệp"
 		},
 		"vs/workbench/contrib/files/browser/fileCommands": {
+			"modifiedLabel": "{0} (trong tệp) ↔ {1}",
 			"newFileCommand.saveLabel": "Tạo tệp"
 		},
 		"vs/workbench/contrib/files/browser/fileConstants": {
@@ -4655,7 +4663,8 @@
 			"moveButtonLabel": "&&Di chuyển",
 			"numberOfFiles": "{0} tệp",
 			"numberOfFolders": "{0} thư mục",
-			"searchMaxResultsWarning": "Chỉ hiển thị một phần kết quả khớp. Hãy tìm kiếm cụ thể hơn để thu hẹp phạm vi kết quả."
+			"searchMaxResultsWarning": "Chỉ hiển thị một phần kết quả khớp. Hãy tìm kiếm cụ thể hơn để thu hẹp phạm vi kết quả.",
+			"treeAriaLabel": "Trình khám phá tệp"
 		},
 		"vs/workbench/contrib/files/browser/views/openEditorsView": {
 			"dirtyCounter": "{0} chưa lưu",
@@ -7641,6 +7650,7 @@
 			"stepAutoCompleted": "Đã hoàn thành bước {0}",
 			"stepDone": "{0}: Đã hoàn thành",
 			"stepNotDone": "{0}: Chưa hoàn thành",
+			"toStart": "để bắt đầu.",
 			"walkthroughs": "Hướng dẫn từng bước",
 			"welcome": "Chào mừng",
 			"welcomePage.openFolderWithPath": "Mở thư mục {0} tại đường dẫn {1}",

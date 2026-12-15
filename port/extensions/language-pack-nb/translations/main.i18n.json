@@ -16,6 +16,10 @@
 		"vs/base/browser/ui/findinput/replaceInput": {
 			"label.preserveCaseToggle": "Behold store og små bokstaver"
 		},
+		"vs/base/browser/ui/icons/iconSelectBox": {
+			"iconSelect.placeholder": "Søk etter ikoner",
+			"iconSelect.search": "Søk etter ikoner"
+		},
 		"vs/base/browser/ui/inputbox/inputBox": {
 			"history.inputbox.hint.suffix.inparens": " ({0} for historikk)",
 			"history.inputbox.hint.suffix.noparens": " eller {0} for historikk"
@@ -2126,6 +2130,7 @@
 			"unpinEditor": "Løsne editor"
 		},
 		"vs/workbench/browser/parts/editor/editorActions": {
+			"clearButtonLabel": "&&Tøm",
 			"clearEditorHistory": "Tøm editorhistorikk",
 			"clearEditorHistoryWithoutConfirm": "Tøm editorhistorikk uten bekreftelse",
 			"clearRecentFiles": "Tøm nylig åpnede...",
@@ -2134,6 +2139,8 @@
 			"closeEditorInAllGroups": "Lukk editor i alle grupper",
 			"closeEditorsInOtherGroups": "Lukk editorer i andre grupper",
 			"closeEditorsToTheLeft": "Lukk editorer til venstre i gruppen",
+			"confirmClearDetail": "Denne handlingen kan ikke angres!",
+			"confirmClearEditorHistoryMessage": "Vil du tømme loggen over nylig åpnede redigeringsprogrammer?",
 			"copyEditorGroupToNewWindow": "Kopier editorgruppe til nytt vindu",
 			"copyEditorToNewWindow": "Kopier editor til nytt vindu",
 			"duplicateActiveGroupDown": "Dupliser editorgruppe nedover",
@@ -4488,6 +4495,7 @@
 			"saveFiles": "Lagre alle filer"
 		},
 		"vs/workbench/contrib/files/browser/fileCommands": {
+			"modifiedLabel": "{0} (i filen) ↔ {1}",
 			"newFileCommand.saveLabel": "Opprett fil"
 		},
 		"vs/workbench/contrib/files/browser/fileConstants": {
@@ -4653,7 +4661,8 @@
 			"moveButtonLabel": "&&Flytt",
 			"numberOfFiles": "{0} filer",
 			"numberOfFolders": "{0} mapper",
-			"searchMaxResultsWarning": "Bare noen av treffene vises. Gjør søket mer spesifikt for å begrense resultatene."
+			"searchMaxResultsWarning": "Bare noen av treffene vises. Gjør søket mer spesifikt for å begrense resultatene.",
+			"treeAriaLabel": "Filutforsker"
 		},
 		"vs/workbench/contrib/files/browser/views/openEditorsView": {
 			"dirtyCounter": "{0} ulagret",
@@ -7639,6 +7648,7 @@
 			"stepAutoCompleted": "Trinn {0} fullført",
 			"stepDone": "{0}: Fullført",
 			"stepNotDone": "{0}: Ikke fullført",
+			"toStart": "for å starte.",
 			"walkthroughs": "Gjennomganger",
 			"welcome": "Velkommen",
 			"welcomePage.openFolderWithPath": "Åpne mappen {0} med banen {1}",

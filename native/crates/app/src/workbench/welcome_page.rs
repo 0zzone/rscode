@@ -913,7 +913,7 @@ impl Workbench {
                         workbench.keep_welcome_page(window, cx);
                         drop(workbench.execute_command(open_folder, Vec::new(), window, cx));
                     })))
-                    .child("\u{a0}to start.")
+                    .child(format!("\u{a0}{}", crate::nls::localize_key(Some("vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted#toStart"), "to start.")))
                     .into_any_element(),
             );
         }
