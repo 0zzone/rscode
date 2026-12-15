@@ -162,7 +162,7 @@ impl Provider {
             Provider::Symbols => Some(goto_symbol::PLACEHOLDER.into()),
             Provider::WorkspaceSymbols => Some(workspace_symbols::PLACEHOLDER.into()),
             Provider::Views => Some(views::PLACEHOLDER.into()),
-            Provider::Debug => Some(start_debug::PLACEHOLDER.into()),
+            Provider::Debug => Some(start_debug::placeholder()),
         }
     }
 }
