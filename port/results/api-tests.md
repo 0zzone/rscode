@@ -1,5 +1,13 @@
 # vscode-api-tests on the port
 
+## Completion check, milestone 33
+
+On 2026-12-15 at 7f374f3c56c, the Studio ran `port/tools/api-tests` and `port/tools/settings-check` against VS Code 1.151.0 (b0a88f1ae0e) using a prebuilt debug executable with screenshot support and the compiled 1.151.0 extensions. The unfiltered API folder suite reached all 413 tests in 117 s. 326 passed, 46 were pending and 41 failed. The failures match the earlier runs by name. Within the agreed scope, 323 passed, 27 were pending and none failed. All four workspace tests passed.
+
+The command exits with status 1 for the folder suite. The 41 failures are the 40 in the excluded suites in the table below and `env.remoteName`, which needs the excluded GitHub sign-in extension. The reference target in `port/results/api-tests-reference.md` is 322 passing and 28 pending. The test `active editor not always correct... #49125` was pending in the reference and passed at f20326f5bbf and 7f374f3c56c.
+
+State and secrets matched. Only the reference emitted six empty configuration change events. After dropping empty events, the JSON values and remaining events matched. The environment differed only in appName, uriScheme, machineId and isTelemetryEnabled.
+
 ## Milestone 33 integration check
 
 On 2026-12-15 the combined debug build at 536eb8103a8 ran both suites on the Studio host lane with the compiled extensions from VS Code 1.151.0 (b0a88f1ae0e), the Bun host, `SHELL=/bin/bash` and no test filter. The run used `port/tools/api-tests` with its release build step replaced by the prebuilt debug executable. All 413 folder tests and four workspace tests were reached. The combined build at 853151d204d repeated the run with M9, M12, M13 and M15 included. Both suites reached the same counts, exit codes and durations. The 41 failing test names were identical.

@@ -2,6 +2,25 @@
 
 `port/tools/pixel-check` on the Mac Studio: the reference workbench captured through CDP (`port/tools/ref-screenshot`, 1024x768 at 2x, frozen: solid cursor, reduced motion, no startup editor, `chat.disableAIFeatures`) against the port's frame read back from Metal (`code-gpui --theme <id> --screenshot`, built with `--features screenshot`). Neither capture needs Screen Recording permission. Diff: `native/crates/pixeldiff`, threshold 0, anti-aliased pixels counted apart.
 
+## Completion check, milestone 33
+
+On 2026-12-15, `port/tools/pixel-check` captured the VS Code 1.151.0 reference at b0a88f1ae0e and the prebuilt release at f20326f5bbf. The final pass used the same reference captures with the debug executable at 7f374f3c56c. Counts below are differing pixels in the final pass, excluding anti-aliasing, out of 3,145,728 per capture.
+
+| Window | Dark | Light | HC | HC Light |
+|---|---:|---:|---:|---:|
+| empty | 129760 | 129583 | 126388 | 126348 |
+| folder | 130086 | 129863 | 126742 | 126620 |
+| file | 7864 | 4934 | 2933 | 3635 |
+| main | 8313 | 4836 | 3982 | 3450 |
+| multiroot | 130196 | 129903 | 126837 | 126661 |
+| folded | 73870 | 11952 | 4614 | 6331 |
+| find | 10775 | 17789 | 6541 | 19273 |
+| quickopen | 41994 | 61762 | 5040 | 16335 |
+| split | 13403 | 8474 | 4996 | 9719 |
+| panel | 13929 | 12691 | 19772 | 22433 |
+
+The final pass matched the release counts in 36 cases. Panel counts increased by 21 or 22 pixels. In Dark, the two port captures differ only in one digit of the temporary directory name in the terminal prompt. Against setup, Find went from 9,671 to 6,541 differing pixels in HC and from 22,851 to 19,273 in HC Light. The Dark panel went from 21,896 to 13,929. The HC TypeScript window rose from 2,420 to 3,982. Its port capture matched the earlier integration capture exactly while the corresponding reference captures differed by 1,695 pixels.
+
 ## Setup check, milestone 33
 
 `port/tools/pixel-check` on the Studio host lane against `~/Developer/vscode-ref-1.151.0` (`release/1.151` at b0a88f1ae0e) at the setup branch of rscode#666, before any M33 item, default 10 windows (2026-12-15; empty, folder and file from a second run with `WINDOWS="empty folder file"`).

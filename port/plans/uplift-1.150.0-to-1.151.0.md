@@ -1,6 +1,6 @@
 # Uplift from VS Code 1.150.0 to 1.151.0
 
-Issue: rscode#663 (`wayfinder:map`), with rscode#664 (research, @vscode/diff), rscode#665 (grilling, `withLock`), rscode#666 (setup) and rscode#667 to rscode#677 (one per milestone below). Ledger: "M33 uplift to VS Code 1.151.0" in the Work table of port/ledger.md. AI, agents, sessions, telemetry, sign-in, remote, experiments and the integrated browser are skipped by decision (section 4).
+Issue: rscode#663 (`wayfinder:map`), with rscode#664 (research, @vscode/diff), rscode#665 (grilling, `withLock`), rscode#666 (setup) and rscode#667 to rscode#678 (one per milestone below). Ledger: "M33 uplift to VS Code 1.151.0" in `port/ledger/done.md`. AI, agents, sessions, telemetry, sign-in, remote, experiments and the integrated browser are skipped by decision (section 4).
 
 ## 1. Summary
 
@@ -155,3 +155,5 @@ Sessions 2 and 3 can run in parallel worktrees.
 ## 6. Done when
 
 The ledger header names 1.151.0. Every item of section 3 is `verified`, `removed` or `n/a` in its row again. The full check passes against the 1.151.0 reference: api-tests whole folder, pixel-check, `cargo test`, settings-check.
+
+Checked on 2026-12-15 at 7f374f3c56c with VS Code 1.151.0 (b0a88f1ae0e). 4,906 Rust tests passed across all 11 crates, with 32 ignored in the app. Workspace Clippy passed with warnings denied, as did the ledger, documentation and whitespace checks. See `port/results/api-tests.md` for the scope of the API and settings checks, `port/results/pixels.md` for the visual comparison and `port/ledger/done.md` for each of the 39 rows.
