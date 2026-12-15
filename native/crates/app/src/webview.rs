@@ -20,7 +20,9 @@ mod macos;
 #[cfg(target_os = "linux")]
 use linux::Native;
 #[cfg(target_os = "linux")]
-pub use linux::{ClipView, Retained, View, dispatch_page_keystroke, gpui_x_window, pump_gtk, place, supported};
+pub use linux::{ClipView, Retained, View, dispatch_page_keystroke, gpui_x_window, page_takes_keystroke, pump_gtk, place, supported};
+#[cfg(all(target_os = "linux", test))]
+pub use linux::set_test_keyboard_window;
 #[cfg(target_os = "macos")]
 use macos::Native;
 #[cfg(target_os = "macos")]
@@ -36,6 +38,13 @@ pub use windows::{ClipView, Retained, View, place, supported};
 #[cfg(not(target_os = "linux"))]
 pub fn dispatch_page_keystroke(window: &mut gpui::Window, keystroke: gpui::Keystroke, cx: &mut gpui::App) {
     window.dispatch_keystroke(keystroke, cx);
+}
+
+/// Whether a webview's page takes `keystroke` on its way into GPUI, to hand it back as `did-keydown` (linux.rs). A
+/// native view here gets its keys from the OS: GPUI sees only those the page leaves.
+#[cfg(not(target_os = "linux"))]
+pub fn page_takes_keystroke(_keystroke: &gpui::Keystroke, _window: &gpui::Window) -> bool {
+    false
 }
 
 /// common/webview.ts `webviewRootResourceAuthority`.

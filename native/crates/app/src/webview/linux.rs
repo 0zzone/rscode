@@ -71,7 +71,7 @@ pub fn pump_gtk(cx: &mut App) {
         if PAGE_KEY.get() {
             return;
         }
-        let Some(view) = live_views().into_iter().find(|view| view.state.borrow().keyboard && view.state.borrow().window == Some(Window::window_handle(window))) else { return };
+        let Some(view) = keyboard_view(window) else { return };
         if view.send_key(&event.keystroke) {
             cx.stop_propagation();
         }
@@ -96,6 +96,51 @@ pub fn dispatch_page_keystroke(window: &mut Window, keystroke: Keystroke, cx: &m
     PAGE_KEY.set(true);
     window.dispatch_keystroke(keystroke, cx);
     PAGE_KEY.set(false);
+}
+
+/// Whether `keystroke`, which GPUI received in `window`, goes to the page of the webview with the keyboard there
+/// (`pump_gtk`) rather than to the workbench's keybindings. The page hands every key back as `did-keydown` (index.html
+/// `handleInnerKeydown`), which reaches the keybindings through `dispatch_page_keystroke`, as upstream's webviews do.
+/// GPUI runs every keystroke interceptor whatever an earlier one did, so `pump_gtk`'s `stop_propagation` keeps the key
+/// from GPUI's keymap but not from the workbench's keybindings, an interceptor too, which skip it here: dispatched on
+/// the way in as well, a key ran its binding twice (Ctrl+V pasted twice, Ctrl+Z undid twice).
+pub fn page_takes_keystroke(keystroke: &Keystroke, window: &Window) -> bool {
+    if PAGE_KEY.get() {
+        return false;
+    }
+    #[cfg(test)]
+    if TEST_KEYBOARD_WINDOW.get() == Some(window.window_handle()) {
+        return takes_key(keystroke, true);
+    }
+    keyboard_view(window).is_some_and(|view| takes_key(keystroke, view.web.window().is_some()))
+}
+
+/// The view with the keyboard in `window`, the one `pump_gtk` hands its keys to: `page_takes_keystroke` asks about the
+/// same view, so the workbench skips exactly the keys that view takes.
+fn keyboard_view(window: &Window) -> Option<Rc<Offscreen>> {
+    live_views().into_iter().find(|view| {
+        let state = view.state.borrow();
+        state.keyboard && state.window == Some(window.window_handle())
+    })
+}
+
+/// Whether the view with the keyboard takes `keystroke` from GPUI: `pump_gtk` stops the keys `Offscreen::send_key`
+/// presses in the view, those GTK has a key value for, once the view has a GDK window (`realized`). Any other key (a
+/// lone modifier, one GTK cannot name) stays with GPUI and the workbench's keybindings.
+fn takes_key(keystroke: &Keystroke, realized: bool) -> bool {
+    realized && gdk_keyval(keystroke).is_some()
+}
+
+#[cfg(test)]
+thread_local! {
+    /// The window whose keys a webview's page takes in tests, which have no GTK and so no view.
+    static TEST_KEYBOARD_WINDOW: Cell<Option<AnyWindowHandle>> = const { Cell::new(None) };
+}
+
+/// Gives the keys of `window` to a webview's page in a test, as a view with the keyboard there would take them.
+#[cfg(test)]
+pub fn set_test_keyboard_window(window: Option<AnyWindowHandle>) {
+    TEST_KEYBOARD_WINDOW.set(window);
 }
 
 fn live_views() -> Vec<Rc<Offscreen>> {

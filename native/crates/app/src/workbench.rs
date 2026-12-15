@@ -1222,6 +1222,10 @@ impl Workbench {
             if auxiliary_windows::window_workbench(window, cx).is_none_or(|owner| owner.entity_id() != entity.entity_id()) {
                 return;
             }
+            // A key a webview's page takes comes back as its `did-keydown` (webview::page_takes_keystroke).
+            if crate::webview::page_takes_keystroke(&event.keystroke, window) {
+                return;
+            }
             let _ = entity.update(cx, |workbench, cx| {
                 workbench.user_activity(cx);
                 workbench.dispatch_key(&event.keystroke, window, cx)

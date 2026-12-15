@@ -9,7 +9,7 @@ use std::rc::Rc;
 use exthost::session::{URL_PROTOCOL, VSBUFFER_KEY};
 use futures::StreamExt;
 use futures::channel::mpsc::{UnboundedSender, unbounded};
-use gpui::{Bounds, Context, Div, Keystroke, Modifiers, Pixels, Window, canvas, div, prelude::*};
+use gpui::{App, Bounds, Context, Div, Keystroke, Modifiers, Pixels, Window, canvas, div, prelude::*};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
@@ -495,10 +495,14 @@ impl Workbench {
     }
 
     /// webviewElement.ts `on(...)` handlers, with mainThreadWebviews.ts forwarding to the extension host.
-    fn handle_webview_event(&mut self, event: WebviewEvent, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn handle_webview_event(&mut self, event: WebviewEvent, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(read) = event.read {
             let bytes = self.host.read_file(read.resource);
             return cx.spawn(async move |_, _| (read.respond)(bytes.await.ok().and_then(Result::ok))).detach();
+        }
+        // A panel's view may be an element (macOS), which GPUI already gave its keys; the other webviews never are.
+        if event.channel == "did-keydown" && self.webview_panel_mut(&event.id).is_none() {
+            return page_keydown(&event.data, false, window, cx);
         }
         if event.id.starts_with("extension-editor-") {
             return self.handle_extension_editor_event(&event.id, &event.channel, &event.data, window, cx);
@@ -568,17 +572,7 @@ impl Workbench {
                 }
                 window.blur(cx);
             }
-            "did-keydown" => {
-                // An element's view leaves GPUI each key its page did not prevent, and GPUI dispatches that from the
-                // element: dispatching it here too would run its binding twice (Cmd+W would close two editors).
-                let element = panel.has_element();
-                // Deferred: the keystroke interceptors update the workbench, which this handler is updating.
-                if let Some(keystroke) = keystroke(&data).filter(|_| !element || prevented_by_host_page(&data)) {
-                    window.defer(cx, move |window, cx| {
-                        webview::dispatch_page_keystroke(window, keystroke, cx);
-                    });
-                }
-            }
+            "did-keydown" => page_keydown(&data, panel.has_element(), window, cx),
             "find-focus" => {
                 panel.find_focused = data["focused"] == true;
                 // show_find's take_keyboard reaches an element's view only while its focus handle is focused.
@@ -974,6 +968,18 @@ fn prevented_by_host_page(data: &Value) -> bool {
     let key_code = data["keyCode"].as_u64().unwrap_or_default();
     // keyCode of Z, Y, P, F, S, C, V, X; 45 is Insert, Shift+Insert pastes.
     (meta && [90, 89, 80, 70, 83, 67, 86, 88].contains(&key_code)) || (data["shiftKey"] == true && key_code == 45)
+}
+
+/// webview.ts `handleKeyEvent`: every webview hands a key its host page sent back (`did-keydown`) to the keybindings.
+/// The extension editor's README, the welcome page's media, an editor inset and a notebook's outputs included: on Linux
+/// their view takes its keys from GPUI (`webview::page_takes_keystroke`), so this is the only way a key typed into them
+/// reaches a keybinding. An `element`'s view leaves GPUI each key its page did not prevent, and GPUI dispatches that
+/// from the element: dispatching it here too would run its binding twice (Cmd+W would close two editors).
+pub(super) fn page_keydown(data: &Value, element: bool, window: &mut Window, cx: &mut App) {
+    // Deferred: the keystroke interceptors update the workbench, which the webview's event handler is updating.
+    if let Some(keystroke) = keystroke(data).filter(|_| !element || prevented_by_host_page(data)) {
+        window.defer(cx, move |window, cx| webview::dispatch_page_keystroke(window, keystroke, cx));
+    }
 }
 
 /// A `did-keydown` from the host page as the keystroke GPUI would have seen: index.html forwards the keys its
