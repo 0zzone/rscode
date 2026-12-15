@@ -687,7 +687,7 @@ impl Workbench {
         });
         self.commands.register(TOGGLE_COMPOSITE_BADGE, |workbench, args, _, cx| {
             let Some(container) = composite_arg(&args).map(composite_container) else { return Outcome::done() };
-            let mut customizations = workbench.view_customizations();
+            let mut customizations = workbench.view_customizations().as_ref().clone();
             customizations[BADGE_STATES][container] = json!(!workbench.badges_enabled(container));
             workbench.save_view_customizations(&customizations);
             cx.notify();
