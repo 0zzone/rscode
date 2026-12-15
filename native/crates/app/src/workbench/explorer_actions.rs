@@ -1255,7 +1255,7 @@ impl Workbench {
                             [name] => (overwrite_message(name), crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/fileImportExport#irreversible"), "This action is irreversible!").into_owned()),
                             names => (
                                 crate::nls::localize_args("vs/workbench/contrib/files/browser/fileImportExport#confirmManyOverwrites", "The following {0} files and/or folders already exist in the destination folder. Do you want to replace them?", &[&names.len().to_string()]),
-                                format!("{}\nThis action is irreversible!", file_actions::file_names_message(names)),
+                                format!("{}\n{}", file_actions::file_names_message(names), crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/fileImportExport#irreversible"), "This action is irreversible!")),
                             ),
                         };
                         if !confirm(&workbench, cx, PromptLevel::Warning, message, Some(detail), &crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/fileImportExport#replaceButtonLabel"), "&&Replace")).await {
