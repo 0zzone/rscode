@@ -98,6 +98,9 @@ pub struct TextDocument {
     pub tokens: Tokenization,
     /// `TextModel.isTooLargeForTokenization`, decided at creation: no tokens, folding, word highlights or sticky scroll.
     pub too_large_for_tokenization: bool,
+    /// `TextModel.isTooLargeForSyncing`, decided at creation: over `_MODEL_SYNC_LIMIT`, so the extension host never
+    /// gets the model (`shouldSynchronizeModel`).
+    pub too_large_for_syncing: bool,
     /// Why the file editor shows the editor placeholder in place of this empty model.
     pub open_error: Option<OpenError>,
 }
@@ -189,7 +192,8 @@ impl TextDocument {
         let eol = found_eol.unwrap_or_else(|| default_eol(settings, path, &language_id));
         let too_large_for_tokenization = too_large_for_tokenization(text, lines.len(), settings, path, &language_id);
         let tokens = languages.tokenization(&language_id, settings, too_large_for_tokenization, &lines);
-        TextDocument { scheme: scheme.to_string(), path: path.to_path_buf(), lines, eol, encoding, language_id, indentation, off_side, folding_markers, word_pattern, block_comment, tokens, too_large_for_tokenization, open_error: None }
+        let too_large_for_syncing = too_large_for_syncing(text);
+        TextDocument { scheme: scheme.to_string(), path: path.to_path_buf(), lines, eol, encoding, language_id, indentation, off_side, folding_markers, word_pattern, block_comment, tokens, too_large_for_tokenization, too_large_for_syncing, open_error: None }
     }
 
     pub fn uri_string(&self) -> String {
@@ -671,6 +675,15 @@ pub fn column_at_visible(line: &str, target: f32, tab_size: usize) -> usize {
         visible += char_columns(c, visible, tab_size);
     }
     line.chars().count()
+}
+
+/// textModel.ts `_MODEL_SYNC_LIMIT`: 50 MB of UTF-16 units, the line ends counted.
+const MODEL_SYNC_LIMIT: usize = 50 * 1024 * 1024;
+
+/// textModel.ts `_isTooLargeForSyncing`: the text is over `MODEL_SYNC_LIMIT`. A UTF-16 length is at most the UTF-8
+/// one, so only a long text needs counting.
+pub(crate) fn too_large_for_syncing(text: &str) -> bool {
+    text.len() > MODEL_SYNC_LIMIT && text.encode_utf16().count() > MODEL_SYNC_LIMIT
 }
 
 /// textModel.ts `LARGE_FILE_SIZE_THRESHOLD` (UTF-16 units) and `LARGE_FILE_LINE_COUNT_THRESHOLD`, with
@@ -2138,6 +2151,7 @@ mod tests {
             block_comment: None,
             tokens: Tokenization::default(),
             too_large_for_tokenization: false,
+            too_large_for_syncing: false,
             open_error: None,
         };
         let names = |group: &EditorGroup| group.editors.iter().map(|editor| editor.document().name()).collect::<Vec<_>>();
@@ -2170,6 +2184,7 @@ mod tests {
             block_comment: None,
             tokens: Tokenization::default(),
             too_large_for_tokenization: false,
+            too_large_for_syncing: false,
             open_error: None,
         };
         // A sticky editor's name ends in `*`.
@@ -2230,6 +2245,7 @@ mod tests {
             block_comment: None,
             tokens: Tokenization::default(),
             too_large_for_tokenization: false,
+            too_large_for_syncing: false,
             open_error: None,
         };
         group.open(document, false);

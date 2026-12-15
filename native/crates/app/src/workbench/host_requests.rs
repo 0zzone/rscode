@@ -156,8 +156,12 @@ impl Workbench {
                 return self.try_open_document(&uri, options, provider_content, false, cx);
             }
         }
+        let too_large = || serialized_error(&format!("cannot open {}. Detail: Files above 50MB cannot be synchronized with extensions.", uri_string(scheme, path)));
         let requested = options["encoding"].as_str();
         if let Some(model) = self.editors.model_mut(scheme, path) {
+            if model.document().too_large_for_syncing {
+                return Err(too_large());
+            }
             model.text_model_mut().add_host_reference(Instant::now());
             if let Some(requested) = requested {
                 let provider_bytes = provider_content.is_array().then(|| serde_json::from_value(provider_content.clone()).expect("bytes from main_thread.rs"));
@@ -198,6 +202,9 @@ impl Workbench {
             }
             _ => return Err(serialized_error(&format!("cannot open {scheme}:{}. Detail: Unable to resolve resource {scheme}:{}", path.display(), path.display()))),
         };
+        if document.too_large_for_syncing {
+            return Err(too_large());
+        }
         let index = self.editors.open_model(document);
         let model = &mut self.editors.models[index];
         model.text_model_mut().add_host_reference(Instant::now());
