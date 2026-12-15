@@ -24,6 +24,11 @@ function includedKeys(units: string[]) {
 				return false;
 			}
 		}
+		if (module === 'vs/workbench/contrib/preferences/browser/settingsLayout' &&
+			((key === 'browser' && omitted.has('vs/workbench/contrib/browserView')) ||
+			 (key === 'remote' && omitted.has('vs/workbench/contrib/remote')))) {
+			return false;
+		}
 		if (module.startsWith('vs/sessions/')) {
 			return !omitted.has('vs/workbench/browser/parts/sessions');
 		}

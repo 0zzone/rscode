@@ -5,6 +5,8 @@ import { portStrings } from './readme-translation.ts';
 const chat = 'vs/workbench/contrib/chat/browser/actions';
 const files = 'vs/workbench/contrib/files/browser/actions';
 const units = [
+	'| workbench/contrib/browserView | workbench contribution | M17 | removed |  | decision |',
+	'| workbench/contrib/remote | workbench contribution |  | removed |  | decision |',
 	'| workbench/contrib/chat | workbench contribution |  | removed |  | decision |',
 	'| workbench/parts/sessions | workbench part |  | n/a |  | decision |',
 	'| workbench/contrib/files | workbench contribution | M32 | ported | [3 S] gap | check |',
@@ -12,6 +14,8 @@ const units = [
 
 test('omitted features contribute neither localized nor untranslated texts, including labels in shared modules', () => {
 	const index = new Map([
+		['Browser', [{ module: 'vs/workbench/contrib/preferences/browser/settingsLayout', key: 'browser' }]],
+		['Remote', [{ module: 'vs/workbench/contrib/preferences/browser/settingsLayout', key: 'remote' }, { module: files, key: 'remote' }]],
 		['Chat', [{ module: chat, key: 'title' }, { module: 'vs/workbench/contrib/preferences/browser/settingsLayout', key: 'chat' }]],
 		['Sessions', [{ module: 'vs/workbench/browser/parts/sessions/browser', key: 'sessions' }]],
 		['Open', [{ module: chat, key: 'open' }, { module: files, key: 'open' }]],
@@ -20,8 +24,9 @@ test('omitted features contribute neither localized nor untranslated texts, incl
 		commandPalette: [{ id: 'chat.open', title: 'Open Chat', titleKey: chat + '#open', category: 'Unused', categoryKey: files + '#unused' }],
 		nlsKeys: { MenubarViewMenu: { Open: chat + '#open' } },
 	};
-	const result = portStrings(index, reference, units, ['commands.register("chat.open", handler); "Chat" "Open" "Sessions"']);
-	expect([...result.keys()]).toEqual(['Open']);
+	const result = portStrings(index, reference, units, ['commands.register("chat.open", handler); "Chat" "Open" "Sessions" "Browser" "Remote"']);
+	expect([...result.keys()].sort()).toEqual(['Open', 'Remote']);
+	expect(result.get('Remote')?.keys).toEqual([{ module: files, key: 'remote' }]);
 	expect(result.get('Open')).toEqual({ routed: false, keys: [{ module: files, key: 'open' }] });
 });
 
