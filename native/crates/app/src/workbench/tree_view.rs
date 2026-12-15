@@ -311,15 +311,17 @@ impl Workbench {
                 };
                 // treeView.ts `refresh`: the tree is created when its view is visible; before that nothing is fetched.
                 if self.tree_views.visible.contains(&id) {
+                    self.invalidate_tree_children(&id, parents);
+                    self.fetch_missing_children(cx);
+                } else {
+                    // treeView.ts `refresh` on a hidden view: the parents wait in `elementsToRefresh` and are fetched
+                    // when the tree shows again (`sync_tree_views`).
+                    let tree = self.tree_views.trees.get_mut(&id).expect("the tree was found at the top of this arm");
                     for parent in parents {
-                        if let Some(tree) = self.tree_views.trees.get_mut(&id) {
-                            match &parent {
-                                None => tree.roots = None,
-                                Some(parent) => drop(tree.children.remove(parent)),
-                            }
+                        if !tree.to_refresh.contains(&parent) {
+                            tree.to_refresh.push(parent);
                         }
                     }
-                    self.fetch_missing_children(cx);
                 }
                 cx.notify();
             }
@@ -489,6 +491,19 @@ impl Workbench {
         fetch
     }
 
+    /// treeView.ts `refresh`: drops what the parents hold, so the next `fetch_missing_children` asks for it again.
+    /// `has_roots` stays as it is until the new roots arrive, so a tree that has items does not flash its welcome
+    /// content while it refreshes.
+    fn invalidate_tree_children(&mut self, id: &str, parents: Vec<Option<String>>) {
+        let Some(tree) = self.tree_views.trees.get_mut(id) else { return };
+        for parent in parents {
+            match parent {
+                None => tree.roots = None,
+                Some(parent) => drop(tree.children.remove(&parent)),
+            }
+        }
+    }
+
     /// Fetches the roots of each shown tree with a provider and the children of its expanded items.
     fn fetch_missing_children(&mut self, cx: &mut Context<Self>) {
         let visible: Vec<String> = self.tree_views.visible.iter().cloned().collect();
@@ -520,6 +535,10 @@ impl Workbench {
             if visible {
                 self.tree_views.visible.insert(id.to_owned());
                 drop(self.host.activate_by_event(&format!("onView:{id}")));
+                // treeView.ts: the shown tree runs the refreshes `elementsToRefresh` held while it was hidden, which
+                // `fetch_missing_children` below fetches.
+                let waiting = self.tree_views.trees.get_mut(id).map(|tree| std::mem::take(&mut tree.to_refresh)).unwrap_or_default();
+                self.invalidate_tree_children(id, waiting);
             } else {
                 self.tree_views.visible.remove(id);
             }

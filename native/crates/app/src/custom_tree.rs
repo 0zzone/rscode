@@ -111,6 +111,10 @@ pub struct CustomTree {
     pub drag_and_drop: Option<DragAndDrop>,
     /// Parents whose children are being fetched, so a redraw does not ask again.
     pub fetching: HashSet<Option<String>>,
+    /// treeView.ts `elementsToRefresh`: the parents a `$refresh` asked for while the view's tree was hidden, `None`
+    /// for the whole tree. They are fetched again when the tree shows, which no other event does: a tree whose roots
+    /// came back empty keeps `has_roots` false, and with it the view's welcome content, until a refresh lands.
+    pub to_refresh: Vec<Option<String>>,
 }
 
 impl CustomTree {
