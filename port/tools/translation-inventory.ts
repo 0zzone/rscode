@@ -257,6 +257,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
 			// customize_layout.rs and quick_access.rs store the owning key before each label.
 			if ((surface === 'customize_layout' && symbol === 'SECTIONS')
+				|| (surface === 'goto_symbol' && frame?.arg === 1)
 				|| (surface === 'quick_access' && (symbol === 'HELP_ENTRIES' || symbol === 'PROVIDER_HELP'))) {
 				const key = prefix.match(/"(vs\/[^"]+#[^"]+)"\s*,\s*$/)?.[1];
 				if (key) {
@@ -326,7 +327,8 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			}
 			// menus.rs WORKBENCH_MENUS has (menu, submenu, id, title, ...). Only the owning
 			// MenuId can route this title through menu_group_actions, never another scope.
-			const menu = frame?.arg === 3 && prefix.match(/^\s*MenuId::(\w+)\s*,/)?.[1]
+			const titleArg = symbol === 'APPEARANCE_TOGGLES' ? 2 : 3;
+			const menu = frame?.arg === titleArg && prefix.match(/^\s*MenuId::(\w+)\s*,/)?.[1]
 				|| prefix.match(/^\s*menu:\s*MenuId::(\w+),[^{}]*title:\s*$/)?.[1];
 			if (menu) {
 				const key = menu === 'MenubarMainMenu' ? mainLabels.get(english) : reference.nlsKeys[menu]?.[english];

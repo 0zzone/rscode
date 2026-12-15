@@ -660,7 +660,8 @@ impl Workbench {
 
 /// documentSymbolsTree.ts `title.template`: "{name} ({kind})", `undefined` for a kind without a name.
 fn outline_element_title(element: &OutlineElement) -> String {
-    format!("{} ({})", element.symbol.name, crate::symbol_icons::kind_name(element.symbol.kind).unwrap_or("undefined"))
+    let kind = crate::symbol_icons::kind_name(element.symbol.kind);
+    crate::nls::localize_args("vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree#title.template", "{0} ({1})", &[&element.symbol.name, kind.as_deref().unwrap_or("undefined")])
 }
 
 pub(super) fn push_elements<'a>(rows: &mut Vec<Row<'a>>, elements: &'a [OutlineElement], depth: usize, sort_by: SortOrder, expanded: &impl Fn(&str) -> bool, shown: &impl Fn(&OutlineElement) -> bool) {
