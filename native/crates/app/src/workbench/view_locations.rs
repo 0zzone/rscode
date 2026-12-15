@@ -110,8 +110,8 @@ impl Workbench {
             return views.clone();
         }
         let views = self.build_movable_views();
-        *self.movable_views_cache.borrow_mut() = Some(views);
-        self.movable_views_cache.borrow().as_ref().expect("just built").clone()
+        *self.movable_views_cache.borrow_mut() = Some(views.clone());
+        views
     }
 
     /// Where `movable_views` counts its builds in tests, so a test can tell a rebuild from a cached list.
@@ -174,7 +174,7 @@ impl Workbench {
     }
 
     pub(super) fn movable_view(&self, id: &str) -> Option<MovableView> {
-        self.movable_views().into_iter().find(|view| view.id == id)
+        self.movable_views().iter().find(|view| view.id == id).copied()
     }
 
     /// viewPane.ts `getIcon`: the view's `containerIcon`, else views.ts `defaultViewIcon`.
