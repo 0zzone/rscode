@@ -192,7 +192,10 @@ struct ShownHover {
     /// hoverService.ts `lastFocusedElementBeforeOpen`, recorded for a trapFocus hover.
     return_focus: Option<FocusHandle>,
     /// The markdown link with the focus, by its order in the hover; none while the container has it.
+    /// Actions added after the hover shows come after the links.
     focused_link: Option<usize>,
+    /// Hover actions rendered after the hover shows (`onDidShow`). Tab stops after the links.
+    actions: Vec<String>,
     /// The markdown contents' size, measured by the first frame, which draws the hover hidden.
     measured: Rc<Cell<Option<Size<f32>>>>,
     /// The contents' scroll position while the hover is cut to its maximum height.
@@ -440,7 +443,7 @@ impl Workbench {
         if let HoverContent::TreeItem { view, handle } = &target.content {
             self.resolve_tree_item_hover(view, handle.clone(), target.id.clone(), window, cx);
         }
-        self.hovers.shown = Some(ShownHover { target, text, fade_in, serial: self.hovers.shown_count, trap_focus: false, return_focus: None, focused_link: None, measured: Rc::default(), scroll: ScrollHandle::new() });
+        self.hovers.shown = Some(ShownHover { target, text, fade_in, serial: self.hovers.shown_count, trap_focus: false, return_focus: None, focused_link: None, actions: Vec::new(), measured: Rc::default(), scroll: ScrollHandle::new() });
         cx.notify();
     }
 
@@ -540,6 +543,13 @@ impl Workbench {
         Some((self.list_widget_focused_hover(window)?, false))
     }
 
+    /// Actions that render after the hover shows (`onDidShow`). The next Tab includes them in the focus trap (#352029).
+    pub(super) fn add_shown_hover_actions(&mut self, actions: Vec<String>, cx: &mut Context<Self>) {
+        let Some(shown) = self.hovers.shown.as_mut() else { return };
+        shown.actions.extend(actions);
+        cx.notify();
+    }
+
     /// A key in the focused hover: hoverWidget.ts's Escape hides it; a trapFocus hover keeps Tab and Shift+Tab, which
     /// move through the container and its links (`addFocusTrap`), and Enter or Space opens the focused link.
     /// True when handled.
@@ -552,8 +562,13 @@ impl Workbench {
         match keystroke.key.as_str() {
             "escape" => self.hide_hover_on_key_down(window, cx),
             "tab" if shown.trap_focus && !(modifiers.control || modifiers.platform || modifiers.alt) => {
-                let links = hover_link_hrefs(shown).len();
-                shown.focused_link = next_tab_stop(shown.focused_link, links, modifiers.shift);
+                // hoverWidget.ts: Tab sets up the focus trap then, so actions added after the hover shows are in it.
+                // With nothing focusable yet the trap is not installed and Tab leaves the hover.
+                let stops = hover_tab_stops(shown);
+                if stops == 0 {
+                    return false;
+                }
+                shown.focused_link = next_tab_stop(shown.focused_link, stops, modifiers.shift);
                 cx.notify();
                 return true;
             }
@@ -916,6 +931,10 @@ fn linked_text_label(nodes: &[Node]) -> String {
 }
 
 /// The hrefs of the hover's markdown links, in tab order.
+fn hover_tab_stops(shown: &ShownHover) -> usize {
+    hover_link_hrefs(shown).len() + shown.actions.len()
+}
+
 fn hover_link_hrefs(shown: &ShownHover) -> Vec<String> {
     let HoverContent::Markdown(markdown) = &shown.target.content else { return Vec::new() };
     let mut blocks = markdown_blocks(markdown);
