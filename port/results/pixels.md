@@ -2,6 +2,25 @@
 
 `port/tools/pixel-check` on the Mac Studio: the reference workbench captured through CDP (`port/tools/ref-screenshot`, 1024x768 at 2x, frozen: solid cursor, reduced motion, no startup editor, `chat.disableAIFeatures`) against the port's frame read back from Metal (`code-gpui --theme <id> --screenshot`, built with `--features screenshot`). Neither capture needs Screen Recording permission. Diff: `native/crates/pixeldiff`, threshold 0, anti-aliased pixels counted apart.
 
+## Setup check, milestone 33
+
+`port/tools/pixel-check` on the Studio host lane against `~/Developer/vscode-ref-1.151.0` (`release/1.151` at b0a88f1ae0e) at the setup branch of rscode#666, before any M33 item, default 10 windows (2026-12-15; empty, folder and file from a second run with `WINDOWS="empty folder file"`).
+
+| window | dark | light | hc | hclight |
+|---|---|---|---|---|
+| empty | 129760 | 129583 | 126376 | 126348 |
+| folder | 130086 | 129863 | 126742 | 126620 |
+| file | 34535 | 4934 | 3846 | 3635 |
+| main | 8313 | 4836 | 2420 | 3450 |
+| multiroot | 130196 | 129903 | 126837 | 126661 |
+| folded | 73870 | 11952 | 4614 | 6331 |
+| find | 10775 | 17789 | 9671 | 22851 |
+| quickopen | 41994 | 61762 | 5040 | 16335 |
+| split | 13403 | 8474 | 4996 | 9719 |
+| panel | 21896 | 12669 | 19742 | 22411 |
+
+- Against the milestone 29 completion check, the windows 1.151.0 changed: find hc and hclight (+3,148 and +3,517, the high contrast find match colors of rscode#681), panel dark (+7,994) and file dark (+26,671), likely the Dark 2026 tab and panel borders of rscode#682 (cause not yet confirmed); file hc read 2933 in the first run and 3846 in the second. Every other window is unchanged to the pixel.
+
 ## Completion check, milestone 29
 
 Full `port/tools/pixel-check` on the Studio host lane against `~/Developer/vscode-ref-1.150.0` at m29/integrate with every M29 session merged plus 3b78f1ff530, fresh release build, default 10 windows (2026-12-12).
