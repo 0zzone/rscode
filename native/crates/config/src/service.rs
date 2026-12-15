@@ -111,6 +111,7 @@ pub struct Settings {
     layout: Option<layout::LayoutSettings>,
     /// The application storage of the named layouts, where their settings are read and written.
     layout_store: Option<std::sync::Arc<dyn layout::LayoutSettingsStore>>,
+    layout_files: HashMap<String, layout::LayoutFile>,
 }
 
 impl Settings {
@@ -126,7 +127,7 @@ impl Settings {
         let default_context_keys = registry.cached_context_keys();
         let has_workspace = workspace.is_some();
         let configuration = Configuration { defaults, has_workspace, default_context_keys, ..Configuration::default() };
-        let mut settings = Settings { registry, configuration, user_home, user_files, workspace, stamps: Vec::new(), trusted: true, policy_values: PolicyValues::new(), provider_folders: HashMap::new(), layout: None, layout_store: None };
+        let mut settings = Settings { registry, configuration, user_home, user_files, workspace, stamps: Vec::new(), trusted: true, policy_values: PolicyValues::new(), provider_folders: HashMap::new(), layout: None, layout_store: None, layout_files: HashMap::new() };
         settings.configuration.application = settings.load_application();
         settings.configuration.local_user = settings.load_user();
         // `FolderConfiguration` reads a folder's files through the file service: a folder of another scheme has no

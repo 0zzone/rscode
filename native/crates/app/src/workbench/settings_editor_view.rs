@@ -703,16 +703,46 @@ impl Workbench {
         }
         let primitive = value.as_ref().is_some_and(|value| !value.is_object() && !value.is_array());
         let value = if !manual && !manual_reset && primitive && value.as_ref() == Some(&editor.inspections[index].default_value) { None } else { value };
-        let before = self.model_creation_options();
         let overrides: Vec<String> = language.into_iter().collect();
-        let result = match target {
-            Target::Layout => self.settings.lock().unwrap().update_layout_value(&key, value.as_ref(), layout.as_deref(), &overrides),
-            _ => self.settings.lock().unwrap().update_value(&key, value.as_ref(), target, folder.as_deref(), &overrides),
-        };
+        if target == Target::Layout {
+            let Some(id) = layout else { return };
+            let path = PathBuf::from(config::service::layout::layout_settings_path(&id));
+            let scheme = config::service::layout::LAYOUT_SETTINGS_SCHEME;
+            // settingsEditor2.ts updateChangedSetting requests handleDirtyFile: 'save'.
+            // Parse before saving and keep the original destination through format-on-save.
+            if let Some(model) = self.editors.model(scheme, &path).filter(|model| model.is_dirty()) {
+                let content = model.document().lines.join("\n");
+                if let Err(error) = config::service::layout::validate_layout_content(&content) {
+                    self.layout_write_error(&id, error);
+                    return;
+                }
+                let saved = self.save_model(scheme.into(), path, super::auto_save::SaveReason::Explicit, cx);
+                cx.spawn(async move |workbench, cx| {
+                    if saved.await == Ok(true) {
+                        let _ = workbench.update(cx, |workbench, cx| workbench.write_layout_setting(&id, &key, value.as_ref(), &overrides, cx));
+                    }
+                })
+                .detach();
+                return;
+            }
+            return self.write_layout_setting(&id, &key, value.as_ref(), &overrides, cx);
+        }
+        let before = self.model_creation_options();
+        let result = self.settings.lock().unwrap().update_value(&key, value.as_ref(), target, folder.as_deref(), &overrides);
         match result {
             Ok(change) if !change.is_empty() => self.configuration_changed(&change, before, cx),
             Ok(_) => {}
             Err(error) => eprintln!("writing {key}: {error}"),
+        }
+    }
+
+    fn write_layout_setting(&mut self, id: &str, key: &str, value: Option<&Value>, overrides: &[String], cx: &mut Context<Self>) {
+        let before = self.model_creation_options();
+        let result = self.settings.lock().unwrap().update_layout_value(key, value, Some(id), overrides);
+        match result {
+            Ok(change) if !change.is_empty() => self.configuration_changed(&change, before, cx),
+            Ok(_) => {}
+            Err(error) => self.layout_write_error(id, error),
         }
     }
 
@@ -889,7 +919,8 @@ impl Workbench {
     }
 
     pub(super) fn settings_editor_widget(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
-        let header = ModalHeader { icon: "settings", title: "Settings", json_title: "Open Settings (JSON)", json_command: "workbench.action.openSettingsJson", json_args: Vec::new(), resource: None, args: Vec::new() };
+        let json_command = if self.settings_editor.target == Target::Layout { super::preferences::OPEN_LAYOUT_SETTINGS } else { "workbench.action.openSettingsJson" };
+        let header = ModalHeader { icon: "settings", title: "Settings", json_title: "Open Settings (JSON)", json_command, json_args: Vec::new(), resource: None, args: Vec::new() };
         let focus = self.settings_editor.modal_focus.clone();
         self.modal_editor_part(header, &focus, window, cx, |workbench, width, height, window, cx| workbench.settings_editor_pane(width, height, window, cx))
     }
@@ -1613,6 +1644,7 @@ impl Workbench {
             .child("Edit in settings.json")
             .on_click(cx.listener(move |workbench, _, window, cx| {
                 let command = match workbench.settings_editor.target {
+                    Target::Layout => super::preferences::OPEN_LAYOUT_SETTINGS,
                     Target::Workspace => "workbench.action.openWorkspaceSettingsFile",
                     _ => "workbench.action.openSettingsJson",
                 };

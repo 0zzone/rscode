@@ -537,7 +537,22 @@ impl Workbench {
             })
             .detach();
         }
+        let previous = self.settings.lock().unwrap().layout_settings().map(|layout| layout.id.clone());
         let change = self.update_named_layout_settings();
+        let mut settings = self.settings.lock().unwrap();
+        let association_changed = previous.as_deref() != settings.layout_settings().map(|layout| layout.id.as_str());
+        let changes = settings.layout_file_changes();
+        drop(settings);
+        if association_changed || !changes.is_empty() {
+            let mut event = json!({ "created": [], "changed": [], "deleted": [] });
+            if association_changed {
+                event["changed"] = json!([{ "$mid": 1, "scheme": "vscode", "authority": "schemas-associations", "path": "/schemas-associations.json", "query": "" }]);
+            }
+            for (kind, path) in changes {
+                event[kind].as_array_mut().unwrap().push(crate::editor::uri_value(config::service::layout::LAYOUT_SETTINGS_SCHEME, std::path::Path::new(&path)));
+            }
+            drop(self.host.call("ExtHostFileSystemEventService", "$onFileEvent", vec![event]));
+        }
         if !change.is_empty() {
             self.configuration_changed(&change, before, cx);
         }
@@ -575,6 +590,17 @@ impl Workbench {
     pub(super) fn named_layouts_changed_elsewhere(&mut self, cx: &mut Context<Self>) {
         self.forget_deleted_named_layout();
         self.apply_named_layout_settings(cx);
+        // File changes from the Settings UI or another window refresh only clean models.
+        let scheme = config::service::layout::LAYOUT_SETTINGS_SCHEME;
+        let paths: Vec<_> = self.editors.all_editors().filter(|model| model.document().scheme == scheme).map(|model| (model.document().path.clone(), model.is_dirty())).collect();
+        for (path, dirty) in paths {
+            if !dirty && let Ok(text) = self.read_layout_text(&path) {
+                self.update_model(scheme, &path, &text, true, cx);
+            }
+            if self.editors.model(super::save_conflict::CONFLICT_RESOLUTION_SCHEME, &path).is_some() {
+                let _ = self.read_conflict_resolution_model(scheme, &path, cx);
+            }
+        }
         cx.notify();
     }
 

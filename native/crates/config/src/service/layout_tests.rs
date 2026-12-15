@@ -1,7 +1,7 @@
 //! The layout settings cases (1.151.0, #352790) of configurationModels.test.ts, configurationService.test.ts,
 //! configurationEditing.test.ts and configurationExtensionPoint.test.ts. Left out: the memory layer cases (the port
 //! has no memory layer), the write that waits while another layout becomes active (the port writes at once; a write
-//! naming another layout is the case that stays), and Open Settings of a failed write (`edit_setting` in the app).
+//! naming another layout is the case that stays), and the Open Settings error action (tested in settings_editor_view).
 
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -233,4 +233,28 @@ fn the_core_settings_a_named_layout_can_define() {
         "workbench.sideBar.location",
         "workbench.statusBar.visible",
     ]);
+}
+
+#[test]
+fn layout_file_changes_follow_watches_and_keep_the_same_time_until_content_changes() {
+    let mut fixture = fixture("file-events");
+    let path = "/debug/settings.json";
+    fixture.settings.watch_layout_file(path);
+    assert!(fixture.settings.layout_file_changes().is_empty());
+    fixture.add_layout("debug", "{}");
+    assert_eq!(fixture.settings.layout_file_changes(), [("created", path.into())]);
+    let first = fixture.settings.layout_file(path).unwrap().mtime;
+    assert!(first > 0);
+    fixture.settings.write_layout_file(path, "{}").unwrap();
+    assert!(fixture.settings.layout_file_changes().is_empty());
+    assert_eq!(fixture.settings.layout_file(path).unwrap().mtime, first);
+    fixture.settings.write_layout_file(path, "{ }").unwrap();
+    assert!(fixture.settings.layout_file(path).unwrap().mtime > first);
+    assert_eq!(fixture.settings.layout_file_changes(), [("changed", path.into())]);
+    fixture.store.0.lock().unwrap().remove("debug");
+    assert_eq!(fixture.settings.layout_file_changes(), [("deleted", path.into())]);
+    assert!(fixture.settings.layout_file_changes().is_empty());
+    for invalid in ["/settings.json", "/../settings.json", "/a/b/settings.json", "/a\\b/settings.json"] {
+        assert!(super::layout::layout_id(invalid).is_none());
+    }
 }

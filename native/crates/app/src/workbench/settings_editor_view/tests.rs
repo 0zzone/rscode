@@ -365,3 +365,90 @@ fn the_layout_tab_shows_and_writes_the_settings_of_the_active_named_layout(cx: &
     assert_eq!(in_user_tab.iter().map(|scope| scope_label(scope)).collect::<Vec<_>>(), ["Layout"]);
     assert_eq!(after_layout, (None, Target::UserLocal));
 }
+
+/// preferencesService.ts openLayoutSettings and layoutSettingsFileSystemProvider.ts.
+/// Saving an open document after a switch still addresses its original layout.
+#[gpui::test]
+fn layout_settings_json_saves_and_reverts_the_original_resource(cx: &mut TestAppContext) {
+    use config::service::layout::LAYOUT_SETTINGS_SCHEME as SCHEME;
+    let (workbench, cx) = settings_editor_window(cx);
+    let store = Arc::new(LayoutStore::default());
+    workbench.update(cx, |workbench, _| workbench.settings.lock().unwrap().set_layout_settings_store(store.clone()));
+    set_active_layout(&workbench, Some("Debug"), cx);
+    let path = Path::new("/debug/settings.json");
+    let content = "{\n  // keep me\n  \"workbench.statusBar.visible\": false,\n  \"editor.fontSize\": 83,\n}";
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.set_settings_target(Target::Layout, None, cx);
+        drop(workbench.execute_command(super::super::preferences::OPEN_LAYOUT_SETTINGS, vec![json!({"revealSetting":{"key":"workbench.statusBar.visible","edit":true}})], window, cx));
+        let editor = workbench.editors.model(SCHEME, path).unwrap();
+        assert_eq!(editor.document().language_id, "jsonc");
+        assert!(editor.document().lines.join("\n").contains("workbench.statusBar.visible"));
+        workbench.update_model(SCHEME, path, content, false, cx);
+        drop(workbench.save_model(SCHEME.into(), path.into(), super::super::auto_save::SaveReason::Explicit, cx));
+        assert_eq!(workbench.setting("workbench.statusBar.visible"), false);
+        assert_ne!(workbench.setting("editor.fontSize"), 83);
+        assert_eq!(store.0.lock().unwrap()["debug"], content);
+        workbench.update_model(SCHEME, path, "{}", false, cx);
+        workbench.revert_text_file(SCHEME, path, cx).unwrap();
+        assert_eq!(workbench.editors.model(SCHEME, path).unwrap().document().lines.join("\n"), content);
+    });
+    set_active_layout(&workbench, Some("Review"), cx);
+    workbench.update(cx, |workbench, cx| {
+        workbench.update_model(SCHEME, path, "{}", false, cx);
+        drop(workbench.save_model(SCHEME.into(), path.into(), super::super::auto_save::SaveReason::Explicit, cx));
+        assert!(!workbench.editors.model(SCHEME, path).unwrap().is_dirty());
+        let layouts = store.0.lock().unwrap();
+        assert_eq!(layouts["debug"], "{}");
+        assert!(!layouts.contains_key("review"));
+    });
+}
+
+#[gpui::test]
+fn layout_settings_ui_saves_valid_pending_json_before_editing_and_preserves_invalid_text(cx: &mut TestAppContext) {
+    use config::service::layout::LAYOUT_SETTINGS_SCHEME as SCHEME;
+    let (workbench, cx) = settings_editor_window(cx);
+    let store = Arc::new(LayoutStore::default());
+    workbench.update(cx, |workbench, _| workbench.settings.lock().unwrap().set_layout_settings_store(store.clone()));
+    set_active_layout(&workbench, Some("Debug"), cx);
+    let path = Path::new("/debug/settings.json");
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.set_settings_target(Target::Layout, None, cx);
+        drop(workbench.execute_command(super::super::preferences::OPEN_LAYOUT_SETTINGS, Vec::new(), window, cx));
+        let index = workbench.settings_editor.model.index_of("workbench.statusBar.visible").unwrap();
+        workbench.update_model(SCHEME, path, "{ invalid }", false, cx);
+        workbench.write_setting(index, Some(json!(false)), false, cx);
+        assert!(workbench.editors.model(SCHEME, path).unwrap().is_dirty());
+        assert!(!store.0.lock().unwrap().contains_key("debug"));
+        workbench.update_model(SCHEME, path, r#"{"breadcrumbs.enabled":false}"#, false, cx);
+        workbench.write_setting(index, Some(json!(false)), false, cx);
+    });
+    cx.run_until_parked();
+    let written: serde_json::Value = serde_json::from_str(&store.0.lock().unwrap()["debug"]).unwrap();
+    assert_eq!(written, json!({ "workbench.statusBar.visible": false, "breadcrumbs.enabled": false }));
+}
+
+/// configurationEditing.test.ts: an error action opens the layout whose file
+/// needs repair even if another layout is active when the user clicks it.
+#[gpui::test]
+fn layout_settings_error_action_follows_the_original_layout(cx: &mut TestAppContext) {
+    let (workbench, cx) = settings_editor_window(cx);
+    let store = Arc::new(LayoutStore::default());
+    store.0.lock().unwrap().insert("debug".into(), "{ invalid }".into());
+    workbench.update(cx, |workbench, _| workbench.settings.lock().unwrap().set_layout_settings_store(store.clone()));
+    set_active_layout(&workbench, Some("Debug"), cx);
+    let key = workbench.update(cx, |workbench, cx| {
+        workbench.set_settings_target(Target::Layout, None, cx);
+        let index = workbench.settings_editor.model.index_of("workbench.statusBar.visible").unwrap();
+        workbench.write_setting(index, Some(json!(false)), false, cx);
+        let notification = &workbench.notifications.model.items[0];
+        assert_eq!(notification.primary[0].label, "Open Settings");
+        notification.key
+    });
+    set_active_layout(&workbench, Some("Review"), cx);
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.run_notification_action(key, 0, window, cx);
+        let editor = workbench.editors.model("vscode-layout-settings", Path::new("/debug/settings.json")).unwrap();
+        assert_eq!(editor.document().lines.join("\n"), "{ invalid }");
+        assert!(workbench.editors.model("vscode-layout-settings", Path::new("/review/settings.json")).is_none());
+    });
+}

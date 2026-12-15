@@ -43,7 +43,18 @@ impl LayoutSettings {
 
 /// `getLayoutSettingsResource`: `vscode-layout-settings:/<id>/settings.json`.
 pub fn layout_settings_resource(layout_id: &str) -> String {
-    format!("{LAYOUT_SETTINGS_SCHEME}:/{layout_id}/settings.json")
+    format!("{LAYOUT_SETTINGS_SCHEME}:{}", layout_settings_path(layout_id))
+}
+
+pub fn layout_settings_path(layout_id: &str) -> String {
+    format!("/{layout_id}/settings.json")
+}
+
+/// layoutSettingsFileSystemProvider.ts toLayoutId. Only a single stored layout
+/// owns a settings file. Never resolve a virtual path against the host file system.
+pub fn layout_id(path: &str) -> Option<&str> {
+    let id = path.strip_prefix('/')?.strip_suffix("/settings.json")?;
+    (!id.is_empty() && !id.contains(['/', '\\']) && !matches!(id, "." | "..")).then_some(id)
 }
 
 /// configuration.ts `getValueWithoutLayout`: the value of the most specific scope but the layout, or the default.
@@ -51,10 +62,93 @@ pub fn value_without_layout(inspected: &Inspected) -> Option<Value> {
     [&inspected.workspace_folder.value, &inspected.workspace.value, &inspected.user_local.value, &inspected.application.value, &inspected.default_value].into_iter().find_map(Clone::clone)
 }
 
+/// layoutSettingsFileSystemProvider.ts ITrackedSettingsFile. Repeated reads
+/// keep the same timestamp and consecutive edits in one millisecond still
+/// have distinct modification times.
+pub struct LayoutFile {
+    pub content: String,
+    pub ctime: u64,
+    pub mtime: u64,
+    reported: Option<u64>,
+}
+
+impl LayoutFile {
+    pub fn stat(&self) -> (std::time::SystemTime, u64) {
+        (std::time::UNIX_EPOCH + std::time::Duration::from_millis(self.mtime), self.content.len() as u64)
+    }
+}
+
 impl Settings {
     /// Where layout settings are read from and written to: the application storage of the named layouts.
     pub fn set_layout_settings_store(&mut self, store: Arc<dyn LayoutSettingsStore>) {
         self.layout_store = Some(store);
+    }
+
+    /// Virtual JSONC files are bound to the layout in the URI, including
+    /// when a different layout has become active since the editor opened.
+    pub fn layout_file(&mut self, path: &str) -> Option<&LayoutFile> {
+        self.tracked_layout_file(layout_id(path)?)
+    }
+
+    fn tracked_layout_file(&mut self, id: &str) -> Option<&LayoutFile> {
+        let content = self.layout_store.as_ref()?.get_settings(id)?;
+        let now = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
+        let file = match self.layout_files.entry(id.to_owned()) {
+            std::collections::hash_map::Entry::Vacant(entry) => {
+                let time = now();
+                entry.insert(LayoutFile { content, ctime: time, mtime: time, reported: Some(time) })
+            }
+            std::collections::hash_map::Entry::Occupied(entry) => {
+                let file = entry.into_mut();
+                if file.ctime == 0 || file.content != content {
+                    file.content = content;
+                    file.mtime = now().max(file.mtime + 1);
+                    if file.ctime == 0 {
+                        file.ctime = file.mtime;
+                    }
+                }
+                file
+            }
+        };
+        Some(file)
+    }
+
+    /// A watch may precede the layout's creation. A missing file has no
+    /// reported modification time until its first Added event.
+    pub fn watch_layout_file(&mut self, path: &str) {
+        if self.layout_file(path).is_none() && let Some(id) = layout_id(path) {
+            self.layout_files.entry(id.to_owned()).or_insert_with(|| LayoutFile { content: String::new(), ctime: 0, mtime: 0, reported: None });
+        }
+    }
+
+    /// layoutSettingsFileSystemProvider.ts refresh. Reading a change before
+    /// the storage event arrives must not consume the change notification.
+    pub fn layout_file_changes(&mut self) -> Vec<(&'static str, String)> {
+        let mut changes = Vec::new();
+        let ids: Vec<_> = self.layout_files.keys().cloned().collect();
+        for id in ids {
+            let time = self.tracked_layout_file(&id).map(|file| file.mtime);
+            let file = self.layout_files.get_mut(&id).expect("a tracked layout");
+            if file.reported != time {
+                let kind = match (file.reported, time) {
+                    (None, _) => "created",
+                    (_, None) => "deleted",
+                    _ => "changed",
+                };
+                file.reported = time;
+                if time.is_none() {
+                    file.content = String::new();
+                }
+                changes.push((kind, layout_settings_path(&id)));
+            }
+        }
+        changes
+    }
+
+    pub fn write_layout_file(&mut self, path: &str, content: &str) -> Result<(), String> {
+        let id = layout_id(path).ok_or("The resource is a folder.")?;
+        self.layout_file(path).ok_or("The layout does not exist.")?;
+        self.layout_store.as_ref().ok_or("The layout does not exist.")?.set_settings(id, content)
     }
 
     /// `layoutSettings`: the named layout active in the window, `None` while no named layout is.
@@ -127,11 +221,7 @@ impl Settings {
         let store = self.layout_store.clone().ok_or_else(|| format!("Unable to write {key} to Layout Settings because no named layout is active."))?;
         let content = store.get_settings(&active.id).ok_or_else(|| format!("Unable to write {key} to Layout Settings because no named layout is active."))?;
         let content = if content.trim().is_empty() { "{}".to_owned() } else { content };
-        let mut errors = Vec::new();
-        json::parse(&content, &mut errors, ParseOptions { allow_trailing_comma: true, allow_empty_content: true, ..ParseOptions::default() });
-        if !errors.is_empty() {
-            return error("Unable to write into layout settings. Please open the layout settings to correct errors/warnings in it and try again.".into());
-        }
+        validate_layout_content(&content)?;
         let options = formatting_options(&content, &self.configuration, Path::new(""));
         if let Some(edit) = set_property(&content, &[Segment::Key(key.to_owned())], value, &options).first() {
             let new_content = format!("{}{}{}", &content[..edit.offset], edit.content, &content[edit.offset + edit.length..]);
@@ -152,6 +242,16 @@ impl Settings {
         let layout = self.layout.as_ref().map(|layout| layout.id.clone());
         Some(self.update_layout_value(key, value.as_ref(), layout.as_deref(), &[]))
     }
+}
+
+/// configurationEditing.ts hasParseErrors, before saving a dirty layout file or editing a stored one.
+pub fn validate_layout_content(content: &str) -> Result<(), String> {
+    let mut errors = Vec::new();
+    json::parse(content, &mut errors, ParseOptions { allow_trailing_comma: true, allow_empty_content: true, ..ParseOptions::default() });
+    if !errors.is_empty() {
+        return Err("Unable to write into layout settings. Please open the layout settings to correct errors/warnings in it and try again.".into());
+    }
+    Ok(())
 }
 
 /// configurationModels.ts `toLayoutSettings`: each key of the model and its value.

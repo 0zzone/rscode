@@ -71,7 +71,7 @@ impl Workbench {
         true
     }
 
-    fn enter_modal_group(&mut self, window: &Window, cx: &App) {
+    pub(super) fn enter_modal_group(&mut self, window: &Window, cx: &App) {
         if !self.modal_group_open() {
             self.editor_groups.modal_previous_focus = window.focused(cx);
         }

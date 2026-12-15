@@ -101,6 +101,45 @@ fn part_json(state: &PartsLayoutState, part: Part) -> Value {
     state.part_json(part)
 }
 
+/// layoutSettingsFileSystemProvider.ts refresh: another window's write
+/// reloads a clean file, but conflicts with a dirty model on save.
+#[gpui::test]
+fn layout_settings_json_follows_storage_and_detects_conflicting_saves(cx: &mut TestAppContext) {
+    use config::service::layout::{LAYOUT_SETTINGS_SCHEME as SCHEME, layout_settings_path};
+    use super::super::auto_save::SaveReason;
+    let (window, cx) = window("layout-json", &[], cx);
+    let id = create(&window, "Debug", cx);
+    let path = std::path::PathBuf::from(layout_settings_path(&id));
+    run(&window, super::super::preferences::OPEN_LAYOUT_SETTINGS, cx);
+    let first = json!({ "workbench.statusBar.visible": false });
+    store_from_other_window(&window, &id, "settings", &first);
+    window.workbench.update(cx, |workbench, cx| {
+        workbench.named_layouts_changed_elsewhere(cx);
+        let editor = workbench.editors.model(SCHEME, &path).unwrap();
+        assert_eq!(editor.document().lines.join("\n"), first.to_string());
+        assert!(!editor.is_dirty());
+        assert_eq!(workbench.setting("workbench.statusBar.visible"), false);
+        workbench.update_model(SCHEME, &path, "{ /* local */ }", false, cx);
+    });
+    let second = json!({ "workbench.statusBar.visible": true });
+    store_from_other_window(&window, &id, "settings", &second);
+    window.workbench.update(cx, |workbench, cx| {
+        workbench.named_layouts_changed_elsewhere(cx);
+        drop(workbench.save_model(SCHEME.into(), path.clone(), SaveReason::Explicit, cx));
+        let editor = workbench.editors.model(SCHEME, &path).unwrap();
+        assert_eq!(editor.document().lines.join("\n"), "{ /* local */ }");
+        assert!(editor.is_dirty());
+        assert_eq!(stored(&window, &id, "settings"), Some(second.clone()));
+        workbench.read_conflict_resolution_model(SCHEME, &path, cx).unwrap();
+        let other = workbench.editors.model(super::super::save_conflict::CONFLICT_RESOLUTION_SCHEME, &path).unwrap();
+        assert_eq!(other.document().lines.join("\n"), second.to_string());
+        workbench.revert_text_file(SCHEME, &path, cx).unwrap();
+        workbench.update_model(SCHEME, &path, "{}", false, cx);
+        drop(workbench.save_model(SCHEME.into(), path.clone(), SaveReason::Explicit, cx));
+        assert_eq!(stored(&window, &id, "settings"), Some(json!({})));
+    });
+}
+
 #[gpui::test]
 fn creating_a_layout_makes_it_the_active_layout_and_switching_saves_the_layout_that_was_active_and_applies_the_other_one_also_the_default_layout(cx: &mut TestAppContext) {
     let (window, cx) = window("create-switch", &[], cx);
@@ -262,6 +301,18 @@ fn lists_the_default_layout_first_and_the_others_by_name_also_those_that_another
     let shown = parts(&window, cx);
     assert_eq!((renamed, layouts), (true, vec!["Default".to_owned(), "Alpha".to_owned(), "Beta".to_owned(), "Gamma".to_owned()]));
     assert_eq!((shown.side_bar, shown.panel.visible, shown.panel_position, editor_groups(&window, cx)), (expected.side_bar, true, Position::Right, single_group));
+}
+
+#[gpui::test]
+fn restored_layout_hides_both_bars_until_the_window_returns_to_default(cx: &mut TestAppContext) {
+    let name = format!("{LAYOUT_PREFIX}restored.name");
+    let settings = format!("{LAYOUT_PREFIX}restored.settings");
+    let hidden = r#"{"workbench.statusBar.visible":false,"workbench.activityBar.location":"hidden"}"#;
+    let (window, cx) = window("restore-bars", &[(&name, "Debug"), (&settings, hidden), (ACTIVE_KEY, "restored")], cx);
+    let bars = |cx: &mut VisualTestContext| window.workbench.read_with(cx, |workbench, _| (workbench.is_status_bar_visible(), workbench.is_part_visible(Part::ActivityBar)));
+    assert_eq!(bars(cx), (false, false));
+    assert!(switch(&window, "default", cx));
+    assert_eq!(bars(cx), (true, true));
 }
 
 #[gpui::test]

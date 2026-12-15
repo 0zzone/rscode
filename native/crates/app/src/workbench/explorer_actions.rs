@@ -461,6 +461,11 @@ impl Workbench {
         match settings.update_value_derived(key, Some(&value)) {
             Ok(change) if !change.is_empty() => self.host.send_configuration_change(&settings, &change),
             Ok(_) => {}
+            Err(error) if settings.is_active_layout_setting(key) => {
+                let id = settings.layout_settings().expect("active layout").id.clone();
+                drop(settings);
+                self.layout_write_error(&id, error);
+            }
             Err(error) => eprintln!("writing {key}: {error}"),
         }
     }
