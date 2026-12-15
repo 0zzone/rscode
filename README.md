@@ -142,27 +142,29 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-**RSCode looks up 979 of 2903 detected UI strings in the selected language pack (33.7%).** The estimate matches English text in RSCode against VS Code 1.150.0 messages. It skips omitted features and checks command and view IDs against the source. It counts shared text once, even if some uses still show English.
+**RSCode checks the selected language pack at 5347 of 7749 detected UI sites (69%).** A command in the palette and the same command in a menu count separately. Across 5456 distinct English messages, 4217 have at least one lookup.
 
-Pack coverage measures how many of those lookups return a translation. UI coverage uses all detected strings, including those RSCode still displays in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).
+These estimates match the port against VS Code 1.150.0 and skip features marked removed or inapplicable in the ledger. The [offline inventory](port/tools/readme-translation.ts) flags 2402 possible missing lookups. Another 5013 unmatched strings await review and are excluded from both percentages. Run `bun port/tools/readme-translation.ts --inventory` to see each use.
 
-| Language | Version | Pack coverage | UI coverage |
+Pack coverage shows how many lookup sites have a translation. Estimated UI coverage divides the same count by all matched sites, including those still in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).
+
+| Language | Version | Pack coverage | Estimated UI coverage |
 |---|---|---:|---|
-| 中文(繁體) (zh-tw) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| 中文(简体) (zh-cn) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| 日本語 (ja) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| 한국어 (ko) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| Deutsch (de) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| français (fr) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| español (es) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| русский (ru) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| italiano (it) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| português (Brasil) (pt-br) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| Türkçe (tr) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| čeština (cs) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| polski (pl) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| norsk bokmål (nb) | 1.0.0 | 969 / 979 (99%) | `██████░░░░░░░░░░░░░░` 33.4% |
-| Tiếng Việt (vi) | 1.0.0 | 969 / 979 (99%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| 中文(繁體) (zh-tw) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| 中文(简体) (zh-cn) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| 日本語 (ja) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| 한국어 (ko) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| Deutsch (de) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| français (fr) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| español (es) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| русский (ru) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| italiano (it) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| português (Brasil) (pt-br) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| Türkçe (tr) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| čeština (cs) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| polski (pl) | 1.148.0 | 5315 / 5347 (99.4%) | `█████████████░░░░░░░` 68.6% |
+| norsk bokmål (nb) | 1.0.0 | 3787 / 5347 (70.8%) | `█████████░░░░░░░░░░░` 48.9% |
+| Tiếng Việt (vi) | 1.0.0 | 3421 / 5347 (64%) | `████████░░░░░░░░░░░░` 44.1% |
 <!-- translation:end -->
 
 ## Cost
