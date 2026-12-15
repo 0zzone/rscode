@@ -18,10 +18,6 @@ use crate::quick_input::{Entry, Item, Kind, QuickInput};
 use crate::tasks::configuration::{CUSTOMIZED_TASK_TYPE, Task};
 use crate::workbench::editor_options::{INSERT_SPACES, TAB_SIZE};
 
-/// `TaskService.requestTrust`.
-/// The `tasksJsonComment` a new tasks.json starts with.
-const TASKS_JSON_COMMENT: &str = "\t// See https://go.microsoft.com/fwlink/?LinkId=733558 \n\t// for the documentation about the tasks.json format";
-
 impl Workbench {
     /// `_trust`: in an untrusted workspace the workspace trust request comes first; `run` only once trusted.
     pub(super) fn with_task_trust(&mut self, window: &mut Window, cx: &mut Context<Self>, run: impl FnOnce(&mut Self, &mut Window, &mut Context<Self>) -> Outcome + 'static) -> Outcome {
@@ -358,7 +354,8 @@ fn group_kind(group: &Value) -> Value {
 /// The content of a new tasks.json holding `task`, tabs turned into spaces with `editor.insertSpaces`.
 pub(super) fn new_tasks_json(task: &Value, insert_spaces: bool, tab_size: usize) -> String {
     let value = json!({ "version": "2.0.0", "tasks": [task] });
-    let content = format!("{{\n{TASKS_JSON_COMMENT}{}", &stringify_tabs(&value)[1..]);
+    let comment = crate::nls::localize_key(Some("vs/workbench/contrib/tasks/browser/abstractTaskService#tasksJsonComment"), "\t// See https://go.microsoft.com/fwlink/?LinkId=733558 \n\t// for the documentation about the tasks.json format");
+    let content = format!("{{\n{comment}{}", &stringify_tabs(&value)[1..]);
     if !insert_spaces {
         return content;
     }

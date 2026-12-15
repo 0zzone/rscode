@@ -767,6 +767,9 @@
 			"codeActionWithKb": "Vis kodehandlinger ({0})",
 			"preferredcodeActionWithKb": "Vis kodehandlinger. Foretrukket hurtigløsning er tilgjengelig ({0})"
 		},
+		"vs/editor/contrib/codelens/browser/codelensController": {
+			"placeHolder": "Velg en kommando"
+		},
 		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
 			"hoverAccessibilityColorParticipant": "Det finnes en fargevelger her."
 		},
@@ -1187,6 +1190,7 @@
 			"action.unicodeHighlight.disableHighlightingOfAmbiguousCharacters": "Deaktiver utheving av tvetydige tegn",
 			"action.unicodeHighlight.disableHighlightingOfInvisibleCharacters": "Deaktiver utheving av usynlige tegn",
 			"action.unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters": "Deaktiver utheving av tegn utenfor det grunnleggende ASCII-tegnsettet",
+			"unicodeHighlight.adjustSettings": "Juster innstillinger",
 			"unicodeHighlight.allowCommonCharactersInLanguage": "Tillat Unicode-tegn som er vanligere på språket «{0}».",
 			"unicodeHighlight.characterIsAmbiguous": "Tegnet {0} kan forveksles med tegnet {1}, som er vanligere i kildekode.",
 			"unicodeHighlight.characterIsAmbiguousASCII": "Tegnet {0} kan forveksles med ASCII-tegnet {1}, som er vanligere i kildekode.",
@@ -3536,6 +3540,8 @@
 			"startDebugTextMate": "Start logging av TextMate-syntaksgrammatikk"
 		},
 		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Vis mindre",
+			"commentBody.showMore": "Vis mer",
 			"commentToggleReaction": "Legg til eller fjern reaksjon"
 		},
 		"vs/workbench/contrib/comments/browser/commentReply": {
@@ -3610,6 +3616,10 @@
 			"noComments": "Det er ingen kommentarer i dette arbeidsområdet ennå."
 		},
 		"vs/workbench/contrib/comments/browser/commentsTreeViewer": {
+			"commentLine": "[Ln {0}]",
+			"commentRange": "[Ln {0}-{1}]",
+			"commentsCountReplies": "{0} svar",
+			"commentsCountReply": "1 svar",
 			"lastReplyFrom": "Siste svar fra {0}"
 		},
 		"vs/workbench/contrib/comments/browser/commentsView": {
@@ -3952,6 +3962,9 @@
 			"miOpenConfigurations": "&&Åpne konfigurasjoner",
 			"openLaunchConfigDescription": "Åpner filen som brukes til å konfigurere hvordan programmet feilsøkes",
 			"startAdditionalSession": "Start en økt til"
+		},
+		"vs/workbench/contrib/debug/browser/disassemblyView": {
+			"instructionNotAvailable": "Disassemblering er ikke tilgjengelig."
 		},
 		"vs/workbench/contrib/debug/browser/repl": {
 			"clearRepl": "Tøm konsollen",
@@ -5908,8 +5921,12 @@
 			"diffModified": "Endrede linjer"
 		},
 		"vs/workbench/contrib/scm/browser/quickDiffWidget": {
+			"change": "{0} – {1} av {2} endring",
+			"changes": "{0} – {1} av {2} endringer",
 			"miGotoNextChange": "&&Neste endring",
-			"miGotoPreviousChange": "Fo&&rrige endring"
+			"miGotoPreviousChange": "Fo&&rrige endring",
+			"multiChange": "{0} av {1} endring",
+			"multiChanges": "{0} av {1} endringer"
 		},
 		"vs/workbench/contrib/scm/browser/scm.contribution": {
 			"alwaysShowActions": "Avgjør om handlinger på raden alltid vises i kildekontrollvisningen.",
@@ -6404,7 +6421,8 @@
 			"customizeParseErrors": "Det er feil i gjeldende oppgavekonfigurasjon. Rett feilene før du tilpasser en oppgave.",
 			"selectProblemMatcher": "Velg hvilke typer feil og advarsler det skal søkes etter i utdataene fra oppgaven",
 			"taskQuickPick.userSettings": "Bruker",
-			"taskRunningRemovingFolder": "Oppgaven «{0}» kjører."
+			"taskRunningRemovingFolder": "Oppgaven «{0}» kjører.",
+			"tasksJsonComment": "\t// Se https://go.microsoft.com/fwlink/?LinkId=733558 \n\t// for dokumentasjon av formatet til tasks.json"
 		},
 		"vs/workbench/contrib/tasks/browser/runAutomaticTasks": {
 			"workbench.action.tasks.manageAutomaticRunning": "Administrer automatiske oppgaver"

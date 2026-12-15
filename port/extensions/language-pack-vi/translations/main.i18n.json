@@ -769,6 +769,9 @@
 			"codeActionWithKb": "Hiển thị thao tác mã ({0})",
 			"preferredcodeActionWithKb": "Hiển thị thao tác mã. Có cách sửa nhanh ưu tiên ({0})"
 		},
+		"vs/editor/contrib/codelens/browser/codelensController": {
+			"placeHolder": "Chọn một lệnh"
+		},
 		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
 			"hoverAccessibilityColorParticipant": "Có bộ chọn màu ở đây."
 		},
@@ -1189,6 +1192,7 @@
 			"action.unicodeHighlight.disableHighlightingOfAmbiguousCharacters": "Tắt tô sáng các ký tự dễ nhầm lẫn",
 			"action.unicodeHighlight.disableHighlightingOfInvisibleCharacters": "Tắt tô sáng các ký tự vô hình",
 			"action.unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters": "Tắt tô sáng các ký tự ngoài bộ ASCII cơ bản",
+			"unicodeHighlight.adjustSettings": "Điều chỉnh cài đặt",
 			"unicodeHighlight.allowCommonCharactersInLanguage": "Cho phép các ký tự Unicode phổ biến hơn trong ngôn ngữ \"{0}\".",
 			"unicodeHighlight.characterIsAmbiguous": "Ký tự {0} có thể bị nhầm với ký tự {1} thường gặp hơn trong mã nguồn.",
 			"unicodeHighlight.characterIsAmbiguousASCII": "Ký tự {0} có thể bị nhầm với ký tự ASCII {1} thường gặp hơn trong mã nguồn.",
@@ -3538,6 +3542,8 @@
 			"startDebugTextMate": "Bắt đầu ghi nhật ký ngữ pháp cú pháp TextMate"
 		},
 		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentBody.showLess": "Thu gọn",
+			"commentBody.showMore": "Hiển thị thêm",
 			"commentToggleReaction": "Bật/tắt cảm xúc"
 		},
 		"vs/workbench/contrib/comments/browser/commentReply": {
@@ -3612,6 +3618,10 @@
 			"noComments": "Chưa có bình luận nào trong không gian làm việc này."
 		},
 		"vs/workbench/contrib/comments/browser/commentsTreeViewer": {
+			"commentLine": "[Dòng {0}]",
+			"commentRange": "[Dòng {0}-{1}]",
+			"commentsCountReplies": "{0} phản hồi",
+			"commentsCountReply": "1 phản hồi",
 			"lastReplyFrom": "Phản hồi gần nhất từ {0}"
 		},
 		"vs/workbench/contrib/comments/browser/commentsView": {
@@ -3954,6 +3964,9 @@
 			"miOpenConfigurations": "Mở &&cấu hình",
 			"openLaunchConfigDescription": "Mở tệp dùng để cấu hình cách gỡ lỗi chương trình của bạn",
 			"startAdditionalSession": "Bắt đầu phiên khác"
+		},
+		"vs/workbench/contrib/debug/browser/disassemblyView": {
+			"instructionNotAvailable": "Không có mã hợp ngữ."
 		},
 		"vs/workbench/contrib/debug/browser/repl": {
 			"clearRepl": "Xóa bảng điều khiển",
@@ -5910,8 +5923,12 @@
 			"diffModified": "Các dòng đã thay đổi"
 		},
 		"vs/workbench/contrib/scm/browser/quickDiffWidget": {
+			"change": "{0} - thay đổi {1} trong số {2} thay đổi",
+			"changes": "{0} - thay đổi {1} trong số {2} thay đổi",
 			"miGotoNextChange": "Thay đổi tiế&&p theo",
-			"miGotoPreviousChange": "Thay đổi t&&rước"
+			"miGotoPreviousChange": "Thay đổi t&&rước",
+			"multiChange": "Thay đổi {0} trong số {1} thay đổi",
+			"multiChanges": "Thay đổi {0} trong số {1} thay đổi"
 		},
 		"vs/workbench/contrib/scm/browser/scm.contribution": {
 			"alwaysShowActions": "Luôn hiện các thao tác nội dòng trong chế độ xem Quản lý mã nguồn.",
@@ -6406,7 +6423,8 @@
 			"customizeParseErrors": "Cấu hình tác vụ hiện tại có lỗi. Hãy sửa lỗi trước khi tùy chỉnh tác vụ.",
 			"selectProblemMatcher": "Chọn loại lỗi và cảnh báo cần tìm khi quét đầu ra của tác vụ",
 			"taskQuickPick.userSettings": "Người dùng",
-			"taskRunningRemovingFolder": "Tác vụ '{0}' đang chạy."
+			"taskRunningRemovingFolder": "Tác vụ '{0}' đang chạy.",
+			"tasksJsonComment": "\t// Xem https://go.microsoft.com/fwlink/?LinkId=733558 \n\t// để biết tài liệu về định dạng tasks.json"
 		},
 		"vs/workbench/contrib/tasks/browser/runAutomaticTasks": {
 			"workbench.action.tasks.manageAutomaticRunning": "Quản lý tác vụ tự động"

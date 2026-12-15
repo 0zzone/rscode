@@ -469,7 +469,7 @@ fn hover_message(dto: &Value, kb: &str) -> Value {
 
 /// htmlContent.ts `escapeMarkdownLinkDestination`: blanks and controls percent-encoded, `\()<>` escaped, so the url
 /// cannot close the trusted link and start another.
-fn escape_link_destination(target: &str) -> String {
+pub(super) fn escape_link_destination(target: &str) -> String {
     let mut escaped = String::new();
     for character in target.chars() {
         match character {
@@ -490,7 +490,7 @@ fn escape_link_destination(target: &str) -> String {
 }
 
 /// htmlContent.ts `escapeMarkdownLinkTitle`: line breaks as spaces, NUL replaced, `&\"()` and tabs as character references.
-fn escape_link_title(title: &str) -> String {
+pub(super) fn escape_link_title(title: &str) -> String {
     let mut escaped = String::new();
     for character in title.replace("\r\n", " ").replace(['\r', '\n'], " ").chars() {
         match character {
@@ -531,7 +531,7 @@ fn escape_markdown(text: &str) -> String {
 }
 
 /// `escapeMarkdownLinkText`: line breaks as spaces, all ASCII punctuation escaped.
-fn escape_link_text(text: &str) -> String {
+pub(super) fn escape_link_text(text: &str) -> String {
     let mut escaped = String::new();
     for character in text.replace("\r\n", " ").replace(['\r', '\n'], " ").chars() {
         if character.is_ascii_punctuation() {

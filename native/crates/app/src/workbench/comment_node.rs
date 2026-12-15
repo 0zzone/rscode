@@ -235,7 +235,11 @@ impl Workbench {
                 }
                 cx.notify();
             }))
-            .child(if collapsed { "Show More" } else { "Show Less" });
+            .child(if collapsed {
+                crate::nls::localize_key(Some("vs/workbench/contrib/comments/browser/commentNode#commentBody.showMore"), "Show More").into_owned()
+            } else {
+                crate::nls::localize_key(Some("vs/workbench/contrib/comments/browser/commentNode#commentBody.showLess"), "Show Less").into_owned()
+            });
         div().child(body).child(div().flex().child(toggle)).into_any_element()
     }
 

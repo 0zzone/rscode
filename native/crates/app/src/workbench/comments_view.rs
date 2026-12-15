@@ -518,8 +518,8 @@ impl Workbench {
         };
         let now = chrono::Utc::now().timestamp_millis();
         let range = thread.range.as_ref().map(|range| match (range["startLineNumber"].as_u64(), range["endLineNumber"].as_u64()) {
-            (Some(start), Some(end)) if start != end => format!("[Ln {start}-{end}]"),
-            (start, _) => format!("[Ln {}]", start.unwrap_or(1)),
+            (Some(start), Some(end)) if start != end => crate::nls::localize_args("vs/workbench/contrib/comments/browser/commentsTreeViewer#commentRange", "[Ln {0}-{1}]", &[&start.to_string(), &end.to_string()]),
+            (start, _) => crate::nls::localize_args("vs/workbench/contrib/comments/browser/commentsTreeViewer#commentLine", "[Ln {0}]", &[&start.unwrap_or(1).to_string()]),
         });
         let first_line = div()
             .debug_selector(|| "comments-thread-line".into())
@@ -536,10 +536,7 @@ impl Workbench {
             .child(actions);
         let replies = (thread.comments.len() > 1).then(|| {
             let last = &thread.comments[thread.comments.len() - 1];
-            let count = match thread.comments.len() {
-                2 => "1 reply".to_owned(),
-                count => format!("{} replies", count - 1),
-            };
+            let count = reply_count(thread.comments.len() - 1);
             div()
                 .h(px(ROW_HEIGHT))
                 .flex()
@@ -776,4 +773,20 @@ mod tests {
         assert!(!filters("!cid", true).thread_visible(&resolved, false));
         assert!(filters(" ! ann ", true).thread_visible(&resolved, false));
     }
+}
+
+fn reply_count(replies: usize) -> String {
+    match replies {
+        1 => crate::nls::localize_key(Some("vs/workbench/contrib/comments/browser/commentsTreeViewer#commentsCountReply"), "1 reply").into_owned(),
+        count => crate::nls::localize_args("vs/workbench/contrib/comments/browser/commentsTreeViewer#commentsCountReplies", "{0} replies", &[&count.to_string()]),
+    }
+}
+
+#[test]
+fn localized_reply_count_uses_separate_singular_and_plural_keys() {
+    let _pack = crate::nls::test_pack::set(serde_json::json!({ "vs/workbench/contrib/comments/browser/commentsTreeViewer": {
+        "commentsCountReply": "Jedna odpowiedź", "commentsCountReplies": "Odpowiedzi: {0}"
+    }}));
+    assert_eq!(reply_count(1), "Jedna odpowiedź");
+    assert_eq!(reply_count(3), "Odpowiedzi: 3");
 }
