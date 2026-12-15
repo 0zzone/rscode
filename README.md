@@ -22,7 +22,7 @@
 
 ![RSCode with the VS Code source open, dark theme](port/assets/screenshot.png)
 
-VS Code 1.150.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
+VS Code 1.151.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
 
 Extensions come from Open VSX, and more VS Code galleries can be added as stores.
 
@@ -61,14 +61,14 @@ Release builds with default settings, the same built-in extensions in RSCode and
 ## Coverage
 
 <!-- coverage:start -->
-**635 of 637 items done (99%).** 440 of the 442 parts of VS Code 1.150.0 the port covers match upstream 1:1. The other 2 work, with open gaps listed below. 156 more parts are left out on purpose. A part is one upstream folder: a feature, a service or a built-in extension; a work item is one row of a milestone's work (Linux, Windows, the uplift). Both are counted from the port's ledger, [port/ledger.md](port/ledger.md) and [port/ledger/](port/ledger).
+**635 of 669 items done (94%).** 440 of the 442 parts of VS Code 1.151.0 the port covers match upstream 1:1. The other 2 work, with open gaps listed below. 32 work items are still open: 32 for the VS Code 1.151.0 uplift. 156 more parts are left out on purpose. A part is one upstream folder: a feature, a service or a built-in extension; a work item is one row of a milestone's work (Linux, Windows, the uplift). Both are counted from the port's ledger, [port/ledger.md](port/ledger.md) and [port/ledger/](port/ledger).
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"pie1": "#2da44e", "pie2": "#d4a72c", "pie3": "#cf222e", "pie4": "#8c959f", "pieStrokeColor": "#ffffff", "pieOuterStrokeColor": "#ffffff", "pieSectionTextColor": "#ffffff", "pieLegendTextColor": "#8c959f", "pieTitleTextColor": "#8c959f"}}}%%
 pie showData
     "Matches VS Code 1:1" : 440
     "Works, with open gaps" : 2
-    "Work items still open" : 0
+    "Work items still open" : 32
     "Left out on purpose" : 156
 ```
 
@@ -96,6 +96,7 @@ pie showData
 
 | Milestone work | Done | Open | Progress |
 |---|---:|---:|---|
+| M33 uplift | 0 | 32 | `░░░░░░░░░░░░░░░░░░░░` 0% |
 | M23 Linux | 33 | 0 | `████████████████████` 100% |
 | M24 Windows | 36 | 0 | `████████████████████` 100% |
 | M21 uplift | 54 | 0 | `████████████████████` 100% |
@@ -159,8 +160,8 @@ Counted from the agent session logs, each call once; cost at OpenRouter list pri
 Rust (stable) with [cargo-gc](https://cargo-gc.leostera.dev) 0.2.0, [Bun](https://bun.sh) 1.4.5, Node.js 24 and [Zig](https://ziglang.org) 0.17 (it builds the terminal's libghostty-vt):
 
 ```sh
-git clone --branch 1.150.0 --depth 1 https://github.com/microsoft/vscode upstream
-(cd upstream && npx -y pnpm@12.16.0 install && npx -y pnpm@12.16.0 run compile)
+git clone --branch release/1.151 --depth 1 https://github.com/microsoft/vscode upstream
+(cd upstream && npx -y pnpm@12.26.0 install && npx -y pnpm@12.26.0 run compile)
 cargo install cargo-gc --version 0.2.0 --locked
 bun port/tools/build-exthost
 (cd native && cargo gc build --release -p app)
