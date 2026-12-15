@@ -297,6 +297,7 @@ fn change_color_and_change_icon_commands_open_the_appearance_editor_on_their_row
         workbench.execute_command("workbench.action.terminal.changeIconActiveTab", Vec::new(), window, cx);
         assert!(workbench.appearance_editor.open);
         assert_eq!(workbench.appearance_editor.focused, FocusTarget::Icon(0));
+        assert!(workbench.appearance_editor.name.selected_range().is_empty(), "Change Icon leaves the name unselected");
         editor_key(workbench, "escape", window, cx);
     });
     cx.run_until_parked();

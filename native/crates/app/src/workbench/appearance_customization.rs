@@ -242,7 +242,9 @@ impl Workbench {
         editor.same_name = same_name;
         editor.name_changed = false;
         editor.name = InputBox::new(initial_name);
-        editor.name.select_all();
+        if initial_control.is_none() {
+            editor.name.select_all();
+        }
         editor.name_view = InputView::default();
         editor.initial_color = initial_color.clone();
         editor.initial_icon = initial_icon.clone();
