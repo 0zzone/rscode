@@ -142,25 +142,27 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 ## Translation
 
 <!-- translation:start -->
-**1553 of 3177 UI strings of the port go through the display language (48%).** The port takes its translations from the language packs of the 13 languages VS Code 1.150.0 ships, the latest on Open VSX, and ships packs of its own for norsk bokmål, Tiếng Việt (`port/extensions/language-pack-*`). The rest of the UI shows English in every language. A UI string is a string the port shows that equals one of upstream's `localize` messages.
+**RSCode looks up 979 of 2903 detected UI strings in the selected language pack (33.7%).** The estimate matches English text in RSCode against VS Code 1.150.0 messages. It skips omitted features and checks command and view IDs against the source. It counts shared text once, even if some uses still show English.
 
-| Language | Pack | Translated |
-|---|---|---|
-| 中文(繁體) (zh-tw) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| 中文(简体) (zh-cn) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| 日本語 (ja) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| 한국어 (ko) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| Deutsch (de) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| français (fr) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| español (es) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| русский (ru) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| italiano (it) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| português (Brasil) (pt-br) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| Türkçe (tr) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| čeština (cs) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| polski (pl) | 1.148.0 | `█████████░░░░░░░░░░░` 48% |
-| norsk bokmål (nb) | 1.0.0 | `█████████░░░░░░░░░░░` 48% |
-| Tiếng Việt (vi) | 1.0.0 | `█████████░░░░░░░░░░░` 48% |
+Pack coverage measures how many of those lookups return a translation. UI coverage uses all detected strings, including those RSCode still displays in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).
+
+| Language | Version | Pack coverage | UI coverage |
+|---|---|---:|---|
+| 中文(繁體) (zh-tw) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| 中文(简体) (zh-cn) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| 日本語 (ja) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| 한국어 (ko) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| Deutsch (de) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| français (fr) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| español (es) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| русский (ru) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| italiano (it) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| português (Brasil) (pt-br) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| Türkçe (tr) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| čeština (cs) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| polski (pl) | 1.148.0 | 971 / 979 (99.2%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| norsk bokmål (nb) | 1.0.0 | 969 / 979 (99%) | `██████░░░░░░░░░░░░░░` 33.4% |
+| Tiếng Việt (vi) | 1.0.0 | 969 / 979 (99%) | `██████░░░░░░░░░░░░░░` 33.4% |
 <!-- translation:end -->
 
 ## Cost

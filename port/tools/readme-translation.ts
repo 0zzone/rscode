@@ -4,44 +4,54 @@
 // Needs upstream/ and the network (Open VSX); run after a change to the strings that go through app/src/nls.rs or to
 // a pack of port/extensions/language-pack-*:
 // bun port/tools/readme-translation.ts
-// shortcut: a port UI string is a Rust string literal of app/src (tests left out) or a reference command palette or
-// nlsKeys title that equals an upstream `localize` message; strings built with format! are not counted.
+// Approximation: literal command and view ids stand in for runtime registrations. Dynamically assembled strings
+// are outside the scan. Count each English text once, including when several units share it.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { readLedger } from './ledger.ts';
 import { vscodeSrc } from './vscode-src.ts';
 
 const root = join(import.meta.dir, '../..');
-const version = JSON.parse(readFileSync(join(vscodeSrc, 'package.json'), 'utf8')).version;
-// build/lib/i18n.ts `defaultLanguages` then `extraLanguages`, by their language pack ids.
-const packIds = ['zh-hant', 'zh-hans', 'ja', 'ko', 'de', 'fr', 'es', 'ru', 'it', 'pt-BR', 'tr', 'cs', 'pl'];
+if (import.meta.main) {
+	const version = JSON.parse(readFileSync(join(vscodeSrc, 'package.json'), 'utf8')).version;
+	// build/lib/i18n.ts `defaultLanguages` then `extraLanguages`, by their language pack ids.
+	const packIds = ['zh-hant', 'zh-hans', 'ja', 'ko', 'de', 'fr', 'es', 'ru', 'it', 'pt-BR', 'tr', 'cs', 'pl'];
 
-const index = upstreamIndex();
-const ported = portStrings();
-const routed = [...ported.values()].filter(string => string.routed);
-const ownPacks = ownLanguagePacks();
-checkPlaceholders(ownPacks);
-const packs = [...(await Promise.all(packIds.map(languagePack))), ...ownPacks];
+	const index = upstreamIndex();
+	const app = join(root, 'native/crates/app/src');
+	const reference = JSON.parse(readFileSync(join(app, 'command_palette/reference-commands.json'), 'utf8'));
+	const sources = files(app, '.rs')
+		.filter(file => !/(^|\/)tests?(\.rs|\/)|_tests\.rs$|\/(scroll_frame_time|retained_check)\.rs$/.test(relative(app, file)))
+		.map(file => readFileSync(file, 'utf8'));
+	const ported = portStrings(index, reference, readLedger().units, sources);
+	const routed = [...ported.values()].filter(string => string.routed);
+	const ownPacks = ownLanguagePacks();
+	checkPlaceholders(ownPacks, index);
+	const packs = [...(await Promise.all(packIds.map(languagePack))), ...ownPacks];
 
-const lines = [
-	`**${routed.length} of ${ported.size} UI strings of the port go through the display language (${Math.floor((routed.length / ported.size) * 100)}%).** The port takes its translations from the language packs of the ${packIds.length} languages VS Code ${version} ships, the latest on Open VSX${ownPacks.length ? `, and ships ${ownPacks.length === 1 ? 'a pack' : 'packs'} of its own for ${ownPacks.map(pack => pack.name).join(', ')} (\`port/extensions/language-pack-*\`)` : ''}. The rest of the UI shows English in every language. A UI string is a string the port shows that equals one of upstream's \`localize\` messages.`,
-	'',
-	'| Language | Pack | Translated |',
-	'|---|---|---|',
-];
-for (const pack of packs) {
-	const translated = routed.filter(string => string.keys.some(key => pack.contents[key.module]?.[key.key])).length;
-	lines.push(`| ${pack.name} (${pack.locale}) | ${pack.version} | ${bar(translated, ported.size)} |`);
+	const lines = [
+		`**RSCode looks up ${routed.length} of ${ported.size} detected UI strings in the selected language pack (${percent(routed.length, ported.size)}%).** The estimate matches English text in RSCode against VS Code ${version} messages. It skips omitted features and checks command and view IDs against the source. It counts shared text once, even if some uses still show English.`,
+		'',
+		'Pack coverage measures how many of those lookups return a translation. UI coverage uses all detected strings, including those RSCode still displays in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).',
+		'',
+		'| Language | Version | Pack coverage | UI coverage |',
+		'|---|---|---:|---|',
+	];
+	for (const pack of packs) {
+		const translated = routed.filter(string => string.keys.some(key => pack.contents[key.module]?.[key.key])).length;
+		lines.push(`| ${pack.name} (${pack.locale}) | ${pack.version} | ${translated} / ${routed.length} (${percent(translated, routed.length)}%) | ${bar(translated, ported.size)} |`);
+	}
+
+	const readmePath = join(root, 'README.md');
+	const readme = readFileSync(readmePath, 'utf8');
+	const start = '<!-- translation:start -->';
+	const end = '<!-- translation:end -->';
+	if (!readme.includes(start) || !readme.includes(end)) {
+		throw new Error(`README.md has no ${start} ... ${end} block`);
+	}
+	writeFileSync(readmePath, readme.slice(0, readme.indexOf(start) + start.length) + '\n' + lines.join('\n') + '\n' + readme.slice(readme.indexOf(end)));
 }
-
-const readmePath = join(root, 'README.md');
-const readme = readFileSync(readmePath, 'utf8');
-const start = '<!-- translation:start -->';
-const end = '<!-- translation:end -->';
-if (!readme.includes(start) || !readme.includes(end)) {
-	throw new Error(`README.md has no ${start} ... ${end} block`);
-}
-writeFileSync(readmePath, readme.slice(0, readme.indexOf(start) + start.length) + '\n' + lines.join('\n') + '\n' + readme.slice(readme.indexOf(end)));
 
 // English message to its `localize` calls, as app/build.rs indexes src/vs.
 function upstreamIndex() {
@@ -62,11 +72,55 @@ function upstreamIndex() {
 }
 
 // The port's UI strings by English text: whether a call of app/src/nls.rs looks them up, and the keys it can find.
-function portStrings() {
+type Reference = {
+	commandPalette: { id: string; title: string; titleKey?: string; category?: string; categoryKey?: string; description?: string; descriptionKey?: string }[];
+	nlsKeys: Record<string, Record<string, string>>;
+};
+
+export function portStrings(index: ReturnType<typeof upstreamIndex>, reference: Reference, units: string[], sources: string[]) {
+	const omitted = new Set<string>();
+	for (const row of units) {
+		const [id, , , status] = row.slice(2).split(' | ');
+		if (status === 'removed' || status === 'n/a') {
+			omitted.add('vs/' + id.replace('workbench/parts/', 'workbench/browser/parts/'));
+		}
+	}
+	// Some omitted features also contribute messages outside their own folder, e.g. Chat in Settings.
+	// Match module/key pairs, never English words (a Git remote is unrelated to Remote Development).
+	const included = ({ module, key }: { module: string; key: string }) => {
+		for (let end = module.indexOf('/'); end !== -1; end = module.indexOf('/', end + 1)) {
+			if (omitted.has(module.slice(0, end))) {
+				return false;
+			}
+		}
+		if (module.startsWith('vs/sessions/')) {
+			return !omitted.has('vs/workbench/browser/parts/sessions');
+		}
+		if (omitted.has('vs/workbench/contrib/chat') && (
+			/\/(chat|chatAgentTools)\//.test(module) ||
+			/(^|\.)(chat([A-Z]|$)|agentSandbox\.|openChat$)|^installWithCopilot$/.test(key) ||
+			(module.endsWith('/argv') && /^(prompt|addFile|agents|reuseWindowForChat|newWindowForChat)$/.test(key))
+		)) {
+			return false;
+		}
+		if (omitted.has('vs/workbench/contrib/speech') && (/\/(voice|dictation)\//.test(module) || /\.voice(Mode|Recording)/.test(key))) {
+			return false;
+		}
+		if (omitted.has('vs/workbench/contrib/mcp') && /^(mcp|addMcp|mcpServers|chatMcp)$/.test(key)) {
+			return false;
+		}
+		if (omitted.has('vs/workbench/contrib/remote') && /^(openRemoteSettings(JSON)?|userSettingsRemote)$/.test(key)) {
+			return false;
+		}
+		if (omitted.has('vs/workbench/contrib/userDataSync') && /^(settingsSync|turn sync)$/.test(key)) {
+			return false;
+		}
+		return !(omitted.has('vs/workbench/contrib/issue') && key === 'issueReporter');
+	};
 	const strings = new Map<string, { routed: boolean; keys: { module: string; key: string }[] }>();
 	const add = (english: string, routed: boolean, key?: string) => {
-		const keys = key ? [split(key)] : index.get(english);
-		if (!keys) {
+		const keys = (key ? [split(key)] : index.get(english))?.filter(included);
+		if (!keys?.length) {
 			return;
 		}
 		const seen = strings.get(english);
@@ -74,35 +128,48 @@ function portStrings() {
 			strings.set(english, { routed, keys });
 		}
 	};
-	const reference = JSON.parse(readFileSync(join(root, 'native/crates/app/src/command_palette/reference-commands.json'), 'utf8'));
-	for (const item of reference.commandPalette) {
-		for (const field of ['title', 'category']) {
-			if (item[field]) {
-				add(item[field], true, item[`${field}Key`]);
-			}
-		}
-	}
-	for (const scope of Object.values<Record<string, string>>(reference.nlsKeys)) {
-		for (const [english, key] of Object.entries(scope)) {
-			add(english, true, key);
-		}
-	}
+	const literals = new Set<string>();
 	const literal = /"((?:[^"\\\n]|\\.)*)"/g;
 	const lookup = /\b(?:localize_key|localize_in|main_label)\(/g;
-	for (const file of files(join(root, 'native/crates/app/src'), '.rs')) {
-		if (/(^|\/)tests?(\.rs|\/)/.test(relative(root, file))) {
-			continue;
-		}
-		const text = readFileSync(file, 'utf8').split(/#\[cfg\(test\)\]\s*mod /)[0];
+	for (const source of sources) {
+		// An external `mod tests;` often precedes the production code. Only skip inline test bodies.
+		const text = source.replace(/^#\[cfg\(test\)\]\s*mod \w+\s*\{[\s\S]*?^\}/gm, '').replace(/^\s*\/\/.*$/gm, '');
 		const routedSpans: [number, number][] = [];
 		for (const match of text.matchAll(lookup)) {
 			routedSpans.push([match.index, closingParen(text, match.index + match[0].length)]);
 		}
 		for (const match of text.matchAll(literal)) {
 			const english = unescape(match[1]);
+			literals.add(english);
 			const span = routedSpans.find(([from, to]) => match.index > from && match.index < to);
-			const key = span && text.slice(span[0], span[1]).match(/Some\("([^"]+#[^"]+)"\)/)?.[1];
-			add(english, span !== undefined, key);
+			const call = span && text.slice(span[0], span[1]);
+			const key = call?.match(/Some\("([^"]+#[^"]+)"\)/)?.[1];
+			const main = call?.match(/^main_label\("([^"]+)"/)?.[1];
+			if (english !== key && english !== main) {
+				add(english, !!span, main ? `vs/platform/menubar/electron-main/menubar#${main}` : key);
+			}
+		}
+	}
+	// command_palette.rs enabled_commands hides unregistered commands. view_containers.rs also generates .focus ids.
+	for (const item of reference.commandPalette) {
+		if (!literals.has(item.id) && !(item.id.endsWith('.focus') && literals.has(item.id.slice(0, -6)))) {
+			continue;
+		}
+		if (item.titleKey && !included(split(item.titleKey))) {
+			continue;
+		}
+		for (const field of ['title', 'category', 'description'] as const) {
+			const key = item[`${field}Key`];
+			if (item[field]) {
+				add(item[field], true, key);
+			}
+		}
+	}
+	for (const [scope, labels] of Object.entries(reference.nlsKeys)) {
+		for (const [english, key] of Object.entries(labels)) {
+			if (literals.has(english) && (scope.startsWith('Menubar') || literals.has(scope))) {
+				add(english, true, key);
+			}
 		}
 	}
 	return strings;
@@ -140,7 +207,7 @@ function ownLanguagePacks() {
 
 // A translation takes the arguments of upstream's message for its key: one written from a formatted title ("Show
 // References" for "Show {0}") would replace every title the key gives.
-function checkPlaceholders(packs: { locale: string; contents: Record<string, Record<string, string>> }[]) {
+function checkPlaceholders(packs: { locale: string; contents: Record<string, Record<string, string>> }[], index: ReturnType<typeof upstreamIndex>) {
 	const placeholders = (text: string) => [...new Set(text.match(/\{\d+\}/g))].sort().join();
 	const upstream = new Map<string, string[]>();
 	for (const [message, keys] of index) {
@@ -217,17 +284,21 @@ function files(folder: string, extension: string): string[] {
 	const found: string[] = [];
 	for (const entry of readdirSync(folder, { withFileTypes: true })) {
 		const path = join(folder, entry.name);
-		if (entry.isDirectory()) {
+		if (entry.isDirectory() && entry.name !== 'test') {
 			found.push(...files(path, extension));
-		} else if (entry.name.endsWith(extension)) {
+		} else if (entry.name.endsWith(extension) && !entry.name.endsWith('.d.ts')) {
 			found.push(path);
 		}
 	}
 	return found;
 }
 
+function percent(done: number, all: number) {
+	return Math.round((done / all) * 1000) / 10;
+}
+
 function bar(done: number, all: number) {
-	const percent = Math.floor((done / all) * 100);
-	const filled = Math.floor(percent / 5);
-	return `\`${'█'.repeat(filled)}${'░'.repeat(20 - filled)}\` ${percent}%`;
+	const coverage = percent(done, all);
+	const filled = Math.floor(coverage / 5);
+	return `\`${'█'.repeat(filled)}${'░'.repeat(20 - filled)}\` ${coverage}%`;
 }
