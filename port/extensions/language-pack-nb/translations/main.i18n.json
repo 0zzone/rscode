@@ -5,8 +5,18 @@
 	],
 	"version": "1.0.0",
 	"contents": {
+		"vs/base/browser/ui/dialog/dialog": {
+			"dialogClose": "Lukk dialogboksen"
+		},
+		"vs/base/browser/ui/inputbox/inputBox": {
+			"history.inputbox.hint.suffix.inparens": " ({0} for historikk)",
+			"history.inputbox.hint.suffix.noparens": " eller {0} for historikk"
+		},
 		"vs/base/browser/ui/toolbar/toolbar": {
 			"moreActions": "Flere handlinger..."
+		},
+		"vs/base/browser/ui/tree/abstractTree": {
+			"not found": "Fant ingen resultater."
 		},
 		"vs/base/common/date": {
 			"date.fromNow.days.plural": "{0} dager",
@@ -100,6 +110,15 @@
 			"miGotoNextProblem": "Neste &&problem",
 			"miGotoPreviousProblem": "F&&orrige problem"
 		},
+		"vs/editor/contrib/gotoError/browser/gotoErrorWidget": {
+			"Error": "Feil",
+			"Hint": "Tips",
+			"Info": "Informasjon",
+			"Warning": "Advarsel",
+			"change": "{0} av {1} problem",
+			"marker aria": "{0}: {1} ved {2}.",
+			"problems": "{0} av {1} problemer"
+		},
 		"vs/editor/contrib/gotoSymbol/browser/goToCommands": {
 			"actions.goToDecl.label": "Gå til definisjon",
 			"actions.goToDeclToSide.label": "Åpne definisjon til siden",
@@ -178,11 +197,26 @@
 		},
 		"vs/platform/dialogs/common/dialogs": {
 			"cancelButton": "Avbryt",
+			"moreFile": "...ytterligere 1 fil vises ikke",
+			"moreFiles": "...ytterligere {0} filer vises ikke",
 			"okButton": "&&OK"
+		},
+		"vs/platform/dialogs/electron-browser/dialog": {
+			"aboutDetail": "Versjon: {0}\nCommit: {1}\nDato: {2}\nElectron: {3}\nElectronBuildId: {4}\nChromium: {5}\nNode.js: {6}\nV8: {7}\n@github/copilot: {8}\n@microsoft/copilot-sdk: {9}\nOperativsystem: {10}"
+		},
+		"vs/platform/dialogs/electron-main/dialogMainService": {
+			"open": "Åpne",
+			"openFile": "Åpne fil",
+			"openFolder": "Åpne mappe",
+			"openWorkspace": "&&Åpne",
+			"openWorkspaceTitle": "Åpne arbeidsområde fra fil"
 		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Utvidelser",
 			"preferences": "Innstillinger"
+		},
+		"vs/platform/files/common/fileService": {
+			"err.read": "Kan ikke lese filen «{0}» ({1})"
 		},
 		"vs/platform/files/common/files": {
 			"sizeB": "{0} B",
@@ -224,16 +258,85 @@
 			"miPreferences": "&&Innstillinger",
 			"miQuit": "Avslutt {0}",
 			"miRestartToUpdate": "Start på nytt for å &&oppdatere",
-			"miSwitchWindow": "Bytt &&vindu..."
+			"miSwitchWindow": "Bytt &&vindu...",
+			"quit": "&&Avslutt",
+			"quitMessageMac": "Er du sikker på at du vil avslutte?"
 		},
 		"vs/platform/quickinput/browser/quickInput": {
 			"quickInput.back": "Tilbake"
 		},
+		"vs/platform/shell/node/shellEnv": {
+			"resolveShellEnvError": "Kan ikke hente skallmiljøet: {0}",
+			"resolveShellEnvTimeout": "Det tok for lang tid å hente skallmiljøet. Kontroller skallkonfigurasjonen og start på nytt."
+		},
+		"vs/platform/windows/electron-main/windowsMainService": {
+			"allow": "&&Tillat",
+			"confirmOpenDetail": "Banen «{0}» bruker en vert som ikke er tillatt. Velg «Avbryt» hvis du ikke stoler på verten.",
+			"confirmOpenMessage": "Fant ikke verten «{0}» i listen over tillatte verter. Vil du tillate den likevel?",
+			"doNotAskAgain": "Tillat alltid verten «{0}»",
+			"learnMore": "&&Finn ut mer",
+			"ok": "&&OK",
+			"pathNotExistDetail": "Banen «{0}» finnes ikke på denne datamaskinen.",
+			"pathNotExistTitle": "Banen finnes ikke"
+		},
+		"vs/platform/workspace/common/workspace": {
+			"codeWorkspace": "Code-arbeidsområde"
+		},
+		"vs/platform/workspaces/electron-main/workspacesHistoryMainService": {
+			"clearButtonLabel": "&&Tøm",
+			"confirmClearDetail": "Denne handlingen kan ikke angres!",
+			"confirmClearRecentsMessage": "Vil du tømme listen over nylig åpnede filer og arbeidsområder?"
+		},
+		"vs/workbench/api/browser/mainThreadExtensionService": {
+			"disabledDep": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som er deaktivert. Vil du aktivere utvidelsen og laste inn vinduet på nytt?",
+			"disabledDepNoAction": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som er deaktivert.",
+			"enable dep": "Aktiver og last inn på nytt",
+			"install missing dep": "Installer og last inn på nytt",
+			"manageWorkspaceTrust": "Administrer klarering av arbeidsområdet",
+			"notSupportedInWorkspace": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som ikke støttes i dette arbeidsområdet.",
+			"reload": "Last inn vinduet på nytt",
+			"reload window": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som ikke er lastet inn. Vil du laste inn vinduet på nytt for å laste inn utvidelsen?",
+			"restrictedMode": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som ikke støttes i begrenset modus.",
+			"uninstalledDep": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}» fra «{2}», som ikke er installert. Vil du installere utvidelsen og laste inn vinduet på nytt?",
+			"unknownDep": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av den ukjente utvidelsen «{1}»."
+		},
 		"vs/workbench/api/browser/mainThreadFileSystemEventService": {
-			"label": "Tilbakestill valget for «Filoperasjonen må forhåndsvises»"
+			"again": "Ikke spør meg igjen",
+			"ask.1.copy": "Utvidelsen «{0}» vil refaktorere koden når filen kopieres",
+			"ask.1.create": "Utvidelsen «{0}» vil refaktorere koden når filen opprettes",
+			"ask.1.delete": "Utvidelsen «{0}» vil refaktorere koden når filen slettes",
+			"ask.1.move": "Utvidelsen «{0}» vil refaktorere koden når filen flyttes",
+			"ask.N.copy": "{0} utvidelser vil refaktorere koden når filen kopieres",
+			"ask.N.create": "{0} utvidelser vil refaktorere koden når filen opprettes",
+			"ask.N.delete": "{0} utvidelser vil refaktorere koden når filen slettes",
+			"ask.N.move": "{0} utvidelser vil refaktorere koden når filen flyttes",
+			"cancel": "Hopp over endringene",
+			"label": "Tilbakestill valget for «Filoperasjonen må forhåndsvises»",
+			"ok": "&&OK",
+			"preview": "Vis &&forhåndsvisning"
+		},
+		"vs/workbench/api/browser/mainThreadMessageService": {
+			"cancel": "Avbryt",
+			"defaultSource": "Utvidelse",
+			"manageExtension": "Administrer utvidelse",
+			"ok": "&&OK"
+		},
+		"vs/workbench/api/browser/mainThreadProgress": {
+			"manageExtension": "Administrer utvidelse"
+		},
+		"vs/workbench/api/browser/mainThreadUriOpeners": {
+			"openerFailedMessage": "Kunne ikke åpne URI-en med «{0}»: {1}",
+			"openerFailedUseDefault": "Åpne med standardprogrammet"
 		},
 		"vs/workbench/api/browser/mainThreadWebviews": {
 			"errorMessage": "Det oppstod en feil under innlasting av visningen: {0}"
+		},
+		"vs/workbench/api/browser/mainThreadWorkspace": {
+			"folderStatusChangeFolder": "Utvidelsen «{0}» endret mappene i arbeidsområdet",
+			"folderStatusMessageAddMultipleFolders": "Utvidelsen «{0}» la til {1} mapper i arbeidsområdet",
+			"folderStatusMessageAddSingleFolder": "Utvidelsen «{0}» la til én mappe i arbeidsområdet",
+			"folderStatusMessageRemoveMultipleFolders": "Utvidelsen «{0}» fjernet {1} mapper fra arbeidsområdet",
+			"folderStatusMessageRemoveSingleFolder": "Utvidelsen «{0}» fjernet én mappe fra arbeidsområdet"
 		},
 		"vs/workbench/browser/actions/developerActions": {
 			"inspect context keys": "Inspiser kontekstnøkler",
@@ -323,6 +426,10 @@
 		},
 		"vs/workbench/browser/actions/windowActions": {
 			"about": "Om",
+			"activeOpenedRecentlyOpenedFolder": "Mappe åpnet i det aktive vinduet",
+			"activeOpenedRecentlyOpenedWorkspace": "Arbeidsområde åpnet i det aktive vinduet",
+			"files": "filer",
+			"folders": "mapper",
 			"miAbout": "&&Om",
 			"miConfirmClose": "Bekreft før lukking",
 			"miMore": "&&Mer...",
@@ -331,8 +438,11 @@
 			"miToggleFullScreen": "&&Fullskjerm",
 			"newWindow": "Nytt vindu",
 			"openRecent": "Åpne nylige...",
+			"openRecentPlaceholderMac": "Velg for å åpne (hold nede Cmd for å åpne i et nytt vindu eller Tilvalg for å åpne i samme vindu)",
 			"reloadWindow": "Last inn vinduet på nytt",
-			"toggleFullScreen": "Slå av/på fullskjerm"
+			"remove": "Fjern fra nylig åpnede",
+			"toggleFullScreen": "Slå av/på fullskjerm",
+			"workspacesAndFolders": "mapper og arbeidsområder"
 		},
 		"vs/workbench/browser/actions/workspaceActions": {
 			"closeWorkspace": "Lukk arbeidsområde",
@@ -356,7 +466,10 @@
 			"workspaces": "Arbeidsområder"
 		},
 		"vs/workbench/browser/actions/workspaceCommands": {
-			"addFolderToWorkspace": "Legg til mappe i arbeidsområdet..."
+			"add": "&&Legg til",
+			"addFolderToWorkspace": "Legg til mappe i arbeidsområdet...",
+			"addFolderToWorkspaceTitle": "Legg til mappe i arbeidsområdet",
+			"workspaceFolderPickerPlaceholder": "Velg arbeidsområdemappe"
 		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
 			"focusActivityBar": "Fokuser på aktivitetsfeltet",
@@ -381,6 +494,7 @@
 			"toggleMaximizedAuxiliaryBar": "Slå av/på maksimert sekundært sidefelt"
 		},
 		"vs/workbench/browser/parts/banner/bannerPart": {
+			"closeBanner": "Lukk banneret",
 			"focusBanner": "Fokuser på banneret"
 		},
 		"vs/workbench/browser/parts/compositeBarActions": {
@@ -619,6 +733,9 @@
 			"toggleSplitEditorInGroupLayout": "Bytt oppsett for delt editor i gruppe",
 			"unlockEditorGroup": "Lås opp editorgruppe"
 		},
+		"vs/workbench/browser/parts/editor/editorGroupView": {
+			"groupLabel": "Gruppe {0}"
+		},
 		"vs/workbench/browser/parts/editor/editorGroupWatermark": {
 			"watermark.toggleTerminal": "Slå av/på terminal"
 		},
@@ -635,8 +752,18 @@
 			"clearNotification": "Fjern varsel",
 			"clearNotifications": "Fjern alle varsler",
 			"collapseNotification": "Skjul detaljer i varselet",
+			"configureDoNotDisturbMode": "Konfigurer Ikke forstyrr...",
+			"configureNotification": "Flere handlinger...",
+			"configureNotificationsPosition": "Konfigurer plassering av varsler...",
+			"copyNotification": "Kopier tekst",
 			"expandNotification": "Utvid varsel",
 			"hideNotificationsCenter": "Skjul varsler"
+		},
+		"vs/workbench/browser/parts/notifications/notificationsCenter": {
+			"notifications": "Varsler",
+			"notificationsEmpty": "Ingen nye varsler",
+			"turnOffNotifications": "Slå av Ikke forstyrr",
+			"turnOnNotifications": "Slå på Ikke forstyrr"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsCommands": {
 			"acceptNotificationPrimaryAction": "Godta primærhandlingen i varselet",
@@ -644,10 +771,32 @@
 			"focusNotificationToasts": "Fokuser på varselmelding",
 			"hideNotifications": "Skjul varsler",
 			"notifications": "Varsler",
+			"positionBottomLeft": "Nederst til venstre",
+			"positionBottomRight": "Nederst til høyre",
+			"positionTopRight": "Øverst til høyre",
 			"showNotifications": "Vis varsler",
 			"toggleDoNotDisturbMode": "Slå av/på Ikke forstyrr-modus",
 			"toggleDoNotDisturbModeBySource": "Slå av/på Ikke forstyrr-modus etter kilde...",
 			"toggleNotifications": "Vis eller skjul varsler"
+		},
+		"vs/workbench/browser/parts/notifications/notificationsList": {
+			"notificationsList": "Varselliste"
+		},
+		"vs/workbench/browser/parts/notifications/notificationsStatus": {
+			"hideNotifications": "Skjul varsler",
+			"noNotifications": "Ingen nye varsler",
+			"noNotificationsWithProgress": "Ingen nye varsler ({0} pågår)",
+			"notifications": "{0} nye varsler",
+			"notificationsWithProgress": "{0} nye varsler ({1} pågår)",
+			"oneNotification": "1 nytt varsel",
+			"oneNotificationWithProgress": "1 nytt varsel ({0} pågår)",
+			"status.doNotDisturbTooltip": "Ikke forstyrr er slått på",
+			"zeroNotifications": "Ingen varsler"
+		},
+		"vs/workbench/browser/parts/notifications/notificationsViewer": {
+			"notificationSource": "Kilde: {0}",
+			"turnOffNotifications": "Slå av informasjonsmeldinger og advarsler fra «{0}»",
+			"turnOnNotifications": "Slå på alle varsler fra «{0}»"
 		},
 		"vs/workbench/browser/parts/panel/panelActions": {
 			"alignPanel": "Juster panel",
@@ -697,6 +846,11 @@
 		},
 		"vs/workbench/browser/parts/titlebar/titlebarPart": {
 			"focusTitleBar": "Fokuser på tittellinjen"
+		},
+		"vs/workbench/browser/window": {
+			"closeWindowButtonLabel": "&&Lukk vinduet",
+			"closeWindowMessage": "Er du sikker på at du vil lukke vinduet?",
+			"doNotAskAgain": "Ikke spør meg igjen"
 		},
 		"vs/workbench/browser/workbench.zenMode.contribution": {
 			"miToggleZenMode": "Zen-modus",
@@ -817,6 +971,9 @@
 			"browser.openFileAction": "Åpne i integrert nettleser",
 			"browser.quickOpenAction": "Hurtigåpne nettleserfane...",
 			"miOpenBrowser": "&&Nettleser"
+		},
+		"vs/workbench/contrib/bulkEdit/browser/bulkEditService": {
+			"workspaceEdit": "Endring i arbeidsområdet"
 		},
 		"vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution": {
 			"Discard": "Forkast refaktorering",
@@ -1205,6 +1362,11 @@
 			"workbench.action.inspectKeyMap": "Inspiser tastetilordninger",
 			"workbench.action.inspectKeyMapJSON": "Inspiser tastetilordninger (JSON)"
 		},
+		"vs/workbench/contrib/codeEditor/browser/largeFileOptimizations": {
+			"largeFile": "{0}: Tokenisering, linjebryting, kodefolding, CodeLens, ordutheving og fast rulling er slått av for denne store filen for å redusere minnebruken og unngå at programmet henger eller krasjer.",
+			"removeOptimizations": "Aktiver funksjonene likevel",
+			"reopenFilePrompt": "Åpne filen på nytt for at innstillingen skal tre i kraft."
+		},
 		"vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess": {
 			"gotoLine": "Gå til linje/kolonne...",
 			"gotoOffset": "Gå til forskyvning..."
@@ -1244,18 +1406,70 @@
 		"vs/workbench/contrib/codeEditor/electron-browser/startDebugTextMate": {
 			"startDebugTextMate": "Start logging av TextMate-syntaksgrammatikk"
 		},
+		"vs/workbench/contrib/comments/browser/commentNode": {
+			"commentToggleReaction": "Legg til eller fjern reaksjon"
+		},
+		"vs/workbench/contrib/comments/browser/commentReply": {
+			"newComment": "Skriv en ny kommentar",
+			"reply": "Svar..."
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadEditorWidget": {
+			"confirmCollapse": "Hvis du skjuler denne kommentartråden, forkastes kommentarer som ikke er sendt. Er du sikker på at du vil forkaste disse kommentarene?",
+			"discard": "Forkast",
+			"neverAskAgain": "Ikke spør meg igjen"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadFloatingWidget": {
+			"commentThreadDefaultTitle": "Diskusjon",
+			"label.close": "Lukk"
+		},
+		"vs/workbench/contrib/comments/browser/commentThreadHeader": {
+			"label.collapse": "Skjul",
+			"startThread": "Start diskusjon"
+		},
+		"vs/workbench/contrib/comments/browser/comments.contribution": {
+			"reply": "Svar"
+		},
+		"vs/workbench/contrib/comments/browser/commentsController": {
+			"comments.addCommand.error": "Markøren må være i et område som kan kommenteres, for å legge til en kommentar.",
+			"comments.addFileCommentCommand.error": "Filkommentarer er ikke tillatt for denne filen."
+		},
 		"vs/workbench/contrib/comments/browser/commentsEditorContribution": {
 			"comments.NextCommentedRange": "Gå til neste kommenterte område",
 			"comments.addCommand": "Legg til kommentar på gjeldende utvalg",
 			"comments.collapseAll": "Skjul alle kommentarer",
 			"comments.expandAll": "Utvid alle kommentarer",
 			"comments.expandUnresolved": "Utvid uløste kommentarer",
+			"comments.focusCommand.error": "Markøren må stå på en linje med en kommentar for å flytte fokus til kommentaren",
 			"comments.focusCommentOnCurrentLine": "Fokuser på kommentar på gjeldende linje",
 			"comments.nextCommentingRange": "Gå til neste kommenteringsområde",
 			"comments.previousCommentedRange": "Gå til forrige kommenterte område",
 			"comments.previousCommentingRange": "Gå til forrige kommenteringsområde",
 			"comments.toggleCommenting": "Slå av/på kommentering i editoren",
 			"commentsCategory": "Kommentarer"
+		},
+		"vs/workbench/contrib/comments/browser/commentsModel": {
+			"noComments": "Det er ingen kommentarer i dette arbeidsområdet ennå."
+		},
+		"vs/workbench/contrib/comments/browser/commentsTreeViewer": {
+			"lastReplyFrom": "Siste svar fra {0}"
+		},
+		"vs/workbench/contrib/comments/browser/commentsView": {
+			"comments.filter.placeholder": "Filtrer (f.eks. tekst, forfatter)",
+			"showing filtered results": "Viser {0} av {1}"
+		},
+		"vs/workbench/contrib/comments/browser/commentsViewActions": {
+			"comment sorts": "Sorter etter",
+			"resolved": "Vis løste",
+			"sorting by position in file": "Plassering i filen",
+			"sorting by updated at": "Sist oppdatert",
+			"unresolved": "Vis uløste"
+		},
+		"vs/workbench/contrib/comments/browser/reactionsAction": {
+			"comment.reactionLabelMany": "{0}{1} reaksjoner med {2}",
+			"comment.reactionLabelOne": "{0}1 reaksjon med {1}",
+			"comment.reactionLessThanTen": "{0}{1} reagerte med {2}",
+			"comment.reactionMoreThanTen": "{0}{1} og {2} andre reagerte med {3}",
+			"comment.toggleableReaction": "Legg til eller fjern reaksjon, "
 		},
 		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
 			"builtinProviderDisplayName": "Innebygd"
@@ -1356,6 +1570,9 @@
 		"vs/workbench/contrib/debug/browser/welcomeView": {
 			"run": "Kjør"
 		},
+		"vs/workbench/contrib/debug/common/disassemblyViewInput": {
+			"disassemblyInputName": "Disassemblering"
+		},
 		"vs/workbench/contrib/editSessions/browser/editSessionsStorageService": {
 			"reset auth.v3": "Slå av skyendringer..."
 		},
@@ -1367,6 +1584,9 @@
 		},
 		"vs/workbench/contrib/extensions/browser/abstractRuntimeExtensionsEditor": {
 			"showRuntimeExtensions": "Vis kjørende utvidelser"
+		},
+		"vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant": {
+			"restartExtensionHost.reason": "Endrer klarering av arbeidsområdet"
 		},
 		"vs/workbench/contrib/extensions/browser/extensions.contribution": {
 			"InstallFromVSIX": "Installer fra VSIX...",
@@ -1407,6 +1627,7 @@
 		"vs/workbench/contrib/extensions/browser/extensionsActions": {
 			"configureWorkspaceFolderRecommendedExtensions": "Konfigurer anbefalte utvidelser (arbeidsområdemappe)",
 			"configureWorkspaceRecommendedExtensions": "Konfigurer anbefalte utvidelser (arbeidsområde)",
+			"id required": "Utvidelses-ID kreves.",
 			"install previous version": "Installer en bestemt versjon av utvidelsen..."
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsDependencyChecker": {
@@ -1457,31 +1678,109 @@
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
 			"globalConsoleAction": "Åpne ny ekstern terminal"
 		},
+		"vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService": {
+			"selectOpenerConfigureTitle": "Konfigurer standardprogram...",
+			"selectOpenerDefaultLabel": "Åpne i standardnettleseren",
+			"selectOpenerPlaceHolder": "Hvordan vil du åpne {0}?"
+		},
+		"vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler": {
+			"compareChanges": "Sammenlign",
+			"configure": "Konfigurer",
+			"dontShowAgain": "Ikke vis igjen",
+			"genericSaveError": "Kunne ikke lagre «{0}»: {1}",
+			"learnMore": "Finn ut mer",
+			"overwrite": "Overskriv",
+			"overwriteElevatedSudo": "Overskriv med sudo...",
+			"permissionDeniedSaveErrorSudo": "Kunne ikke lagre «{0}»: Du mangler nødvendige tillatelser. Velg «Prøv på nytt med sudo» for å prøve igjen som superbruker.",
+			"readonlySaveError": "Kunne ikke lagre «{0}»: Filen er skrivebeskyttet. Velg «Overskriv» for å prøve å fjerne skrivebeskyttelsen.",
+			"readonlySaveErrorSudo": "Kunne ikke lagre «{0}»: Filen er skrivebeskyttet. Velg «Overskriv med sudo» for å prøve igjen som superbruker.",
+			"retry": "Prøv på nytt",
+			"revert": "Tilbakestill",
+			"saveConflictDiffLabel": "{0} (i filen) ↔ {1} (i {2}) – Løs lagringskonflikt",
+			"saveElevatedSudo": "Prøv på nytt med sudo...",
+			"staleSaveError": "Kunne ikke lagre «{0}»: Filen har nyere innhold. Sammenlign din versjon med innholdet i filen, eller overskriv innholdet med endringene dine.",
+			"userGuide": "Bruk handlingene på verktøylinjen i editoren til å angre endringene eller overskrive innholdet i filen med endringene dine."
+		},
 		"vs/workbench/contrib/files/browser/explorerViewlet": {
+			"addAFolder": "legge til en mappe",
 			"explore": "Utforsker",
-			"miViewExplorer": "Utforsk&&er"
+			"miViewExplorer": "Utforsk&&er",
+			"noFolderButEditorsHelp": "Du har ikke åpnet noen mappe ennå.\n{0}\nHvis du åpner en mappe, lukkes alle åpne editorer. Hvis du vil beholde dem åpne, kan du {1} i stedet.",
+			"noFolderHelp": "Du har ikke åpnet noen mappe ennå.\n{0}",
+			"noFolderHelpWeb": "Du har ikke åpnet noen mappe ennå.\n{0}\n{1}",
+			"noWorkspaceHelp": "Du har ikke lagt til noen mappe i arbeidsområdet ennå.\n{0}",
+			"openFolder": "Åpne mappe",
+			"openRecent": "Åpne nylige"
 		},
 		"vs/workbench/contrib/files/browser/fileActions": {
+			"clipboardComparisonLabel": "Utklippstavle ↔ {0}",
 			"compareFileWithMeta": "Åpner en velger der du velger en fil å sammenligne med den aktive editoren.",
 			"compareNewUntitledTextFiles": "Sammenlign nye tekstfiler uten navn",
 			"compareNewUntitledTextFilesMeta": "Åpner en ny diff-editor med to filer uten navn.",
 			"compareWithClipboard": "Sammenlign aktiv fil med utklippstavlen",
 			"compareWithClipboardMeta": "Åpner en ny diff-editor som sammenligner den aktive filen med innholdet på utklippstavlen.",
+			"confirmDeleteMessageFile": "Er du sikker på at du vil slette «{0}» permanent?",
+			"confirmDeleteMessageFilesAndDirectories": "Er du sikker på at du vil slette følgende {0} filer og mapper med alt innhold permanent?",
+			"confirmDeleteMessageFolder": "Er du sikker på at du vil slette «{0}» og alt innholdet permanent?",
+			"confirmDeleteMessageMultiple": "Er du sikker på at du vil slette følgende {0} filer permanent?",
+			"confirmDeleteMessageMultipleDirectories": "Er du sikker på at du vil slette følgende {0} mapper med alt innhold permanent?",
+			"confirmMoveTrashMessageFile": "Er du sikker på at du vil slette «{0}»?",
+			"confirmMoveTrashMessageFilesAndDirectories": "Er du sikker på at du vil slette følgende {0} filer og mapper med alt innhold?",
+			"confirmMoveTrashMessageFolder": "Er du sikker på at du vil slette «{0}» og alt innholdet?",
+			"confirmMoveTrashMessageMultiple": "Er du sikker på at du vil slette følgende {0} filer?",
+			"confirmMoveTrashMessageMultipleDirectories": "Er du sikker på at du vil slette følgende {0} mapper med alt innhold?",
+			"confirmMultiPasteNative": "Er du sikker på at du vil lime inn følgende {0} elementer?",
+			"confirmOverwrite": "Det finnes allerede en fil eller mappe med navnet «{0}» i målmappen. Vil du erstatte den?",
+			"confirmPasteNative": "Er du sikker på at du vil lime inn «{0}»?",
+			"copyBulkEdit": "Lim inn {0} filer",
+			"copyFileBulkEdit": "Lim inn {0}",
+			"createBulkEdit": "Opprett {0}",
+			"deleteBulkEdit": "Slett {0} filer",
+			"deleteButtonLabel": "&&Slett",
+			"deleteButtonLabelTrash": "&&Flytt til papirkurven",
+			"deleteFileBulkEdit": "Slett {0}",
+			"deletePermanentlyButtonLabel": "&&Slett permanent",
+			"dirtyMessageFileDelete": "Du er i ferd med å slette {0}, som har ulagrede endringer. Vil du fortsette?",
+			"dirtyMessageFilesDelete": "Du er i ferd med å slette filer med ulagrede endringer. Vil du fortsette?",
+			"dirtyMessageFolderDelete": "Du er i ferd med å slette mappen {0}, som har ulagrede endringer i {1} filer. Vil du fortsette?",
+			"dirtyMessageFolderOneDelete": "Du er i ferd med å slette mappen {0}, som har ulagrede endringer i én fil. Vil du fortsette?",
+			"dirtyWarning": "Endringene går tapt hvis du ikke lagrer dem.",
+			"doNotAskAgain": "Ikke spør meg igjen",
+			"emptyFileNameError": "Du må angi et fil- eller mappenavn.",
+			"fileIsAncestor": "Målmappen ligger i mappen du prøver å lime inn",
+			"fileNameExistsError": "Det finnes allerede en fil eller mappe med navnet **{0}** her. Velg et annet navn.",
+			"fileNameStartsWithSlashError": "Et fil- eller mappenavn kan ikke begynne med en skråstrek.",
+			"fileNameWhitespaceWarning": "Fil- eller mappenavnet begynner eller slutter med blanktegn.",
 			"focusFilesExplorer": "Fokuser på filutforskeren",
 			"focusFilesExplorerMetadata": "Flytter fokus til visningsbeholderen for filutforskeren.",
 			"globalCompareFile": "Sammenlign aktiv fil med...",
+			"invalidFileNameError": "**{0}** er ikke et gyldig fil- eller mappenavn. Velg et annet navn.",
+			"irreversible": "Denne handlingen kan ikke angres!",
+			"moveBulkEdit": "Flytt {0} filer",
+			"moveFileBulkEdit": "Flytt {0}",
 			"newFile": "Ny fil...",
 			"newFolder": "Ny mappe...",
 			"openFileInEmptyWorkspace": "Åpne aktiv editor i nytt tomt arbeidsområde",
 			"openFileInEmptyWorkspaceMetadata": "Åpner den aktive editoren i et nytt vindu uten åpne mapper.",
+			"openFileToShowInNewWindow.unsupportedschema": "Den aktive editoren må inneholde en ressurs som kan åpnes.",
+			"pasteButtonLabel": "&&Lim inn",
+			"renameBulkEdit": "Endre navn fra {0} til {1}",
+			"replaceButtonLabel": "&&Erstatt",
 			"resetActiveEditorReadonlyInSession": "Tilbakestill skrivebeskyttelse for aktiv editor i økten",
+			"restore": "Du kan gjenopprette denne filen med kommandoen Angre.",
+			"restorePlural": "Du kan gjenopprette disse filene med kommandoen Angre.",
+			"retry": "Prøv på nytt",
+			"retryButtonLabel": "&&Prøv på nytt",
 			"setActiveEditorReadonlyInSession": "Gjør aktiv editor skrivebeskyttet i økten",
 			"setActiveEditorWriteableInSession": "Gjør aktiv editor skrivbar i økten",
 			"showInExplorer": "Vis aktiv fil i utforskervisningen",
 			"showInExplorerMetadata": "Viser og merker den aktive filen i utforskervisningen.",
 			"toggleActiveEditorReadonlyInSession": "Slå av/på skrivebeskyttelse for aktiv editor i økten",
 			"toggleAutoSave": "Slå av/på automatisk lagring",
-			"toggleAutoSaveDescription": "Slå av/på automatisk lagring av filer etter skriving"
+			"toggleAutoSaveDescription": "Slå av/på automatisk lagring av filer etter skriving",
+			"trashFailed": "Kunne ikke flytte til papirkurven. Vil du slette permanent i stedet?",
+			"undoTrash": "Du kan gjenopprette denne filen fra papirkurven.",
+			"undoTrashFiles": "Du kan gjenopprette disse filene fra papirkurven."
 		},
 		"vs/workbench/contrib/files/browser/fileActions.contribution": {
 			"compareActiveWithSaved": "Sammenlign aktiv fil med lagret versjon",
@@ -1501,6 +1800,9 @@
 			"saveAllInGroup": "Lagre alle i gruppen",
 			"saveFiles": "Lagre alle filer"
 		},
+		"vs/workbench/contrib/files/browser/fileCommands": {
+			"newFileCommand.saveLabel": "Opprett fil"
+		},
 		"vs/workbench/contrib/files/browser/fileConstants": {
 			"newUntitledFile": "Ny tekstfil uten navn",
 			"save": "Lagre",
@@ -1508,8 +1810,31 @@
 			"saveAs": "Lagre som...",
 			"saveWithoutFormatting": "Lagre uten formatering"
 		},
+		"vs/workbench/contrib/files/browser/fileImportExport": {
+			"addFolder": "&&Legg til mappe i arbeidsområdet",
+			"addFolders": "&&Legg til mapper i arbeidsområdet",
+			"confirmManyMerges": "Følgende {0} filer eller mapper finnes allerede i målmappen. Vil du slå dem sammen eller erstatte dem?",
+			"confirmManyOverwrites": "Følgende {0} filer eller mapper finnes allerede i målmappen. Vil du erstatte dem?",
+			"confirmMerge": "Det finnes allerede en mappe med navnet «{0}» i målmappen. Vil du slå sammen mappene eller erstatte den eksisterende mappen?",
+			"confirmOverwrite": "Det finnes allerede en fil eller mappe med navnet «{0}» i målmappen. Vil du erstatte den?",
+			"copyFolder": "&&Kopier mappe",
+			"copyFolders": "&&Kopier mapper",
+			"dropFolder": "Vil du kopiere «{0}» eller legge til «{0}» som en mappe i arbeidsområdet?",
+			"dropFolders": "Vil du kopiere mappene eller legge dem til i arbeidsområdet?",
+			"fileInaccessible": "Fikk ikke tilgang til å importere filen du slapp.",
+			"filesInaccessible": "Mangler tilgang til én eller flere av filene du slapp, og kan derfor ikke importere dem.",
+			"importFile": "Importer {0}",
+			"importnFile": "Importer {0} ressurser",
+			"irreversible": "Denne handlingen kan ikke angres!",
+			"mergeButtonLabel": "&&Slå sammen",
+			"mergeDetail": "Når du slår sammen mapper, kombineres innholdet og filer med samme navn erstattes.",
+			"replaceButtonLabel": "&&Erstatt"
+		},
 		"vs/workbench/contrib/files/browser/views/emptyView": {
 			"noWorkspace": "Ingen mappe er åpnet"
+		},
+		"vs/workbench/contrib/files/browser/views/explorerDecorationsProvider": {
+			"canNotResolve": "Finner ikke arbeidsområdemappen ({0})"
 		},
 		"vs/workbench/contrib/files/browser/views/explorerView": {
 			"collapseExplorerFolders": "Skjul mapper i utforskeren",
@@ -1519,12 +1844,27 @@
 			"refreshExplorer": "Oppdater utforskeren",
 			"refreshExplorerMetadata": "Tvinger en oppdatering av utforskeren."
 		},
+		"vs/workbench/contrib/files/browser/views/explorerViewer": {
+			"confirmMove": "Er du sikker på at du vil flytte «{0}» til «{1}»?",
+			"confirmMultiMove": "Er du sikker på at du vil flytte følgende {0} filer til «{1}»?",
+			"confirmRootMove": "Er du sikker på at du vil endre plasseringen av rotmappen «{0}» i arbeidsområdet?",
+			"confirmRootsMove": "Er du sikker på at du vil endre rekkefølgen på flere rotmapper i arbeidsområdet?",
+			"copy": "Kopier {0}",
+			"doNotAskAgain": "Ikke spør meg igjen",
+			"move": "Flytt {0}",
+			"moveButtonLabel": "&&Flytt",
+			"numberOfFiles": "{0} filer",
+			"numberOfFolders": "{0} mapper",
+			"searchMaxResultsWarning": "Bare noen av treffene vises. Gjør søket mer spesifikt for å begrense resultatene."
+		},
 		"vs/workbench/contrib/files/browser/views/openEditorsView": {
+			"dirtyCounter": "{0} ulagret",
 			"flipLayout": "Bytt mellom loddrett og vannrett editoroppsett",
 			"miToggleEditorLayout": "&&Vend oppsett",
 			"miToggleEditorLayoutWithoutMnemonic": "Vend oppsett",
 			"newUntitledFile": "Ny tekstfil uten navn",
-			"openEditors": "Åpne editorer"
+			"openEditors": "Åpne editorer",
+			"openUnsavedEditor": "Åpne ulagret editor"
 		},
 		"vs/workbench/contrib/files/browser/workspaceWatcher": {
 			"enospcError": "Kan ikke overvåke filendringer. Følg lenken til instruksjonene for å løse problemet.",
@@ -1645,11 +1985,40 @@
 		},
 		"vs/workbench/contrib/markers/browser/markers.contribution": {
 			"miMarker": "&&Problemer",
+			"noProblems": "Ingen problemer",
 			"problems": "Problemer",
+			"show active file": "Vis bare aktiv fil",
+			"show errors": "Vis feil",
+			"show excluded files": "Vis ekskluderte filer",
+			"show infos": "Vis informasjonsmeldinger",
 			"show multiline": "Vis meldingen over flere linjer",
-			"show singleline": "Vis meldingen på én linje"
+			"show singleline": "Vis meldingen på én linje",
+			"show warnings": "Vis advarsler",
+			"totalErrors": "Feil: {0}",
+			"totalInfos": "Informasjonsmeldinger: {0}",
+			"totalProblems": "Totalt {0} problemer",
+			"totalWarnings": "Advarsler: {0}"
+		},
+		"vs/workbench/contrib/markers/browser/markersFileDecorations": {
+			"tooltip.1": "1 problem i denne filen",
+			"tooltip.N": "{0} problemer i denne filen"
+		},
+		"vs/workbench/contrib/markers/browser/markersTable": {
+			"codeColumnLabel": "Kode",
+			"fileColumnLabel": "Fil",
+			"messageColumnLabel": "Melding",
+			"sourceColumnLabel": "Kilde"
+		},
+		"vs/workbench/contrib/markers/browser/markersView": {
+			"clearFilter": "Fjern filtre",
+			"showing filtered problems": "Viser {0} av {1}"
 		},
 		"vs/workbench/contrib/markers/browser/messages": {
+			"markers.panel.at.ln.col.number": "[Linje {0}, kolonne {1}]",
+			"markers.panel.filter.placeholder": "Filtrer (f.eks. tekst, **/*.ts, !**/node_modules/**, @source:ts)",
+			"markers.panel.no.problems.activeFile.build": "Fant ingen problemer i den gjeldende filen.",
+			"markers.panel.no.problems.build": "Fant ingen problemer i arbeidsområdet.",
+			"markers.panel.no.problems.filters": "Fant ingen resultater med de angitte filterkriteriene.",
 			"markers.panel.title.problems": "Problemer",
 			"problems.view.focus.label": "Fokuser på problemer (feil, advarsler, informasjon)"
 		},
@@ -1743,7 +2112,19 @@
 			"mergeEditor": "Fletteeditor (utvikler)"
 		},
 		"vs/workbench/contrib/meteredConnection/browser/meteredConnection.contribution": {
-			"configureMeteredConnection": "Konfigurer forbruksmålt tilkobling"
+			"configureMeteredConnection": "Konfigurer forbruksmålt tilkobling",
+			"meteredConnection.auto": "Automatisk",
+			"meteredConnection.auto.description": "Oppdag forbruksmålte tilkoblinger automatisk",
+			"meteredConnection.off": "Av",
+			"meteredConnection.off.description": "Behandle aldri tilkoblingen som forbruksmålt",
+			"meteredConnection.on": "På",
+			"meteredConnection.on.description": "Behandle alltid tilkoblingen som forbruksmålt",
+			"meteredConnection.placeholder": "Velg modus for forbruksmålt tilkobling"
+		},
+		"vs/workbench/contrib/meteredConnection/browser/meteredConnectionStatus": {
+			"status.meteredConnection": "Forbruksmålt tilkobling",
+			"status.meteredConnection.configure": "Konfigurer",
+			"status.meteredConnection.tooltip": "Forbruksmålt tilkobling er aktivert. For å redusere databruken er noe nettverksaktivitet i bakgrunnen satt på pause. Dette gjelder blant annet oppdateringer, synkronisering av innstillinger, innebygde fullføringer, telemetri og automatiske Git-operasjoner."
 		},
 		"vs/workbench/contrib/multiDiffEditor/browser/actions": {
 			"ExpandAllDiffs": "Utvid alle differ",
@@ -1999,6 +2380,11 @@
 		"vs/workbench/contrib/outline/browser/outline.contribution": {
 			"name": "Disposisjon"
 		},
+		"vs/workbench/contrib/outline/browser/outlinePane": {
+			"loading": "Laster inn dokumentsymboler for «{0}»...",
+			"no-editor": "Den aktive editoren kan ikke vise en disposisjon.",
+			"no-symbols": "Fant ingen symboler i dokumentet «{0}»"
+		},
 		"vs/workbench/contrib/output/browser/output.contribution": {
 			"addCompoundLog": "Legg til sammensatt logg...",
 			"clearOutput.label": "Tøm utdata",
@@ -2043,6 +2429,7 @@
 			"openRemoteSettings": "Åpne eksterne innstillinger ({0})",
 			"openRemoteSettingsJSON": "Åpne eksterne innstillinger (JSON) ({0})",
 			"openSettings2": "Åpne innstillinger (brukergrensesnitt)",
+			"openSettingsJson": "Åpne innstillinger (JSON)",
 			"openUserSettingsJson": "Åpne brukerinnstillinger (JSON)",
 			"openWorkspaceSettings": "Åpne innstillinger for arbeidsområdet",
 			"openWorkspaceSettingsFile": "Åpne innstillinger for arbeidsområdet (JSON)",
@@ -2088,6 +2475,12 @@
 		},
 		"vs/workbench/contrib/quickaccess/browser/viewQuickAccess": {
 			"openView": "Åpne visning"
+		},
+		"vs/workbench/contrib/relauncher/browser/relauncher.contribution": {
+			"relaunchSettingDetail": "Trykk på omstartsknappen for å starte {0} på nytt og aktivere innstillingen.",
+			"relaunchSettingMessage": "En innstilling er endret og krever omstart for å tre i kraft.",
+			"restart": "&&Start på nytt",
+			"restartExtensionHost.reason": "Endrer arbeidsområdemapper"
 		},
 		"vs/workbench/contrib/remote/browser/remote": {
 			"remote.explorer": "Ekstern utforsker"
@@ -2187,6 +2580,9 @@
 			"synchronizeScrolling": "Synkroniser rulling mellom editorer",
 			"toggleLockedScrolling": "Slå av/på låst rulling på tvers av editorer"
 		},
+		"vs/workbench/contrib/search/browser/replaceService": {
+			"fileReplaceChanges": "{0} ↔ {1} (forhåndsvisning av erstatning)"
+		},
 		"vs/workbench/contrib/search/browser/search.contribution": {
 			"miViewSearch": "&&Søk",
 			"search": "Søk"
@@ -2223,6 +2619,62 @@
 			"ViewAsTreeAction.label": "Vis som tre",
 			"clearSearchHistoryLabel": "Tøm søkehistorikk"
 		},
+		"vs/workbench/contrib/search/browser/searchView": {
+			"excludes.enable": "aktiver",
+			"noOpenEditorResultsExcludes": "Fant ingen resultater i åpne editorer når «{0}» ble utelatt – ",
+			"noOpenEditorResultsFound": "Fant ingen resultater i åpne editorer. Kontroller ekskluderingsinnstillingene og gitignore-filene – ",
+			"noOpenEditorResultsIncludes": "Fant ingen resultater i åpne editorer som samsvarer med «{0}» – ",
+			"noOpenEditorResultsIncludesExcludes": "Fant ingen resultater i åpne editorer som samsvarer med «{0}» når «{1}» ble utelatt – ",
+			"noResultsExcludes": "Fant ingen resultater når «{0}» ble utelatt – ",
+			"noResultsFound": "Fant ingen resultater. Kontroller ekskluderingsinnstillingene og gitignore-filene – ",
+			"noResultsIncludes": "Fant ingen resultater i «{0}» – ",
+			"noResultsIncludesExcludes": "Fant ingen resultater i «{0}» når «{1}» ble utelatt – ",
+			"onlyOpenEditors": "søker bare i åpne filer",
+			"openEditors.disable": "deaktiver",
+			"openFolder": "Åpne mappe",
+			"openInEditor.message": "Åpne i editor",
+			"openSettings.message": "Åpne innstillinger",
+			"placeholder.excludes": "f.eks. *.ts, src/**/exclude",
+			"placeholder.includes": "f.eks. *.ts, src/**/include",
+			"removeAll.occurrence.file.confirmation.message": "Vil du erstatte {0} forekomst i {1} fil med «{2}»?",
+			"removeAll.occurrence.file.message": "Erstattet {0} forekomst i {1} fil.",
+			"removeAll.occurrence.files.confirmation.message": "Vil du erstatte {0} forekomst i {1} filer med «{2}»?",
+			"removeAll.occurrence.files.message": "Erstattet {0} forekomst i {1} filer.",
+			"removeAll.occurrences.file.confirmation.message": "Vil du erstatte {0} forekomster i {1} fil med «{2}»?",
+			"removeAll.occurrences.file.message": "Erstattet {0} forekomster i {1} fil.",
+			"removeAll.occurrences.files.confirmation.message": "Vil du erstatte {0} forekomster i {1} filer med «{2}»?",
+			"removeAll.occurrences.files.message": "Erstattet {0} forekomster i {1} filer.",
+			"replaceAll.confirm.button": "&&Erstatt",
+			"replaceAll.occurrence.file.confirmation.message": "Vil du erstatte {0} forekomst i {1} fil?",
+			"replaceAll.occurrence.file.message": "Erstattet {0} forekomst i {1} fil med «{2}».",
+			"replaceAll.occurrence.files.confirmation.message": "Vil du erstatte {0} forekomst i {1} filer?",
+			"replaceAll.occurrence.files.message": "Erstattet {0} forekomst i {1} filer med «{2}».",
+			"replaceAll.occurrences.file.confirmation.message": "Vil du erstatte {0} forekomster i {1} fil?",
+			"replaceAll.occurrences.file.message": "Erstattet {0} forekomster i {1} fil med «{2}».",
+			"replaceAll.occurrences.files.confirmation.message": "Vil du erstatte {0} forekomster i {1} filer?",
+			"replaceAll.occurrences.files.message": "Erstattet {0} forekomster i {1} filer med «{2}».",
+			"rerunSearch.message": "Søk på nytt",
+			"rerunSearchInAll.message": "Søk på nytt i alle filer",
+			"search.file.result": "{0} treff i {1} fil",
+			"search.file.results": "{0} treff i {1} fil",
+			"search.files.result": "{0} treff i {1} filer",
+			"search.files.results": "{0} treff i {1} filer",
+			"searchCanceled": "Søket ble avbrutt før det ble funnet noen treff – ",
+			"searchMaxResultsWarning": "Bare noen av treffene vises. Gjør søket mer spesifikt for å begrense resultatene.",
+			"searchPathNotFoundError": "Fant ikke søkebanen: {0}",
+			"searchScope.excludes": "filer som skal utelates",
+			"searchScope.includes": "filer som skal inkluderes",
+			"searchWithoutFolder": "Du har ikke åpnet eller angitt en mappe. Det søkes foreløpig bare i åpne filer – ",
+			"useIgnoresAndExcludesDisabled": "ekskluderingsinnstillinger og ignoreringsfiler er deaktivert"
+		},
+		"vs/workbench/contrib/search/browser/searchWidget": {
+			"search.placeHolder": "Søk",
+			"search.replace.placeHolder": "Erstatt"
+		},
+		"vs/workbench/contrib/searchEditor/browser/searchEditor": {
+			"searchScope.excludes": "filer som skal utelates",
+			"searchScope.includes": "filer som skal inkluderes"
+		},
 		"vs/workbench/contrib/searchEditor/browser/searchEditor.contribution": {
 			"search": "Søkeeditor",
 			"search.action.focusFilesToExclude": "Fokuser på filer som skal utelates i søkeeditoren",
@@ -2241,6 +2693,19 @@
 			"searchEditor.action.toggleSearchEditorRegex": "Slå av/på bruk av regulært uttrykk",
 			"searchEditor.action.toggleSearchEditorWholeWord": "Slå av/på treff på hele ord",
 			"searchEditor.deleteResultBlock": "Slett filresultater"
+		},
+		"vs/workbench/contrib/searchEditor/browser/searchEditorInput": {
+			"searchTitle": "Søk",
+			"searchTitle.withQuery": "Søk: {0}"
+		},
+		"vs/workbench/contrib/searchEditor/browser/searchEditorSerialization": {
+			"invalidQueryStringError": "Alle omvendte skråstreker i søkestrengen må skrives dobbelt (\\\\)",
+			"noResults": "Ingen resultater",
+			"numFiles": "{0} filer",
+			"numResults": "{0} treff",
+			"oneFile": "1 fil",
+			"oneResult": "1 treff",
+			"searchMaxResultsWarning": "Bare noen av treffene vises. Gjør søket mer spesifikt for å begrense resultatene."
 		},
 		"vs/workbench/contrib/sessionChanges/browser/changesEditorActions": {
 			"changes": "Endringer",
@@ -2575,6 +3040,7 @@
 			"testResultsPanelName": "Testresultater"
 		},
 		"vs/workbench/contrib/testing/browser/testingOutputPeek": {
+			"close": "Lukk",
 			"testing.goToNextMessage": "Gå til neste testfeil",
 			"testing.goToNextMessage.description": "Viser neste feilmelding i filen",
 			"testing.goToPreviousMessage": "Gå til forrige testfeil",
@@ -2620,6 +3086,14 @@
 			"title.subtypes": "Vis undertyper",
 			"title.supertypes": "Vis supertyper"
 		},
+		"vs/workbench/contrib/update/browser/update": {
+			"checkingForUpdates": "Ser etter oppdateringer for {0}...",
+			"downloading": "Laster ned oppdatering for {0}...",
+			"noUpdatesAvailable": "Det finnes ingen tilgjengelige oppdateringer nå.",
+			"read the release notes": "Velkommen til {0} v{1}! Vil du lese produktmerknadene?",
+			"releaseNotes": "Produktmerknader",
+			"updateIsReady": "En ny oppdatering er tilgjengelig for {0}."
+		},
 		"vs/workbench/contrib/update/browser/update.contribution": {
 			"checkForUpdates": "Se etter oppdateringer...",
 			"developerCategory": "Utvikler",
@@ -2630,10 +3104,73 @@
 			"showUpdateInfo": "Vis oppdateringsinformasjon"
 		},
 		"vs/workbench/contrib/update/browser/updateTitleBarEntry": {
+			"updateIndicator.checking": "Sjekker...",
+			"updateIndicator.downloading": "Laster ned...",
+			"updateIndicator.restarting": "Starter på nytt...",
 			"updateIndicator.update": "Oppdater"
 		},
+		"vs/workbench/contrib/update/browser/updateTooltip": {
+			"updateTooltip.autoUpdateDefault": "Automatiske oppdateringer er aktivert. Lykke til med kodingen!",
+			"updateTooltip.autoUpdateManual": "Det søkes automatisk etter oppdateringer, men de installeres ikke automatisk.",
+			"updateTooltip.autoUpdateNone": "Automatiske oppdateringer er deaktivert.",
+			"updateTooltip.autoUpdateStart": "Oppdateringene tas i bruk ved omstart.",
+			"updateTooltip.checkingForUpdatesTitle": "Ser etter oppdateringer",
+			"updateTooltip.checkingPleaseWait": "Ser etter oppdateringer. Vent litt...",
+			"updateTooltip.copyVersion": "Kopier",
+			"updateTooltip.currentVersionLabel": "Gjeldende versjon: {0}",
+			"updateTooltip.currentVersionLabelWithCommit": "Gjeldende versjon: {0} ({1})",
+			"updateTooltip.disabledManually": "Oppdateringer er deaktivert manuelt. Endre innstillingen «update.mode» for å aktivere dem.",
+			"updateTooltip.disabledMissingConfig": "Oppdateringer er deaktivert fordi det ikke er angitt noen nettadresse for oppdateringer.",
+			"updateTooltip.disabledNotBuilt": "Oppdateringer er ikke tilgjengelige for denne programversjonen.",
+			"updateTooltip.downloadButton": "Last ned",
+			"updateTooltip.downloadSpeed": "{0}/s",
+			"updateTooltip.downloadingPleaseWait": "Laster ned oppdateringen. Vent litt...",
+			"updateTooltip.downloadingUpdateTitle": "Laster ned oppdatering",
+			"updateTooltip.initializingMessage": "Starter oppdateringstjenesten...",
+			"updateTooltip.initializingTitle": "Starter opp",
+			"updateTooltip.installButton": "Installer",
+			"updateTooltip.latestVersionLabel": "Nyeste versjon: {0}",
+			"updateTooltip.latestVersionLabelWithCommit": "Nyeste versjon: {0} ({1})",
+			"updateTooltip.noUpdateAvailableMessage": "Det finnes ingen tilgjengelige oppdateringer nå.",
+			"updateTooltip.noUpdateAvailableTitle": "Ingen oppdatering tilgjengelig",
+			"updateTooltip.releasedLabel": "Utgitt {0}",
+			"updateTooltip.restartButton": "Start på nytt",
+			"updateTooltip.restartToUpdateTitle": "Start på nytt for å oppdatere",
+			"updateTooltip.restartingPleaseWait": "Starter på nytt for å oppdatere. Vent litt...",
+			"updateTooltip.restartingTitle": "Starter {0} på nytt",
+			"updateTooltip.timeRemaining": "gjenstår",
+			"updateTooltip.upToDateTitle": "Oppdatert",
+			"updateTooltip.updateAvailableTitle": "Oppdatering tilgjengelig",
+			"updateTooltip.updateErrorTitle": "Oppdateringsfeil",
+			"updateTooltip.updateInstalledTitle": "Oppdatering installert",
+			"updateTooltip.updateReadyTitle": "Oppdateringen er klar til å installeres",
+			"updateTooltip.updatesDisabledTitle": "Oppdateringer deaktivert",
+			"updateTooltip.viewReleaseNotes": "Produktmerknader"
+		},
+		"vs/workbench/contrib/update/common/updateUtils": {
+			"update.bytes": "{0} B",
+			"update.gigabytes": "{0} GB",
+			"update.kilobytes": "{0} KB",
+			"update.megabytes": "{0} MB",
+			"update.timeRemainingHour": "{0} time",
+			"update.timeRemainingHours": "{0} timer",
+			"update.timeRemainingMinutes": "{0} min",
+			"update.timeRemainingSeconds": "{0} s"
+		},
 		"vs/workbench/contrib/url/browser/trustedDomains": {
-			"trustedDomain.manageTrustedDomain": "Administrer klarerte domener"
+			"trustedDomain.manageTrustedDomain": "Administrer klarerte domener",
+			"trustedDomain.manageTrustedDomains": "Administrer klarerte domener",
+			"trustedDomain.trustAllDomains": "Klarer alle domener (deaktiverer lenkebeskyttelse)",
+			"trustedDomain.trustAllPorts": "Klarer {0} på alle porter",
+			"trustedDomain.trustDomain": "Klarer {0}",
+			"trustedDomain.trustSubDomain": "Klarer {0} og alle underdomener"
+		},
+		"vs/workbench/contrib/url/browser/trustedDomainsValidator": {
+			"commandWorkspaceTrust": "Du må klarere dette arbeidsområdet for å kjøre en kommando fra en lenke.",
+			"configureTrustedDomains": "Konfigurer &&klarerte domener",
+			"copy": "&&Kopier",
+			"open": "&&Åpne",
+			"openExternalLinkAt": "Vil du at {0} skal åpne det eksterne nettstedet?"
 		},
 		"vs/workbench/contrib/url/browser/url.contribution": {
 			"openUrl": "Åpne URL"
@@ -2655,6 +3192,9 @@
 			"create temporary profile": "Nytt vindu med midlertidig profil",
 			"reset workspaces": "Tilbakestill tilknytninger mellom arbeidsområder og profiler"
 		},
+		"vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor": {
+			"userDataProfiles": "Profiler"
+		},
 		"vs/workbench/contrib/userDataSync/electron-browser/userDataSync.contribution": {
 			"Open Backup folder": "Åpne mappen for lokale sikkerhetskopier"
 		},
@@ -2665,36 +3205,250 @@
 		"vs/workbench/contrib/webviewPanel/browser/webviewCommands": {
 			"refreshWebviewLabel": "Last inn webvisninger på nytt"
 		},
+		"vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted": {
+			"allDone": "Merk som fullført",
+			"closeAriaLabel": "Skjul",
+			"gettingStarted.allStepsComplete": "Alle {0} trinn er fullført!",
+			"gettingStarted.editingEvolved": "En ny måte å redigere på",
+			"gettingStarted.keyboardTip": "Tips: Bruk hurtigtasten",
+			"gettingStarted.someStepsComplete": "{0} av {1} trinn fullført",
+			"goBack": "Gå tilbake",
+			"imageShowing": "Bilde som viser {0}",
+			"new": "Ny",
+			"newItems": "Oppdatert",
+			"nextOne": "Neste del",
+			"noRecents": "Du har ingen nylig åpnede mapper,",
+			"openFolder": "åpne en mappe",
+			"pickWalkthroughs": "Åpne gjennomgang...",
+			"recent": "Nylige",
+			"show more recents": "Vis alle nylig åpnede mapper {0}",
+			"showAll": "Mer...",
+			"start": "Start",
+			"stepAutoCompleted": "Trinn {0} fullført",
+			"stepDone": "{0}: Fullført",
+			"stepNotDone": "{0}: Ikke fullført",
+			"walkthroughs": "Gjennomganger",
+			"welcome": "Velkommen",
+			"welcomePage.openFolderWithPath": "Åpne mappen {0} med banen {1}",
+			"welcomePage.removeRecentAriaLabel": "Fjern {0} fra nylig åpnede",
+			"welcomePage.showOnStartup": "Vis velkomstsiden ved oppstart"
+		},
 		"vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution": {
 			"miWelcome": "Velkommen",
 			"minWelcomeDescription": "Åpner en gjennomgang som hjelper deg i gang med VS Code.",
+			"pickWalkthroughs": "Velg en gjennomgang du vil åpne",
 			"welcome": "Velkommen",
 			"welcome.goBack": "Gå tilbake",
 			"welcome.showAllWalkthroughs": "Åpne gjennomgang..."
 		},
+		"vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedInput": {
+			"getStarted": "Velkommen",
+			"walkthroughPageTitle": "Gjennomgang: {0}"
+		},
 		"vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService": {
+			"builtin": "Innebygd",
 			"developer": "Utvikler",
 			"resetGettingStartedProgressDescription": "Tilbakestiller fremdriften for alle trinn i gjennomgangene på velkomstsiden, slik at de vises som om du ser dem for første gang, og du får en ny start på Kom i gang-opplevelsen.",
 			"resetWelcomePageWalkthroughProgress": "Tilbakestill fremdriften for gjennomgangen på velkomstsiden"
+		},
+		"vs/workbench/contrib/welcomeGettingStarted/common/gettingStartedContent": {
+			"browsePopular": "Bla gjennom populære utvidelser",
+			"cloneRepo": "Klon repositorium",
+			"commandPalette": "Åpne kommandopaletten",
+			"enableTrust": "aktiver klarering",
+			"gettingStarted.accessibilityHelp.description.interpolated": "Dialogboksen for tilgjengelighetshjelp forklarer hvordan en funksjon virker, og hvilke kommandoer og hurtigtaster du kan bruke.\n Når fokus er i en editor, terminal, notatblokk, et chatsvar, en kommentar eller feilsøkingskonsollen, kan du åpne hjelpen for den aktuelle funksjonen med kommandoen Åpne tilgjengelighetshjelp.\n{0}",
+			"gettingStarted.accessibilityHelp.title": "Lær om funksjoner i dialogboksen for tilgjengelighetshjelp",
+			"gettingStarted.accessibilitySettings.description.interpolated": "Du kan tilpasse tilgjengeligheten med kommandoen Åpne tilgjengelighetsinnstillinger.\n{0}",
+			"gettingStarted.accessibilitySettings.title": "Konfigurer tilgjengelighetsinnstillinger",
+			"gettingStarted.accessibilitySignals.description.interpolated": "Ulike hendelser i arbeidsbenken kan utløse lyder og kunngjøringer for tilgjengelighet.\n Du kan finne og konfigurere dem med kommandoene List opp signallyder og List opp signalkunngjøringer.\n{0}\n{1}",
+			"gettingStarted.accessibilitySignals.title": "Velg hvilke tilgjengelighetssignaler du vil motta via lyd eller leselist",
+			"gettingStarted.accessibleView.description.interpolated": "Tilgjengelig visning kan brukes i terminalen og for pekerinfo, varsler, kommentarer, utdata fra notatblokker, chatsvar, innebygde fullføringer og utdata fra feilsøkingskonsollen.\n Når en av disse funksjonene har fokus, kan du bruke kommandoen Åpne tilgjengelig visning.\n{0}",
+			"gettingStarted.accessibleView.title": "Med en skjermleser kan du gå gjennom innholdet linje for linje og tegn for tegn i tilgjengelig visning.",
+			"gettingStarted.beginner.description": "Få oversikt over de viktigste funksjonene",
+			"gettingStarted.beginner.title": "Lær det grunnleggende",
+			"gettingStarted.beginner.walkthroughPageTitle": "Grunnleggende funksjoner",
+			"gettingStarted.codeFolding.description.interpolated": "Fold inn eller ut en kodedel med kommandoen Veksle folding.\n{0}\n Bruk kommandoen Veksle folding rekursivt for å folde inn eller ut alle underliggende kodedeler også.\n{1}",
+			"gettingStarted.codeFolding.title": "Bruk kodefolding til å skjule kodeblokker og konsentrere deg om koden du er interessert i.",
+			"gettingStarted.commandPaletteAccessibility.description.interpolated": "Kjør kommandoer for å utføre oppgaver i VS Code uten å bruke musen.\n{0}",
+			"gettingStarted.commandPaletteAccessibility.title": "Jobb mer effektivt med kommandopaletten",
+			"gettingStarted.debug.description.interpolated": "Konfigurer oppstart slik at du raskere kan redigere, bygge, teste og feilsøke koden.\n{0}",
+			"gettingStarted.debug.title": "Se koden din i aksjon",
+			"gettingStarted.dictation.description.interpolated": "Med diktering kan du skrive kode og tekst med stemmen. Bruk kommandoen Stemme: Start diktering i editoren for å aktivere diktering.\n{0}\n I terminalen bruker du kommandoene Stemme: Start diktering i terminalen og Stemme: Stopp diktering i terminalen.\n{1}\n{2}",
+			"gettingStarted.dictation.title": "Dikter kode og tekst i editoren og terminalen",
+			"gettingStarted.extensions.description.interpolated": "Utvidelser gir deg flere muligheter i VS Code. De kan forenkle hverdagsoppgaver, utvide innebygde funksjoner eller gi deg helt nye verktøy.\n{0}",
+			"gettingStarted.extensions.title": "Skriv kode med utvidelser",
+			"gettingStarted.goToSymbol.description.interpolated": "Bruk kommandoen Gå til symbol for å hoppe mellom viktige steder i et dokument.\n{0}",
+			"gettingStarted.goToSymbol.title": "Gå til symboler i en fil",
+			"gettingStarted.hover.description.interpolated": "Når en variabel eller et symbol i editoren har fokus, kan du flytte fokus til pekerinformasjonen med kommandoen Vis eller åpne pekerinfo.\n{0}",
+			"gettingStarted.hover.title": "Bruk pekerinfo i editoren for å få mer informasjon om en variabel eller et symbol",
+			"gettingStarted.installGit.description.interpolated": "Installer Git for å spore endringer i prosjektene dine.\n{0}\n{1}Last inn vinduet på nytt{2} etter installasjonen for å fullføre konfigureringen av Git.",
+			"gettingStarted.installGit.title": "Installer Git",
+			"gettingStarted.intellisense.description.interpolated": "Vis IntelliSense-forslag med kommandoen Utløs IntelliSense.\n{0}\n Bruk Utløs innebygd forslag for å vise IntelliSense-forslag direkte i koden.\n{1}\n Nyttige innstillinger er blant annet editor.inlineCompletionsAccessibilityVerbose og editor.screenReaderAnnounceInlineSuggestion.",
+			"gettingStarted.intellisense.title": "Skriv kode mer effektivt med IntelliSense",
+			"gettingStarted.keyboardShortcuts.description.interpolated": "Når du har funnet favorittkommandoene dine, kan du lage egne hurtigtaster for å få rask tilgang til dem.\n{0}",
+			"gettingStarted.keyboardShortcuts.title": "Tilpass hurtigtastene dine",
+			"gettingStarted.newFile.description": "Åpne en ny tekstfil uten navn, en notatblokk eller en egendefinert editor.",
+			"gettingStarted.newFile.title": "Ny fil...",
+			"gettingStarted.notebook.title": "Tilpass notatblokker",
+			"gettingStarted.notebook.walkthroughPageTitle": "Notatblokker",
+			"gettingStarted.notebookProfile.description": "Tilpass notatblokkene slik du vil ha dem",
+			"gettingStarted.notebookProfile.title": "Velg oppsett for notatblokkene",
+			"gettingStarted.openFile.description": "Åpne en fil for å komme i gang",
+			"gettingStarted.openFile.title": "Åpne fil...",
+			"gettingStarted.openFolder.description": "Åpne en mappe for å komme i gang",
+			"gettingStarted.openFolder.title": "Åpne mappe...",
+			"gettingStarted.openMac.description": "Åpne en fil eller mappe for å komme i gang",
+			"gettingStarted.openMac.title": "Åpne...",
+			"gettingStarted.pickColor.description.interpolated": "Et godt tema hjelper deg å konsentrere deg om koden, er behagelig for øynene og gjør det morsommere å jobbe.\n{0}",
+			"gettingStarted.pickColor.title": "Velg tema",
+			"gettingStarted.scm.description.interpolated": "Du slipper å slå opp Git-kommandoer! Arbeidsflyter for Git og GitHub er integrert i editoren.\n{0}",
+			"gettingStarted.scm.title": "Spor kodeendringer med Git",
+			"gettingStarted.scmClone.description.interpolated": "Konfigurer innebygd versjonskontroll for prosjektet for å spore endringer og samarbeide med andre.\n{0}",
+			"gettingStarted.scmSetup.description.interpolated": "Konfigurer innebygd versjonskontroll for prosjektet for å spore endringer og samarbeide med andre.\n{0}",
+			"gettingStarted.setup.description": "Tilpass editoren, lær det grunnleggende og begynn å skrive kode",
+			"gettingStarted.setup.title": "Kom i gang med VS Code",
+			"gettingStarted.setup.walkthroughPageTitle": "Konfigurer VS Code",
+			"gettingStarted.setupAccessibility.description": "Bli kjent med verktøyene og hurtigtastene som gjør VS Code tilgjengelig. Enkelte handlinger kan ikke utføres direkte fra gjennomgangen.",
+			"gettingStarted.setupAccessibility.title": "Kom i gang med tilgjengelighetsfunksjoner",
+			"gettingStarted.setupAccessibility.walkthroughPageTitle": "Konfigurer tilgjengelighet i VS Code",
+			"gettingStarted.shortcuts.description.interpolated": "Når du har funnet favorittkommandoene dine, kan du lage egne hurtigtaster for å få rask tilgang til dem.\n{0}",
+			"gettingStarted.shortcuts.title": "Tilpass hurtigtastene",
+			"gettingStarted.tasks.description.interpolated": "Opprett oppgaver for vanlige arbeidsflyter, slik at du kan kjøre skript og kontrollere resultatene automatisk direkte i editoren.\n{0}",
+			"gettingStarted.tasks.title": "Automatiser prosjektoppgavene",
+			"gettingStarted.terminal.description.interpolated": "Kjør skallkommandoer og følg med på byggingen rett ved siden av koden.\n{0}",
+			"gettingStarted.terminal.title": "Innebygd terminal",
+			"gettingStarted.topLevelGitClone.description": "Klon et eksternt repositorium til en lokal mappe",
+			"gettingStarted.topLevelGitClone.title": "Klon Git-repositorium...",
+			"gettingStarted.verbositySettings.description.interpolated": "Du kan velge hvor detaljert informasjon skjermleseren skal gi om ulike funksjoner i arbeidsbenken. Når du kjenner en funksjon godt, kan du slå av tips om hvordan du bruker den. For funksjoner med en dialogboks for tilgjengelighetshjelp får du for eksempel vite hvordan du åpner dialogboksen, helt til du slår av tips for funksjonen.\n Du kan endre disse og andre tilgjengelighetsinnstillinger med kommandoen Åpne tilgjengelighetsinnstillinger.\n{0}",
+			"gettingStarted.verbositySettings.title": "Velg detaljnivået for ARIA-etiketter",
+			"gettingStarted.videoTutorial.description.interpolated": "Se den første i en serie korte, praktiske opplæringsvideoer om de viktigste funksjonene i VS Code.\n{0}",
+			"gettingStarted.videoTutorial.title": "Se opplæringsvideoer",
+			"gettingStarted.workspaceTrust.description.interpolated": "Med {0} kan du velge om prosjektmappene skal **tillate eller begrense** automatisk kjøring av kode __(kreves for utvidelser, feilsøking osv.)__.\nNår du åpner en fil eller mappe, blir du bedt om å klarere den. Du kan alltid {1} senere.",
+			"gettingStarted.workspaceTrust.title": "Utforsk og rediger kode på en trygg måte",
+			"initRepo": "Initialiser Git-repositorium",
+			"installGit": "Installer Git",
+			"keyboardShortcuts": "Hurtigtaster",
+			"listSignalAnnouncements": "List opp signalkunngjøringer",
+			"listSignalSounds": "List opp signallyder",
+			"openAccessibilityHelp": "Åpne tilgjengelighetshjelp",
+			"openAccessibilitySettings": "Åpne tilgjengelighetsinnstillinger",
+			"openAccessibleView": "Åpne tilgjengelig visning",
+			"openGoToSymbol": "Gå til symbol",
+			"openSCM": "Åpne kildekontroll",
+			"openVerbositySettings": "Åpne tilgjengelighetsinnstillinger",
+			"runProject": "Kjør prosjektet",
+			"runTasks": "Kjør automatisk oppdagede oppgaver",
+			"showOrFocusHover": "Vis eller flytt fokus til pekerinfo",
+			"showTerminal": "Åpne terminal",
+			"terminalStartDictation": "Terminal: Start diktering i terminalen",
+			"terminalStopDictation": "Terminal: Stopp diktering i terminalen",
+			"titleID": "Bla gjennom fargetemaer",
+			"toggleDictation": "Stemme: Start diktering i editoren",
+			"toggleFold": "Veksle folding",
+			"toggleFoldRecursively": "Veksle folding rekursivt",
+			"triggerInlineSuggestion": "Utløs innebygd forslag",
+			"triggerIntellisense": "Utløs IntelliSense",
+			"watch": "Se opplæringsvideo",
+			"workspaceTrust": "Klarering av arbeidsområder"
 		},
 		"vs/workbench/contrib/welcomeOnboarding/browser/welcomeOnboarding.contribution": {
 			"welcomeOnboarding2026": "Velkomstinnføring 2026"
 		},
 		"vs/workbench/contrib/welcomeViews/common/newFile.contribution": {
+			"Built-In": "Innebygd",
 			"Create": "Opprett",
+			"change keybinding": "Konfigurer hurtigtast",
+			"file": "Fil",
+			"miNewFileWithName": "Opprett ny fil ({0})",
+			"newFilePlaceholder": "Velg filtype eller skriv inn filnavn...",
+			"newFileTitle": "Ny fil...",
+			"notebook": "Notatblokk",
 			"welcome.newFile": "Ny fil..."
 		},
 		"vs/workbench/contrib/welcomeWalkthrough/browser/editor/editorWalkThrough": {
 			"editorWalkThrough": "Interaktiv editorlekeplass",
+			"editorWalkThrough.title": "Lekeplass for editoren",
 			"editorWalkThroughMetadata": "Åpner en interaktiv lekeplass der du kan lære om editoren."
 		},
 		"vs/workbench/contrib/welcomeWalkthrough/browser/walkThrough.contribution": {
 			"miPlayground": "&&Editorlekeplass"
 		},
 		"vs/workbench/contrib/workspace/browser/workspace.contribution": {
+			"cancelWorkspaceTrustButton": "Avbryt",
+			"checkboxString": "Stol på forfatterne av alle filene i den overordnede mappen «{0}»",
 			"configureWorkspaceTrustSettings": "Konfigurer innstillinger for klarering av arbeidsområder",
+			"dontTrustFolderOptionDescription": "Åpne mappen i begrenset modus",
+			"dontTrustOption": "&&Nei, jeg stoler ikke på forfatterne",
+			"dontTrustWorkspaceOptionDescription": "Åpne arbeidsområdet i begrenset modus",
+			"folderStartupTrustDetails": "{0} har funksjoner som kan kjøre filer i denne mappen automatisk.",
+			"folderTrust": "Stoler du på forfatterne av filene i denne mappen?",
+			"grantFolderTrustButton": "&&Klarer mappen og fortsett",
+			"grantWorkspaceTrustButton": "&&Klarer arbeidsområdet og fortsett",
+			"immediateTrustRequestLearnMore": "Hvis du ikke stoler på forfatterne av disse filene, fraråder vi deg å fortsette. Filene kan inneholde skadelig kode. Les mer i [dokumentasjonen](https://aka.ms/vscode-workspace-trust).",
+			"immediateTrustRequestMessage": "Funksjonen du prøver å bruke, kan utgjøre en sikkerhetsrisiko hvis du ikke stoler på kilden til filene eller mappene du har åpne.",
 			"manageWorkspaceTrust": "Administrer klarering av arbeidsområdet",
+			"manageWorkspaceTrustButton": "&&Administrer",
+			"restrictedModeBannerLearnMore": "Finn ut mer",
+			"restrictedModeBannerManage": "Administrer",
+			"restrictedModeBannerMessageFolder": "I begrenset modus kan du se gjennom kode på en trygg måte. Klarer denne mappen for å aktivere alle funksjoner.",
+			"restrictedModeBannerMessageWindow": "I begrenset modus kan du se gjennom kode på en trygg måte. Klarer dette vinduet for å aktivere alle funksjoner.",
+			"restrictedModeBannerMessageWorkspace": "I begrenset modus kan du se gjennom kode på en trygg måte. Klarer dette arbeidsområdet for å aktivere alle funksjoner.",
+			"startupTrustRequestLearnMore": "Hvis du ikke stoler på forfatterne av disse filene, anbefaler vi at du fortsetter i begrenset modus. Filene kan inneholde skadelig kode. Les mer i [dokumentasjonen](https://aka.ms/vscode-workspace-trust).",
+			"status.WorkspaceTrust": "Klarering av arbeidsområder",
+			"status.tooltipUntrustedFolder2": "Kjører i begrenset modus\n\nEnkelte [funksjoner er deaktivert]({0}) fordi denne [mappen ikke er klarert]({1}).",
+			"status.tooltipUntrustedWindow2": "Kjører i begrenset modus\n\nEnkelte [funksjoner er deaktivert]({0}) fordi dette [vinduet ikke er klarert]({1}).",
+			"status.tooltipUntrustedWorkspace2": "Kjører i begrenset modus\n\nEnkelte [funksjoner er deaktivert]({0}) fordi dette [arbeidsområdet ikke er klarert]({1}).",
+			"trustFolderOptionDescription": "Klarer mappen og aktiver alle funksjoner",
+			"trustOption": "&&Ja, jeg stoler på forfatterne",
+			"trustWorkspaceOptionDescription": "Klarer arbeidsområdet og aktiver alle funksjoner",
+			"untrusted": "Begrenset modus",
+			"workspaceStartupTrustDetails": "{0} har funksjoner som kan kjøre filer i dette arbeidsområdet automatisk.",
+			"workspaceTrust": "Stoler du på forfatterne av filene i dette arbeidsområdet?",
 			"workspacesCategory": "Arbeidsområder"
+		},
+		"vs/workbench/contrib/workspace/browser/workspaceTrustEditor": {
+			"addButton": "Legg til mappe",
+			"deleteTrustedUri": "Slett bane",
+			"dontTrustButton": "Ikke gi tillit",
+			"editTrustedUri": "Rediger bane",
+			"hostColumnLabel": "Vert",
+			"localAuthority": "Lokal",
+			"no untrustedSettings": "Arbeidsområdeinnstillinger som krever klarering, brukes ikke",
+			"noTrustedFoldersDescriptions": "Du har ikke klarert noen mapper eller arbeidsområdefiler ennå.",
+			"pathColumnLabel": "Bane",
+			"pickerTrustedUri": "Åpne filvelger",
+			"selectTrustedUri": "Velg en mappe du vil klarere",
+			"selectTrustedUris": "Velg mapper du vil klarere",
+			"trustButton": "Gi tillit",
+			"trustUri": "Klarer mappe",
+			"trustUris": "Klarer mapper",
+			"trustedDebugging": "Feilsøking er aktivert",
+			"trustedDescription": "Alle funksjoner er aktivert fordi arbeidsområdet er klarert.",
+			"trustedExtensions": "Alle aktiverte utvidelser er startet",
+			"trustedFolder": "I en klarert mappe",
+			"trustedFolderSubtitle": "Du stoler på forfatterne av filene i denne mappen. Alle funksjoner er aktivert:",
+			"trustedFoldersAndWorkspaces": "Klarerte mapper og arbeidsområder",
+			"trustedFoldersDescription": "Du har klarert følgende mapper med undermapper og følgende arbeidsområdefiler.",
+			"trustedHeaderFolder": "Du har klarert denne mappen",
+			"trustedHeaderWindow": "Du har klarert dette vinduet",
+			"trustedHeaderWorkspace": "Du har klarert dette arbeidsområdet",
+			"trustedSettings": "Alle arbeidsområdeinnstillinger brukes",
+			"trustedTasks": "Oppgaver kan kjøres",
+			"trustedWindow": "I et klarert vindu",
+			"trustedWindowSubtitle": "Du stoler på forfatterne av filene i dette vinduet. Alle funksjoner er aktivert:",
+			"trustedWorkspace": "I et klarert arbeidsområde",
+			"trustedWorkspaceSubtitle": "Du stoler på forfatterne av filene i dette arbeidsområdet. Alle funksjoner er aktivert:",
+			"untrustedDebugging": "Feilsøking er deaktivert",
+			"untrustedDescription": "{0} kjører i begrenset modus slik at du kan se gjennom kode på en trygg måte.",
+			"untrustedExtensions": "[{0} utvidelser]({1}) er deaktivert eller har begrenset funksjonalitet",
+			"untrustedFolderSubtitle": "Du stoler ikke på forfatterne av filene i denne mappen. Følgende funksjoner er deaktivert:",
+			"untrustedHeader": "Du er i begrenset modus",
+			"untrustedSettings": "[{0} arbeidsområdeinnstillinger]({1}) brukes ikke",
+			"untrustedTasks": "Oppgaver kan ikke kjøres",
+			"untrustedWindowSubtitle": "Du stoler ikke på forfatterne av filene i dette vinduet. Følgende funksjoner er deaktivert:",
+			"untrustedWorkspace": "I begrenset modus",
+			"untrustedWorkspaceSubtitle": "Du stoler ikke på forfatterne av filene i dette arbeidsområdet. Følgende funksjoner er deaktivert:",
+			"workspaceTrustEditorHeaderActions": "[Endre innstillingene]({0}) eller [finn ut mer](https://aka.ms/vscode-workspace-trust)."
 		},
 		"vs/workbench/electron-browser/actions/developerActions": {
 			"configureRuntimeArguments": "Konfigurer kjøretidsargumenter",
@@ -2713,8 +3467,11 @@
 			"uninstall": "Avinstaller kommandoen '{0}' fra PATH"
 		},
 		"vs/workbench/electron-browser/actions/windowActions": {
+			"close": "Lukk vindu",
+			"closeActive": "Lukk aktivt vindu",
 			"closeOtherWindows": "Lukk andre vinduer",
 			"closeWindow": "Lukk vindu",
+			"current": "Gjeldende vindu",
 			"disableWindowAlwaysOnTop": "Slå av Alltid øverst",
 			"enableWindowAlwaysOnTop": "Slå på Alltid øverst",
 			"focusWindow": "Fokuser på vinduet",
@@ -2724,6 +3481,7 @@
 			"miZoomReset": "&&Tilbakestill zoom",
 			"switchToMainWindow": "Bytt til hovedvinduet",
 			"switchWindow": "Bytt vindu...",
+			"switchWindowPlaceHolder": "Velg et vindu å bytte til",
 			"toggleWindowAlwaysOnTop": "Slå av/på vindu alltid øverst",
 			"zoomIn": "Zoom inn",
 			"zoomOut": "Zoom ut",
@@ -2737,6 +3495,50 @@
 			"showNextWindowTab": "Vis neste vindusfane",
 			"showPreviousTab": "Vis forrige vindusfane",
 			"toggleWindowTabsBar": "Slå av/på fanelinjen for vinduer"
+		},
+		"vs/workbench/electron-browser/parts/dialogs/dialogHandler": {
+			"copy": "&&Kopier",
+			"okButton": "OK"
+		},
+		"vs/workbench/electron-browser/window": {
+			"appRootWarning.banner": "Filer du lagrer i installasjonsmappen («{0}»), kan bli OVERSKREVET eller SLETTET PERMANENT uten varsel ved oppdatering.",
+			"configure": "Konfigurer",
+			"learnMore": "Finn ut mer",
+			"restart": "Start på nytt"
+		},
+		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
+			"allFiles": "Alle filer",
+			"dontSave": "&&Ikke lagre",
+			"filterName.workspace": "Arbeidsområde",
+			"noExt": "Uten filendelse",
+			"openFile.title": "Åpne fil",
+			"openFileOrFolder.title": "Åpne fil eller mappe",
+			"openFolder.title": "Åpne mappe",
+			"openWorkspace.title": "Åpne arbeidsområde fra fil",
+			"save": "&&Lagre",
+			"saveAll": "&&Lagre alle",
+			"saveAsTitle": "Lagre som",
+			"saveChangesDetail": "Endringene går tapt hvis du ikke lagrer dem.",
+			"saveChangesMessage": "Vil du lagre endringene du gjorde i {0}?",
+			"saveChangesMessages": "Vil du lagre endringene i følgende {0} filer?"
+		},
+		"vs/workbench/services/dialogs/browser/simpleFileDialog": {
+			"remoteFileDialog.badPath": "Banen finnes ikke. Bruk ~ for å gå til hjemmemappen.",
+			"remoteFileDialog.cancel": "Avbryt",
+			"remoteFileDialog.createFolderFailed": "Kunne ikke opprette mappen: {0}",
+			"remoteFileDialog.hideDotFiles": "Skjul filer som begynner med punktum",
+			"remoteFileDialog.invalidPath": "Angi en gyldig bane.",
+			"remoteFileDialog.multiSelectPlaceholder": "Mappebane (bruk mellomromstasten for å velge elementer)",
+			"remoteFileDialog.placeholder": "Mappebane",
+			"remoteFileDialog.showDotFiles": "Vis filer som begynner med punktum",
+			"remoteFileDialog.validateBadFilename": "Angi et gyldig filnavn.",
+			"remoteFileDialog.validateCreateDirectory": "Mappen {0} finnes ikke. Vil du opprette den?",
+			"remoteFileDialog.validateCreateDirectoryOpen": "Mappen {0} finnes ikke. Vil du opprette den?",
+			"remoteFileDialog.validateExisting": "{0} finnes allerede. Er du sikker på at du vil overskrive den?",
+			"remoteFileDialog.validateFileOnly": "Velg en fil.",
+			"remoteFileDialog.validateFolder": "Mappen finnes allerede. Bruk et annet filnavn.",
+			"remoteFileDialog.validateFolderOnly": "Velg en mappe.",
+			"remoteFileDialog.validateNonexistentDir": "Angi en bane som finnes."
 		},
 		"vs/workbench/services/editor/browser/editorResolverService": {
 			"editorResolver.configureDefault": "Konfigurer standard",
@@ -2767,6 +3569,9 @@
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
 			"restartExtensionHost": "Start utvidelsesverten på nytt"
 		},
+		"vs/workbench/services/label/common/labelService": {
+			"workspaceNameVerbose": "{0} (arbeidsområde)"
+		},
 		"vs/workbench/services/localization/electron-browser/localeService": {
 			"installing": "Installerer språkstøtte for {0}...",
 			"restart": "Start på &&nytt",
@@ -2775,6 +3580,27 @@
 		},
 		"vs/workbench/services/notification/common/notificationService": {
 			"neverShowAgain": "Ikke vis igjen"
+		},
+		"vs/workbench/services/preferences/browser/keybindingsEditorInput": {
+			"keybindingsInputName": "Hurtigtaster"
+		},
+		"vs/workbench/services/preferences/common/preferencesEditorInput": {
+			"settingsEditor2InputName": "Innstillinger"
+		},
+		"vs/workbench/services/progress/browser/progressService": {
+			"cancel": "Avbryt",
+			"progress.text2": "{0}: {1}",
+			"progress.title2": "[{0}]: {1}",
+			"progress.title3": "[{0}] {1}: {2}",
+			"status.progress": "Fremdriftsmelding"
+		},
+		"vs/workbench/services/textfile/browser/textFileService": {
+			"confirmMakeWriteable": "«{0}» er merket som skrivebeskyttet. Vil du lagre likevel?",
+			"confirmMakeWriteableDetail": "Du kan skrivebeskytte baner i innstillingene.",
+			"confirmOverwrite": "«{0}» finnes allerede. Vil du erstatte den?",
+			"makeWriteableButtonLabel": "&&Lagre likevel",
+			"overwriteIrreversible": "Det finnes allerede en fil eller mappe med navnet «{0}» i mappen «{1}». Hvis du erstatter den, overskrives det eksisterende innholdet.",
+			"replaceButtonLabel": "&&Erstatt"
 		},
 		"vs/workbench/services/userDataProfile/common/userDataProfile": {
 			"profiles": "Profiler"
@@ -2795,6 +3621,39 @@
 		},
 		"vs/workbench/services/workingCopy/common/workingCopyHistoryTracker": {
 			"undoRedo.source": "Angre / gjør om"
+		},
+		"vs/workbench/services/workingCopy/electron-browser/workingCopyBackupTracker": {
+			"backupErrorDetails": "Lagre eller tilbakestill editorene med ulagrede endringer før du prøver på nytt.",
+			"backupTrackerBackupFailed": "Kunne ikke lagre følgende editorer med ulagrede endringer på plasseringen for sikkerhetskopier.",
+			"ok": "&&OK",
+			"shutdownForceClose": "Lukk likevel",
+			"shutdownForceQuit": "Avslutt likevel",
+			"shutdownForceReload": "Last inn på nytt likevel"
+		},
+		"vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService": {
+			"confirmRemoveFolder": "Vil du fjerne mappen «{0}»?",
+			"confirmRemoveFolders": "Vil du fjerne mappene {0}?",
+			"confirmRemoveFoldersDetail": "{0}\n\nDe stoppes hvis du fjerner mappen eller mappene.",
+			"errorInvalidTaskConfiguration": "Kan ikke skrive til konfigurasjonsfilen for arbeidsområdet. Åpne filen, rett opp feil og advarsler, og prøv på nytt.",
+			"save": "Lagre",
+			"saveWorkspace": "Lagre arbeidsområde",
+			"stopAndRemove": "&&Stopp og fjern"
+		},
+		"vs/workbench/services/workspaces/browser/workspaceTrustEditorInput": {
+			"workspaceTrustEditorInputName": "Klarering av arbeidsområder"
+		},
+		"vs/workbench/services/workspaces/common/workspaceTrust": {
+			"unresolvedWorkspaceTrustSource": "Kunne ikke fastslå hvor dette arbeidsområdet kommer fra. Fortsett i begrenset modus til kilden kan bekreftes."
+		},
+		"vs/workbench/services/workspaces/electron-browser/workspaceEditingService": {
+			"doNotAskAgain": "Forkast alltid arbeidsområder uten navn uten å spørre",
+			"doNotSave": "&&Ikke lagre",
+			"restartExtensionHost.reason": "Åpner et arbeidsområde med flere rotmapper",
+			"save": "&&Lagre",
+			"saveWorkspaceDetail": "Lagre arbeidsområdet hvis du vil åpne det igjen.",
+			"saveWorkspaceMessage": "Vil du lagre konfigurasjonen for arbeidsområdet som en fil?",
+			"workspaceOpenedDetail": "Arbeidsområdet er allerede åpent i et annet vindu. Lukk det vinduet og prøv på nytt.",
+			"workspaceOpenedMessage": "Kan ikke lagre arbeidsområdet «{0}»"
 		}
 	}
 }
