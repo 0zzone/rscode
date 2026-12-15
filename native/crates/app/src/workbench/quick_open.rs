@@ -62,6 +62,7 @@ impl Workbench {
         self.save_named_layout_on_shutdown();
         self.named_layouts = Default::default();
         self.workspace_storage = storage;
+        self.restore_pending_comments();
         self.reset_part_grid();
         self.restore_active_side_bar_container();
         let stored = self.workspace_storage.lock().unwrap().get(HISTORY_STORAGE_KEY).map(str::to_owned);

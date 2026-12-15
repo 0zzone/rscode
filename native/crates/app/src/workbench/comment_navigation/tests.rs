@@ -215,23 +215,34 @@ fn comments_restored_draft_survives_the_reply_editors_init(cx: &mut gpui::TestAp
     let (workbench, cx, _, dir) = crate::workbench::goto_symbol::tests::open(cx, "comment-draft", "one\n");
     let resource = exthost::scan::file_uri(&dir.join("a.txt"));
     let range = json!({ "startLineNumber": 1, "startColumn": 1, "endLineNumber": 1, "endColumn": 2 });
-    let pending = super::super::comment_thread_widget::PendingComment { body: "A draft\n\nwith more paragraphs".into(), line: 3, column: 21 };
+    let key = "comments.continueOnComments";
+    let register = |workbench: &mut Workbench, window: &mut Window, cx: &mut Context<Workbench>, handle, id: &str| {
+        drop(workbench.handle_comments_request("$registerCommentController", &[json!(handle), json!(id), json!("Review"), json!("test.ext")], window, cx));
+        drop(workbench.handle_comments_request("$createCommentThread", &[json!(handle), json!(7), json!("t"), resource.clone(), range.clone(), json!([{ "body": "Hello", "userName": "Ann", "uniqueIdInThread": 1 }]), json!({ "value": "test.ext" }), json!(false)], window, cx));
+    };
     workbench.update_in(cx, |workbench, window, cx| {
-        drop(workbench.handle_comments_request("$registerCommentController", &[json!(1), json!("review"), json!("Review"), json!("test.ext")], window, cx));
-        drop(workbench.handle_comments_request("$createCommentThread", &[json!(1), json!(7), json!("t"), resource, range, json!([]), json!({ "value": "test.ext" }), json!(false)], window, cx));
-        workbench.stage_comment_reply(1, 7, pending.clone());
+        register(workbench, window, cx, 1, "review");
+        workbench.open_comment_editor(1, 7, None, "A draft\n🙂 text", window, cx);
+        workbench.will_save_state();
+        let saved = || workbench.workspace_storage.lock().unwrap().get(key).map(str::to_owned);
+        let before = saved().unwrap();
+        let draft: Value = serde_json::from_str(&before).unwrap();
+        assert_eq!(draft[0]["comment"]["cursor"], json!({ "lineNumber": 2, "column": 8 }));
+        drop(workbench.handle_comments_request("$unregisterCommentController", &[json!(1)], window, cx));
+        workbench.restore_pending_comments();
+        register(workbench, window, cx, 2, "other");
+        assert!(workbench.comment_form(2, 7, None).is_none());
+        workbench.will_save_state();
+        assert_eq!(workbench.workspace_storage.lock().unwrap().get(key), Some(before.as_str()));
+        register(workbench, window, cx, 3, "review");
+        let editor = workbench.form_editor(workbench.comment_form(3, 7, None).unwrap()).unwrap();
+        assert_eq!(editor.document().lines.join("\n"), "A draft\n🙂 text");
+        assert_eq!(editor.selection().head, Position::new(1, 6));
+        assert!(workbench.comments.pending.is_empty());
+        drop(workbench.handle_comments_request("$deleteCommentThread", &[json!(3), json!(7)], window, cx));
+        workbench.will_save_state();
+        assert!(workbench.workspace_storage.lock().unwrap().get(key).is_none());
     });
-    let before = workbench.read_with(cx, |workbench, _| workbench.pending_comment(workbench.comment_form(1, 7, None).unwrap()));
-    workbench.update_in(cx, |workbench, window, cx| workbench.finish_staged_comment_reply(1, 7, window, cx));
-    let after = workbench.read_with(cx, |workbench, _| workbench.pending_comment(workbench.comment_form(1, 7, None).unwrap()));
-    assert_eq!((before, after), (Some(pending.clone()), Some(pending)));
-    workbench.update(cx, |workbench, _| workbench.dispose_comment_reply(1, 7));
-    let disposed = workbench.read_with(cx, |workbench, _| workbench.pending_comment(workbench.comment_form(1, 7, None).unwrap()));
-    assert_eq!(disposed, None);
-    let existing = super::super::comment_thread_widget::PendingComment { body: "kept".into(), line: 1, column: 1 };
-    let incoming = super::super::comment_thread_widget::PendingComment { body: "added".into(), line: 1, column: 6 };
-    let merged = Workbench::merge_pending_comments(Some(&existing), &incoming);
-    assert_eq!(merged.body, "kept\nadded");
 }
 
 /// simpleCommentEditor.ts `calculateEditorHeight` and commentReply.test.ts: a floating reply grows with its text up to

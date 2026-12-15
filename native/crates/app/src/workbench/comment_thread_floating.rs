@@ -588,13 +588,12 @@ impl Item<'_> {
         let Some(layout) = self.floating.layout else { return 0. };
         let range = self.floating.size.width_range(self.content.widths);
         let width = self.set_width(if self.floating.docked { frame.right - 2. * EDGE_MARGIN } else { layout.width }, range);
-        let mut heights = self.content.heights(width);
+        let heights = self.content.heights(width);
         if self.floating.size.is_growing(heights) {
             self.floating.size.fit_editor_height(frame.editor_size().height);
         }
         let previous = self.floating.size.growth();
         let growth_changed = self.floating.size.update_growth(heights);
-        heights = self.content.heights(width);
         let height = self.set_height(self.floating.size.height(heights, self.chosen_height(&layout)), heights);
         let grew = self.floating.size.growth() > previous;
         // A docked widget grows down, moving the code below it down. A floating one moves up instead.
@@ -845,12 +844,30 @@ impl Workbench {
     /// is measured with the window's text system. Returns how far down the widgets reach with their margin, 0 for none.
     pub(super) fn lay_out_floating_widgets_in(&mut self, host: &FloatingHost, window: &Window) -> f32 {
         let model_id = host.model_id;
-        self.cap_floating_replies(model_id, host.frame().editor_size().height, window);
         let mut contents = Vec::new();
-        for widget in &self.comments.widgets {
-            if widget.model_id == model_id && matches!(widget.place, Place::Floating(_)) {
-                contents.push(self.floating_content(widget.controller, widget.thread, window));
+        // Measure the text and actions once per widget. Only a reply editor can
+        // change its height here, so adjust the fixed part by the height delta.
+        for index in 0..self.comments.widgets.len() {
+            let widget = &self.comments.widgets[index];
+            if widget.model_id != model_id {
+                continue;
             }
+            let Place::Floating(floating) = &widget.place else { continue };
+            let (controller, thread) = (widget.controller, widget.thread);
+            let mut content = self.floating_content(controller, thread, window);
+            if let Some(content) = content.as_mut()
+                && self.comment_form(controller, thread, None).is_some()
+                && self.comment_thread(controller, thread).is_some_and(|thread| thread.can_reply != false)
+            {
+                let heights = content.heights(floating.width.max(1.));
+                let Place::Floating(floating) = &mut self.comments.widgets[index].place else { unreachable!() };
+                if floating.size.is_growing(heights) {
+                    floating.size.fit_editor_height(host.frame().editor_size().height);
+                }
+                let room = floating.size.room_below_comments(heights);
+                content.fixed += self.limit_reply_growth(controller, thread, room);
+            }
+            contents.push(content);
         }
         if contents.is_empty() {
             return 0.;
@@ -998,33 +1015,6 @@ impl Workbench {
             editor.set_scroll(top, left, viewport);
         }
         bottom
-    }
-
-    /// Caps each shown reply at the room its widget has, then the content is measured at that height (#351593).
-    fn cap_floating_replies(&mut self, model_id: u32, viewport_height: f32, window: &Window) {
-        let keys: Vec<(u64, u64, f32)> = self
-            .comments
-            .widgets
-            .iter()
-            .filter(|widget| widget.model_id == model_id)
-            .filter_map(|widget| match &widget.place {
-                Place::Floating(floating) => Some((widget.controller, widget.thread, floating.width)),
-                Place::Zone(_) => None,
-            })
-            .collect();
-        for (controller, thread, width) in keys {
-            let Some(content) = self.floating_content(controller, thread, window) else { continue };
-            let heights = content.heights(width.max(1.));
-            if let Some(floating) = self.floating_widget_mut((controller, thread, model_id))
-                && floating.size.is_growing(heights)
-            {
-                floating.size.fit_editor_height(viewport_height);
-            }
-            let room = self.floating_widget_mut((controller, thread, model_id)).map(|floating| floating.size.room_below_comments(heights));
-            if let Some(room) = room {
-                self.limit_reply_growth(controller, thread, room);
-            }
-        }
     }
 
     /// `measureWidths` and `measureHeights` of the thread's content, from the text widths of its parts.

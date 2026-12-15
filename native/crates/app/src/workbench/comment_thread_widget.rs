@@ -68,20 +68,36 @@ pub(super) struct Reply {
     pub busy: Option<std::time::Instant>,
     /// The busy form's progress bar shows, `FORM_ACTION_PROGRESS_DELAY` after the action started.
     pub progress_shown: bool,
-    /// The comment the reply was restored with, reported until its editor has a model (commentReply.ts `getPendingComment`).
-    pub pending: Option<PendingComment>,
-    /// `CommentReply.dispose`: a disposed reply reports no draft.
-    pub disposed: bool,
     /// simpleCommentEditor.ts `heightLimit`: the tallest a floating reply's editor grows.
     pub editor_height_limit: Option<f32>,
 }
 
-/// commentReply.ts `PendingComment`: the text being written and the caret, 1-based like the editor's `Position`.
-#[derive(Clone, Debug, PartialEq)]
-pub(super) struct PendingComment {
-    pub body: String,
-    pub line: u32,
-    pub column: u32,
+const CONTINUE_ON_COMMENTS: &str = "comments.continueOnComments";
+
+/// commentService.ts PendingCommentThread. Store stable owner and resource identities,
+/// since extension host controller and thread handles change on reload.
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(super) struct PendingThread {
+    unique_owner: String,
+    uri: Value,
+    range: Option<Value>,
+    comment: PendingComment,
+    #[serde(default)]
+    is_reply: bool,
+}
+
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+struct PendingComment {
+    body: String,
+    cursor: Cursor,
+}
+
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Cursor {
+    line_number: usize,
+    column: usize,
 }
 
 /// commentReply.ts: how long an action of the form runs before its progress shows, so quick actions don't flash it.
@@ -248,6 +264,12 @@ impl Workbench {
             self.focus_code_editor(model_id, window, cx);
             return;
         }
+        let model_id = self.create_comment_editor(controller, thread, comment, text, cx);
+        self.focus_code_editor(model_id, window, cx);
+    }
+
+    /// Restoring a draft creates its model without moving keyboard focus from the active editor.
+    fn create_comment_editor(&mut self, controller: u64, thread: u64, comment: Option<u64>, text: &str, cx: &mut Context<Self>) -> u32 {
         let path = match comment {
             Some(id) => {
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |since| since.as_millis());
@@ -271,11 +293,10 @@ impl Workbench {
         let document = crate::editor::TextDocument::from_text(INPUT_SCHEME, &path, text, "utf8".into(), Some("markdown"), &self.languages, &self.settings.lock().unwrap());
         let index = self.editors.open_model(document);
         self.editors.models[index].move_to_document_edge(true, false);
-        self.comments.forms.push(Reply { controller, thread, comment, path, running_actions: 0, busy: None, progress_shown: false, pending: None, disposed: false, editor_height_limit: None });
+        self.comments.forms.push(Reply { controller, thread, comment, path, running_actions: 0, busy: None, progress_shown: false, editor_height_limit: None });
         self.sync_comment_widgets();
         self.editors_changed(cx);
-        let model_id = self.editors.models[index].model_id;
-        self.focus_code_editor(model_id, window, cx);
+        self.editors.models[index].model_id
     }
 
     /// A form's editor or the references peek's preview takes the focus for `model_id`, or another code editor does,
@@ -920,71 +941,105 @@ impl Workbench {
         calculate_editor_height(editor.view_line_count() as f32, parent.line_height, parent.height, limit)
     }
 
-    /// commentReply.ts `getPendingComment`: the restored draft while the editor has no model, else the model's text.
-    /// A disposed reply reports nothing.
-    pub(super) fn pending_comment(&self, form: &Reply) -> Option<PendingComment> {
-        if form.disposed {
-            return None;
-        }
-        let Some(editor) = self.form_editor(form) else {
-            return form.pending.clone().filter(|pending| !pending.body.is_empty());
-        };
-        let body = editor.document().lines.join(editor.document().eol);
-        if body.is_empty() {
-            return None;
-        }
-        let head = editor.selection().head;
-        Some(PendingComment { body, line: head.line as u32 + 1, column: head.column as u32 + 1 })
+    pub(super) fn restore_pending_comments(&mut self) {
+        let storage = self.workspace_storage.lock().unwrap();
+        self.comments.pending = storage.get(CONTINUE_ON_COMMENTS).and_then(|value| serde_json::from_str(value).ok()).unwrap_or_default();
     }
 
-    /// Stages a reply with `pending` and no editor yet, so a restore can be read before init (#351997).
-    pub(super) fn stage_comment_reply(&mut self, controller: u64, thread: u64, pending: PendingComment) {
-        if self.comment_form(controller, thread, None).is_some() {
-            return;
+    /// commentsController.ts provideContinueOnComments and commentReply.ts getPendingComment.
+    /// Keep the stored text until its model is ready. A disposed reply is no longer in forms.
+    pub(super) fn save_pending_comments(&self) {
+        let mut pending = self.comments.pending.clone();
+        for form in self.comments.forms.iter().filter(|form| form.comment.is_none()) {
+            let Some(editor) = self.form_editor(form) else { continue };
+            let Some(owner) = self.comments.controllers.iter().find(|owner| owner.handle == form.controller) else { continue };
+            let Some(thread) = self.comment_thread(form.controller, form.thread) else { continue };
+            let body = editor.document().lines.join(editor.document().eol);
+            if body.is_empty() || thread.comments.last().is_some_and(|last| comment_text(last) == body) {
+                continue;
+            }
+            let head = editor.selection().head;
+            let cursor = Cursor { line_number: head.line + 1, column: crate::editor::utf16_column(&editor.document().lines[head.line], head.column) + 1 };
+            pending.push(PendingThread {
+                unique_owner: format!("{}-{}", owner.id, owner.extension_id),
+                uri: thread.resource.clone(),
+                range: thread.range.clone(),
+                comment: PendingComment { body, cursor },
+                is_reply: !thread.comments.is_empty(),
+            });
         }
-        self.comments.forms.push(Reply { controller, thread, comment: None, path: std::path::PathBuf::new(), running_actions: 0, busy: None, progress_shown: false, pending: Some(pending), disposed: false, editor_height_limit: None });
-    }
-
-    /// Gives a staged reply its editor, with the restored draft and caret.
-    pub(super) fn finish_staged_comment_reply(&mut self, controller: u64, thread: u64, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(pending) = self.comment_form(controller, thread, None).filter(|form| form.path.as_os_str().is_empty()).and_then(|form| form.pending.clone()) else { return };
-        self.comments.forms.retain(|form| !(form.controller == controller && form.thread == thread && form.comment.is_none() && form.path.as_os_str().is_empty()));
-        self.open_comment_editor(controller, thread, None, &pending.body, window, cx);
-        if let Some(form) = self.comment_form_mut(controller, thread, None) {
-            form.pending = Some(pending.clone());
-        }
-        let model_id = self.comment_form(controller, thread, None).and_then(|form| self.form_editor(form)).map(|editor| editor.model_id);
-        if let Some(model_id) = model_id
-            && let Some(editor) = self.editors.code_editor_mut(model_id)
-        {
-            let line = (pending.line.saturating_sub(1) as usize).min(editor.document().lines.len().saturating_sub(1));
-            let column = (pending.column.saturating_sub(1) as usize).min(editor.document().lines.get(line).map(|line| line.chars().count()).unwrap_or(0));
-            editor.set_selections(vec![crate::editor::Selection::caret(crate::editor::Position::new(line, column))]);
+        let mut storage = self.workspace_storage.lock().unwrap();
+        if pending.is_empty() {
+            storage.delete(CONTINUE_ON_COMMENTS);
+        } else if let Ok(value) = serde_json::to_string(&pending) {
+            storage.set(CONTINUE_ON_COMMENTS, value);
         }
     }
 
-    /// commentReply.ts `dispose`: the reply reports no draft afterwards.
-    pub(super) fn dispose_comment_reply(&mut self, controller: u64, thread: u64) {
-        if let Some(form) = self.comment_form_mut(controller, thread, None) {
-            form.disposed = true;
+    /// New comments have no published thread to trigger creation of the reply form.
+    pub(super) fn request_pending_comment_templates(&mut self, controller: u64, owner: &str) {
+        let templates: Vec<_> = self.comments.pending.iter().filter(|draft| !draft.is_reply && draft.unique_owner == owner).map(|draft| (draft.uri.clone(), draft.range.clone().unwrap_or_default())).collect();
+        for (uri, range) in templates {
+            self.create_comment_thread_template(controller, uri, range);
         }
+    }
+
+    /// commentsController.ts resumePendingComment. A reply replaces the draft at its
+    /// range. Reconcile overlapping drafts of a new comment without duplicating text.
+    pub(super) fn resume_pending_comment(&mut self, controller: u64, thread: u64, cx: &mut Context<Self>) -> bool {
+        if self.comments.pending.is_empty() {
+            return false;
+        }
+        let Some(owner) = self.comments.controllers.iter().find(|owner| owner.handle == controller) else { return false };
+        let key = format!("{}-{}", owner.id, owner.extension_id);
+        let Some(target) = self.comment_thread(controller, thread) else { return false };
+        let Some(uri) = crate::references_model::uri_key(&target.resource) else { return false };
+        let range = target.range.clone();
+        let matches = |draft: &PendingThread| draft.unique_owner == key && draft.range == range && crate::references_model::uri_key(&draft.uri).as_ref() == Some(&uri);
+        let mut merged: Option<PendingComment> = None;
+        self.comments.pending.retain(|draft| {
+            if !matches(draft) {
+                return true;
+            }
+            let incoming = &draft.comment;
+            match merged.as_mut() {
+                Some(existing) if !draft.is_reply && !incoming.body.contains(&existing.body) => {
+                    if !existing.body.contains(&incoming.body) {
+                        existing.body.push('\n');
+                        existing.body.push_str(&incoming.body);
+                        existing.cursor = incoming.cursor.clone();
+                    }
+                }
+                _ => merged = Some(incoming.clone()),
+            }
+            false
+        });
+        let Some(draft) = merged else { return false };
+        self.comment_thread_mut(controller, thread).expect("matched thread").revealed = true;
+        let model = self.create_comment_editor(controller, thread, None, &draft.body, cx);
+        if let Some(editor) = self.editors.code_editor_mut(model) {
+            let line = draft.cursor.line_number.saturating_sub(1).min(editor.document().lines.len().saturating_sub(1));
+            let column = crate::editor::char_column(&editor.document().lines[line], draft.cursor.column.saturating_sub(1));
+            editor.set_selections(vec![Selection::caret(Position::new(line, column))]);
+        }
+        true
     }
 
     /// commentReply.ts `limitEditorHeight`: caps the reply editor at `max_growth` above its current height.
-    /// Returns whether that height changed. A shorter editor reveals its caret.
-    pub(super) fn limit_reply_growth(&mut self, controller: u64, thread: u64, max_growth: f32) -> bool {
-        let Some(form) = self.comment_form(controller, thread, None) else { return false };
+    /// Returns the height delta. A shorter editor reveals its caret.
+    pub(super) fn limit_reply_growth(&mut self, controller: u64, thread: u64, max_growth: f32) -> f32 {
+        let Some(form) = self.comment_form(controller, thread, None) else { return 0. };
         let current = self.comment_editor_height(form);
         let limit = current + max_growth;
         if form.editor_height_limit == Some(limit) {
-            return false;
+            return 0.;
         }
         let model_id = self.form_editor(form).map(|editor| editor.model_id);
-        let Some(form) = self.comment_form_mut(controller, thread, None) else { return false };
+        let Some(form) = self.comment_form_mut(controller, thread, None) else { return 0. };
         form.editor_height_limit = Some(limit);
         let next = self.comment_form(controller, thread, None).map(|form| self.comment_editor_height(form)).unwrap_or(current);
         if next >= current {
-            return next != current;
+            return next - current;
         }
         if let Some(model_id) = model_id {
             let line = self.editors.code_editors().find(|editor| editor.model_id == model_id).map(|editor| (editor.selection().head.line, editor.scroll.top, editor.scroll.left));
@@ -999,18 +1054,7 @@ impl Workbench {
                 }
             }
         }
-        true
-    }
-
-    /// commentsController.ts `resumePendingComment`: keeps the draft that already holds the other, else joins them
-    /// with the bodies (not the comment object).
-    pub(super) fn merge_pending_comments(existing: Option<&PendingComment>, incoming: &PendingComment) -> PendingComment {
-        match existing {
-            None => incoming.clone(),
-            Some(existing) if incoming.body.contains(&existing.body) => incoming.clone(),
-            Some(existing) if existing.body.contains(&incoming.body) => existing.clone(),
-            Some(existing) => PendingComment { body: format!("{}\n{}", existing.body, incoming.body), line: incoming.line, column: incoming.column },
-        }
+        next - current
     }
 
     /// In a floating widget it looks like an input: `input.border` (else none) while unfocused, round corners.
