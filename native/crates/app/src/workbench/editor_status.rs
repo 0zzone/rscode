@@ -422,7 +422,10 @@ impl Workbench {
                 // `preferencesService.openUserSettings` runs as the command the preferences contribution registers.
                 let args = vec![json!({ "revealSetting": { "key": format!("[{}]", editor.document().language_id), "edit": true } })];
                 let outcome = self.execute_command("workbench.action.openSettingsJson", args, window, cx);
-                show_failure("Preferences: Open User Settings (JSON)".into(), outcome, window, cx);
+                let category = crate::nls::localize_key(Some("vs/platform/action/common/actionCommonCategories#preferences"), "Preferences");
+                let title = crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/preferences.contribution#openUserSettingsJson"), "Open User Settings (JSON)");
+                let label = crate::nls::localize_args("vs/workbench/contrib/quickaccess/browser/commandsQuickAccess#commandWithCategory", "{0}: {1}", &[&category, &title]);
+                show_failure(label, outcome, window, cx);
             }
             StatusPick::Associate(language_id) => self.write_file_association(&language_id, cx),
             StatusPick::EncodingAction { reopen } => self.show_encoding_picker(reopen, window, cx),
