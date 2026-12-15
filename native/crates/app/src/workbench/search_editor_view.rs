@@ -149,6 +149,7 @@ impl Workbench {
                 Some(super::modal_editor_group::SETTINGS_EDITOR_PATH) => "Settings".into(),
                 Some(super::modal_editor_group::PROFILES_EDITOR_PATH) => "Profiles".into(),
                 Some(super::modal_editor_group::WORKSPACE_TRUST_EDITOR_PATH) => "Workspace Trust".into(),
+                Some(super::modal_editor_group::APPEARANCE_EDITOR_PATH) => "Edit Terminal Tab".into(),
                 _ => "Keyboard Shortcuts".into(),
             },
             None => super::preferences::editor_label(&editor.document())
