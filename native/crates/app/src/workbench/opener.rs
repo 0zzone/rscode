@@ -182,7 +182,7 @@ async fn open(workbench: &WeakEntity<Workbench>, target: Target, options: OpenOp
         let _ = workbench.update_in(cx, |workbench, window, cx| run_command_link(workbench, &uri, options.allow_commands, window, cx));
         return true;
     }
-    workbench.update_in(cx, |workbench, window, cx| open_in_editor(workbench, uri, options.open_to_side, options.open_in_modal, window, cx)).unwrap_or(false)
+    open_in_editor(workbench, uri, options.open_to_side, options.open_in_modal, cx).await
 }
 
 impl Workbench {
@@ -237,7 +237,7 @@ fn run_command_link(workbench: &mut Workbench, uri: &Uri, allow_commands: bool, 
 }
 
 /// openerService.ts `EditorOpener` with opener.ts `extractSelection`: `#L<line>,<column>-L<line>,<column>`.
-fn open_in_editor(workbench: &mut Workbench, uri: Uri, open_to_side: bool, open_in_modal: bool, window: &mut Window, cx: &mut Context<Workbench>) -> bool {
+async fn open_in_editor(workbench: &WeakEntity<Workbench>, uri: Uri, open_to_side: bool, open_in_modal: bool, cx: &mut AsyncWindowContext) -> bool {
     let (selection, uri) = extract_selection(uri);
     let mut options = json!({});
     if let Some(selection) = selection {
@@ -249,9 +249,17 @@ fn open_in_editor(workbench: &mut Workbench, uri: Uri, open_to_side: bool, open_
     } else if open_to_side {
         options["position"] = json!(SIDE_GROUP);
     }
-    if let Err(error) = workbench.try_show_text_document(&uri.to_json(), &options, window, cx) {
-        workbench.notify_error(error["message"].as_str().unwrap_or("Unable to open the editor").to_owned());
-        cx.notify();
+    // codeEditorService.ts opens an untyped input. Wait for the selected editor, including a provider's resolve.
+    let Ok(outcome) = workbench.update_in(cx, |workbench, window, cx| workbench.open_with_resolver(&uri.to_json(), None, options, window, cx)) else { return false };
+    let result = match outcome {
+        Outcome::Ready(result) => result,
+        Outcome::Pending(answer) => answer.await.unwrap_or(Ok(Value::Null)),
+    };
+    if let Err(error) = result {
+        let _ = workbench.update(cx, |workbench, cx| {
+            workbench.notify_error(error["message"].as_str().unwrap_or("Unable to open the editor").to_owned());
+            cx.notify();
+        });
     }
     true
 }

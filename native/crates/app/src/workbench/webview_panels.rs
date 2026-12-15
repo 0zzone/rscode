@@ -475,9 +475,7 @@ impl Workbench {
 
     /// The scheme, path and model id of each group's active editor, the modal group's included while it is open.
     fn visible_editor_documents(&self) -> Vec<(String, PathBuf, u32)> {
-        let modal = self.modal_group_open().then_some(crate::editor::MODAL_GROUP);
-        let groups = self.groups_in_grid_order().into_iter().chain(modal);
-        let active = groups.filter_map(|group| {
+        let active = self.groups_including_modal().filter_map(|group| {
             let (editors, active) = self.editors.group_tabs(group);
             active.map(|index| (editors[index].document().scheme.clone(), editors[index].document().path.clone(), editors[index].model_id))
         });
@@ -756,7 +754,7 @@ impl Workbench {
     fn webview_panel_view_states(&self) -> serde_json::Map<String, Value> {
         let active_group = self.editors.id;
         let mut states = serde_json::Map::new();
-        for (column, group) in self.groups_in_grid_order().into_iter().enumerate() {
+        for (column, group) in self.groups_including_modal().enumerate() {
             let (editors, active_index) = self.editors.group_tabs(group);
             for (index, editor) in editors.iter().enumerate() {
                 let visible = active_index == Some(index);
@@ -917,10 +915,10 @@ impl Workbench {
         self.webview_panels.panels.iter_mut().find(|panel| panel.handle == handle)
     }
 
-    /// The group and index of the editor that shows the panel, in any group of the grid.
+    /// The group and index of the editor that shows the panel, including the modal group.
     pub(super) fn webview_editor_group(&self, handle: &str) -> Option<(u32, usize)> {
         let panel = self.webview_panels.panels.iter().find(|panel| panel.handle == handle)?;
-        self.groups_in_grid_order().into_iter().find_map(|group| self.editors.group_tabs(group).0.iter().position(|editor| panel.shows(editor)).map(|index| (group, index)))
+        self.groups_including_modal().find_map(|group| self.editors.group_tabs(group).0.iter().position(|editor| panel.shows(editor)).map(|index| (group, index)))
     }
 }
 

@@ -884,7 +884,9 @@ impl Workbench {
         } else {
             // editorResolverService.ts `resolveEditor` opens in the group `findGroup` picks for `options.position`, the
             // column `vscode.openWith` passed (rscode#371), before it looks for the resource's editor.
-            self.activate_column(&options["position"], None);
+            if !self.enter_requested_modal_group(&options["position"], window, cx) {
+                self.activate_column(&options["position"], None);
+            }
             let shows = |panel: &WebviewPanel| panel.view_type == view_type && panel.custom.as_ref().is_some_and(|custom| custom.resource == *resource);
             let in_active_group = |panel: &WebviewPanel| self.editors.editors.iter().any(|editor| panel.shows(editor));
             // A custom document with several editors gets one more in the active group.
@@ -1142,7 +1144,7 @@ impl Workbench {
             let init = |panel: &WebviewPanel, index| json!({ "title": panel.title, "contentOptions": {}, "options": provider.options, "active": active == Some(index) });
             // `editorGroupToColumn`: the index in grid order of the group that shows the editor.
             let group = self.webview_editor_group(&panel.handle).map(|(group, _)| group);
-            let column = group.and_then(|group| self.groups_in_grid_order().iter().position(|id| *id == group)).unwrap_or(0);
+            let column = group.and_then(|group| self.groups_including_modal().position(|id| id == group)).unwrap_or(0);
             let (method, resolve) = match &custom.diff {
                 Some(part) if part.side == DiffSide::Inline => {
                     ("$resolveCustomEditorInlineDiff", vec![part.original.clone(), part.modified.clone(), json!(panel.handle), json!(panel.view_type), init(panel, index), json!(column)])

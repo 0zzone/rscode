@@ -109,8 +109,11 @@ impl Workbench {
         });
     }
 
-    /// mediaPreview.contribution.ts `createEditorInput`: one preview per file and editor, opened in the active group.
+    /// mediaPreview.contribution.ts `createEditorInput`: one preview per file and editor in the target group.
     pub(super) fn open_media_preview(&mut self, kind: MediaKind, view_type: &str, resource: &Value, options: &Value, window: &mut Window, cx: &mut Context<Self>) -> Outcome {
+        if !self.enter_requested_modal_group(&options["position"], window, cx) {
+            self.activate_column(&options["position"], None);
+        }
         // mediaPreview.contribution.ts registers without `singlePerResource`: a preview in another group stays, the
         // active group gets its own.
         let in_active_group = |panel: &WebviewPanel| self.editors.editors.iter().any(|editor| panel.shows(editor));

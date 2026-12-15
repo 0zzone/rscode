@@ -782,3 +782,28 @@ fn middle_click_on_a_markdown_file_link_opens_it_in_the_modal_editor(cx: &mut Te
     assert_eq!(middle_click(cx), (true, target));
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// markdownRenderer.ts getMarkdownLinkOpenOptions and codeEditorService.ts openCodeEditor: middle wins over Alt,
+/// and the editor resolver still picks the image preview.
+#[gpui::test]
+fn middle_click_on_a_markdown_image_link_opens_the_preview_in_the_modal_group(cx: &mut TestAppContext) {
+    let (workbench, cx, dir, _messages) = open(cx, "middle-image");
+    let image = dir.join("image.png");
+    std::fs::copy(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../port/fixtures/webviews/image.png"), &image).unwrap();
+    let link = config::uri::Uri::file(&image.to_string_lossy()).to_string(false);
+    workbench.update(cx, |workbench, _| workbench.update_user_setting("workbench.editor.openLinksInModalOnMiddleClick", json!(true)));
+    show_markdown(&workbench, cx, &format!("[Open the image preview]({link})"));
+    let on_link = cx.debug_bounds("content-hover").unwrap().origin + point(gpui::px(40.), gpui::px(12.));
+    cx.simulate_modifiers_change(gpui::Modifiers::alt());
+    cx.simulate_mouse_down(on_link, gpui::MouseButton::Middle, gpui::Modifiers::alt());
+    cx.simulate_mouse_up(on_link, gpui::MouseButton::Middle, gpui::Modifiers::alt());
+    cx.run_until_parked();
+    workbench.read_with(cx, |workbench, _| {
+        let preview = workbench.modal_active_editor().expect("the link opens in the modal group");
+        let panel = workbench.webview_panel(&preview.document().path).expect("an image preview");
+        assert_eq!(panel.view_type, crate::workbench::media_preview::IMAGE_PREVIEW_EDITOR_ID);
+        assert_eq!(panel.title, "image.png");
+        assert_eq!(workbench.groups_in_grid_order().len(), 1);
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}
