@@ -61,6 +61,12 @@ impl Default for Keybindings {
     }
 }
 
+// The `key_context` builds of this thread, which a test counts per render.
+#[cfg(test)]
+thread_local! {
+    pub(crate) static KEY_CONTEXT_BUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 impl Workbench {
     /// Sets the default and user keybindings.
     pub fn load_keybindings(&mut self, defaults: Vec<Item>, user_file: PathBuf) {
@@ -521,6 +527,8 @@ impl Workbench {
 
     /// The context keys the keybindings' `when` clauses see: the keys extensions set, then the focused part's.
     pub fn key_context(&self, window: &Window) -> crate::contextkey::KeyContext {
+        #[cfg(test)]
+        KEY_CONTEXT_BUILDS.with(|builds| builds.set(builds.get() + 1));
         let mut context = crate::contextkey::KeyContext::new(self.settings.lock().unwrap().configuration.context_keys());
         context.insert("isEditContextSupported".into(), json!(crate::webview::EDIT_CONTEXT_SUPPORTED));
         context.extend(self.context_keys.clone());

@@ -530,3 +530,16 @@ fn a_running_command_s_output_draws_the_panel_alone(cx: &mut TestAppContext) {
     assert_retained("command output", cx);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// The leading actions, navigation and overflow of the title bar share one context.
+#[gpui::test]
+fn a_workbench_render_builds_the_key_context_once_for_the_title_bar(cx: &mut TestAppContext) {
+    use super::super::keyboard::KEY_CONTEXT_BUILDS;
+    let (dir, workbench, cx) = explorer("key-context-builds", cx);
+    workbench.update_in(cx, |workbench, window, cx| {
+        KEY_CONTEXT_BUILDS.with(|builds| builds.set(0));
+        drop(workbench.title_bar(1200., window, None, cx));
+        assert_eq!(KEY_CONTEXT_BUILDS.with(Cell::get), 1);
+    });
+    let _ = std::fs::remove_dir_all(dir);
+}
