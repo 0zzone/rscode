@@ -27,6 +27,8 @@ const SORT_BY_DURATION: &str = "duration";
 
 /// The view state of the explorer and the results editor.
 pub struct TestingView {
+    /// The activity uses the view's command, but its label belongs to the container.
+    pub activity_title: &'static str,
     /// Rows the user collapsed; others below the roots start collapsed until expanded (`expanded`).
     pub collapsed: HashSet<String>,
     pub expanded: HashSet<String>,
@@ -64,6 +66,7 @@ pub struct TestingView {
 impl TestingView {
     pub fn new(cx: &mut gpui::App) -> Self {
         TestingView {
+            activity_title: super::tree_view::static_id(&crate::nls::localize_key(Some("vs/workbench/contrib/testing/browser/testing.contribution#test"), "Testing")),
             collapsed: HashSet::new(),
             expanded: HashSet::new(),
             results_subject: None,
