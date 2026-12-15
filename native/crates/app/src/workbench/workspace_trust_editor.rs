@@ -170,10 +170,22 @@ impl Workbench {
             (true, _) => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedHeaderWorkspace"), "You trust this workspace").into_owned(),
         };
         let description = match trusted {
-            true => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedDescription"), "All features are enabled because trust has been granted to the workspace.").into_owned(),
-            false => crate::nls::localize_args("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedDescription", "{0} is in a restricted mode intended for safe code browsing.", &[crate::product::name_short()]),
+            true => crate::nls::localize_key(
+                Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedDescription"),
+                "All features are enabled because trust has been granted to the workspace.",
+            )
+            .into_owned(),
+            false => crate::nls::localize_args(
+                "vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedDescription",
+                "{0} is in a restricted mode intended for safe code browsing.",
+                &[crate::product::name_short()],
+            ),
         };
-        let actions = crate::nls::localize_args("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#workspaceTrustEditorHeaderActions", "[Configure your settings]({0}) or [learn more](https://aka.ms/vscode-workspace-trust).", &["command:workbench.trust.configure"]);
+        let actions = crate::nls::localize_args(
+            "vs/workbench/contrib/workspace/browser/workspaceTrustEditor#workspaceTrustEditorHeaderActions",
+            "[Configure your settings]({0}) or [learn more](https://aka.ms/vscode-workspace-trust).",
+            &["command:workbench.trust.configure"],
+        );
         div()
             .px(px(24.))
             .py(px(16.))
@@ -191,18 +203,7 @@ impl Workbench {
                     .child(self.icon("shield", 32., 32., self.color("button.background")).mr(px(8.)))
                     .child(title),
             )
-            .child(
-                div()
-                    .max_w(px(600.))
-                    .py(px(8.))
-                    .line_height(px(20.))
-                    .text_center()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .child(description)
-                    .child(self.trust_linked_text("trust-header", &actions, cx)),
-            )
+            .child(div().max_w(px(600.)).py(px(8.)).line_height(px(20.)).text_center().flex().flex_col().items_center().child(description).child(self.trust_linked_text("trust-header", &actions, cx)))
     }
 
     /// `renderAffectedFeatures`: the trusted and the Restricted Mode boxes side by side, the window's own outlined.
@@ -210,33 +211,110 @@ impl Workbench {
         let target = self.trust_target();
         let empty = target == "window";
         let (trusted_title, trusted_subtitle) = match target {
-            "window" => (crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWindow"), "In a Trusted Window").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWindowSubtitle"), "You trust the authors of the files in the current window. All features are enabled:").into_owned()),
-            "folder" => (crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFolder"), "In a Trusted Folder").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFolderSubtitle"), "You trust the authors of the files in the current folder. All features are enabled:").into_owned()),
-            _ => (crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWorkspace"), "In a Trusted Workspace").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWorkspaceSubtitle"), "You trust the authors of the files in the current workspace. All features are enabled:").into_owned()),
+            "window" => (
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWindow"), "In a Trusted Window").into_owned(),
+                crate::nls::localize_key(
+                    Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWindowSubtitle"),
+                    "You trust the authors of the files in the current window. All features are enabled:",
+                )
+                .into_owned(),
+            ),
+            "folder" => (
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFolder"), "In a Trusted Folder").into_owned(),
+                crate::nls::localize_key(
+                    Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFolderSubtitle"),
+                    "You trust the authors of the files in the current folder. All features are enabled:",
+                )
+                .into_owned(),
+            ),
+            _ => (
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWorkspace"), "In a Trusted Workspace").into_owned(),
+                crate::nls::localize_key(
+                    Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedWorkspaceSubtitle"),
+                    "You trust the authors of the files in the current workspace. All features are enabled:",
+                )
+                .into_owned(),
+            ),
         };
         let untrusted_subtitle = match target {
-            "window" => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWindowSubtitle"), "You do not trust the authors of the files in the current window. The following features are disabled:").into_owned(),
-            "folder" => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedFolderSubtitle"), "You do not trust the authors of the files in the current folder. The following features are disabled:").into_owned(),
-            _ => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWorkspaceSubtitle"), "You do not trust the authors of the files in the current workspace. The following features are disabled:").into_owned(),
+            "window" => crate::nls::localize_key(
+                Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWindowSubtitle"),
+                "You do not trust the authors of the files in the current window. The following features are disabled:",
+            ),
+            "folder" => crate::nls::localize_key(
+                Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedFolderSubtitle"),
+                "You do not trust the authors of the files in the current folder. The following features are disabled:",
+            ),
+            _ => crate::nls::localize_key(
+                Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWorkspaceSubtitle"),
+                "You do not trust the authors of the files in the current workspace. The following features are disabled:",
+            ),
         };
-        let mut trusted_items = vec![crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedTasks"), "Tasks are allowed to run").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedDebugging"), "Debugging is enabled").into_owned()];
-        let extensions = crate::nls::localize_args("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedExtensions", "[{0} extensions]({1}) are disabled or have limited functionality", &[&self.trust_limited_extension_count().to_string(), "command:workbench.extensions.action.listWorkspaceUnsupportedExtensions"]);
-        let mut untrusted_items = vec![crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedTasks"), "Tasks are not allowed to run").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedDebugging"), "Debugging is disabled").into_owned()];
+        let mut trusted_items = vec![
+            crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedTasks"), "Tasks are allowed to run").into_owned(),
+            crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedDebugging"), "Debugging is enabled").into_owned(),
+        ];
+        let extensions = crate::nls::localize_args(
+            "vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedExtensions",
+            "[{0} extensions]({1}) are disabled or have limited functionality",
+            &[&self.trust_limited_extension_count().to_string(), "command:workbench.extensions.action.listWorkspaceUnsupportedExtensions"],
+        );
+        let mut untrusted_items = vec![
+            crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedTasks"), "Tasks are not allowed to run").into_owned(),
+            crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedDebugging"), "Debugging is disabled").into_owned(),
+        ];
         if !empty {
             trusted_items.push(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedSettings"), "All workspace settings are applied").into_owned());
             untrusted_items.push(match self.restricted_settings_count() {
-                0 => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#no untrustedSettings"), "Workspace settings requiring trust are not applied").into_owned(),
-                count => crate::nls::localize_args("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedSettings", "[{0} workspace settings]({1}) are not applied", &[&count.to_string(), "command:settings.filterUntrusted"]),
+                0 => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#no untrustedSettings"), "Workspace settings requiring trust are not applied")
+                    .into_owned(),
+                count => crate::nls::localize_args(
+                    "vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedSettings",
+                    "[{0} workspace settings]({1}) are not applied",
+                    &[&count.to_string(), "command:settings.filterUntrusted"],
+                ),
             });
         }
         trusted_items.push(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedExtensions"), "All enabled extensions are activated").into_owned());
         untrusted_items.push(extensions);
 
-        let mut trusted_box = self.trust_section(TRUSTED, self.trust_limitations(trusted, &trusted_title, &trusted_subtitle), window).child(self.trust_list("trusted", &trusted_items, "check", self.color("debugIcon.startForeground"), cx));
-        let mut untrusted_box = self.trust_section(UNTRUSTED, self.trust_limitations(!trusted, &crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWorkspace"), "In Restricted Mode"), &untrusted_subtitle), window).child(self.trust_list("untrusted", &untrusted_items, "close", self.color("editorError.foreground"), cx));
+        let mut trusted_box = self.trust_section(TRUSTED, self.trust_limitations(trusted, &trusted_title, &trusted_subtitle), window).child(self.trust_list(
+            "trusted",
+            &trusted_items,
+            "check",
+            self.color("debugIcon.startForeground"),
+            cx,
+        ));
+        let mut untrusted_box = self
+            .trust_section(
+                UNTRUSTED,
+                self.trust_limitations(
+                    !trusted,
+                    &crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#untrustedWorkspace"), "In Restricted Mode").into_owned(),
+                    &untrusted_subtitle,
+                ),
+                window,
+            )
+            .child(self.trust_list("untrusted", &untrusted_items, "close", self.color("editorError.foreground"), cx));
         match trusted {
-            true => untrusted_box = untrusted_box.child(self.trust_button("trust-deny", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#dontTrustButton"), "Don't Trust").into_owned(), false, window, cx)),
-            false => trusted_box = trusted_box.child(self.trust_button("trust-grant", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustButton"), "Trust").into_owned(), true, window, cx)),
+            true => {
+                untrusted_box = untrusted_box.child(self.trust_button(
+                    "trust-deny",
+                    crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#dontTrustButton"), "Don't Trust").into_owned(),
+                    false,
+                    window,
+                    cx,
+                ))
+            }
+            false => {
+                trusted_box = trusted_box.child(self.trust_button(
+                    "trust-grant",
+                    crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustButton"), "Trust").into_owned(),
+                    true,
+                    window,
+                    cx,
+                ))
+            }
         }
         div().p(px(24.)).flex().flex_wrap().justify_center().gap(px(16.)).child(trusted_box).child(untrusted_box)
     }
@@ -351,12 +429,26 @@ impl Workbench {
         let workspace_uris: Vec<PathBuf> = self.workspace().map(|workspace| workspace.folders.iter().filter_map(|folder| folder.local_path().map(Path::to_path_buf)).chain(workspace.file.clone()).collect()).unwrap_or_default();
         let entries = trusted_entries(self.workspace_trust.trusted_paths().collect(), &workspace_uris);
         let description = match entries.is_empty() {
-            true => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#noTrustedFoldersDescriptions"), "You haven't trusted any folders or workspace files yet.").into_owned(),
-            false => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFoldersDescription"), "You trust the following folders, their subfolders, and workspace files.").into_owned(),
+            true => {
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#noTrustedFoldersDescriptions"), "You haven't trusted any folders or workspace files yet.")
+                    .into_owned()
+            }
+            false => crate::nls::localize_key(
+                Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFoldersDescription"),
+                "You trust the following folders, their subfolders, and workspace files.",
+            )
+            .into_owned(),
         };
         let header_background = self.color("keybindingTable.headerBackground");
         let mut table = div().mt(px(16.)).flex().flex_col().child(
-            div().h(px(HEADER_ROW_HEIGHT)).flex().items_center().bg(header_background).font_weight(FontWeight::SEMIBOLD).child(div().w_1_5().pl(px(5.)).child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#hostColumnLabel"), "Host").into_owned())).child(div().flex_1().pl(px(5.)).child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#pathColumnLabel"), "Path").into_owned())),
+            div()
+                .h(px(HEADER_ROW_HEIGHT))
+                .flex()
+                .items_center()
+                .bg(header_background)
+                .font_weight(FontWeight::SEMIBOLD)
+                .child(div().w_1_5().pl(px(5.)).child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#hostColumnLabel"), "Host").into_owned()))
+                .child(div().flex_1().pl(px(5.)).child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#pathColumnLabel"), "Path").into_owned())),
         );
         for (index, (path, related)) in entries.iter().enumerate() {
             table = table.child(self.trusted_folder_row(index, path, *related, window, cx));
@@ -367,10 +459,25 @@ impl Workbench {
             .py(px(24.))
             .border_t_1()
             .border_color(self.color("editorWidget.border"))
-            .child(div().font_weight(FontWeight::SEMIBOLD).child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFoldersAndWorkspaces"), "Trusted Folders & Workspaces").into_owned()))
+            .child(
+                div()
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustedFoldersAndWorkspaces"), "Trusted Folders & Workspaces").into_owned()),
+            )
             .child(div().child(description))
             .when(!entries.is_empty(), |settings| settings.child(table))
-            .child(div().mt(px(8.)).flex().child(self.trust_text_button("trust-add-folder", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#addButton"), "Add Folder").into_owned(), cx, |workbench, window, cx| workbench.add_trusted_folders(window, cx)).mx(px(4.)).my(px(8.))))
+            .child(
+                div().mt(px(8.)).flex().child(
+                    self.trust_text_button(
+                        "trust-add-folder",
+                        crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#addButton"), "Add Folder").into_owned(),
+                        cx,
+                        |workbench, window, cx| workbench.add_trusted_folders(window, cx),
+                    )
+                    .mx(px(4.))
+                    .my(px(8.)),
+                ),
+            )
     }
 
     fn trusted_folder_row(&self, index: usize, path: &Path, related: bool, window: &Window, cx: &mut Context<Self>) -> Stateful<Div> {
@@ -388,9 +495,27 @@ impl Workbench {
             .pr(px(3.))
             .flex()
             .justify_end()
-            .child(self.trust_action_button(format!("trust-pick-{index}"), "folder", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#pickerTrustedUri"), "Open File Picker").into_owned(), cx, move |workbench, window, cx| workbench.pick_trusted_folder(picked.clone(), window, cx)))
-            .child(self.trust_action_button(format!("trust-edit-{index}"), "edit", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#editTrustedUri"), "Edit Path").into_owned(), cx, move |workbench, window, cx| workbench.edit_trusted_folder(edited.clone(), window, cx)))
-            .child(self.trust_action_button(format!("trust-delete-{index}"), "close", crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#deleteTrustedUri"), "Delete Path").into_owned(), cx, move |workbench, window, cx| workbench.delete_trusted_folder(&deleted, window, cx)))
+            .child(self.trust_action_button(
+                format!("trust-pick-{index}"),
+                "folder",
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#pickerTrustedUri"), "Open File Picker").into_owned(),
+                cx,
+                move |workbench, window, cx| workbench.pick_trusted_folder(picked.clone(), window, cx),
+            ))
+            .child(self.trust_action_button(
+                format!("trust-edit-{index}"),
+                "edit",
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#editTrustedUri"), "Edit Path").into_owned(),
+                cx,
+                move |workbench, window, cx| workbench.edit_trusted_folder(edited.clone(), window, cx),
+            ))
+            .child(self.trust_action_button(
+                format!("trust-delete-{index}"),
+                "close",
+                crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#deleteTrustedUri"), "Delete Path").into_owned(),
+                cx,
+                move |workbench, window, cx| workbench.delete_trusted_folder(&deleted, window, cx),
+            ))
             .when(!selected, |actions| actions.invisible().group_hover(group.clone(), |actions| actions.visible()));
         div()
             .id(group.clone())
@@ -451,7 +576,14 @@ impl Workbench {
     /// Add Folder: "Select Folders to Trust", trusted together (`setUrisTrust`), the topmost row selected.
     fn add_trusted_folders(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let default_path = self.workspace().and_then(|workspace| workspace.folders.first()).and_then(|folder| folder.local_path()).map_or_else(|| PathBuf::from("/"), Path::to_path_buf);
-        let dialog = FileDialog { title: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#selectTrustedUris"), "Select Folders to Trust").into_owned()), button_label: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustUris"), "Trust Folders").into_owned()), default_path: Some(default_path), folders: true, multiple: true, ..FileDialog::default() };
+        let dialog = FileDialog {
+            title: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#selectTrustedUris"), "Select Folders to Trust").into_owned()),
+            button_label: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustUris"), "Trust Folders").into_owned()),
+            default_path: Some(default_path),
+            folders: true,
+            multiple: true,
+            ..FileDialog::default()
+        };
         let picked = self.show_open_dialog(dialog, cx);
         cx.spawn_in(window, async move |workbench, cx| {
             let Ok(paths) = picked.await else { return };
@@ -471,7 +603,13 @@ impl Workbench {
 
     /// `edit(item, true)`: the picked folder replaces the row's (`acceptEdit`).
     fn pick_trusted_folder(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
-        let dialog = FileDialog { title: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#selectTrustedUri"), "Select Folder To Trust").into_owned()), button_label: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustUri"), "Trust Folder").into_owned()), default_path: Some(path.clone()), folders: true, ..FileDialog::default() };
+        let dialog = FileDialog {
+            title: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#selectTrustedUri"), "Select Folder To Trust").into_owned()),
+            button_label: Some(crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspaceTrustEditor#trustUri"), "Trust Folder").into_owned()),
+            default_path: Some(path.clone()),
+            folders: true,
+            ..FileDialog::default()
+        };
         let picked = self.show_open_dialog(dialog, cx);
         cx.spawn_in(window, async move |workbench, cx| {
             let Ok(paths) = picked.await else { return };
