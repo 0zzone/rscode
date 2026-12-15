@@ -184,12 +184,18 @@ use workbench::Workbench;
 
 fn main() -> anyhow::Result<()> {
     perf::mark("code/didStartMain");
+    let args: Vec<String> = std::env::args().collect();
+    let cli_start = cli::is_cli_start(std::env::var_os("ELECTRON_RUN_AS_NODE").is_some(), &args);
+    if !cli_start {
+        // An inherited one would reach the extension host and every program the app starts.
+        // SAFETY: the first statements of main, before any thread starts.
+        unsafe { std::env::remove_var("ELECTRON_RUN_AS_NODE") };
+    }
     // electron_main_win.cc: `base::RouteStdioToConsole` unless the CLI started the app with ELECTRON_NO_ATTACH_CONSOLE.
     #[cfg(windows)]
-    if std::env::var_os("ELECTRON_RUN_AS_NODE").is_some() || std::env::var_os("ELECTRON_NO_ATTACH_CONSOLE").is_none() {
+    if cli_start || std::env::var_os("ELECTRON_NO_ATTACH_CONSOLE").is_none() {
         cli::route_stdio_to_console();
     }
-    let args: Vec<String> = std::env::args().collect();
     if args.get(1).is_some_and(|arg| arg == update::install::APPLY_UPDATE) {
         return update::install::apply_update(&args[2..]);
     }
@@ -221,8 +227,7 @@ fn main() -> anyhow::Result<()> {
     encoding_guess::set_app_root(&app_root);
     languages::set_app_root(&app_root);
     treesitter::set_module_cache_directory(user_data.join("CachedData/tree-sitter"));
-    // code.sh runs the binary with `ELECTRON_RUN_AS_NODE=1` for cli.js.
-    if std::env::var_os("ELECTRON_RUN_AS_NODE").is_some() {
+    if cli_start {
         std::process::exit(cli::main(args, &user_data, &working_dir, &app_root));
     }
     if args.iter().any(|arg| arg == "--version" || arg == "-v") {
