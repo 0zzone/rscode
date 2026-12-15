@@ -2151,6 +2151,25 @@ mod tests {
     }
 
     #[test]
+    fn background_tokenization_follows_tabs_across_splits_without_drawing() {
+        let settings = crate::default_settings();
+        let languages = Languages::new(&[]);
+        let document = |name: &str| TextDocument::untitled(Path::new(name), "", None, &languages, &settings.lock().unwrap());
+        let mut group = EditorGroup::default();
+        group.open(document("a"), false);
+        let tab = group.active_tab_id().unwrap();
+        let model = group.active().unwrap().model.clone();
+        assert!(group.shows_tokenizing_model(tab, &model));
+        let split = group.add_group(true);
+        group.open(document("b"), false);
+        assert!(group.shows_tokenizing_model(tab, &model));
+        group.remove_group(split);
+        assert!(!group.shows_tokenizing_model(tab, &model));
+        group.activate(0);
+        assert!(group.shows_tokenizing_model(tab, &model));
+    }
+
+    #[test]
     fn previews_replace_each_other_and_closing_activates_the_recent_editor() {
         let document = |name: &str| TextDocument {
             scheme: "file".into(),

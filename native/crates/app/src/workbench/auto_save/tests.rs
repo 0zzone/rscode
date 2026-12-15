@@ -94,6 +94,12 @@ fn open<'a>(cx: &'a mut TestAppContext, settings_json: &str) -> (gpui::Entity<Wo
     (workbench, cx, dir)
 }
 
+fn cleanup(dir: PathBuf) {
+    let data = dir.with_file_name(format!("{}-data", dir.file_name().unwrap().to_string_lossy()));
+    let _ = std::fs::remove_dir_all(data);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 fn type_text(workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContext, text: &str) {
     workbench.update_in(cx, |workbench, window, cx| _ = workbench.execute_command("type", vec![json!({ "text": text })], window, cx));
     cx.run_until_parked();
@@ -118,7 +124,7 @@ fn an_edit_saves_after_the_delay(cx: &mut TestAppContext) {
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
     assert_eq!(std::fs::read_to_string(dir.join("a.txt")).unwrap(), "xya");
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// editorAutoSave.test.ts 'editor auto saves on focus change if configured'.
@@ -130,7 +136,7 @@ fn opening_another_editor_saves_on_focus_change(cx: &mut TestAppContext) {
     workbench.update_in(cx, |workbench, window, cx| workbench.open_file(dir.join("b.txt"), true, window, cx));
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// editorAutoSave.ts `onWindowFocusChange(false)` with `onWindowChange`.
@@ -144,7 +150,7 @@ fn the_window_losing_the_focus_saves_on_window_change(cx: &mut TestAppContext) {
     cx.deactivate_window();
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// editorAutoSave.ts `onDidChangeAutoSaveConfiguration`: turning auto save on saves the dirty models.
@@ -155,7 +161,7 @@ fn toggling_auto_save_on_saves_the_dirty_models(cx: &mut TestAppContext) {
     workbench.update_in(cx, |workbench, window, cx| _ = workbench.execute_command("workbench.action.toggleAutoSave", vec![], window, cx));
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// A dirty file whose only editor is in a group other than the active one still saves after the delay.
@@ -174,7 +180,7 @@ fn an_edit_in_another_group_saves_after_the_delay(cx: &mut TestAppContext) {
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
     assert_eq!(std::fs::read_to_string(dir.join("a.txt")).unwrap(), "xa");
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// Turning auto save on saves a dirty file whose only editor is in a group other than the active one.
@@ -189,7 +195,7 @@ fn toggling_auto_save_on_saves_a_dirty_file_in_another_group(cx: &mut TestAppCon
     });
     cx.run_until_parked();
     assert!(!a_is_dirty(&workbench, cx, &dir));
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }
 
 /// filesConfigurationService.ts `isOutOfWorkspace`: with `files.autoSaveWorkspaceFilesOnly` an edit to a file inside
@@ -213,5 +219,5 @@ fn workspace_files_only_leaves_out_a_file_outside_the_folders(cx: &mut TestAppCo
     let on_disk = |path: &Path| std::fs::read_to_string(path).unwrap();
     assert_eq!((on_disk(&dir.join("a.txt")), on_disk(&outside)), ("xa".to_owned(), "o".to_owned()));
     std::fs::remove_file(outside).unwrap();
-    std::fs::remove_dir_all(dir).unwrap();
+    cleanup(dir);
 }

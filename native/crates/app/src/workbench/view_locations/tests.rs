@@ -881,6 +881,7 @@ fn movable_views_list_is_built_once_until_the_inputs_change(cx: &mut TestAppCont
         let first = workbench.movable_views();
         let builds = workbench.movable_views_builds();
         let again = workbench.movable_views();
+        assert!(Rc::ptr_eq(&first, &again));
         let _ = workbench.movable_view(OUTLINE_VIEW);
         let _ = workbench.views_in(EXPLORER_CONTAINER);
         (first.iter().map(|view| view.id).collect::<Vec<_>>(), (builds, workbench.movable_views_builds(), again.len()))
