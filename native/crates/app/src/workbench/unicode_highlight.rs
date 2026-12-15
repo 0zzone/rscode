@@ -87,7 +87,7 @@ impl Workbench {
         let Some(options) = unicode_exclude_options(args, user_locales, allowed_characters) else { return };
         let rows = options.into_iter().map(|(label, key, value)| (Entry::Item(label_item(&label)), StatusPick::UserSetting { key, value })).collect();
         let mut input = QuickInput::new(0, Kind::QuickPick);
-        input.title = Some("Configure Unicode Highlight Options".into());
+        input.title = Some(crate::nls::localize_key(Some("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#unicodeHighlight.configureUnicodeHighlightOptions"), "Configure Unicode Highlight Options").into_owned());
         self.show_status_picker(input, rows, window, cx);
     }
 
@@ -193,12 +193,12 @@ pub(super) fn unicode_hover_reason(c: char, reason: HighlightReason, highlighter
         HighlightReason::Ambiguous => {
             let confusable = highlighter.ambiguous.get(&(c as u32)).and_then(|code| char::from_u32(*code)).unwrap_or(c);
             match confusable.is_ascii() {
-                true => format!("The character {code_point} could be confused with the ASCII character {}, which is more common in source code.", format_code_point_markdown(confusable)),
-                false => format!("The character {code_point} could be confused with the character {}, which is more common in source code.", format_code_point_markdown(confusable)),
+                true => crate::nls::localize_args("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#unicodeHighlight.characterIsAmbiguousASCII", "The character {0} could be confused with the ASCII character {1}, which is more common in source code.", &[&code_point, &format_code_point_markdown(confusable)]),
+                false => crate::nls::localize_args("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#unicodeHighlight.characterIsAmbiguous", "The character {0} could be confused with the character {1}, which is more common in source code.", &[&code_point, &format_code_point_markdown(confusable)]),
             }
         }
-        HighlightReason::Invisible => format!("The character {code_point} is invisible."),
-        HighlightReason::NonBasicAscii => format!("The character {code_point} is not a basic ASCII character."),
+        HighlightReason::Invisible => crate::nls::localize_args("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#unicodeHighlight.characterIsInvisible", "The character {0} is invisible.", &[&code_point]),
+        HighlightReason::NonBasicAscii => crate::nls::localize_args("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#unicodeHighlight.characterIsNonBasicAscii", "The character {0} is not a basic ASCII character.", &[&code_point]),
     }
 }
 
@@ -223,9 +223,9 @@ fn unicode_exclude_options(args: &Value, user_locales: Option<Value>, allowed_ch
     };
     options.push((label, "editor.unicodeHighlight.allowedCharacters", allowed));
     if args["inComment"] == true {
-        options.push(("Disable highlighting of characters in comments".into(), "editor.unicodeHighlight.includeComments", json!(false)));
+        options.push((crate::nls::localize_key(Some("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#action.unicodeHighlight.disableHighlightingInComments"), "Disable highlighting of characters in comments").into_owned(), "editor.unicodeHighlight.includeComments", json!(false)));
     } else if args["inString"] == true {
-        options.push(("Disable highlighting of characters in strings".into(), "editor.unicodeHighlight.includeStrings", json!(false)));
+        options.push((crate::nls::localize_key(Some("vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter#action.unicodeHighlight.disableHighlightingInStrings"), "Disable highlighting of characters in strings").into_owned(), "editor.unicodeHighlight.includeStrings", json!(false)));
     }
     let (label, key) = match reason["kind"].as_u64() {
         Some(0) => ("Disable highlighting of ambiguous characters", "editor.unicodeHighlight.ambiguousCharacters"),

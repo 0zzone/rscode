@@ -355,48 +355,48 @@ impl Workbench {
     fn editor_accessibility_help(&self) -> String {
         let read_only = self.active_editor_readonly().is_some();
         let mut content = vec![match (self.editors.active_diff().is_some(), read_only) {
-            (true, true) => "You are in a read-only pane of a diff editor.",
-            (true, false) => "You are in a pane of a diff editor.",
-            (false, true) => "You are in a read-only code editor.",
-            (false, false) => "You are in a code editor.",
+            (true, true) => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#readonlyDiffEditor"), "You are in a read-only pane of a diff editor.").into_owned(),
+            (true, false) => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#editableDiffEditor"), "You are in a pane of a diff editor.").into_owned(),
+            (false, true) => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#readonlyEditor"), "You are in a read-only code editor.").into_owned(),
+            (false, false) => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#editableEditor"), "You are in a code editor.").into_owned(),
         }];
         content.push(match self.is_screen_reader_optimized() && self.setting("accessibility.windowTitleOptimized") == json!(true) {
-            true => "activeEditorState - such as modified, problems, and more, is included as a part of the window.title setting by default. Disable it with accessibility.windowTitleOptimized.",
-            false => "activeEditorState - such as modified, problems, and more, is currently not included as a part of the window.title setting by default. Enable it with accessibility.windowTitleOptimized.",
+            true => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#defaultWindowTitleIncludesEditorState"), "activeEditorState - such as modified, problems, and more, is included as a part of the window.title setting by default. Disable it with accessibility.windowTitleOptimized.").into_owned(),
+            false => crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#defaultWindowTitleExcludingEditorState"), "activeEditorState - such as modified, problems, and more, is currently not included as a part of the window.title setting by default. Enable it with accessibility.windowTitleOptimized.").into_owned(),
         });
         content.extend([
-            "In the simple file dialog, the pre-filled path is selected when a screen reader is detected, so typing replaces it. Change this with the files.simpleDialog.selectInitialPath setting.",
-            "Around the workbench, when the screen reader announces you've landed in a toolbar, use narrow keys to navigate between the toolbar's actions.",
-            "In the Reopen Editor With menu, hold Alt to show alternatives labelled with (Open to the Side) after the editor name. On Windows and Linux, Shift also works. Native menus select the alternative when the menu opens; custom menus update while open. Click an entry or press Enter to run the displayed action. Editors that cannot be split do not offer this alternative for their current type. Switching editor types preserves the selection when supported by the editor.",
-            "Run the command: List Signal Sounds for an overview of all sounds and their current status.",
-            "Run the command: List Signal Announcements for an overview of announcements and their current status.",
-            "Run the command: Announce Cursor Position<keybinding:editor.action.announceCursorPosition> to hear the current line and column.",
-            "Focus notification toasts<keybinding:notifications.focusToasts> to navigate them with the keyboard. Accept the primary action of a focused notification<keybinding:notification.acceptPrimaryAction>.",
+            crate::nls::localize_key(Some("vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp#editor.simpleFileDialogSelectInitialPath"), "In the simple file dialog, the pre-filled path is selected when a screen reader is detected, so typing replaces it. Change this with the files.simpleDialog.selectInitialPath setting.").into_owned(),
+            crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#toolbar"), "Around the workbench, when the screen reader announces you've landed in a toolbar, use narrow keys to navigate between the toolbar's actions.").into_owned(),
+            crate::nls::localize_key(Some("vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp#editorType.openToSideHelp"), "In the Reopen Editor With menu, hold Alt to show alternatives labelled with (Open to the Side) after the editor name. On Windows and Linux, Shift also works. Native menus select the alternative when the menu opens; custom menus update while open. Click an entry or press Enter to run the displayed action. Editors that cannot be split do not offer this alternative for their current type. Switching editor types preserves the selection when supported by the editor.").into_owned(),
+            crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#listSignalSoundsCommand"), "Run the command: List Signal Sounds for an overview of all sounds and their current status.").into_owned(),
+            crate::nls::localize_key(Some("vs/editor/common/standaloneStrings#listAnnouncementsCommand"), "Run the command: List Signal Announcements for an overview of announcements and their current status.").into_owned(),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#announceCursorPosition", "Run the command: Announce Cursor Position{0} to hear the current line and column.", &["<keybinding:editor.action.announceCursorPosition>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#focusNotifications", "Focus notification toasts{0} to navigate them with the keyboard. Accept the primary action of a focused notification{1}.", &["<keybinding:notifications.focusToasts>", "<keybinding:notification.acceptPrimaryAction>"]),
         ]);
         if let Some(info) = self.comment_command_info() {
-            content.push(info);
+            content.push(info.to_owned());
         }
         content.extend([
-            "Trigger the suggest widget<keybinding:editor.action.triggerSuggest> to show possible inline suggestions.",
-            "Accept suggestion<keybinding:acceptSelectedSuggestion> to accept the currently selected suggestion.",
-            "Toggle focus between the suggest widget and the editor<keybinding:focusSuggestion> and toggle details focus with<keybinding:toggleSuggestionFocus> to learn more about the suggestion.",
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#suggestActionsKb", "Trigger the suggest widget{0} to show possible inline suggestions.", &["<keybinding:editor.action.triggerSuggest>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#acceptSuggestAction", "Accept suggestion{0} to accept the currently selected suggestion.", &["<keybinding:acceptSelectedSuggestion>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#toggleSuggestionFocus", "Toggle focus between the suggest widget and the editor{0} and toggle details focus with{1} to learn more about the suggestion.", &["<keybinding:focusSuggestion>", "<keybinding:toggleSuggestionFocus>"]),
         ]);
         if self.active_editor_option(&STICKY_SCROLL_ENABLED) {
-            content.push("Focus Sticky Scroll<keybinding:editor.action.focusStickyDebugConsole> to focus the currently nested scopes.");
+            content.push(crate::nls::localize_args("vs/editor/common/standaloneStrings#stickScrollKb", "Focus Sticky Scroll{0} to focus the currently nested scopes.", &["<keybinding:editor.action.focusStickyDebugConsole>"]));
         }
         content.push(match self.tab_focus_mode() {
-            true => "Pressing Tab in the current editor will move focus to the next focusable element. Toggle this behavior<keybinding:editor.action.toggleTabFocusMode>.",
-            false => "Pressing Tab in the current editor will insert the tab character. Toggle this behavior<keybinding:editor.action.toggleTabFocusMode>.",
+            true => crate::nls::localize_args("vs/editor/common/standaloneStrings#tabFocusModeOnMsg", "Pressing Tab in the current editor will move focus to the next focusable element. Toggle this behavior{0}.", &["<keybinding:editor.action.toggleTabFocusMode>"]),
+            false => crate::nls::localize_args("vs/editor/common/standaloneStrings#tabFocusModeOffMsg", "Pressing Tab in the current editor will insert the tab character. Toggle this behavior{0}.", &["<keybinding:editor.action.toggleTabFocusMode>"]),
         });
         content.extend([
-            "Use code folding to collapse blocks of code and focus on the code you're interested in via the Toggle Folding Command<keybinding:editor.toggleFold>.",
-            "Use Intellisense to improve coding efficiency and reduce errors. Trigger suggestions<keybinding:editor.action.triggerSuggest>.",
-            "Show or focus the hover<keybinding:editor.action.showHover> to read information about the current symbol.",
-            "Go to Symbol<keybinding:workbench.action.gotoSymbol> to quickly navigate between symbols in the current file.",
-            "The Debug: Start Debugging command<keybinding:workbench.action.debug.start> will start a debug session.",
-            "The Debug: Inline Breakpoint command<keybinding:editor.debug.action.toggleInlineBreakpoint> will set or unset a breakpoint at the current cursor position in the active editor.",
-            "The Debug: Execute Selection command<keybinding:editor.debug.action.selectionToRepl> will execute the selected text in the debug console.",
-            "The Debug: Add to Watch command<keybinding:editor.debug.action.selectionToWatch> will add the selected text to the watch view.",
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#codeFolding", "Use code folding to collapse blocks of code and focus on the code you're interested in via the Toggle Folding Command{0}.", &["<keybinding:editor.toggleFold>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#intellisense", "Use Intellisense to improve coding efficiency and reduce errors. Trigger suggestions{0}.", &["<keybinding:editor.action.triggerSuggest>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#showOrFocusHover", "Show or focus the hover{0} to read information about the current symbol.", &["<keybinding:editor.action.showHover>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#goToSymbol", "Go to Symbol{0} to quickly navigate between symbols in the current file.", &["<keybinding:workbench.action.gotoSymbol>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#debug.startDebugging", "The Debug: Start Debugging command{0} will start a debug session.", &["<keybinding:workbench.action.debug.start>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#debugConsole.setBreakpoint", "The Debug: Inline Breakpoint command{0} will set or unset a breakpoint at the current cursor position in the active editor.", &["<keybinding:editor.debug.action.toggleInlineBreakpoint>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#debugConsole.executeSelection", "The Debug: Execute Selection command{0} will execute the selected text in the debug console.", &["<keybinding:editor.debug.action.selectionToRepl>"]),
+            crate::nls::localize_args("vs/editor/common/standaloneStrings#debugConsole.addToWatch", "The Debug: Add to Watch command{0} will add the selected text to the watch view.", &["<keybinding:editor.debug.action.selectionToWatch>"]),
         ]);
         content.join("\n")
     }
@@ -431,10 +431,10 @@ impl Workbench {
         let mut contents = Vec::new();
         if let Some(index) = index {
             if self.hover_part_supports_verbosity(index, 1) {
-                contents.push("- The focused hover part verbosity level can be increased with the Increase Hover Verbosity command.".to_owned());
+                contents.push(crate::nls::localize_key(Some("vs/editor/contrib/hover/browser/hoverAccessibleViews#increaseVerbosity"), "- The focused hover part verbosity level can be increased with the Increase Hover Verbosity command.").into_owned());
             }
             if self.hover_part_supports_verbosity(index, -1) {
-                contents.push("- The focused hover part verbosity level can be decreased with the Decrease Hover Verbosity command.".to_owned());
+                contents.push(crate::nls::localize_key(Some("vs/editor/contrib/hover/browser/hoverAccessibleViews#decreaseVerbosity"), "- The focused hover part verbosity level can be decreased with the Decrease Hover Verbosity command.").into_owned());
             }
         }
         contents.push(self.hover_accessible_content(index, window));

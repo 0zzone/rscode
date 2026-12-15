@@ -658,7 +658,7 @@ impl Workbench {
             return;
         }
         cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
-        self.aria_status("Copied to clipboard");
+        self.aria_status(&crate::nls::localize_key(Some("vs/editor/contrib/hover/browser/hoverCopyButton#hover.copied"), "Copied to clipboard"));
         cx.notify();
     }
 
@@ -975,7 +975,7 @@ impl Workbench {
         let mut parts = operation.parts.clone();
         if operation.state == State::WaitingForAsyncShowingLoading {
             let (start, end) = (Position::new(anchor.line, anchor.start), Position::new(anchor.line, anchor.end));
-            parts.push(Part { participant: Participant::Markdown, ordinal: LOADING_ORDINAL, start, end, content: PartContent::Markdown(vec![json!({ "value": "Loading..." })]), source: None, copy_content: None });
+            parts.push(Part { participant: Participant::Markdown, ordinal: LOADING_ORDINAL, start, end, content: PartContent::Markdown(vec![json!({ "value": crate::nls::localize_key(Some("vs/editor/contrib/hover/browser/markdownHoverParticipant#modesContentHover.loading"), "Loading...") })]), source: None, copy_content: None });
         }
         let complete = operation.state == State::Idle;
         let (insist, focus, keyboard, initial_mouse) = (operation.insist, operation.focus, operation.source == HoverSource::Keyboard, operation.initial_mouse);
