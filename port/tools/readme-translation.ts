@@ -50,6 +50,7 @@ if (import.meta.main) {
 	const lookedUp = [...distinct.values()].filter(string => string.routed).length;
 	const ownPacks = ownLanguagePacks();
 	checkPlaceholders(ownPacks, index);
+	writeMessageWhitespace(ownPacks, index);
 	const packs = [...(await Promise.all(packIds.map(languagePack))), ...ownPacks];
 
 	const lines = [
@@ -107,23 +108,27 @@ export function indexMessages(sources: Iterable<readonly [string, string]>) {
 
 // VS Code concatenates some strings directly with a link, shortcut or Markdown line.
 // Match their exact boundary whitespace without allowing arbitrary padding on other labels.
-const messageWhitespace = new Map<string, Map<string, [string, string]>>();
-export function validTranslation(id: string, text: string) {
-	if (typeof text !== 'string' || !text.trim() || text.split('&&').length > 2) return false;
-	const [module, key] = id.split('#');
-	let boundaries = messageWhitespace.get(module);
-	if (!boundaries) {
-		boundaries = new Map();
-		messageWhitespace.set(module, boundaries);
-		const path = join(vscodeSrc, 'src', module + '.ts');
-		if (existsSync(path)) {
-			for (const [message, keys] of indexMessages([[module, readFileSync(path, 'utf8')]])) {
-				if (message === message.trim()) continue;
-				for (const item of keys) boundaries.set(item.key, [message.slice(0, message.length - message.trimStart().length), message.slice(message.trimEnd().length)]);
+// The CI checks job has no upstream checkout. Save the original separators for
+// bundled keys when rebuilding the report, independently of the translated values.
+function writeMessageWhitespace(packs: { contents: Record<string, Record<string, string>> }[], index: ReturnType<typeof upstreamIndex>) {
+	const entries = new Map<string, [string, string]>();
+	for (const [message, keys] of index) {
+		if (message === message.trim()) continue;
+		for (const { module, key } of keys) {
+			if (packs.some(pack => Object.hasOwn(pack.contents[module] ?? {}, key))) {
+				entries.set(module + '#' + key, [message.slice(0, message.length - message.trimStart().length), message.slice(message.trimEnd().length)]);
 			}
 		}
 	}
-	const [prefix, suffix] = boundaries.get(key) ?? ['', ''];
+	const lines = [...entries.keys()].sort().map(id => '\t' + JSON.stringify(id) + ': ' + JSON.stringify(entries.get(id)));
+	writeFileSync(join(import.meta.dir, 'translation-whitespace.json'), '{\n' + lines.join(',\n') + '\n}\n');
+}
+
+let messageWhitespace: Record<string, [string, string]> | undefined;
+export function validTranslation(id: string, text: string) {
+	if (typeof text !== 'string' || !text.trim() || text.split('&&').length > 2) return false;
+	messageWhitespace ??= JSON.parse(readFileSync(join(import.meta.dir, 'translation-whitespace.json'), 'utf8'));
+	const [prefix, suffix] = messageWhitespace![id] ?? ['', ''];
 	return prefix + text.trim() + suffix === text;
 }
 
