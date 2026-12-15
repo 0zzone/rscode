@@ -776,6 +776,9 @@
 		"vs/editor/contrib/codelens/browser/codelensController": {
 			"placeHolder": "Chọn một lệnh"
 		},
+		"vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerHeader": {
+			"clickToToggleColorOptions": "Bấm để chuyển đổi tùy chọn màu (rgb/hsl/hex)"
+		},
 		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
 			"hoverAccessibilityColorParticipant": "Có bộ chọn màu ở đây."
 		},
@@ -1369,6 +1372,11 @@
 		},
 		"vs/platform/hover/browser/updatableHoverWidget": {
 			"iconLabel.loading": "Đang tải..."
+		},
+		"vs/platform/keybinding/common/abstractKeybindingService": {
+			"first.chord": "Đã nhấn ({0}). Đang chờ phím thứ hai của tổ hợp phím...",
+			"missing.chord": "Tổ hợp phím ({0}, {1}) không phải là lệnh.",
+			"next.chord": "Đã nhấn ({0}). Đang chờ phím tiếp theo của tổ hợp phím..."
 		},
 		"vs/platform/keyboardLayout/common/keyboardConfig": {
 			"dispatch": "Chọn dùng `code` (khuyên dùng) hoặc `keyCode` để xử lý sự kiện nhấn phím.",
@@ -8039,6 +8047,9 @@
 			"configNotFound": "Không thể phân giải biến {0} vì không tìm thấy cài đặt '{1}'.",
 			"missingConfigName": "Không thể phân giải biến {0} vì chưa cung cấp tên cài đặt.",
 			"missingEnvVarName": "Không thể phân giải biến {0} vì chưa cung cấp tên biến môi trường."
+		},
+		"vs/workbench/services/decorations/browser/decorationsService": {
+			"bubbleTitle": "Chứa các mục được nhấn mạnh"
 		},
 		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
 			"allFiles": "Tất cả tệp",

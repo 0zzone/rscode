@@ -774,6 +774,9 @@
 		"vs/editor/contrib/codelens/browser/codelensController": {
 			"placeHolder": "Velg en kommando"
 		},
+		"vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerHeader": {
+			"clickToToggleColorOptions": "Klikk for å veksle mellom fargealternativer (rgb/hsl/hex)"
+		},
 		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
 			"hoverAccessibilityColorParticipant": "Det finnes en fargevelger her."
 		},
@@ -1367,6 +1370,11 @@
 		},
 		"vs/platform/hover/browser/updatableHoverWidget": {
 			"iconLabel.loading": "Laster inn..."
+		},
+		"vs/platform/keybinding/common/abstractKeybindingService": {
+			"first.chord": "Du trykket på ({0}). Venter på den andre tasten i tastekombinasjonen ...",
+			"missing.chord": "Tastekombinasjonen ({0}, {1}) er ikke en kommando.",
+			"next.chord": "Du trykket på ({0}). Venter på neste tast i tastekombinasjonen ..."
 		},
 		"vs/platform/keyboardLayout/common/keyboardConfig": {
 			"dispatch": "Angir om tastetrykk skal håndteres med `code` (anbefalt) eller `keyCode`.",
@@ -8037,6 +8045,9 @@
 			"configNotFound": "Kan ikke finne verdien av variabelen {0} fordi innstillingen «{1}» ikke ble funnet.",
 			"missingConfigName": "Kan ikke finne verdien av variabelen {0} fordi navnet på innstillingen mangler.",
 			"missingEnvVarName": "Kan ikke finne verdien av variabelen {0} fordi navnet på miljøvariabelen mangler."
+		},
+		"vs/workbench/services/decorations/browser/decorationsService": {
+			"bubbleTitle": "Inneholder fremhevede elementer"
 		},
 		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
 			"allFiles": "Alle filer",
