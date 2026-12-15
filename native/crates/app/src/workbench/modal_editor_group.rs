@@ -1,7 +1,6 @@
-//! The modal editor part (modalEditorPart.ts) for text and diff editors, the Settings, Keyboard Shortcuts, Profiles and Workspace Trust editors and Images
-//! Preview: preferencesService.ts opens those editors and the settings and keybindings JSON files, and image_carousel.rs its editor, in `MODAL_GROUP` unless `workbench.editor.useModal` is `off`. The group lives outside the grid
-//! like the panel's; the part shows its active editor without tabs, breadcrumbs or editor actions (`showTabs: none`,
-//! `editorActionsLocation: hidden`) under the header with the editor's label, and closes with its last editor.
+//! The modal editor part (modalEditorPart.ts) holds a group outside the grid. It shows the active editor under
+//! a header with the resource label, without tabs or editor actions (`showTabs: none`, `editorActionsLocation: hidden`).
+//! The part closes with its last editor.
 
 use std::path::{Path, PathBuf};
 
@@ -178,7 +177,8 @@ impl Workbench {
             return self.preferences_editor_focused(path, window);
         }
         // A webview editor's keys come from its native view, which GPUI's focus does not see.
-        self.editors.id == MODAL_GROUP && (self.editor_focus.is_focused(window) || self.editors.active().is_some_and(|editor| self.shows_webview(editor)))
+        self.editors.id == MODAL_GROUP
+            && (self.editor_focus.is_focused(window) || self.notebook_views.list_focus.is_focused(window) || self.editors.active().is_some_and(|editor| self.shows_webview(editor)))
     }
 
     /// Whether the modal part shows the Settings or Keyboard Shortcuts editor (`path`), which may also be open in a
@@ -270,11 +270,16 @@ impl Workbench {
                 _ => Some(self.keybindings_editor_widget(window, cx)),
             };
         }
-        let (resource, (json_title, json_command, json_args), uri) = self.with_group(MODAL_GROUP, |workbench| {
-            // An inline custom diff has no code editor, so no `active`.
-            let editor = workbench.editors.active().or(workbench.editors.active_tab()).expect("an open modal group has an active editor");
+        let (resource, (json_title, json_command, json_args), uri, notebook_scheme) = self.with_group(MODAL_GROUP, |workbench| {
+            // A notebook's active code editor is a cell. Its tab supplies the notebook label and resource.
+            let tab = workbench.editors.active_tab().expect("an open modal group has an active editor");
+            let notebook = workbench.active_notebook_resource();
+            let editor = if notebook.is_some() { tab } else { workbench.editors.active().unwrap_or(tab) };
             let document = editor.document();
-            (workbench.modal_resource_label(editor), workbench.modal_editor_title_action(&document.scheme, &document.path), document.uri())
+            let path = notebook.as_ref().map_or(document.path.as_path(), |(_, path)| path.as_path());
+            let label = workbench.modal_resource_label(editor, path);
+            let action = workbench.modal_editor_title_action(&document.scheme, &document.path);
+            (label, action, document.uri(), notebook.map(|(scheme, _)| scheme))
         });
         let header = ModalHeader { icon: "", title: "", json_title, json_command, json_args, resource: Some(resource), args: vec![uri] };
         let focus = self.editor_focus.clone();
@@ -282,6 +287,11 @@ impl Workbench {
             let body = |workbench: &mut Self, window: &mut Window, cx: &mut Context<Self>| {
                 if let Some(custom) = workbench.editors.active_diff().and_then(|diff| diff.custom.as_ref()) {
                     return div().flex_1().min_h_0().flex().flex_col().child(workbench.custom_editor_diff_body(custom.inline, cx));
+                }
+                if let Some(scheme) = &notebook_scheme {
+                    let tab = workbench.editors.active_tab().expect("a notebook tab");
+                    let breadcrumbs = (scheme != "untitled" && workbench.setting("breadcrumbs.enabled") != false).then(|| workbench.breadcrumbs(tab, cx));
+                    return div().flex_1().min_h_0().flex().flex_col().children(breadcrumbs).child(workbench.notebook_editor_body(window, cx));
                 }
                 let secondary = workbench.side_by_side_secondary(window, cx);
                 let editor = workbench.editors.active().expect("an open modal group has an active editor");
@@ -333,9 +343,8 @@ impl Workbench {
     }
 
     /// The header's `ResourceLabel`: file icon, name and the folder as the medium description.
-    fn modal_resource_label(&self, editor: &crate::editor::OpenEditor) -> AnyElement {
+    fn modal_resource_label(&self, editor: &OpenEditor, path: &Path) -> AnyElement {
         let foreground = self.foreground_or("titleBar.activeForeground");
-        let path = &editor.document().path;
         // `EditorInput.getDescription` of an Images Preview is empty; sideBySideEditorInput.ts `getDescription`: none
         // for two different sides; a webview input's (an expanded video's) none either.
         let folder = path

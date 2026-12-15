@@ -296,19 +296,17 @@ impl Workbench {
             self.execute_command(id, args, window, cx);
             return;
         }
+        let open_in_modal = middle && self.setting("workbench.editor.openLinksInModalOnMiddleClick") == true;
+        let open_to_side = !open_in_modal && window.modifiers().alt;
+        if open_in_modal || open_to_side {
+            use super::opener::{ContributedOpeners, OpenOptions, Target};
+            let options = OpenOptions { open_in_modal, open_to_side, contributed_openers: ContributedOpeners::Any, ..OpenOptions::default() };
+            drop(self.open_link(Target::Text(target.to_owned()), options, window, cx));
+            return;
+        }
         if target.starts_with("file:")
             && let Some(path) = crate::editor_history::file_path(target)
         {
-            let in_modal = middle && self.setting("workbench.editor.openLinksInModalOnMiddleClick") == true;
-            // markdownRenderer.ts `openLinkFromMarkdown`: Alt opens the link to the side.
-            if in_modal || window.modifiers().alt {
-                let position = if in_modal { super::modal_editor_group::MODAL_GROUP_POSITION } else { -2 };
-                let options = serde_json::json!({ "position": position });
-                if let Err(error) = self.try_show_text_document(&config::uri::Uri::file(&path.to_string_lossy()).to_json(), &options, window, cx) {
-                    self.notify_error(error["message"].as_str().unwrap_or("Unable to open the editor").to_owned());
-                }
-                return;
-            }
             self.open_file(path, true, window, cx);
             return;
         }
