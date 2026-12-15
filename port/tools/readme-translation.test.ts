@@ -163,3 +163,13 @@ test('keyboard layout names remain invariant while matching commands are still r
 	]);
 	expect(sites.map(site => site.status)).toEqual(['invariant', 'missing lookup']);
 });
+
+test('editor and core schema tables use their explicit keys and retain unknown keys for review', () => {
+	const sites = inventory(index, empty, units, [
+		{ file: 'app/command_palette.rs', text: `const EDITOR_ACTIONS: &[Row] = &[("copy.path", "Copy Path", "${files}#action", None)];` },
+		{ file: 'app/default_settings/messages.rs', text: `const SETTINGS: &[Row] = &[("a.setting", "${files}#copy", "", &["${files}#missing", "${chat}#ignored"])];` },
+	], { [files]: { copy: 'Kopiuj ścieżkę' } });
+	expect(sites.filter(site => site.keys.length).map(site => [site.status, site.keys[0].key])).toEqual([
+		['missing pack entry', 'action'], ['lookup', 'copy'], ['review', 'missing'],
+	]);
+});

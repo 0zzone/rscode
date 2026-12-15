@@ -186,6 +186,10 @@ const paletteFile = 'native/crates/app/src/command_palette/reference-commands.js
 export function inventory(index: Index, reference: Reference, units: string[], sources: Source[], pack?: Contents): Site[] {
 	const included = includedKeys(units);
 	const sites: Site[] = [];
+	const defaults = new Map<string, string>();
+	for (const [message, keys] of index) {
+		for (const { module, key } of keys) defaults.set(module + '#' + key, message);
+	}
 	const ids = new Set(reference.commandPalette.map(item => item.id));
 	const registered = new Set<string>();
 	const mainLabels = new Map<string, string>();
@@ -247,6 +251,26 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// command_palette.rs editor_action_picks reads (id, label, key, precondition).
+			if (symbol === 'EDITOR_ACTIONS' && frame?.arg === 1 && source.file.endsWith('/command_palette.rs')) {
+				const key = source.text.slice(end, end + 512).match(/^\s*,\s*"(vs\/[^"]+#[^"]+)"/)?.[1];
+				if (key) {
+					add(location, 'Editor Actions', english, key, true, true, 'editor_action_picks');
+					continue;
+				}
+			}
+			// parse_setting looks up core descriptions, deprecations and enum values through
+			// the SETTINGS table. description_lines also resolves individual bullet points.
+			if (source.file.endsWith('/default_settings/messages.rs') && (symbol === 'SETTINGS' || symbol === 'description_lines') && /^vs\/.*#/.test(english)) {
+				const message = defaults.get(english);
+				if (message) {
+					add(location, 'Settings', message, english, true, true, 'core schema ' + symbol);
+				} else if (included(split(english))) {
+					sites.push({ ...location, issue: 772, surface: 'Settings', english: '', keys: [split(english)], dynamic: true,
+						status: 'review', reason: 'core schema key absent from upstream message index' });
+				}
+				continue;
+			}
 			// hover.rs action_title looks up the key selected by (command, title). This route
 			// belongs to the tooltip only, even when a context menu shares both strings.
 			if (symbol === 'action_title') {
