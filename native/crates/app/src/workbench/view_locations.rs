@@ -19,6 +19,12 @@ use crate::quick_input::{Entry, Item, Kind, QuickInput};
 #[cfg(test)]
 mod tests;
 
+/// How often the movable view list was built (tests): the cache must keep this at one build per input.
+#[cfg(test)]
+thread_local! {
+    static MOVABLE_VIEWS_BUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 /// viewDescriptorService.ts `VIEWS_CUSTOMIZATIONS`, in profile storage.
 pub(super) const VIEWS_CUSTOMIZATIONS_KEY: &str = "views.customizations";
 pub(super) const EXPLORER_CONTAINER: &str = "workbench.view.explorer";
@@ -100,6 +106,23 @@ impl Workbench {
     /// The views with `canMoveView`, in their containers' order: the side bar's, the panel's, then the extensions'
     /// tree views.
     pub(super) fn movable_views(&self) -> Vec<MovableView> {
+        if let Some(views) = self.movable_views_cache.borrow().as_ref() {
+            return views.clone();
+        }
+        let views = self.build_movable_views();
+        *self.movable_views_cache.borrow_mut() = Some(views);
+        self.movable_views_cache.borrow().as_ref().expect("just built").clone()
+    }
+
+    /// Where `movable_views` counts its builds in tests, so a test can tell a rebuild from a cached list.
+    #[cfg(test)]
+    pub(super) fn movable_views_builds(&self) -> usize {
+        MOVABLE_VIEWS_BUILDS.with(|builds| builds.get())
+    }
+
+    fn build_movable_views(&self) -> Vec<MovableView> {
+        #[cfg(test)]
+        MOVABLE_VIEWS_BUILDS.with(|builds| builds.set(builds.get() + 1));
         let view = |id, name, default_container, icon| MovableView { id, name, default_container, icon };
         let mut views = vec![
             view(OPEN_EDITORS_VIEW, "Open Editors", EXPLORER_CONTAINER, "book"),
