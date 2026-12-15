@@ -1462,6 +1462,15 @@
 			"meteredConnection.on": "Behandle alltid nettverkstilkoblingen som forbruksmålt. Automatiske oppdateringer og nedlastinger utsettes.",
 			"networkConfigurationTitle": "Nettverk"
 		},
+		"vs/platform/native/electron-main/nativeHostMainService": {
+			"cancel": "Avbryt",
+			"cantCreateBinFolder": "Kan ikke installere skallkommandoen «{0}».",
+			"cantUninstall": "Kan ikke avinstallere skallkommandoen «{0}».",
+			"ok": "&&OK",
+			"sourceMissing": "Finner ikke skallskriptet i «{0}»",
+			"warnEscalation": "{0} vil nå be om administratorrettigheter via «osascript» for å installere skallkommandoen.",
+			"warnEscalationUninstall": "{0} vil nå be om administratorrettigheter via «osascript» for å avinstallere skallkommandoen."
+		},
 		"vs/platform/notification/common/notification": {
 			"severityPrefix.error": "Feil: {0}",
 			"severityPrefix.info": "Informasjon: {0}",
@@ -7919,6 +7928,8 @@
 		"vs/workbench/electron-browser/actions/installActions": {
 			"install": "Installer kommandoen '{0}' i PATH",
 			"shellCommand": "Skallkommando",
+			"successFrom": "Skallkommandoen «{0}» er fjernet fra PATH.",
+			"successIn": "Skallkommandoen «{0}» er installert i PATH.",
 			"uninstall": "Avinstaller kommandoen '{0}' fra PATH"
 		},
 		"vs/workbench/electron-browser/actions/windowActions": {

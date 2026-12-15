@@ -1464,6 +1464,15 @@
 			"meteredConnection.on": "Luôn coi kết nối mạng là kết nối tính phí theo lưu lượng. Các lượt cập nhật và tải xuống tự động sẽ bị hoãn.",
 			"networkConfigurationTitle": "Mạng"
 		},
+		"vs/platform/native/electron-main/nativeHostMainService": {
+			"cancel": "Hủy",
+			"cantCreateBinFolder": "Không thể cài đặt lệnh shell '{0}'.",
+			"cantUninstall": "Không thể gỡ cài đặt lệnh shell '{0}'.",
+			"ok": "&&OK",
+			"sourceMissing": "Không tìm thấy tập lệnh shell trong '{0}'",
+			"warnEscalation": "{0} sẽ yêu cầu quyền quản trị viên qua 'osascript' để cài đặt lệnh shell.",
+			"warnEscalationUninstall": "{0} sẽ yêu cầu quyền quản trị viên qua 'osascript' để gỡ cài đặt lệnh shell."
+		},
 		"vs/platform/notification/common/notification": {
 			"severityPrefix.error": "Lỗi: {0}",
 			"severityPrefix.info": "Thông tin: {0}",
@@ -7921,6 +7930,8 @@
 		"vs/workbench/electron-browser/actions/installActions": {
 			"install": "Cài đặt lệnh '{0}' vào PATH",
 			"shellCommand": "Lệnh Shell",
+			"successFrom": "Đã gỡ cài đặt thành công lệnh shell '{0}' khỏi PATH.",
+			"successIn": "Đã cài đặt thành công lệnh shell '{0}' vào PATH.",
 			"uninstall": "Gỡ cài đặt lệnh '{0}' khỏi PATH"
 		},
 		"vs/workbench/electron-browser/actions/windowActions": {
