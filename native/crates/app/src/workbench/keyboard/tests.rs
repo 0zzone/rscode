@@ -177,6 +177,7 @@ fn linux_terminal_dispatches_russian_layout_text_once(cx: &mut TestAppContext) {
     received.borrow_mut().clear();
     for modifiers in [Modifiers::control(), Modifiers::alt(), Modifiers::super_key(), Modifiers::function()] {
         key_down(cx, "cyrillic_a", "а", modifiers);
+        assert!(received.borrow().is_empty(), "unexpected terminal input for {modifiers:?}");
     }
     workbench.update(cx, |workbench, _| workbench.marked_text = Some(0..1));
     key_down(cx, "cyrillic_a", "а", Modifiers::none());

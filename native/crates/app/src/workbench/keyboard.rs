@@ -260,22 +260,12 @@ impl Workbench {
         if self.find_input_keeps_arrow(keystroke, window) {
             return;
         }
-        // GPUI on Linux names a dead key composition after its composed keysym ("aacute"), which has no VS Code key
-        // code. It is not a modifier: the terminal still types its character, as xterm.js does from the keypress.
-        if chord.is_modifier_key() && !is_modifier_name(keystroke) && self.keybindings.chords.is_empty() && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx) {
-            cx.stop_propagation();
-            return;
-        }
         if chord.is_modifier_key() {
-            // KeyCode.Unknown also lands here. XKB can deliver a printable character with
-            // no US shortcut key (e.g. Russian Shift+3: "numerosign", "№"). The terminal
-            // consumes key_char directly; stop the platform text handler from sending it twice.
-            #[cfg(target_os = "linux")]
-            if chord.key == 0
-                && !is_lone_modifier_up(keystroke)
+            // XKB names composed and non-US characters by keysym (aacute, numerosign).
+            // Only plain text and Shift belong to the terminal's unknown-key fallback.
+            if !is_modifier_name(keystroke)
                 && self.keybindings.chords.is_empty()
-                && keystroke.modifiers.is_subset_of(&gpui::Modifiers::shift())
-                && keystroke.key_char.as_deref().is_some_and(|text| !text.is_ascii() && !text.chars().any(char::is_control))
+                && (!cfg!(target_os = "linux") || keystroke.modifiers.is_subset_of(&gpui::Modifiers::shift()))
                 && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx)
             {
                 cx.stop_propagation();
