@@ -61,14 +61,14 @@ Release builds with default settings, the same built-in extensions in RSCode and
 ## Coverage
 
 <!-- coverage:start -->
-**646 of 677 items done (95%).** 440 of the 442 parts of VS Code 1.151.0 the port covers match upstream 1:1. The other 2 work, with open gaps listed below. 29 work items are still open: 29 for the VS Code 1.151.0 uplift. 156 more parts are left out on purpose. A part is one upstream folder: a feature, a service or a built-in extension; a work item is one row of a milestone's work (Linux, Windows, the uplift). Both are counted from the port's ledger, [port/ledger.md](port/ledger.md) and [port/ledger/](port/ledger).
+**648 of 677 items done (95%).** 440 of the 442 parts of VS Code 1.151.0 the port covers match upstream 1:1. The other 2 work, with open gaps listed below. 27 work items are still open: 27 for the VS Code 1.151.0 uplift. 156 more parts are left out on purpose. A part is one upstream folder: a feature, a service or a built-in extension; a work item is one row of a milestone's work (Linux, Windows, the uplift). Both are counted from the port's ledger, [port/ledger.md](port/ledger.md) and [port/ledger/](port/ledger).
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"pie1": "#2da44e", "pie2": "#d4a72c", "pie3": "#cf222e", "pie4": "#8c959f", "pieStrokeColor": "#ffffff", "pieOuterStrokeColor": "#ffffff", "pieSectionTextColor": "#ffffff", "pieLegendTextColor": "#8c959f", "pieTitleTextColor": "#8c959f"}}}%%
 pie showData
     "Matches VS Code 1:1" : 440
     "Works, with open gaps" : 2
-    "Work items still open" : 29
+    "Work items still open" : 27
     "Left out on purpose" : 156
 ```
 
@@ -96,7 +96,7 @@ pie showData
 
 | Milestone work | Done | Open | Progress |
 |---|---:|---:|---|
-| M33 uplift | 10 | 29 | `█████░░░░░░░░░░░░░░░` 25% |
+| M33 uplift | 12 | 27 | `██████░░░░░░░░░░░░░░` 30% |
 | M23 Linux | 34 | 0 | `████████████████████` 100% |
 | M24 Windows | 36 | 0 | `████████████████████` 100% |
 | M21 uplift | 54 | 0 | `████████████████████` 100% |
