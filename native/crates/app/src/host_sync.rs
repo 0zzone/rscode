@@ -512,7 +512,7 @@ impl HostSync {
 
     /// Tells the host where the cursor of the visible editor moved.
     pub fn send_selection(&self, editor: &OpenEditor, source: &str) {
-        if is_not_host_editor(editor) || editor.document().too_large_for_syncing {
+        if is_not_host_editor(editor) {
             return;
         }
         let selections = json!({ "selections": selections(editor), "source": source });
@@ -689,8 +689,9 @@ impl HostSync {
 fn is_entry(editor: &OpenEditor) -> bool {
     editor.document().too_large_for_syncing || matches!(editor.document().scheme.as_str(), DIFF_EDITOR_SCHEME | MULTI_DIFF_EDITOR_SCHEME | crate::merge_editor::MERGE_EDITOR_SCHEME | NOTEBOOK_EDITOR_SCHEME | TERMINAL_EDITOR_SCHEME | crate::workbench::modal_editor_group::PREFERENCES_EDITOR_SCHEME) || editor.document().open_error.is_some()
 }
+/// An editor the host has no `TextEditor` for: a comment input, or a model over the sync limit.
 fn is_not_host_editor(editor: &OpenEditor) -> bool {
-    editor.document().scheme == crate::workbench::comments::INPUT_SCHEME
+    editor.document().scheme == crate::workbench::comments::INPUT_SCHEME || editor.document().too_large_for_syncing
 }
 
 pub fn snapshot_id(editor: &OpenEditor) -> String {
