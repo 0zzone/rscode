@@ -19,7 +19,7 @@ use crate::quick_input::{Entry, Item, Kind, QuickInput};
 #[cfg(test)]
 mod tests;
 
-/// How often the movable view list was built (tests): the cache must keep this at one build per input.
+// How often the movable view list was built (tests): the cache must keep this at one build per input.
 #[cfg(test)]
 thread_local! {
     static MOVABLE_VIEWS_BUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
