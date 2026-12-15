@@ -2,7 +2,7 @@
 
 ## Milestone 33 integration check
 
-On 2026-12-15 the combined debug build at 536eb8103a8 ran both suites on the Studio host lane with the compiled extensions from VS Code 1.151.0 (b0a88f1ae0e), the Bun host, `SHELL=/bin/bash` and no test filter. The run used `port/tools/api-tests` with its release build step replaced by the prebuilt debug executable. All 413 folder tests and four workspace tests were reached.
+On 2026-12-15 the combined debug build at 536eb8103a8 ran both suites on the Studio host lane with the compiled extensions from VS Code 1.151.0 (b0a88f1ae0e), the Bun host, `SHELL=/bin/bash` and no test filter. The run used `port/tools/api-tests` with its release build step replaced by the prebuilt debug executable. All 413 folder tests and four workspace tests were reached. The combined build at 853151d204d repeated the run with M9, M12, M13 and M15 included. Both suites reached the same counts, exit codes and durations. The 41 failing test names were identical.
 
 | Suite | Passing | Pending | Failing |
 |---|---:|---:|---:|
