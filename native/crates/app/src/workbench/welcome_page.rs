@@ -1498,6 +1498,14 @@ impl Workbench {
     }
 }
 
+/// Whether `document` is the Welcome page: gettingStartedInput.ts `GettingStartedInput` is a plain `EditorInput`
+/// whose `RESOURCE` resolves no text model, and `GettingStartedPage` is an `EditorPane`, not a code editor, so the
+/// page is neither a document nor a text editor of the extension host. The port gives it a `TextDocument` because
+/// every editor of a group has one.
+pub(crate) fn is_getting_started_page(document: &TextDocument) -> bool {
+    document.is(WALKTHROUGH_SCHEME, Path::new(GETTING_STARTED_PATH))
+}
+
 fn now_millis() -> f64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0., |elapsed| elapsed.as_millis() as f64)
 }
