@@ -430,6 +430,8 @@ impl Workbench {
         let input_border = if search_focused { self.color("focusBorder") } else { self.theme.color("input.border").unwrap_or_default() };
         // A bare `.monaco-inputbox`: 4px padding around a 15px normal line and its 1px border, with 4px corners.
         let search = div()
+            .id("icon-select-search")
+            .role(gpui::Role::SearchInput)
             .debug_selector(|| "icon-select-search".into())
             .aria_label(crate::nls::localize_key(Some("vs/base/browser/ui/icons/iconSelectBox#iconSelect.search"), "Search icons").into_owned())
             .h(px(25.))
