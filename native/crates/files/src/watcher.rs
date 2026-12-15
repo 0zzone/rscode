@@ -788,13 +788,23 @@ mod tests {
         backend.watch(&dir, RecursiveMode::Recursive).unwrap();
         let _ = std::fs::read_dir(&dir).unwrap().count();
         let _ = std::fs::read_to_string(&file).unwrap();
-        let heard_read = receiver.recv_timeout(Duration::from_millis(300));
-        std::fs::write(dir.join("written.txt"), "new").unwrap();
-        let heard_write = receiver.recv_timeout(Duration::from_secs(2));
+        let written = dir.join("written.txt");
+        std::fs::write(&written, "new").unwrap();
+        // FSEvents can still report creation of the directory and read.txt. Only the new file
+        // marks the end of the read check, and an access event before it fails the test.
+        let deadline = Instant::now() + Duration::from_secs(2);
+        let mut heard_write = false;
+        while let Ok(event) = receiver.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
+            let event = event.unwrap();
+            assert!(!event.kind.is_access(), "unexpected access event: {event:?}");
+            if (event.kind.is_create() || event.kind.is_modify()) && event.paths.iter().any(|path| path.ends_with("written.txt")) {
+                heard_write = true;
+                break;
+            }
+        }
         drop(backend);
         std::fs::remove_dir_all(&dir).unwrap();
-        assert!(heard_read.is_err(), "a read raised {heard_read:?}");
-        assert!(heard_write.is_ok(), "a write raised nothing");
+        assert!(heard_write, "no change reported for {written:?}");
     }
 
     #[test]
