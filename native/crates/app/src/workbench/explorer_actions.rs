@@ -55,6 +55,13 @@ pub struct ExplorerState {
     pub reveal_after_layout: bool,
     pub find: ExplorerFind,
     pub type_navigation: super::type_navigation::TypeNavigation,
+    /// `explorerResourceAvailableEditorIds` of the focused item, by its path. explorerView.ts `setContextKeys` resolves
+    /// them when the focus moves and before the context menu shows, not on every read of the keys: a frame takes the
+    /// key context about ten times, and asking the editor resolver each time was a tenth of the main thread.
+    available_editor_ids: std::cell::RefCell<Option<(PathBuf, String)>>,
+    /// How many times `explorer_context` asked the editor resolver for the focused item's editors.
+    #[cfg(test)]
+    pub(super) editor_ids_lookups: std::cell::Cell<usize>,
 }
 
 pub struct ExplorerEdit {
@@ -77,7 +84,7 @@ pub struct RootDrop {
 
 impl ExplorerState {
     pub fn new(cx: &mut gpui::App) -> Self {
-        ExplorerState { focus: cx.focus_handle().tab_stop(true), input: InputView::default(), input_focus: cx.focus_handle(), edit: None, drop_target: None, root_drop: None, expand_timer: None, scroll: ScrollHandle::new(), reveal_after_layout: false, find: ExplorerFind::new(cx), type_navigation: Default::default() }
+        ExplorerState { focus: cx.focus_handle().tab_stop(true), input: InputView::default(), input_focus: cx.focus_handle(), edit: None, drop_target: None, root_drop: None, expand_timer: None, scroll: ScrollHandle::new(), reveal_after_layout: false, find: ExplorerFind::new(cx), type_navigation: Default::default(), available_editor_ids: Default::default(), #[cfg(test)] editor_ids_lookups: Default::default() }
     }
 }
 
@@ -380,8 +387,15 @@ impl Workbench {
         // explorerView.ts `setContextKeys`: the ids of the editors that can open the focused resource.
         // As `file`: Open With of a focused item opens its `file` side (`resource_for_command`), so the ids match its picker.
         if let Some(focused) = &tree.focused {
-            let ids: Vec<String> = self.resource_editors("file", focused, false).into_iter().map(|(id, ..)| id).collect();
-            context.insert("explorerResourceAvailableEditorIds".into(), json!(ids.join(",")));
+            let cached = self.explorer.available_editor_ids.borrow().as_ref().filter(|(path, _)| path == focused).map(|(_, ids)| ids.clone());
+            let ids = cached.unwrap_or_else(|| {
+                #[cfg(test)]
+                self.explorer.editor_ids_lookups.set(self.explorer.editor_ids_lookups.get() + 1);
+                let ids = self.resource_editors("file", focused, false).into_iter().map(|(id, ..)| id).collect::<Vec<_>>().join(",");
+                *self.explorer.available_editor_ids.borrow_mut() = Some((focused.clone(), ids.clone()));
+                ids
+            });
+            context.insert("explorerResourceAvailableEditorIds".into(), json!(ids));
         }
         // `stat.isReadonly` of the item's resource: an item of another scheme is not looked up on the disk at its path.
         context.insert("explorerResourceReadonly".into(), json!(self.readonly(&tree.resource(&stat).scheme, &stat).is_some()));
@@ -451,6 +465,8 @@ impl Workbench {
         };
         window.focus(&self.explorer.focus.clone(), cx);
         let anchor = gpui::Bounds { origin: position, size: gpui::Size::default() };
+        // `setContextKeys` again: an editor registered since the focus moved is offered.
+        self.explorer.available_editor_ids.take();
         let context = self.key_context(window);
         self.show_context_menu(MenuId::ExplorerContext, &context, anchor, vec![arg, Value::Array(selection)], window, cx);
     }
