@@ -544,17 +544,18 @@ impl Workbench {
     /// selection as text runs with the selection on them (`SimplePagedScreenReaderStrategy`), computed only while a
     /// screen reader reads the tree.
     pub(super) fn editor_accessibility<E: StatefulInteractiveElement>(&self, element: E, editor: &OpenEditor, window: &Window) -> E {
-        let label = match self.editor_option(editor, &ACCESSIBILITY_SUPPORT) {
-            "off" => {
-                let message = localize_key(Some("vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityModeOff"), "The editor is not accessible at this time.");
-                localize_args("vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityOffAriaLabel", "{0} To enable screen reader optimized mode, use {1}", &[&message, "⇧⌥F1"])
-            }
-            _ => self.editor_option(editor, &ARIA_LABEL),
-        };
-        let element = element.role(Role::MultilineTextInput).aria_label(label);
+        let element = element.role(Role::MultilineTextInput);
         if !window.is_a11y_active() {
             return element;
         }
+        let label = match self.editor_option(editor, &ACCESSIBILITY_SUPPORT) {
+            "off" => {
+                let context = self.key_context(window);
+                screen_reader_off_label(|command| self.keybindings.resolver.lookup_primary_keybinding(command, &context).map(|item| crate::keybindings::aria_label(&item.keybinding)))
+            }
+            _ => self.editor_option(editor, &ARIA_LABEL),
+        };
+        let element = element.aria_label(label);
         let page_size = self.editor_option(editor, &ACCESSIBILITY_PAGE_SIZE);
         let page = screen_reader_page(&editor.document().lines, editor.selections[0].anchor, editor.selections[0].head, page_size);
         element.a11y_synthetic_children(move |builder| page.build(builder))
@@ -767,10 +768,53 @@ impl ScreenReaderPage {
     }
 }
 
+/// screenReaderUtils.ts `ariaLabelForScreenReaderContent`: fall back to a command the user can still invoke.
+fn screen_reader_off_label(shortcut: impl Fn(&str) -> Option<String>) -> String {
+    let message = localize_key(Some("vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityModeOff"), "The editor is not accessible at this time.");
+    if let Some(label) = shortcut("editor.action.toggleScreenReaderAccessibilityMode") {
+        return localize_args(
+            "vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityOffAriaLabel",
+            "{0} To enable screen reader optimized mode, use {1}",
+            &[&message, &label],
+        );
+    }
+    if let Some(label) = shortcut("workbench.action.showCommands") {
+        return localize_args(
+            "vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityOffAriaLabelNoKb",
+            "{0} To enable screen reader optimized mode, open the quick pick with {1} and run the command Toggle Screen Reader Accessibility Mode, which is currently not triggerable via keyboard.",
+            &[&message, &label],
+        );
+    }
+    if let Some(label) = shortcut("workbench.action.openGlobalKeybindings") {
+        return localize_args(
+            "vs/editor/browser/controller/editContext/screenReaderUtils#accessibilityOffAriaLabelNoKbs",
+            "{0} Please assign a keybinding for the command Toggle Screen Reader Accessibility Mode by accessing the keybindings editor with {1} and run it.",
+            &[&message, &label],
+        );
+    }
+    message.into_owned()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::editor::Position;
+
+    #[test]
+    fn screen_reader_off_uses_available_shortcuts_in_priority_order() {
+        let _pack = crate::nls::test_pack::set(serde_json::json!({
+            "vs/editor/browser/controller/editContext/screenReaderUtils": {
+                "accessibilityModeOff": "Wyłączono.",
+                "accessibilityOffAriaLabel": "{0} Przełącz: {1}",
+                "accessibilityOffAriaLabelNoKb": "{0} Paleta: {1}",
+                "accessibilityOffAriaLabelNoKbs": "{0} Skróty: {1}"
+            }
+        }));
+        assert_eq!(screen_reader_off_label(|_| Some("F2".into())), "Wyłączono. Przełącz: F2");
+        assert_eq!(screen_reader_off_label(|id| id.starts_with("workbench.").then(|| "F3".into())), "Wyłączono. Paleta: F3");
+        assert_eq!(screen_reader_off_label(|id| id.ends_with("Keybindings").then(|| "F4".into())), "Wyłączono. Skróty: F4");
+        assert_eq!(screen_reader_off_label(|_| None), "Wyłączono.");
+    }
 
     fn lines(count: usize) -> Vec<String> {
         (0..count).map(|line| format!("line {line}")).collect()
