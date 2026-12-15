@@ -14,7 +14,7 @@ On macOS, check two more prerequisites before building.
 - GPUI uses the [Metal Toolchain](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components) to compile shaders. If `xcrun metal --version` reports a missing toolchain, run `xcodebuild -downloadComponent metalToolchain` and check again.
 
 ```sh
-git clone --branch release/1.151 --depth 1 https://github.com/microsoft/vscode upstream
+git clone --branch 1.151.0 --depth 1 https://github.com/microsoft/vscode upstream
 (cd upstream && npx -y pnpm@12.26.0 install && npx -y pnpm@12.26.0 run compile)
 bun port/tools/build-exthost
 (cd native && cargo gc build --release -p app)

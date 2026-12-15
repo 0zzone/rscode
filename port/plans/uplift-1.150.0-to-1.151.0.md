@@ -4,7 +4,7 @@ Issue: rscode#663 (`wayfinder:map`), with rscode#664 (research, @vscode/diff), r
 
 ## 1. Summary
 
-RSCode follows 1.150.0 (`upstream/package.json`). 1.151.0 has no tag yet: this plan reads `release/1.151` at `b0a88f1ae0e` (2026-12-14, "Bump Copilot SDK to 2.0.12"), fetched with `git -C upstream fetch origin release/1.151:refs/remotes/origin/release/1.151 --no-tags --shallow-since=2026-11-20`. Its merge base with 1.150.0 is `87593d0f2b5`. When the tag lands, `bun port/tools/uplift-diff.ts 1.151.0 1.150.0` runs again and the difference (release cherry-picks only) is added here.
+The 1.151.0 tag points to `b0a88f1ae0e`, the same commit of `release/1.151` used for the plan. Its merge base with 1.150.0 is `87593d0f2b5`. Rerunning `bun port/tools/uplift-diff.ts b0a88f1ae0e 1.150.0` gave the same six groups below.
 
 323 commits reach `release/1.151` after 1.150.0 (`git log --no-merges 1.150.0..origin/release/1.151`); 303 touch `src/vs`, `src/vscode-dts`, `extensions` or `product.json`, and 182 of those touch only agents, sessions or chat. Upstream changes 1,770 files there (+116,321/-17,410). Each item below names its upstream pull request (`#NNNNNN`), so `git -C upstream log --grep '#NNNNNN' 1.150.0..origin/release/1.151` finds the commit to read.
 

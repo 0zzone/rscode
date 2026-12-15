@@ -66,7 +66,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git clone --branch release/1.151 --depth 1 https://github.com/microsoft/vscode upstream
+          git clone --branch 1.151.0 --depth 1 https://github.com/microsoft/vscode upstream
           cd upstream
           VSCODE_SKIP_NODE_VERSION_CHECK=1 npx -y pnpm@12.26.0 install
           npx -y pnpm@12.26.0 run compile

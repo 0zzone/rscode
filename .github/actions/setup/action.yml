@@ -107,12 +107,12 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: upstream
-        key: upstream-release-1.151-source
+        key: upstream-1.151.0-source
     - name: VS Code 1.151.0 (source only)
       if: inputs.upstream-mode == 'source' && steps.upstream-source.outputs.cache-hit != 'true'
       shell: bash
       run: |
-        git clone --branch release/1.151 --depth 1 --filter=blob:none --sparse https://github.com/microsoft/vscode upstream
+        git clone --branch 1.151.0 --depth 1 --filter=blob:none --sparse https://github.com/microsoft/vscode upstream
         git -C upstream sparse-checkout set src/vs
         rm -rf upstream/.git
     - if: inputs.upstream-mode == 'source' && steps.upstream-source.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
@@ -127,7 +127,7 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: upstream
-        key: upstream-release-1.151-pnpm12.26.0-node24-trimmed-${{ runner.os }}-${{ runner.arch }}
+        key: upstream-1.151.0-pnpm12.26.0-node24-trimmed-${{ runner.os }}-${{ runner.arch }}
     - name: VS Code 1.151.0
       if: inputs.upstream-mode == 'full' && steps.upstream.outputs.cache-hit != 'true'
       shell: bash
@@ -135,7 +135,7 @@ runs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
       run: |
-        git clone --branch release/1.151 --depth 1 https://github.com/microsoft/vscode upstream
+        git clone --branch 1.151.0 --depth 1 https://github.com/microsoft/vscode upstream
         cd upstream
         VSCODE_SKIP_NODE_VERSION_CHECK=1 npx -y pnpm@12.26.0 install
         npx -y pnpm@12.26.0 run compile
