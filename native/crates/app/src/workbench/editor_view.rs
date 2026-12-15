@@ -2667,7 +2667,7 @@ impl Workbench {
                     .children(show_more)
             })
             .collect();
-        schedule_background_tokenization(&editor.model, cx);
+        schedule_background_tokenization(&editor.model, self.editors.active_tab_id(), cx);
         drawn
     }
 
@@ -3823,7 +3823,7 @@ pub(super) fn erfc(x: f32) -> f32 {
 /// textModelTokens.ts `DefaultBackgroundTokenizer`: the lines of a drawn model still waiting for tokens are tokenized,
 /// or with tree-sitter read again from the store, in 1 ms chunks with input and frames let in between, then the
 /// editor is drawn again; a tree-sitter step waiting starts the backend's loop.
-fn schedule_background_tokenization(model: &crate::editor::SharedModel, cx: &mut Context<Workbench>) {
+fn schedule_background_tokenization(model: &crate::editor::SharedModel, tab: Option<u32>, cx: &mut Context<Workbench>) {
     let (jobs, scheduled) = {
         let model = model.borrow();
         let tokens = &model.document.tokens;
@@ -3838,8 +3838,14 @@ fn schedule_background_tokenization(model: &crate::editor::SharedModel, cx: &mut
     let model = Rc::downgrade(model);
     cx.spawn(async move |workbench, cx| {
         loop {
-            cx.background_executor().timer(Duration::from_millis(1)).await;
+            between_background_steps(cx).await;
             let Some(shared) = model.upgrade() else { return };
+            if let Some(tab) = tab
+                && !workbench.read_with(cx, |workbench, _| workbench.editors.shows_tokenizing_model(tab, &shared)).unwrap_or(false)
+            {
+                shared.borrow().document.tokens.cancel_background_tokenization();
+                return;
+            }
             let mut model = shared.borrow_mut();
             let document = &mut model.document;
             if !document.tokens.tokenize_in_background(&document.lines, Duration::from_millis(1)) {
@@ -3849,6 +3855,28 @@ fn schedule_background_tokenization(model: &crate::editor::SharedModel, cx: &mut
         let _ = workbench.update(cx, |_, cx| cx.notify());
     })
     .detach();
+}
+
+/// What lets input and frames in between two 1 ms steps of background tokenization: a 1 ms timer, or on Windows
+/// a turn of the main thread's queue (textModelTokens.ts `setTimeout0`). A Windows timer fires on the 15.6 ms
+/// system tick, so a 1 ms timer ran a step every 16 ms there and tokenized a large file 16 times slower than its
+/// CPU allows; GPUI's Windows loop takes paint and input messages after 10 ms of queued tasks
+/// (`run_foreground_task`), so a step that queues the next stays responsive (port/notes.md, "Background
+/// tokenization on Windows").
+async fn between_background_steps(cx: &mut gpui::AsyncApp) {
+    if cfg!(windows) {
+        let mut yielded = false;
+        futures::future::poll_fn(|context| match std::mem::replace(&mut yielded, true) {
+            true => std::task::Poll::Ready(()),
+            false => {
+                context.waker().wake_by_ref();
+                std::task::Poll::Pending
+            }
+        })
+        .await;
+    } else {
+        cx.background_executor().timer(Duration::from_millis(1)).await;
+    }
 }
 
 /// The tree-sitter backend's loop: each step runs on the background executor and its result is taken on the main

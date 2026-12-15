@@ -1050,6 +1050,21 @@ pub struct EditorGroup {
 }
 
 impl EditorGroup {
+    pub fn active_tab_id(&self) -> Option<u32> {
+        self.recent.first().copied()
+    }
+
+    /// textModelTokens.ts isAttachedToEditor. A cached editor remains attached without another draw.
+    pub fn shows_tokenizing_model(&self, tab: u32, model: &SharedModel) -> bool {
+        if self.active_tab_id() == Some(tab) || self.other_groups.iter().any(|group| group.recent.first() == Some(&tab)) {
+            return true;
+        }
+        // A split can still display the same model after the original tab closes.
+        std::iter::once(self.id).chain(self.other_groups.iter().map(|group| group.id))
+            .filter_map(|id| self.group_active(id))
+            .any(|(editor, _)| Rc::ptr_eq(&editor.model, model))
+    }
+
     /// The model the code editor edits: the active editor's, or the modified side of the active diff editor.
     pub fn active(&self) -> Option<&OpenEditor> {
         if let Some(id) = self.drawn {
