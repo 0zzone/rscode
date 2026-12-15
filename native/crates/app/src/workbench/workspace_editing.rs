@@ -202,7 +202,7 @@ impl Workbench {
             names => crate::nls::localize_args("vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService#confirmRemoveFolders", "Remove the folders {0}?", &[&names.join(", ")]),
         };
         let detail = crate::nls::localize_args("vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService#confirmRemoveFoldersDetail", "{0}\n\nRemoving stops them.", &[&reasons.join("\n")]);
-        let answer = dialog::show_message_box(window, dialog::InTests::Confirm, PromptLevel::Warning, &message, Some(&detail), &[&crate::nls::localize_key(Some("vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService#stopAndRemove"), "&&Stop and Remove"), &crate::nls::localize_key(Some("vs/platform/dialogs/common/dialogs#cancelButton"), "Cancel")], None, cx);
+        let answer = dialog::show_message_box(window, dialog::InTests::Confirm, PromptLevel::Warning, &message, Some(&detail), &[&crate::nls::localize_key(Some("vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService#stopAndRemove"), "Stop and Remove"), &crate::nls::localize_key(Some("vs/platform/dialogs/common/dialogs#cancelButton"), "Cancel")], None, cx);
         Some(cx.spawn_in(window, async move |workbench, cx| {
             if !matches!(answer.await, Ok((0, _))) {
                 return false;
