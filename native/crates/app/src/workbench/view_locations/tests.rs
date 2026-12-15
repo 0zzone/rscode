@@ -2,7 +2,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use exthost::scan::scan_extension;
-use gpui::{TestAppContext, VisualTestContext};
+use gpui::{IntoElement, TestAppContext, VisualTestContext};
 use serde_json::{Value, json};
 use storage::Storage;
 
