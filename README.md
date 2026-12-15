@@ -22,7 +22,7 @@
 
 ![RSCode with the VS Code source open, dark theme](port/assets/screenshot.png)
 
-VS Code 1.150.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
+VS Code 1.151.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
 
 Extensions come from Open VSX, and more VS Code galleries can be added as stores.
 
@@ -160,8 +160,8 @@ Counted from the agent session logs, each call once; cost at OpenRouter list pri
 Rust (stable) with [cargo-gc](https://cargo-gc.leostera.dev) 0.2.0, [Bun](https://bun.sh) 1.4.5, Node.js 24 and [Zig](https://ziglang.org) 0.17 (it builds the terminal's libghostty-vt):
 
 ```sh
-git clone --branch 1.150.0 --depth 1 https://github.com/microsoft/vscode upstream
-(cd upstream && npx -y pnpm@12.16.0 install && npx -y pnpm@12.16.0 run compile)
+git clone --branch release/1.151 --depth 1 https://github.com/microsoft/vscode upstream
+(cd upstream && npx -y pnpm@12.26.0 install && npx -y pnpm@12.26.0 run compile)
 cargo install cargo-gc --version 0.2.0 --locked
 bun port/tools/build-exthost
 (cd native && cargo gc build --release -p app)
