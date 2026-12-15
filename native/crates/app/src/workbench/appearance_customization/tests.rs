@@ -297,6 +297,7 @@ fn change_color_and_change_icon_commands_open_the_appearance_editor_on_their_row
         workbench.execute_command("workbench.action.terminal.changeIconActiveTab", Vec::new(), window, cx);
         assert!(workbench.appearance_editor.open);
         assert_eq!(workbench.appearance_editor.focused, FocusTarget::Icon(0));
+        assert!(workbench.appearance_editor.name.selected_range().is_empty(), "Change Icon leaves the name unselected");
         editor_key(workbench, "escape", window, cx);
     });
     cx.run_until_parked();
@@ -336,6 +337,14 @@ fn a_terminal_editor_tab_menu_opens_edit_tab_and_clicks_more_icons_and_save(cx: 
         id
     });
     cx.run_until_parked();
+    // The text canvas needs a definite height. An empty flex wrapper used to
+    // show the preview icon while hiding the name and swallowing its clicks.
+    let name = cx.debug_bounds("appearance-editor-name").expect("Name field shows");
+    cx.simulate_click(name.center(), gpui::Modifiers::none());
+    cx.run_until_parked();
+    workbench.update_in(cx, |workbench, window, _| {
+        assert!(workbench.appearance_editor.name_focus.as_ref().unwrap().is_focused(window));
+    });
     let more = cx.debug_bounds("appearance-more-icons").expect("More Icons button shows");
     cx.simulate_click(more.center(), gpui::Modifiers::none());
     cx.run_until_parked();
