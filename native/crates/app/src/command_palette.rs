@@ -245,6 +245,23 @@ pub fn has_args_metadata(id: &str) -> bool {
     REFERENCE["commandsWithArgs"].as_array().expect("an array").iter().any(|with_args| with_args == id)
 }
 
+/// viewsService.ts registerFocusViewAction formats the translated view name. The
+/// reference dump may have only the already formatted title and no template key.
+fn palette_text<'a>(id: &str, key: Option<&str>, english: &'a str) -> std::borrow::Cow<'a, str> {
+    const FOCUS: &str = "vs/workbench/services/views/browser/viewsService#focus view";
+    if let Some(view) = id.strip_suffix(".focus")
+        && key.is_none_or(|key| key == FOCUS)
+        && let Some(name) = english.strip_prefix("Focus on ").and_then(|title| title.strip_suffix(" View"))
+    {
+        let template = crate::nls::localize_key(Some(FOCUS), "Focus on {0} View");
+        if template.contains("{0}") {
+            return std::borrow::Cow::Owned(template.replace("{0}", &crate::nls::localize_in(view, name)));
+        }
+        return std::borrow::Cow::Borrowed(english);
+    }
+    crate::nls::localize_formatted(key, english)
+}
+
 /// `MenuRegistry.getMenuItems(MenuId.CommandPalette)`: the workbench's items, the extensions'
 /// `contributes.menus.commandPalette` entries, then every other contributed command (`_appendImplicitItems`).
 /// The workbench's items are the reference's; `enabled_commands` leaves out those the port does not register.
@@ -256,10 +273,10 @@ pub fn menu(extensions: &[ScannedExtension]) -> Vec<MenuItem> {
         .iter()
         .map(|item| MenuItem {
             id: text(&item["id"]).expect("an id"),
-            title: text(&item["title"]).map(|title| crate::nls::localize_formatted(item["titleKey"].as_str(), &title).into_owned()).unwrap_or_default(),
+            title: item["title"].as_str().map(|title| palette_text(item["id"].as_str().unwrap_or_default(), item["titleKey"].as_str(), title).into_owned()).unwrap_or_default(),
             category: text(&item["category"]).map(|category| crate::nls::localize_key(item["categoryKey"].as_str(), &category).into_owned()),
             description: item["description"].as_str().map(|original| CommandDescription {
-                value: crate::nls::localize_key(item["descriptionKey"].as_str(), original),
+                value: palette_text(item["id"].as_str().unwrap_or_default(), item["descriptionKey"].as_str(), original),
                 original,
             }),
             when: item["when"].as_str().and_then(Expr::deserialize),

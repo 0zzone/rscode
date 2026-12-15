@@ -275,17 +275,18 @@ pub fn write_argv_locale(argv_file: &Path, locale: Option<&str>, options: impl F
 #[cfg(test)]
 pub mod test_pack {
     use std::cell::RefCell;
+    use std::rc::Rc;
 
     use serde_json::Value;
 
     thread_local! {
-        pub(super) static CONTENTS: RefCell<Option<Value>> = const { RefCell::new(None) };
+        pub(super) static CONTENTS: RefCell<Option<Rc<Value>>> = const { RefCell::new(None) };
     }
 
     /// Answers `localize_key` and `localize_in` from the pack's `contents` on this thread (gpui tests run on one)
     /// until the guard drops.
     pub fn set(contents: Value) -> impl Drop {
-        CONTENTS.set(Some(contents));
+        CONTENTS.set(Some(Rc::new(contents)));
         Reset
     }
 

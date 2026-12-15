@@ -18,6 +18,7 @@ use crate::contextkey::{Context, Expr};
 pub const PROGRESS_KEY: &str = "memento/gettingStartedService";
 pub const HIDDEN_KEY: &str = "workbench.welcomePage.hiddenCategories";
 pub const METADATA_KEY: &str = "workbench.welcomePage.walkthroughMetadata";
+#[cfg(test)]
 pub const BUILT_IN_SOURCE: &str = "Built-In";
 const DAY_MS: f64 = 24. * 60. * 60. * 1000.;
 const NEW_WALKTHROUGH_TIME: f64 = 7. * DAY_MS;
