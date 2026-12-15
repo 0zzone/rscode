@@ -495,10 +495,10 @@ impl Workbench {
             .cursor_pointer()
             .hover(|button| button.bg(self.color("toolbar.hoverBackground")))
             .child(super::output_view::bounds_tracker(bounds))
-            .child(self.hover_target("profile-icon-hover", super::hover::HoverContent::Text("Click to change icon".into()), HoverOptions::element()))
+            .child(self.hover_target("profile-icon-hover", super::hover::HoverContent::Text(crate::nls::localize_key(Some("vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor#changeIcon"), "Click to change icon").into_owned()), HoverOptions::element()))
             .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
             .on_click(cx.listener(move |workbench, _, window, cx| workbench.show_icon_select_box(target.clone(), window, cx)));
-        div().flex().items_center().line_height(px(22.)).child(button).child(div().mt(px(-1.)).opacity(0.9).child("Profile icon to be shown in the activity bar"))
+        div().flex().items_center().line_height(px(22.)).child(button).child(div().mt(px(-1.)).opacity(0.9).child(crate::nls::localize_key(Some("vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor#icon-description"), "Profile icon to be shown in the activity bar").into_owned()))
     }
 }
 
