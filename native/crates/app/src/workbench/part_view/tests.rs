@@ -487,6 +487,11 @@ fn a_caret_jump_that_enables_go_back_draws_the_title_bar(cx: &mut TestAppContext
     cx.executor().advance_clock(std::time::Duration::from_secs(2));
     cx.run_until_parked();
     draw(cx);
+    workbench.read_with(cx, |workbench, cx| {
+        let now = cx.background_executor().now();
+        assert!(!workbench.minimap.in_transition(now));
+        assert!(!workbench.scrollbars.in_transition(now));
+    });
     assert_retained("go back", cx);
     let _ = std::fs::remove_dir_all(dir);
 }

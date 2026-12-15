@@ -1428,7 +1428,7 @@ impl Workbench {
         let minimap_width = self.minimap.info.as_ref().map_or(0., |(info, _)| info.width as f32);
         let margin_shift = self.minimap.info.as_ref().map_or(0., |(info, _)| info.margin_shift() as f32);
         let shifted = || div().absolute().top_0().bottom_0().left(px(margin_shift)).right_0();
-        let now = Instant::now();
+        let now = cx.background_executor().now();
         if self.scrollbars.in_transition(now) || self.fold_controls.in_transition(now) || self.minimap.in_transition(now) {
             window.request_animation_frame();
         }
@@ -1634,7 +1634,7 @@ impl Workbench {
                     .child(
                         div().id("margin").absolute().top_0().bottom_0().left_0().w(px(metrics.content_left())).on_hover(cx.listener(|workbench, hovered: &bool, _, cx| {
                             let animate = !workbench.is_motion_reduced();
-                            workbench.fold_controls.set_shown(*hovered, Instant::now(), animate);
+                            workbench.fold_controls.set_shown(*hovered, cx.background_executor().now(), animate);
                             cx.notify();
                         })),
                     )
@@ -1883,7 +1883,7 @@ impl Workbench {
 
     /// `_reveal`: the scrollbars fade in, and fade out 500ms later unless the pointer is over the editor.
     fn reveal_scrollbars(&mut self, cx: &mut Context<Self>) {
-        self.scrollbars.set_shown(true, Instant::now());
+        self.scrollbars.set_shown(true, cx.background_executor().now());
         self.scrollbars.hide_timer = None;
         if !self.scrollbars.mouse_over && !self.scrollbars.edge_hover && self.scrollbars.drag.is_none() {
             self.scrollbars.hide_timer = Some(cx.spawn(async move |workbench, cx| {
@@ -1897,7 +1897,7 @@ impl Workbench {
     /// `_hide`: kept while the pointer is over the editor or drags a slider.
     fn hide_scrollbars(&mut self, cx: &mut Context<Self>) {
         if !self.scrollbars.mouse_over && !self.scrollbars.edge_hover && self.scrollbars.drag.is_none() {
-            self.scrollbars.set_shown(false, Instant::now());
+            self.scrollbars.set_shown(false, cx.background_executor().now());
             self.notify_editor_view(cx);
         }
     }
@@ -1956,7 +1956,7 @@ impl Workbench {
         vertical.needed &= !call_stack_frame;
         horizontal.needed &= !call_stack_frame;
         let bars = [(Axis::Vertical, vertical), (Axis::Horizontal, horizontal)];
-        let opacity = self.scrollbars.opacity(Instant::now());
+        let opacity = self.scrollbars.opacity(cx.background_executor().now());
         let shown = self.scrollbars.shown;
         let drag = self.scrollbars.drag;
         let faded = |key: &str| {
@@ -2176,7 +2176,7 @@ impl Workbench {
         // simpleEditorOptions.ts: an interactive input's is none.
         let line_highlight = editor.document().scheme != crate::output::OUTPUT_SCHEME && (!in_cell || focused) && !self.is_interactive_input(editor) && !is_comment_input(editor);
         let char_width = metrics.char_width;
-        let fold_controls = self.fold_controls.opacity(Instant::now());
+        let fold_controls = self.fold_controls.opacity(cx.background_executor().now());
         let settings_file = self.edits_settings_file(editor);
         let edit_setting_line = settings_file.then(|| self.edit_setting_line(editor)).flatten();
         let fold_control_color = self.color("editorGutter.foldingControlForeground");
