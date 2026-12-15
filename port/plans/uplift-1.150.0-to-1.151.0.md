@@ -99,7 +99,7 @@ The larger items: named layouts get settings per layout with a Layout tab in the
 
 ### M14 Source control
 
-- [ ] rscode#700: `workbench/contrib/scm`, `base/common/resourceTree.ts`: no duplicate-timestamp bar on focused and selected artifacts of the Repositories view (#352542); a folder that holds its own element keeps it when its last child is deleted (#349880). Check: `port/tools/cargo-test -p app scm scm_tree` with resourceTree.test.ts.
+- [x] rscode#700: `workbench/contrib/scm`, `base/common/resourceTree.ts`: no duplicate-timestamp bar on focused and selected artifacts of the Repositories view (#352542); a folder that holds its own element keeps it when its last child is deleted (#349880). Check: `port/tools/cargo-test -p app scm scm_tree` with resourceTree.test.ts.
 - [ ] rscode#701: github and git extensions: Copy vscode.dev Link only for files in a repository (#352589); git ignores setting changes outside `git.*` (#352614). They arrive with the extensions.
 - Skipped: open structural changes at the first change (#352806, `scm.structuralDiff.enabled` stays skipped as in M29).
 
