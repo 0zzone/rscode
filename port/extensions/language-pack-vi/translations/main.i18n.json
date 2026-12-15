@@ -58,7 +58,24 @@
 			"date.fromNow.years.plural": "{0} năm",
 			"date.fromNow.years.plural.ago": "{0} năm trước",
 			"date.fromNow.years.singular": "{0} năm",
-			"date.fromNow.years.singular.ago": "{0} năm trước"
+			"date.fromNow.years.singular.ago": "{0} năm trước",
+			"duration.d": "{0} ngày",
+			"duration.h": "{0} giờ",
+			"duration.m": "{0} phút",
+			"duration.ms": "{0}ms",
+			"duration.s": "{0}s"
+		},
+		"vs/base/common/errorMessage": {
+			"error.defaultMessage": "Đã xảy ra lỗi không xác định. Vui lòng xem nhật ký để biết thêm chi tiết.",
+			"error.moreErrors": "{0} (tổng cộng {1} lỗi)",
+			"nodeExceptionMessage": "Đã xảy ra lỗi hệ thống ({0})",
+			"stackTrace.format": "{0}: {1}"
+		},
+		"vs/editor/browser/controller/editContext/screenReaderUtils": {
+			"accessibilityModeOff": "Hiện không thể sử dụng trình soạn thảo với công nghệ hỗ trợ.",
+			"accessibilityOffAriaLabel": "{0} Để bật chế độ tối ưu cho trình đọc màn hình, hãy dùng {1}",
+			"accessibilityOffAriaLabelNoKb": "{0} Để bật chế độ tối ưu cho trình đọc màn hình, hãy mở bộ chọn nhanh bằng {1} và chạy lệnh Bật/tắt chế độ trợ năng trình đọc màn hình. Hiện không thể kích hoạt lệnh này bằng bàn phím.",
+			"accessibilityOffAriaLabelNoKbs": "{0} Hãy mở trình chỉnh sửa phím tắt bằng {1}, gán phím tắt cho lệnh Bật/tắt chế độ trợ năng trình đọc màn hình rồi chạy lệnh đó."
 		},
 		"vs/editor/browser/editorExtensions": {
 			"miRedo": "&&Làm lại",
@@ -579,9 +596,41 @@
 			"wrappingStrategy.advanced": "Để trình duyệt xác định vị trí ngắt dòng. Thuật toán này chậm và có thể gây treo khi xử lý tệp lớn nhưng cho kết quả đúng trong mọi trường hợp.",
 			"wrappingStrategy.simple": "Giả định mọi ký tự có chiều rộng bằng nhau. Thuật toán này nhanh và chính xác với phông đơn cách và một số hệ chữ viết (như chữ Latinh) có các ký tự rộng bằng nhau."
 		},
+		"vs/editor/common/languages": {
+			"Array": "mảng",
+			"Boolean": "giá trị logic",
+			"Class": "lớp",
+			"Constant": "hằng số",
+			"Constructor": "hàm khởi tạo",
+			"Enum": "kiểu liệt kê",
+			"EnumMember": "thành viên kiểu liệt kê",
+			"Event": "sự kiện",
+			"Field": "trường",
+			"File": "tệp",
+			"Function": "hàm",
+			"Interface": "giao diện",
+			"Key": "khóa",
+			"Method": "phương thức",
+			"Module": "mô-đun",
+			"Namespace": "không gian tên",
+			"Null": "null",
+			"Number": "số",
+			"Object": "đối tượng",
+			"Operator": "toán tử",
+			"Package": "gói",
+			"Property": "thuộc tính",
+			"String": "chuỗi",
+			"Struct": "cấu trúc",
+			"TypeParameter": "tham số kiểu",
+			"Variable": "biến"
+		},
 		"vs/editor/common/standaloneStrings": {
 			"acceptSuggestAction": "Dùng Chấp nhận gợi ý{0} để chấp nhận gợi ý đang chọn.",
 			"announceCursorPosition": "Chạy lệnh Đọc vị trí con trỏ{0} để nghe số dòng và cột hiện tại.",
+			"auto_off": "Ứng dụng được cấu hình để không bao giờ tối ưu hóa cho trình đọc màn hình.",
+			"auto_on": "Ứng dụng được cấu hình để tối ưu hóa cho trình đọc màn hình.",
+			"changeConfigToOnMac": "Cấu hình ứng dụng để tối ưu hóa cho trình đọc màn hình (Command+E).",
+			"changeConfigToOnWinLinux": "Cấu hình ứng dụng để tối ưu hóa cho trình đọc màn hình (Control+E).",
 			"codeFolding": "Dùng lệnh Bật/tắt thu gọn{0} để thu gọn các khối mã và tập trung vào phần mã bạn quan tâm.",
 			"debug.startDebugging": "Lệnh Gỡ lỗi: Bắt đầu gỡ lỗi{0} sẽ bắt đầu một phiên gỡ lỗi.",
 			"debugConsole.addToWatch": "Lệnh Gỡ lỗi: Thêm vào danh sách theo dõi{0} sẽ thêm văn bản đã chọn vào dạng xem theo dõi.",
@@ -598,6 +647,8 @@
 			"listSignalSoundsCommand": "Chạy lệnh Liệt kê âm thanh tín hiệu để xem tất cả âm thanh và trạng thái hiện tại của chúng.",
 			"readonlyDiffEditor": "Bạn đang ở trong ngăn chỉ đọc của trình so sánh.",
 			"readonlyEditor": "Bạn đang ở trong trình soạn thảo mã chỉ đọc.",
+			"screenReaderModeDisabled": "Đã tắt chế độ tối ưu cho trình đọc màn hình.",
+			"screenReaderModeEnabled": "Đã bật chế độ tối ưu cho trình đọc màn hình.",
 			"showOrFocusHover": "Hiển thị hoặc chuyển tiêu điểm tới hộp thông tin khi di chuột{0} để đọc thông tin về ký hiệu hiện tại.",
 			"stickScrollKb": "Chuyển tiêu điểm tới phần cuộn cố định{0} để truy cập các phạm vi lồng nhau hiện tại.",
 			"suggestActionsKb": "Mở hộp gợi ý{0} để xem các gợi ý nội dòng có sẵn.",
@@ -685,6 +736,9 @@
 			"codeActionAutoRun": "Chạy: {0}",
 			"codeActionWithKb": "Hiển thị thao tác mã ({0})",
 			"preferredcodeActionWithKb": "Hiển thị thao tác mã. Có cách sửa nhanh ưu tiên ({0})"
+		},
+		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
+			"hoverAccessibilityColorParticipant": "Có bộ chọn màu ở đây."
 		},
 		"vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerActions": {
 			"showOrFocusStandaloneColorPicker": "Hiển thị hoặc tập trung vào bộ chọn màu độc lập",
@@ -910,6 +964,9 @@
 			"acceptWord": "Chấp nhận từ",
 			"action.inlineSuggest.alwaysShowToolbar": "Luôn hiển thị thanh công cụ"
 		},
+		"vs/editor/contrib/inlineCompletions/browser/hintsWidget/hoverParticipant": {
+			"hoverAccessibilityStatusBar": "Có gợi ý hoàn thành nội tuyến ở đây"
+		},
 		"vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget": {
 			"next": "Tiếp theo",
 			"previous": "Trước"
@@ -1056,6 +1113,7 @@
 		},
 		"vs/editor/contrib/stickyScroll/browser/stickyScrollActions": {
 			"focusStickyScroll": "Tập trung vào cuộn cố định của trình soạn thảo",
+			"miStickyScroll": "&&Cuộn cố định",
 			"mitoggleStickyScroll": "&&Bật/tắt cuộn cố định của trình soạn thảo",
 			"stickyScroll": "Cuộn cố định",
 			"toggleEditorStickyScroll": "Bật/tắt cuộn cố định của trình soạn thảo",
@@ -1088,6 +1146,75 @@
 			"unicodeHighlight.characterIsNonBasicAscii": "Ký tự {0} không thuộc bộ ký tự ASCII cơ bản.",
 			"unicodeHighlight.configureUnicodeHighlightOptions": "Cấu hình tùy chọn tô sáng Unicode"
 		},
+		"vs/platform/accessibilitySignal/browser/accessibilitySignalService": {
+			"accessibility.signals.chatEditModifiedFile": "Đã sửa tệp theo đề xuất trong cuộc trò chuyện",
+			"accessibility.signals.chatRequestSent": "Đã gửi yêu cầu trò chuyện",
+			"accessibility.signals.chatUserActionRequired": "Người dùng cần thao tác trong cuộc trò chuyện",
+			"accessibility.signals.clear": "Xóa",
+			"accessibility.signals.codeActionRequestTriggered": "Đã yêu cầu hành động mã",
+			"accessibility.signals.editsKept": "Đã giữ lại các chỉnh sửa",
+			"accessibility.signals.editsUndone": "Đã hoàn tác các chỉnh sửa",
+			"accessibility.signals.format": "Định dạng",
+			"accessibility.signals.lineHasBreakpoint": "Điểm dừng",
+			"accessibility.signals.lineHasError": "Có lỗi trên dòng",
+			"accessibility.signals.lineHasFoldedArea": "Đã thu gọn",
+			"accessibility.signals.lineHasWarning": "Có cảnh báo trên dòng",
+			"accessibility.signals.nextEditSuggestion": "Gợi ý chỉnh sửa tiếp theo",
+			"accessibility.signals.noInlayHints": "Không có gợi ý chèn",
+			"accessibility.signals.notebookCellCompleted": "Đã chạy xong ô sổ tay",
+			"accessibility.signals.notebookCellFailed": "Chạy ô sổ tay thất bại",
+			"accessibility.signals.onDebugBreak": "Điểm dừng",
+			"accessibility.signals.positionHasError": "Lỗi",
+			"accessibility.signals.positionHasWarning": "Cảnh báo",
+			"accessibility.signals.progress": "Tiến độ",
+			"accessibility.signals.save": "Lưu",
+			"accessibility.signals.taskCompleted": "Tác vụ đã hoàn tất",
+			"accessibility.signals.taskFailed": "Tác vụ thất bại",
+			"accessibility.signals.terminalBell": "Chuông terminal",
+			"accessibility.signals.terminalCommandFailed": "Lệnh thất bại",
+			"accessibility.signals.terminalCommandSucceeded": "Lệnh thành công",
+			"accessibility.signals.terminalQuickFix": "Sửa nhanh",
+			"accessibility.signals.voiceModeStarted": "Đã bật chế độ giọng nói",
+			"accessibility.signals.voiceModeStopped": "Đã tắt chế độ giọng nói",
+			"accessibilitySignals.chatEditModifiedFile": "Tệp được sửa từ cuộc trò chuyện",
+			"accessibilitySignals.chatRequestSent": "Đã gửi yêu cầu trò chuyện",
+			"accessibilitySignals.chatResponseReceived": "Đã nhận phản hồi trò chuyện",
+			"accessibilitySignals.chatUserActionRequired": "Người dùng cần thao tác trong cuộc trò chuyện",
+			"accessibilitySignals.clear": "Xóa",
+			"accessibilitySignals.codeActionApplied": "Đã áp dụng hành động mã",
+			"accessibilitySignals.codeActionRequestTriggered": "Đã yêu cầu hành động mã",
+			"accessibilitySignals.confetti": "Hoa giấy",
+			"accessibilitySignals.diffLineDeleted": "Dòng bị xóa trong bản so sánh",
+			"accessibilitySignals.diffLineInserted": "Dòng được chèn trong bản so sánh",
+			"accessibilitySignals.diffLineModified": "Dòng được sửa trong bản so sánh",
+			"accessibilitySignals.editsKept": "Đã giữ lại các chỉnh sửa",
+			"accessibilitySignals.editsUndone": "Hoàn tác các chỉnh sửa",
+			"accessibilitySignals.format": "Định dạng",
+			"accessibilitySignals.lineHasBreakpoint.name": "Có điểm dừng trên dòng",
+			"accessibilitySignals.lineHasError.name": "Có lỗi trên dòng",
+			"accessibilitySignals.lineHasFoldedArea.name": "Có vùng thu gọn trên dòng",
+			"accessibilitySignals.lineHasInlineSuggestion.name": "Có gợi ý nội tuyến trên dòng",
+			"accessibilitySignals.lineHasWarning.name": "Có cảnh báo trên dòng",
+			"accessibilitySignals.nextEditSuggestion.name": "Có gợi ý chỉnh sửa tiếp theo trên dòng",
+			"accessibilitySignals.noInlayHints": "Không có gợi ý chèn trên dòng này",
+			"accessibilitySignals.notebookCellCompleted": "Đã chạy xong ô sổ tay",
+			"accessibilitySignals.notebookCellFailed": "Chạy ô sổ tay thất bại",
+			"accessibilitySignals.onDebugBreak.name": "Trình gỡ lỗi đã dừng tại điểm dừng",
+			"accessibilitySignals.positionHasError.name": "Có lỗi tại vị trí này",
+			"accessibilitySignals.positionHasWarning.name": "Có cảnh báo tại vị trí này",
+			"accessibilitySignals.progress": "Tiến độ",
+			"accessibilitySignals.save": "Lưu",
+			"accessibilitySignals.taskCompleted": "Tác vụ đã hoàn tất",
+			"accessibilitySignals.taskFailed": "Tác vụ thất bại",
+			"accessibilitySignals.terminalBell": "Chuông terminal",
+			"accessibilitySignals.terminalCommandFailed": "Lệnh terminal thất bại",
+			"accessibilitySignals.terminalCommandSucceeded": "Lệnh terminal thành công",
+			"accessibilitySignals.terminalQuickFix.name": "Sửa nhanh trong terminal",
+			"accessibilitySignals.voiceModeStarted": "Đã bật chế độ giọng nói",
+			"accessibilitySignals.voiceModeStopped": "Đã tắt chế độ giọng nói",
+			"accessibilitySignals.voiceRecordingStarted": "Đã bắt đầu ghi âm",
+			"accessibilitySignals.voiceRecordingStopped": "Đã dừng ghi âm"
+		},
 		"vs/platform/action/common/actionCommonCategories": {
 			"developer": "Nhà phát triển",
 			"file": "Tệp",
@@ -1109,7 +1236,8 @@
 			"cancelButton": "Hủy",
 			"moreFile": "...còn 1 tệp chưa hiển thị",
 			"moreFiles": "...còn {0} tệp chưa hiển thị",
-			"okButton": "&&OK"
+			"okButton": "&&OK",
+			"yesButton": "&&Có"
 		},
 		"vs/platform/dialogs/electron-browser/dialog": {
 			"aboutDetail": "Phiên bản: {0}\nCommit: {1}\nNgày: {2}\nElectron: {3}\nElectronBuildId: {4}\nChromium: {5}\nNode.js: {6}\nV8: {7}\n@github/copilot: {8}\n@microsoft/copilot-sdk: {9}\nHệ điều hành: {10}"
@@ -1127,7 +1255,8 @@
 			"preferences": "Tùy chọn"
 		},
 		"vs/platform/files/common/fileService": {
-			"err.read": "Không thể đọc tệp '{0}' ({1})"
+			"err.read": "Không thể đọc tệp '{0}' ({1})",
+			"err.write": "Không thể ghi tệp '{0}' ({1})"
 		},
 		"vs/platform/files/common/files": {
 			"sizeB": "{0}B",
@@ -1174,6 +1303,14 @@
 			"tree indent setting": "Độ thụt lề của cây tính bằng pixel.",
 			"typeNavigationMode2": "Cách điều hướng bằng cách gõ trong danh sách và cây trên giao diện làm việc. Khi đặt thành `trigger`, chế độ điều hướng này bắt đầu khi chạy lệnh `list.triggerTypeNavigation`."
 		},
+		"vs/platform/log/common/log": {
+			"debug": "Gỡ lỗi",
+			"error": "Lỗi",
+			"info": "Thông tin",
+			"off": "Tắt",
+			"trace": "Truy vết",
+			"warn": "Cảnh báo"
+		},
 		"vs/platform/markers/common/markers": {
 			"sev.error": "Lỗi",
 			"sev.info": "Thông tin",
@@ -1216,6 +1353,11 @@
 			"meteredConnection.off": "Không bao giờ coi kết nối mạng là kết nối tính phí theo lưu lượng.",
 			"meteredConnection.on": "Luôn coi kết nối mạng là kết nối tính phí theo lưu lượng. Các lượt cập nhật và tải xuống tự động sẽ bị hoãn.",
 			"networkConfigurationTitle": "Mạng"
+		},
+		"vs/platform/notification/common/notification": {
+			"severityPrefix.error": "Lỗi: {0}",
+			"severityPrefix.info": "Thông tin: {0}",
+			"severityPrefix.warning": "Cảnh báo: {0}"
 		},
 		"vs/platform/quickinput/browser/commandsQuickAccess": {
 			"canNotRun": "Đã xảy ra lỗi khi chạy lệnh '{0}'",
@@ -1292,6 +1434,9 @@
 		"vs/platform/terminal/common/terminalProfiles": {
 			"terminalAutomaticProfile": "Tự động xác định giá trị mặc định."
 		},
+		"vs/platform/terminal/node/ptyService": {
+			"terminal-history-restored": "Đã khôi phục lịch sử"
+		},
 		"vs/platform/update/common/update.config.contribution": {
 			"default": "Bật kiểm tra bản cập nhật tự động. Code sẽ tự kiểm tra định kỳ.",
 			"deprecated": "Cài đặt này đã lỗi thời. Hãy dùng '{0}'.",
@@ -1359,6 +1504,10 @@
 			"defaultSource": "Tiện ích mở rộng",
 			"manageExtension": "Quản lý tiện ích mở rộng",
 			"ok": "&&OK"
+		},
+		"vs/workbench/api/browser/mainThreadOutputService": {
+			"status.showOutput": "Hiện đầu ra",
+			"status.showOutputTooltip": "Hiện kênh đầu ra {0}"
 		},
 		"vs/workbench/api/browser/mainThreadProgress": {
 			"manageExtension": "Quản lý tiện ích mở rộng"
@@ -1458,6 +1607,7 @@
 			"panelAlignment": "Căn chỉnh bảng điều khiển",
 			"panelContainer": "Bảng điều khiển / {0}",
 			"primary sidebar": "Thanh bên chính",
+			"primary sidebar mnemonic": "Thanh bên &&chính",
 			"quickOpen": "Vị trí ô nhập nhanh",
 			"resetFocusedView.error.noFocusedView": "Hiện không có khung nhìn nào có tiêu điểm.",
 			"resetFocusedViewLocation": "Đặt lại vị trí khung nhìn đang tập trung",
@@ -1589,6 +1739,7 @@
 			"focusAuxiliaryBar": "Tập trung vào thanh bên phụ",
 			"maximizeAuxiliaryBar": "Phóng to thanh bên phụ",
 			"maximizeAuxiliaryBarTooltip": "Phóng to thanh bên phụ",
+			"miCloseSecondarySideBar": "Thanh bên &&phụ",
 			"nextAuxiliaryBarView": "Khung nhìn thanh bên phụ tiếp theo",
 			"openAndCloseAuxiliaryBar": "Mở/hiển thị và đóng/ẩn thanh bên phụ",
 			"previousAuxiliaryBarView": "Khung nhìn thanh bên phụ trước đó",
@@ -1616,6 +1767,9 @@
 			"keep": "Giữ '{0}'",
 			"numberBadge": "{0} ({1})",
 			"showBadge": "Hiển thị huy hiệu"
+		},
+		"vs/workbench/browser/parts/compositePart": {
+			"viewsAndMoreActions": "Các khung nhìn và thao tác khác..."
 		},
 		"vs/workbench/browser/parts/editor/auxiliaryEditorPart": {
 			"disableCompactAuxiliaryWindow": "Tắt chế độ thu gọn",
@@ -1678,7 +1832,8 @@
 			"cmd.focusAndSelect": "Tập trung và chọn đường dẫn điều hướng",
 			"cmd.toggle": "Bật/tắt đường dẫn điều hướng",
 			"cmd.toggle2": "Đường dẫn điều hướng",
-			"editorType.hover": "Trình soạn thảo: {0}"
+			"editorType.hover": "Trình soạn thảo: {0}",
+			"miBreadcrumbs2": "Thanh &&điều hướng"
 		},
 		"vs/workbench/browser/parts/editor/diffEditorCommands": {
 			"compare": "So sánh",
@@ -2066,6 +2221,9 @@
 			"manage": "Quản lý",
 			"manage profile": "Quản lý {0} (Hồ sơ)"
 		},
+		"vs/workbench/browser/parts/notifications/notificationAccessibleView": {
+			"notification.accessibleViewSrc": "{0} Nguồn: {1}"
+		},
 		"vs/workbench/browser/parts/notifications/notificationsActions": {
 			"clearNotification": "Xóa thông báo",
 			"clearNotifications": "Xóa tất cả thông báo",
@@ -2098,6 +2256,12 @@
 			"toggleNotifications": "Bật/tắt thông báo"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsList": {
+			"notificationAccessibleViewHint": "Xem phản hồi trong khung nhìn trợ năng bằng {0}",
+			"notificationAccessibleViewHintNoKb": "Xem phản hồi trong khung nhìn trợ năng bằng lệnh Mở khung nhìn trợ năng. Hiện không thể kích hoạt lệnh này bằng phím tắt",
+			"notificationAriaLabel": "{0}, thông báo",
+			"notificationAriaLabelHint": "{0}, thông báo, {1}",
+			"notificationWithSourceAriaLabel": "{0}, nguồn: {1}, thông báo",
+			"notificationWithSourceAriaLabelHint": "{0}, nguồn: {1}, thông báo, {2}",
 			"notificationsList": "Danh sách thông báo"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsStatus": {
@@ -2142,6 +2306,7 @@
 			"closePanel": "Ẩn bảng điều khiển",
 			"focusPanel": "Chuyển tiêu điểm vào bảng điều khiển",
 			"maximizePanel": "Phóng to bảng",
+			"miTogglePanelMnemonic": "&&Bảng điều khiển",
 			"minimizePanel": "Khôi phục bảng",
 			"movePanelToSecondarySideBar": "Di chuyển khung nhìn bảng điều khiển sang thanh bên phụ",
 			"moveSidePanelToPanel": "Di chuyển khung nhìn thanh bên phụ sang bảng điều khiển",
@@ -2567,8 +2732,39 @@
 			"verbosity.terminal.description": "Hướng dẫn cách mở menu trợ giúp trợ năng của terminal khi terminal có tiêu điểm.",
 			"verbosity.walkthrough": "Hướng dẫn cách mở hướng dẫn từng bước trong chế độ xem trợ năng."
 		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityStatus": {
+			"screenReaderDetected": "Tối ưu cho trình đọc màn hình",
+			"screenReaderDetectedExplanation.answerLearnMore": "Tìm hiểu thêm",
+			"screenReaderDetectedExplanation.answerNo": "Không",
+			"screenReaderDetectedExplanation.answerYes": "Có",
+			"screenReaderDetectedExplanation.question": "Đã phát hiện trình đọc màn hình đang được sử dụng. Bạn có muốn bật {0} để tối ưu hóa trình soạn thảo cho trình đọc màn hình không?",
+			"status.editor.screenReaderMode": "Chế độ trình đọc màn hình"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibleView": {
+			"accessibility-help": "Trợ giúp về trợ năng",
+			"accessibility-help-hint": "Trợ giúp về trợ năng, {0}",
+			"accessible-view": "Khung nhìn trợ năng",
+			"accessible-view-hint": "Khung nhìn trợ năng, {0}",
+			"accessibleHelpToolbar": "Trợ giúp về trợ năng",
+			"accessibleViewNextPreviousHint": "Hiện mục tiếp theo{0} hoặc mục trước đó{1}.",
+			"accessibleViewToolbar": "Khung nhìn trợ năng",
+			"acessibleViewDisableHint": "\nTắt thông báo trợ năng chi tiết cho tính năng này{0}.",
+			"ariaAccessibleViewActions": "Khám phá các thao tác như tắt gợi ý này (Shift+Tab).",
+			"configureKb": "\nCấu hình phím tắt cho các lệnh chưa có phím tắt {0}.",
+			"configureKbAssigned": "\nCấu hình phím tắt cho các lệnh đã có phím tắt {0}.",
+			"disableAccessibilityHelp": "Đã tắt thông báo trợ năng chi tiết cho {0}",
+			"exit": "\nThoát hộp thoại này (Escape).",
+			"intro": "Trong khung nhìn trợ năng, bạn có thể:\n",
+			"keybindings": "Cấu hình phím tắt",
+			"notificationLinks": "Nếu thông báo có liên kết, bạn có thể tìm thấy các liên kết đó trên thanh công cụ. Dùng phím mũi tên trái và phải để tìm liên kết rồi nhấn Enter để mở.",
+			"openDoc": "\nMở cửa sổ trình duyệt để xem thêm thông tin về trợ năng{0}.",
+			"selectKeybinding": "Chọn ID lệnh để cấu hình phím tắt cho lệnh đó",
+			"toolbar": "Chuyển đến thanh công cụ (Shift+Tab)."
+		},
 		"vs/workbench/contrib/accessibility/browser/accessibleViewActions": {
 			"editor.action.accessibilityHelp": "Mở trợ giúp trợ năng",
+			"editor.action.accessibilityHelpConfigureAssignedKeybindings": "Trợ giúp về trợ năng: Cấu hình phím tắt đã gán",
+			"editor.action.accessibilityHelpConfigureUnassignedKeybindings": "Trợ giúp về trợ năng: Cấu hình phím tắt chưa gán",
 			"editor.action.accessibleView": "Mở khung nhìn trợ năng",
 			"editor.action.accessibleViewAcceptInlineCompletionAction": "Chấp nhận gợi ý hoàn thành nội tuyến",
 			"editor.action.accessibleViewDisableHint": "Tắt gợi ý khung nhìn trợ năng",
@@ -2584,7 +2780,12 @@
 			"accessibility.announcement.help": "Trợ giúp: Liệt kê thông báo tín hiệu",
 			"accessibility.announcement.help.description": "Liệt kê tất cả thông báo trợ năng, cảnh báo, thông báo chữ nổi Braille và cấu hình cài đặt của chúng",
 			"accessibility.sound.help.description": "Liệt kê tất cả âm thanh trợ năng, tiếng ồn hoặc tín hiệu âm thanh và cấu hình cài đặt của chúng",
-			"signals.sound.help": "Trợ giúp: Liệt kê âm thanh tín hiệu"
+			"announcement.help.placeholder": "Chọn thông báo cần cấu hình",
+			"announcement.help.placeholder.disabled": "Trình đọc màn hình không hoạt động nên thông báo bị tắt theo mặc định.",
+			"announcement.help.settings": "Cấu hình thông báo",
+			"signals.sound.help": "Trợ giúp: Liệt kê âm thanh tín hiệu",
+			"sounds.help.placeholder": "Chọn âm thanh để phát và cấu hình",
+			"sounds.help.settings": "Cấu hình âm thanh"
 		},
 		"vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution": {
 			"agentsVoice.disconnect": "Ngắt kết nối chế độ giọng nói",
@@ -3121,6 +3322,9 @@
 			"removeOptimizations": "Buộc bật các tính năng",
 			"reopenFilePrompt": "Vui lòng mở lại tệp để cài đặt này có hiệu lực."
 		},
+		"vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree": {
+			"title.template": "{0} ({1})"
+		},
 		"vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess": {
 			"gotoLine": "Đi tới dòng/cột...",
 			"gotoLineQuickAccess": "Đi tới dòng/cột",
@@ -3208,6 +3412,18 @@
 			"openComments": "Chọn thời điểm mở bảng nhận xét.",
 			"reply": "Trả lời",
 			"useRelativeTime": "Dùng thời gian tương đối cho dấu thời gian của nhận xét (ví dụ '1 ngày trước')."
+		},
+		"vs/workbench/contrib/comments/browser/commentsAccessibility": {
+			"addCommentNoKb": "- Thêm bình luận cho vùng chọn hiện tại{0}.",
+			"commentCommands": "Một số lệnh hữu ích khi bình luận gồm:",
+			"escape": "- Đóng bình luận{0}.",
+			"intro": "Trình soạn thảo có các vùng có thể bình luận. Một số lệnh hữu ích gồm:",
+			"introWidget": "Tiện ích này có vùng văn bản để soạn bình luận mới và các thao tác mà bạn có thể dùng phím Tab để chuyển tới sau khi bật chế độ di chuyển tiêu điểm bằng lệnh Bật/tắt di chuyển tiêu điểm bằng phím Tab{0}.",
+			"next": "- Đi tới vùng có thể bình luận tiếp theo{0}.",
+			"nextCommentThreadKb": "- Đi tới chuỗi bình luận tiếp theo{0}.",
+			"previous": "- Đi tới vùng có thể bình luận trước đó{0}.",
+			"previousCommentThreadKb": "- Đi tới chuỗi bình luận trước đó{0}.",
+			"submitComment": "- Gửi bình luận{0}."
 		},
 		"vs/workbench/contrib/comments/browser/commentsController": {
 			"comments.addCommand.error": "Để thêm bình luận, hãy đặt con trỏ trong vùng cho phép bình luận.",
@@ -3772,6 +3988,7 @@
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
 			"explorer.openInTerminalKind": "Loại terminal sẽ khởi chạy khi mở tệp từ trình khám phá trong terminal.",
 			"globalConsoleAction": "Mở Terminal ngoài mới",
+			"selectWorkspace": "Chọn thư mục không gian làm việc",
 			"sourceControlRepositories.openInTerminalKind": "Loại terminal sẽ khởi chạy khi mở kho lưu trữ từ chế độ xem Kho mã nguồn trong terminal.",
 			"terminal.external.linuxExec": "Chọn terminal để chạy trên Linux.",
 			"terminal.external.osxExec": "Chọn ứng dụng terminal để chạy trên macOS.",
@@ -4137,15 +4354,18 @@
 			"config.needed": "Có nhiều trình định dạng cho tệp '{0}'. Hãy cấu hình một trình làm mặc định.",
 			"def": "(mặc định)",
 			"do.config": "&&Cấu hình...",
+			"do.config.command": "Cấu hình...",
 			"do.config.notification": "Cấu hình...",
 			"format.placeHolder": "Chọn trình định dạng",
 			"formatDocument.label.multiple": "Định dạng tài liệu bằng...",
 			"formatSelection.label.multiple": "Định dạng vùng chọn bằng...",
+			"formatter": "Định dạng",
 			"formatter.default": "Chỉ định trình định dạng mặc định, được ưu tiên hơn mọi cài đặt định dạng khác. Giá trị phải là mã định danh của tiện ích mở rộng cung cấp trình định dạng.",
 			"miss": "Cấu hình trình định dạng mặc định",
 			"miss.1": "Tiện ích mở rộng '{0}' được cấu hình làm trình định dạng nhưng không thể định dạng tệp '{1}'",
 			"miss.2": "Tiện ích mở rộng '{0}' được cấu hình làm trình định dạng nhưng chỉ có thể định dạng toàn bộ tệp '{1}', không thể định dạng vùng chọn hay một phần tệp.",
-			"select": "Chọn trình định dạng mặc định cho tệp '{0}'"
+			"select": "Chọn trình định dạng mặc định cho tệp '{0}'",
+			"summary": "Xung đột trình định dạng"
 		},
 		"vs/workbench/contrib/format/browser/formatActionsNone": {
 			"formatDocument.label.multiple": "Định dạng tài liệu",
@@ -4207,8 +4427,30 @@
 			"langDetection.name": "Phát hiện ngôn ngữ"
 		},
 		"vs/workbench/contrib/languageStatus/browser/languageStatus": {
+			"aria.1": "{0}, {1}",
+			"aria.2": "{0}",
+			"langStatus.aria": "Trạng thái ngôn ngữ của trình soạn thảo: {0}",
 			"langStatus.name": "Trạng thái ngôn ngữ của trình soạn thảo",
-			"reset": "Đặt lại bộ đếm tương tác trạng thái ngôn ngữ"
+			"name.pattern": "{0} (Trạng thái ngôn ngữ)",
+			"pin": "Thêm vào thanh trạng thái",
+			"reset": "Đặt lại bộ đếm tương tác trạng thái ngôn ngữ",
+			"unpin": "Xóa khỏi thanh trạng thái"
+		},
+		"vs/workbench/contrib/limitIndicator/browser/limitIndicator.contribution": {
+			"colorDecoratorsStatusItem.name": "Trạng thái chỉ báo màu",
+			"colorDecoratorsStatusItem.source": "Chỉ báo màu",
+			"diagnosticHighlightsStatusItem.name": "Trạng thái vấn đề",
+			"diagnosticHighlightsStatusItem.source": "Vấn đề",
+			"foldingRangesStatusItem.name": "Trạng thái thu gọn",
+			"foldingRangesStatusItem.source": "Thu gọn",
+			"status.button.configure": "Cấu hình",
+			"status.limited.details": "chỉ hiển thị {0} để đảm bảo hiệu suất",
+			"status.limitedColorDecorators.short": "Chỉ báo màu",
+			"status.limitedDiagnosticHighlights.details": "Để đảm bảo hiệu suất, trình soạn thảo chỉ hiển thị {0} vấn đề.",
+			"status.limitedDiagnosticHighlights.short": "Vấn đề",
+			"status.limitedDiagnostics.details": "Để đảm bảo hiệu suất, khung nhìn Vấn đề không hiển thị một số vấn đề.",
+			"status.limitedDiagnosticsAndHighlights.details": "Để đảm bảo hiệu suất, khung nhìn Vấn đề không hiển thị một số vấn đề và trình soạn thảo chỉ hiển thị {0} vấn đề.",
+			"status.limitedFoldingRanges.short": "Vùng thu gọn"
 		},
 		"vs/workbench/contrib/list/browser/listResizeColumnAction": {
 			"list": "Danh sách",
@@ -4278,6 +4520,13 @@
 			"show window log": "Hiển thị nhật ký cửa sổ"
 		},
 		"vs/workbench/contrib/logs/common/logsActions": {
+			"all": "Tất cả",
+			"default": "Mặc định",
+			"extensionLogs": "Nhật ký tiện ích mở rộng",
+			"loggers": "Nhật ký",
+			"resetLogLevel": "Đặt làm mức ghi nhật ký mặc định",
+			"selectLogLevelFor": " {0}: Chọn mức ghi nhật ký",
+			"selectlog": "Đặt mức ghi nhật ký",
 			"setLogLevel": "Đặt mức nhật ký..."
 		},
 		"vs/workbench/contrib/logs/electron-browser/logsActions": {
@@ -4949,14 +5198,30 @@
 			"addCompoundLog": "Thêm nhật ký tổng hợp...",
 			"clearOutput.label": "Xóa đầu ra",
 			"exportLogs": "Xuất nhật ký...",
+			"extensionLogs": "Nhật ký tiện ích mở rộng",
 			"importLog": "Nhập nhật ký...",
+			"importLogFile": "Nhập tệp nhật ký",
+			"logFiles": "Tệp nhật ký",
+			"logLevelDefault.label": "Đặt làm mặc định",
 			"miToggleOutput": "Đầu &&ra",
+			"nocustumoutput": "Không có đầu ra tùy chỉnh nào để xóa.",
 			"openLogFile": "Mở nhật ký...",
 			"output": "Đầu ra",
 			"output.smartScroll.enabled": "Bật hoặc tắt cuộn thông minh trong chế độ xem Đầu ra. Tính năng này tự khóa cuộn khi bạn nhấp trong chế độ xem Đầu ra và mở khóa khi bạn nhấp vào dòng cuối.",
 			"removeLog": "Gỡ bỏ đầu ra...",
+			"saveActiveOutputAs": "Lưu đầu ra dưới dạng...",
+			"selectOutput": "Chọn kênh đầu ra",
+			"selectlog": "Chọn nhật ký",
+			"selectlogFile": "Chọn tệp nhật ký",
 			"showLogs": "Hiển thị nhật ký...",
-			"showOutputChannels": "Hiển thị các kênh đầu ra..."
+			"showOutputChannels": "Hiển thị các kênh đầu ra...",
+			"userLogs": "Nhật ký người dùng"
+		},
+		"vs/workbench/contrib/output/browser/outputServices": {
+			"saveLog.dialogTitle": "Lưu đầu ra dưới dạng"
+		},
+		"vs/workbench/contrib/output/browser/outputView": {
+			"outputView.filter.placeholder": "Lọc (ví dụ: văn bản, !loạiTrừ, vănBản1,vănBản2)"
 		},
 		"vs/workbench/contrib/performance/browser/performance.contribution": {
 			"cycles": "In chu trình dịch vụ",
@@ -4990,6 +5255,7 @@
 			"editWhen": "Thay đổi biểu thức điều kiện",
 			"error": "Gặp lỗi '{0}' khi chỉnh sửa phím tắt. Hãy mở tệp 'keybindings.json' và kiểm tra lỗi.",
 			"keybinding": "Phím tắt",
+			"noKeybinding": "Chưa gán phím tắt",
 			"recordKeysLabel": "Ghi lại phím bấm",
 			"recording": "Đang ghi phím",
 			"removeLabel": "Xóa phím tắt",
@@ -5736,11 +6002,51 @@
 			"source.userSnippetGlobal": "Đoạn mã người dùng toàn cục",
 			"source.workspaceSnippetGlobal": "Đoạn mã của không gian làm việc"
 		},
+		"vs/workbench/contrib/snippets/browser/snippetsService": {
+			"invalid.language": "Không xác định được ngôn ngữ trong `contributes.{0}.language`. Giá trị đã cung cấp: {1}",
+			"invalid.language.0": "Khi bỏ qua ngôn ngữ, giá trị của `contributes.{0}.path` phải là tệp `.code-snippets`. Giá trị đã cung cấp: {1}",
+			"invalid.path.0": "Cần một chuỗi trong `contributes.{0}.path`. Giá trị đã cung cấp: {1}",
+			"invalid.path.1": "`contributes.{0}.path` ({1}) phải nằm trong thư mục của tiện ích mở rộng ({2}). Nếu không, tiện ích mở rộng có thể không hoạt động khi di chuyển sang nơi khác."
+		},
 		"vs/workbench/contrib/surveys/browser/survey.contribution": {
 			"openSurvey": "Mở khảo sát"
 		},
 		"vs/workbench/contrib/tasks/browser/abstractTaskService": {
-			"ConfigureTaskRunnerAction.label": "Cấu hình tác vụ"
+			"ConfigureTaskRunnerAction.label": "Cấu hình tác vụ",
+			"TaskService.associate": "liên kết",
+			"TaskService.attachProblemMatcher.continueWithout": "Tiếp tục mà không quét đầu ra của tác vụ",
+			"TaskService.attachProblemMatcher.learnMoreAbout": "Tìm hiểu thêm về cách quét đầu ra của tác vụ",
+			"TaskService.attachProblemMatcher.never": "Không bao giờ quét đầu ra của tác vụ này",
+			"TaskService.attachProblemMatcher.neverType": "Không bao giờ quét đầu ra của các tác vụ {0}",
+			"TaskService.createJsonFile": "Tạo tệp tasks.json từ mẫu",
+			"TaskService.defaultBuildTaskExists": "{0} đã được đánh dấu là tác vụ dựng mặc định",
+			"TaskService.defaultTestTaskExists": "{0} đã được đánh dấu là tác vụ kiểm thử mặc định.",
+			"TaskService.instanceToTerminate": "Chọn một phiên bản đang chạy để kết thúc",
+			"TaskService.noBuildTask": "Không tìm thấy tác vụ dựng để chạy. Cấu hình tác vụ dựng...",
+			"TaskService.noEntryToRun": "Cấu hình một tác vụ",
+			"TaskService.noRunningTasks": "Không có tác vụ nào đang chạy để khởi động lại",
+			"TaskService.noTaskIsRunning": "Không có tác vụ nào đang chạy",
+			"TaskService.noTaskRunning": "Hiện không có tác vụ nào đang chạy",
+			"TaskService.noTaskToRestart": "Không có tác vụ nào để khởi động lại",
+			"TaskService.noTestTaskTerminal": "Không tìm thấy tác vụ kiểm thử để chạy. Cấu hình tác vụ...",
+			"TaskService.openJsonFile": "Mở tệp tasks.json",
+			"TaskService.pickBuildTask": "Chọn tác vụ dựng cần chạy",
+			"TaskService.pickDefaultBuildTask": "Chọn tác vụ làm tác vụ dựng mặc định",
+			"TaskService.pickDefaultTestTask": "Chọn tác vụ làm tác vụ kiểm thử mặc định",
+			"TaskService.pickRunTask": "Chọn tác vụ cần chạy",
+			"TaskService.pickShowTask": "Chọn tác vụ để xem đầu ra",
+			"TaskService.pickTask": "Chọn tác vụ cần cấu hình",
+			"TaskService.pickTestTask": "Chọn tác vụ kiểm thử cần chạy",
+			"TaskService.requestTrust": "Để liệt kê và chạy các tác vụ, cần thực thi một số tệp trong không gian làm việc này dưới dạng mã.",
+			"TaskService.taskToRestart": "Chọn tác vụ cần khởi động lại",
+			"TaskService.taskToTerminate": "Chọn tác vụ cần kết thúc",
+			"TaskService.template": "Chọn mẫu tác vụ",
+			"TaskService.terminateAllRunningTasks": "Tất cả tác vụ đang chạy",
+			"TaskSystem.InstancePolicy.warn": "Đã đạt giới hạn số phiên bản chạy đồng thời của tác vụ này.",
+			"customizeParseErrors": "Cấu hình tác vụ hiện tại có lỗi. Hãy sửa lỗi trước khi tùy chỉnh tác vụ.",
+			"selectProblemMatcher": "Chọn loại lỗi và cảnh báo cần tìm khi quét đầu ra của tác vụ",
+			"taskQuickPick.userSettings": "Người dùng",
+			"taskRunningRemovingFolder": "Tác vụ '{0}' đang chạy."
 		},
 		"vs/workbench/contrib/tasks/browser/runAutomaticTasks": {
 			"workbench.action.tasks.manageAutomaticRunning": "Quản lý tác vụ tự động"
@@ -5786,7 +6092,78 @@
 			"workbench.action.tasks.openUserTasks": "Mở tác vụ người dùng",
 			"workbench.action.tasks.openWorkspaceFileTasks": "Mở tác vụ không gian làm việc"
 		},
+		"vs/workbench/contrib/tasks/browser/taskQuickPick": {
+			"TaskQuickPick.changeSettingDetails": "Khi phát hiện các tác vụ {0}, hệ thống sẽ thực thi các tệp dưới dạng mã trong mọi không gian làm việc bạn mở. Việc bật tính năng phát hiện tác vụ {0} là cài đặt người dùng và sẽ áp dụng cho mọi không gian làm việc bạn mở. \n\n Bạn có muốn bật tính năng phát hiện tác vụ {0} cho tất cả không gian làm việc không?",
+			"TaskQuickPick.changeSettingNo": "Không",
+			"TaskQuickPick.changeSettingsOptions": "Tính năng phát hiện tác vụ {0} đang tắt. Bật tính năng phát hiện tác vụ {1}...",
+			"TaskQuickPick.goBack": "Quay lại ↩",
+			"TaskQuickPick.noTasksForType": "Không tìm thấy tác vụ {0} nào. Quay lại ↩",
+			"TaskService.pickRunTask": "Chọn tác vụ cần chạy",
+			"configureTask": "Cấu hình tác vụ",
+			"configured": "đã cấu hình",
+			"contributedTasks": "được đóng góp",
+			"noProviderForTask": "Chưa đăng ký nhà cung cấp tác vụ nào cho loại tác vụ \"{0}\".",
+			"recentlyUsed": "đã dùng gần đây",
+			"removeRecent": "Xóa tác vụ đã dùng gần đây",
+			"taskQuickPick.showAll": "Hiện tất cả tác vụ..."
+		},
+		"vs/workbench/contrib/tasks/browser/taskTerminalStatus": {
+			"taskTerminalStatus.active": "Tác vụ đang chạy",
+			"taskTerminalStatus.errors": "Tác vụ có lỗi",
+			"taskTerminalStatus.errorsInactive": "Tác vụ có lỗi và đang chờ...",
+			"taskTerminalStatus.infos": "Tác vụ có thông báo thông tin",
+			"taskTerminalStatus.infosInactive": "Tác vụ có thông báo thông tin và đang chờ...",
+			"taskTerminalStatus.succeeded": "Tác vụ thành công",
+			"taskTerminalStatus.succeededInactive": "Tác vụ thành công và đang chờ...",
+			"taskTerminalStatus.warnings": "Tác vụ có cảnh báo",
+			"taskTerminalStatus.warningsInactive": "Tác vụ có cảnh báo và đang chờ..."
+		},
+		"vs/workbench/contrib/tasks/browser/terminalTaskSystem": {
+			"closeTerminal": "Nhấn phím bất kỳ để đóng terminal.",
+			"reuseTerminal": "Các tác vụ sẽ dùng lại terminal này. Nhấn phím bất kỳ để đóng.",
+			"task.executing": "Đang thực thi tác vụ: {0}",
+			"task.executing.shell-integration": "Đang thực thi tác vụ: {0}",
+			"task.executing.shellIntegration": "Đang thực thi tác vụ: {0}",
+			"task.executingInFolder": "Đang thực thi tác vụ trong thư mục {0}: {1}",
+			"unknownProblemMatcher": "Không thể xác định bộ đối chiếu sự cố {0}. Bộ đối chiếu này sẽ bị bỏ qua"
+		},
+		"vs/workbench/contrib/tasks/common/problemMatcher": {
+			"ProblemMatcherParser.noDefinedPatter": "Lỗi: không tồn tại mẫu có mã định danh {0}.",
+			"ProblemMatcherParser.noOwner": "Lỗi: phần mô tả không xác định chủ sở hữu:\n{0}\n",
+			"ProblemMatcherParser.noProblemMatcher": "Lỗi: không thể chuyển phần mô tả thành bộ đối chiếu sự cố:\n{0}\n",
+			"ProblemMatcherParser.noValidIdentifier": "Lỗi: thuộc tính pattern {0} không phải là tên biến mẫu hợp lệ.",
+			"ProblemMatcherParser.problemPattern.watchingMatcher": "Bộ đối chiếu sự cố phải xác định cả mẫu bắt đầu và mẫu kết thúc để theo dõi.",
+			"ProblemMatcherParser.unknownSeverity": "Thông tin: không xác định được mức độ nghiêm trọng {0}. Các giá trị hợp lệ là error, warning và info.\n",
+			"ProblemPatternParser.invalidRegexp": "Lỗi: chuỗi {0} không phải là biểu thức chính quy hợp lệ.\n",
+			"ProblemPatternParser.loopProperty.notLast": "Chỉ bộ đối chiếu dòng cuối cùng mới hỗ trợ thuộc tính loop.",
+			"ProblemPatternParser.problemPattern.emptyPattern": "Mẫu sự cố không hợp lệ. Phải có ít nhất một mẫu.",
+			"ProblemPatternParser.problemPattern.kindProperty.notFirst": "Mẫu sự cố không hợp lệ. Chỉ được khai báo thuộc tính kind trong phần tử đầu tiên",
+			"ProblemPatternParser.problemPattern.missingLocation": "Mẫu sự cố không hợp lệ. Phải có kind: \"file\" hoặc nhóm đối chiếu line hay location.",
+			"ProblemPatternParser.problemPattern.missingProperty": "Mẫu sự cố không hợp lệ. Phải có ít nhất một tệp và một thông báo.",
+			"ProblemPatternParser.problemPattern.missingRegExp": "Mẫu sự cố thiếu biểu thức chính quy.",
+			"ProblemPatternRegistry.error": "Mẫu sự cố không hợp lệ. Mẫu này sẽ bị bỏ qua.",
+			"eslint-compact": "Vấn đề ESLint dạng compact",
+			"eslint-stylish": "Vấn đề ESLint dạng stylish",
+			"go": "Vấn đề Go",
+			"gulp-tsc": "Vấn đề Gulp TSC",
+			"jshint": "Vấn đề JSHint",
+			"jshint-stylish": "Vấn đề JSHint dạng stylish",
+			"lessCompile": "Vấn đề Less",
+			"msCompile": "Vấn đề trình biên dịch Microsoft"
+		},
+		"vs/workbench/contrib/tasks/common/taskConfiguration": {
+			"ConfigurationParser.noTaskName": "Lỗi: tác vụ phải có thuộc tính label. Tác vụ này sẽ bị bỏ qua.\n{0}\n",
+			"ConfigurationParser.noTypeDefinition": "Lỗi: chưa đăng ký loại tác vụ '{0}'. Có phải bạn chưa cài tiện ích mở rộng hỗ trợ loại tác vụ tương ứng không?",
+			"taskConfiguration.noCommand": "Lỗi: tác vụ '{0}' không xác định lệnh. Tác vụ này sẽ bị bỏ qua. Định nghĩa của tác vụ:\n{1}"
+		},
+		"vs/workbench/contrib/tasks/common/taskTemplates": {
+			"Maven": "Thực thi các lệnh Maven thông dụng",
+			"dotnetCore": "Thực thi lệnh dựng .NET Core",
+			"externalCommand": "Ví dụ về cách chạy một lệnh bên ngoài bất kỳ",
+			"msbuild": "Thực thi mục tiêu dựng"
+		},
 		"vs/workbench/contrib/tasks/common/tasks": {
+			"TaskDefinition.missingRequiredProperty": "Lỗi: mã định danh tác vụ '{0}' thiếu thuộc tính bắt buộc '{1}'. Mã định danh tác vụ này sẽ bị bỏ qua.",
 			"tasksCategory": "Tác vụ"
 		},
 		"vs/workbench/contrib/telemetry/browser/telemetry.contribution": {
@@ -5816,13 +6193,17 @@
 			"workbench.action.terminal.new": "Tạo Terminal mới",
 			"workbench.action.terminal.newInActiveWorkspace": "Tạo Terminal mới (trong không gian làm việc đang hoạt động)",
 			"workbench.action.terminal.newWithProfile": "Tạo Terminal mới (với hồ sơ)",
+			"workbench.action.terminal.newWorkspacePlaceholder": "Chọn thư mục làm việc hiện tại cho terminal mới",
 			"workbench.action.terminal.openSettings": "Cấu hình cài đặt Terminal",
+			"workbench.action.terminal.overriddenCwdDescription": "(Đã ghi đè) {0}",
 			"workbench.action.terminal.relaunch": "Khởi chạy lại Terminal đang hoạt động",
+			"workbench.action.terminal.rename.prompt": "Nhập tên terminal",
 			"workbench.action.terminal.resizePaneDown": "Đổi kích thước Terminal xuống dưới",
 			"workbench.action.terminal.resizePaneLeft": "Đổi kích thước Terminal sang trái",
 			"workbench.action.terminal.resizePaneRight": "Đổi kích thước Terminal sang phải",
 			"workbench.action.terminal.resizePaneUp": "Đổi kích thước Terminal lên trên",
 			"workbench.action.terminal.runActiveFile": "Chạy tệp đang hoạt động trong Terminal đang hoạt động",
+			"workbench.action.terminal.runActiveFile.noFile": "Chỉ có thể chạy các tệp trên đĩa trong terminal",
 			"workbench.action.terminal.runSelectedText": "Chạy văn bản đã chọn trong Terminal đang hoạt động",
 			"workbench.action.terminal.scrollDown": "Cuộn xuống (dòng)",
 			"workbench.action.terminal.scrollDownPage": "Cuộn xuống (trang)",
@@ -5840,6 +6221,14 @@
 			"workbench.action.terminal.splitInActiveWorkspace": "Chia đôi Terminal (trong không gian làm việc đang hoạt động)",
 			"workbench.action.terminal.switchTerminal": "Chuyển Terminal"
 		},
+		"vs/workbench/contrib/terminal/browser/terminalInstance": {
+			"changeColor": "Chọn màu cho terminal",
+			"launchFailed.errorMessage": "Không thể khởi chạy tiến trình terminal: {0}.",
+			"launchFailed.exitCodeAndCommandLine": "Không thể khởi chạy tiến trình terminal \"{0}\" (mã thoát: {1}).",
+			"launchFailed.exitCodeOnly": "Không thể khởi chạy tiến trình terminal (mã thoát: {0}).",
+			"terminated.exitCodeAndCommandLine": "Tiến trình terminal \"{0}\" đã kết thúc với mã thoát: {1}.",
+			"terminated.exitCodeOnly": "Tiến trình terminal đã kết thúc với mã thoát: {0}."
+		},
 		"vs/workbench/contrib/terminal/browser/terminalMenus": {
 			"miNewInNewWindow": "&&Cửa sổ Terminal mới",
 			"miNewTerminal": "&&Terminal mới",
@@ -5849,11 +6238,50 @@
 			"workbench.action.terminal.changeColor": "Đổi màu...",
 			"workbench.action.terminal.changeIcon": "Đổi biểu tượng...",
 			"workbench.action.terminal.clear": "Xóa",
+			"workbench.action.terminal.clearLong": "Xóa nội dung terminal",
 			"workbench.action.terminal.copySelection.short": "Sao chép",
 			"workbench.action.terminal.copySelectionAsHtml": "Sao chép dưới dạng HTML",
 			"workbench.action.terminal.paste.short": "Dán",
 			"workbench.action.terminal.renameInstance": "Đổi tên...",
+			"workbench.action.terminal.runActiveFile": "Chạy tệp hiện hoạt",
+			"workbench.action.terminal.runSelectedText": "Chạy văn bản đã chọn",
 			"workbench.action.terminal.selectAll": "Chọn tất cả"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalProfileQuickpick": {
+			"ICreateContributedTerminalProfileOptions": "được đóng góp",
+			"createQuickLaunchProfile": "Cấu hình hồ sơ terminal",
+			"enterTerminalProfileName": "Nhập tên hồ sơ terminal",
+			"terminal.integrated.chooseDefaultProfile": "Chọn hồ sơ terminal mặc định",
+			"terminal.integrated.selectProfileToCreate": "Chọn hồ sơ terminal cần tạo",
+			"terminalProfileAlreadyExists": "Đã có hồ sơ terminal mang tên này",
+			"terminalProfiles": "hồ sơ",
+			"terminalProfiles.detected": "đã phát hiện"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/decorationAddon": {
+			"gutter": "Dấu trang trí lệnh ở lề",
+			"no": "Không",
+			"overviewRuler": "Dấu trang trí lệnh trên thước tổng quan",
+			"rerun": "Bạn có muốn chạy lệnh sau không: {0}",
+			"terminal.copyCommand": "Sao chép lệnh",
+			"terminal.copyCommandAndOutput": "Sao chép lệnh và đầu ra",
+			"terminal.copyOutput": "Sao chép đầu ra",
+			"terminal.copyOutputAsHtml": "Sao chép đầu ra dưới dạng HTML",
+			"terminal.learnShellIntegration": "Tìm hiểu về tích hợp shell",
+			"terminal.rerunCommand": "Chạy lại lệnh",
+			"toggleVisibility": "Bật/tắt hiển thị",
+			"workbench.action.terminal.goToRecentDirectory": "Đi tới thư mục gần đây",
+			"workbench.action.terminal.runRecentCommand": "Chạy lệnh gần đây",
+			"workbench.action.terminal.toggleVisibility": "Bật/tắt hiển thị",
+			"yes": "Có"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/decorationStyles": {
+			"terminalPromptCommandFailed.duration": "Lệnh đã chạy {0}, mất {1} và thất bại",
+			"terminalPromptCommandFailedWithExitCode.duration": "Lệnh đã chạy {0}, mất {1} và thất bại (mã thoát {2})",
+			"terminalPromptCommandSuccess.duration": "Lệnh đã chạy {0} và mất {1}",
+			"terminalPromptContextMenu": "Hiện các thao tác với lệnh"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/xtermTerminal": {
+			"terminal.integrated.copySelection.noSelection": "Không có nội dung nào được chọn trong terminal để sao chép"
 		},
 		"vs/workbench/contrib/terminal/common/terminalConfiguration": {
 			"cwd": "thư mục làm việc hiện tại của terminal.",
@@ -6022,11 +6450,14 @@
 			"workspaceFolderName": "`name` của không gian làm việc nơi khởi chạy terminal."
 		},
 		"vs/workbench/contrib/terminal/common/terminalStrings": {
+			"currentSessionCategory": "phiên hiện tại",
 			"killTerminal": "Chấm dứt Terminal",
 			"moveIntoNewWindow": "Di chuyển Terminal vào cửa sổ mới",
 			"moveToEditor": "Di chuyển Terminal vào vùng trình soạn thảo",
 			"newInNewWindow": "Cửa sổ Terminal mới",
+			"previousSessionCategory": "phiên trước",
 			"splitTerminal": "Chia đôi Terminal",
+			"task": "Tác vụ",
 			"terminal.new": "Terminal mới",
 			"terminalCategory": "Terminal",
 			"unsplitTerminal": "Hủy chia đôi Terminal",
@@ -6049,6 +6480,28 @@
 			"workbench.action.terminal.accessibleBufferGoToPreviousCommand": "Bộ đệm hỗ trợ tiếp cận: Đi tới lệnh trước đó",
 			"workbench.action.terminal.scrollToBottomAccessibleView": "Cuộn xuống cuối khung nhìn hỗ trợ tiếp cận",
 			"workbench.action.terminal.scrollToTopAccessibleView": "Cuộn lên đầu khung nhìn hỗ trợ tiếp cận"
+		},
+		"vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp": {
+			"focusAccessibleTerminalView": "Lệnh Đặt tiêu điểm vào khung nhìn trợ năng của terminal<keybinding:{0}> cho phép trình đọc màn hình đọc nội dung terminal.",
+			"focusAfterRun": "Dùng `{0}` để cấu hình nơi nhận tiêu điểm sau khi chạy văn bản đã chọn trong terminal.",
+			"focusViewOnExecution": "Bật `terminal.integrated.accessibleViewFocusOnCommandExecution` để tự động chuyển tiêu điểm đến khung nhìn trợ năng của terminal khi thực thi lệnh trong terminal.",
+			"goToNextCommand": "Đi tới lệnh tiếp theo<keybinding:{0}> trong khung nhìn trợ năng",
+			"goToPreviousCommand": "Đi tới lệnh trước đó<keybinding:{0}> trong khung nhìn trợ năng",
+			"goToRecentDirectory": "Đi tới thư mục gần đây<keybinding:{0}>",
+			"goToSymbol": "Đi tới ký hiệu<keybinding:{0}>",
+			"iconPicker": "Lệnh Đổi biểu tượng mở lưới biểu tượng có thể tìm kiếm. Nhập tên hoặc từ khóa để lọc, rồi nhấn mũi tên xuống để vào lưới. Dùng các phím mũi tên để di chuyển giữa các biểu tượng, Home và End để tới biểu tượng đầu tiên và cuối cùng, hoặc mũi tên lên ở hàng trên cùng để quay lại ô tìm kiếm. Dùng Tab và Shift+Tab để di chuyển giữa ô tìm kiếm, thao tác Đặt lại về mặc định ngay sau đó và lưới. Nhấn Enter để chọn biểu tượng hoặc khôi phục biểu tượng mặc định của terminal mà vẫn giữ nguyên màu. Nhấn Escape để hủy mà không đổi biểu tượng.",
+			"newWithProfile": "Lệnh Tạo terminal mới (với hồ sơ)<keybinding:{0}> giúp bạn dễ dàng tạo terminal với một hồ sơ cụ thể.",
+			"noShellIntegration": "Chưa bật tích hợp shell. Một số tính năng trợ năng có thể không khả dụng.",
+			"openDetectedLink": "Lệnh Mở liên kết đã phát hiện<keybinding:{0}> giúp trình đọc màn hình dễ dàng mở các liên kết tìm thấy trong terminal.",
+			"preserveCursor": "Tùy chỉnh hành vi của con trỏ khi chuyển giữa terminal và khung nhìn trợ năng bằng `terminal.integrated.accessibleViewPreserveCursorPosition.`",
+			"runRecentCommand": "Chạy lệnh gần đây<keybinding:{0}>",
+			"shellIntegration": "Tính năng tích hợp shell của terminal giúp cải thiện trải nghiệm và cung cấp các lệnh hữu ích cho trình đọc màn hình như:",
+			"suggest": "Khi tiện ích gợi ý của terminal có tiêu điểm:",
+			"suggestCommands": "- Chấp nhận gợi ý<keybinding:{0}> và cấu hình cài đặt gợi ý<keybinding:{1}>.",
+			"suggestCommandsMore": "- Chuyển giữa tiện ích và terminal<keybinding:{0}> và bật/tắt tiêu điểm ở phần chi tiết<keybinding:{1}> để tìm hiểu thêm về gợi ý.",
+			"suggestConfigure": "-Cấu hình cài đặt gợi ý<keybinding:{0}> ",
+			"suggestLearnMore": "- Tìm hiểu thêm về gợi ý<keybinding:{0}>.",
+			"suggestTrigger": "Bạn có thể gọi thủ công lệnh yêu cầu gợi ý hoàn thành trong terminal<keybinding:{0}>. Gợi ý cũng xuất hiện khi bạn nhập."
 		},
 		"vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration": {
 			"terminal.integrated.accessibleViewFocusOnCommandExecution": "Chuyển tiêu điểm đến chế độ xem trợ năng của terminal khi thực thi lệnh.",
@@ -6089,16 +6542,28 @@
 			"workbench.action.terminal.paste": "Dán vào Terminal đang hoạt động",
 			"workbench.action.terminal.pasteSelection": "Dán vùng chọn vào Terminal đang hoạt động"
 		},
+		"vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard": {
+			"confirmMoveTrashMessageFilesAndDirectories": "Bạn có chắc muốn dán {0} dòng văn bản vào terminal không?",
+			"doNotAskAgain": "Không hỏi lại",
+			"multiLinePasteButton": "&&Dán",
+			"multiLinePasteButton.oneLine": "Dán thành &&một dòng",
+			"preview": "Xem trước:"
+		},
 		"vs/workbench/contrib/terminalContrib/commandGuide/common/terminalCommandGuideConfiguration": {
 			"showCommandGuide": "Hiện đường dẫn hướng lệnh khi di chuột lên lệnh trong terminal."
 		},
 		"vs/workbench/contrib/terminalContrib/developer/browser/terminal.developer.contribution": {
 			"workbench.action.terminal.recordSession": "Ghi lại phiên Terminal",
+			"workbench.action.terminal.recordSession.recording": "Đang ghi phiên terminal...",
 			"workbench.action.terminal.restartPtyHost": "Khởi động lại máy chủ Pty",
 			"workbench.action.terminal.showTextureAtlas": "Hiển thị tập bản đồ kết cấu Terminal",
-			"workbench.action.terminal.writeDataToTerminal": "Ghi dữ liệu vào Terminal"
+			"workbench.action.terminal.writeDataToTerminal": "Ghi dữ liệu vào Terminal",
+			"workbench.action.terminal.writeDataToTerminal.prompt": "Nhập dữ liệu để ghi trực tiếp vào terminal mà không qua pty"
 		},
 		"vs/workbench/contrib/terminalContrib/environmentChanges/browser/terminal.environmentChanges.contribution": {
+			"ScopedEnvironmentContributionInfo": "không gian làm việc",
+			"envChanges": "Thay đổi môi trường terminal",
+			"extension": "Tiện ích mở rộng: {0}",
 			"workbench.action.terminal.showEnvironmentContributions": "Hiển thị các đóng góp môi trường"
 		},
 		"vs/workbench/contrib/terminalContrib/find/browser/terminal.find.contribution": {
@@ -6117,8 +6582,24 @@
 			"workbench.action.terminal.goToRecentDirectory": "Đi tới thư mục gần đây...",
 			"workbench.action.terminal.runRecentCommand": "Chạy lệnh gần đây..."
 		},
+		"vs/workbench/contrib/terminalContrib/history/browser/terminalRunRecentQuickPick": {
+			"fuzzySearch": "Tìm kiếm gần đúng",
+			"openShellHistoryFile": "Mở tệp",
+			"removeCommand": "Xóa khỏi lịch sử lệnh",
+			"selectRecentCommandMac": "Chọn lệnh cần chạy (giữ phím Option để chỉnh sửa lệnh)",
+			"selectRecentDirectoryMac": "Chọn thư mục cần tới (giữ phím Option để chỉnh sửa lệnh)",
+			"shellFileHistoryCategory": "Lịch sử {0}",
+			"viewCommandOutput": "Xem đầu ra của lệnh"
+		},
 		"vs/workbench/contrib/terminalContrib/history/common/terminal.history": {
 			"terminal.integrated.shellIntegration.history": "Số lệnh gần đây cần giữ trong lịch sử lệnh terminal. Đặt thành 0 để tắt lịch sử lệnh terminal."
+		},
+		"vs/workbench/contrib/terminalContrib/inlineHint/browser/terminal.initialHint.contribution": {
+			"disableInitialHint": "Tắt gợi ý ban đầu",
+			"hintTextDismiss": "[[không hiện lại]] gợi ý này.",
+			"hintTextDismissCompact": "[[Không hiện lại gợi ý này]]",
+			"hintTextDismissProse": " Bắt đầu nhập để ẩn hoặc ",
+			"showSuggestHint": "Hiện gợi ý {0}. "
 		},
 		"vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration": {
 			"terminal.integrated.initialHint": "Hiện gợi ý thao tác có thể thực hiện khi terminal đầu tiên chưa có nội dung nhập nhận tiêu điểm. Chỉ hiện khi tắt {0}."
@@ -6129,6 +6610,17 @@
 			"workbench.action.terminal.openLastUrlLink": "Mở liên kết URL gần nhất",
 			"workbench.action.terminal.openLastUrlLink.description": "Mở liên kết URL/URI được phát hiện gần nhất trong Terminal"
 		},
+		"vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager": {
+			"followLink": "Mở liên kết",
+			"followLinkUrl": "Liên kết",
+			"terminalLinkHandler.followLinkAlt.mac": "option + nhấp chuột",
+			"terminalLinkHandler.followLinkCmd": "cmd + nhấp chuột"
+		},
+		"vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler": {
+			"terminalNotificationDisable": "Tắt thông báo terminal",
+			"terminalNotificationDismiss": "Bỏ qua",
+			"terminalNotificationSource": "Terminal"
+		},
 		"vs/workbench/contrib/terminalContrib/notification/common/terminalNotificationConfiguration": {
 			"terminal.integrated.enableNotifications": "Hiện thông báo do terminal gửi qua OSC 99. Thông báo xuất hiện bên trong ứng dụng thay vì trên màn hình nền. Không hỗ trợ âm thanh, biểu tượng và bộ lọc."
 		},
@@ -6137,16 +6629,42 @@
 			"tasksQuickAccessHelp": "Hiển thị tất cả Terminal đang mở",
 			"tasksQuickAccessPlaceholder": "Nhập tên Terminal cần mở."
 		},
+		"vs/workbench/contrib/terminalContrib/quickAccess/browser/terminalQuickAccess": {
+			"renameTerminal": "Đổi tên terminal",
+			"workbench.action.terminal.newWithProfilePlus": "Tạo terminal mới với hồ sơ...",
+			"workbench.action.terminal.newplus": "Tạo terminal mới"
+		},
+		"vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon": {
+			"codeAction.widget.id.quickfix": "Sửa nhanh",
+			"quickFix.command": "Chạy: {0}",
+			"quickFix.opener": "Mở: {0}"
+		},
 		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminal.quickFix.contribution": {
 			"workbench.action.terminal.showQuickFixes": "Hiển thị sửa lỗi nhanh cho Terminal"
+		},
+		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions": {
+			"terminal.freePort": "Giải phóng cổng {0}"
 		},
 		"vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration": {
 			"resizeDimensionsOverlay.enabled": "Hiện lớp phủ cho biết số cột và số hàng khi đổi kích thước terminal."
 		},
 		"vs/workbench/contrib/terminalContrib/sendSequence/browser/terminal.sendSequence.contribution": {
-			"sendSequence": "Gửi chuỗi"
+			"sendSequence": "Gửi chuỗi",
+			"workbench.action.terminal.sendSequence.prompt": "Nhập chuỗi cần gửi đến terminal"
 		},
 		"vs/workbench/contrib/terminalContrib/sendSignal/browser/terminal.sendSignal.contribution": {
+			"SIGCONT": "Tiếp tục tiến trình",
+			"SIGHUP": "Ngắt kết nối",
+			"SIGINT": "Ngắt tiến trình (Ctrl+C)",
+			"SIGKILL": "Buộc kết thúc tiến trình",
+			"SIGQUIT": "Thoát tiến trình",
+			"SIGSTOP": "Tạm dừng tiến trình",
+			"SIGTERM": "Yêu cầu tiến trình kết thúc bình thường",
+			"SIGUSR1": "Tín hiệu do người dùng định nghĩa 1",
+			"SIGUSR2": "Tín hiệu do người dùng định nghĩa 2",
+			"enterSignal": "Nhập tên tín hiệu (ví dụ: SIGTERM, SIGKILL)",
+			"manualSignal": "Nhập tín hiệu theo cách thủ công",
+			"selectSignal": "Chọn tín hiệu cần gửi đến tiến trình terminal",
 			"sendSignal": "Gửi tín hiệu"
 		},
 		"vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminal.stickyScroll.contribution": {
@@ -7176,6 +7694,9 @@
 			"restartDisplayLanguageDetail1": "Để đổi ngôn ngữ hiển thị sang {0}, bạn cần khởi động lại {1}.",
 			"restartDisplayLanguageMessage1": "Khởi động lại {0} để chuyển sang {1}?"
 		},
+		"vs/workbench/services/log/common/logConstants": {
+			"window": "Cửa sổ"
+		},
 		"vs/workbench/services/notification/common/notificationService": {
 			"neverShowAgain": "Không hiển thị lại"
 		},
@@ -7230,6 +7751,10 @@
 			"progress.title3": "[{0}] {1}: {2}",
 			"status.progress": "Thông báo tiến độ"
 		},
+		"vs/workbench/services/suggest/browser/simpleSuggestWidget": {
+			"suggestWidget.loading": "Đang tải...",
+			"suggestWidget.noSuggestions": "Không có gợi ý."
+		},
 		"vs/workbench/services/textfile/browser/textFileService": {
 			"confirmMakeWriteable": "'{0}' được đánh dấu là chỉ đọc. Bạn vẫn muốn lưu chứ?",
 			"confirmMakeWriteableDetail": "Bạn có thể đặt đường dẫn ở chế độ chỉ đọc trong phần cài đặt.",
@@ -7267,6 +7792,9 @@
 		},
 		"vs/workbench/services/userDataProfile/browser/globalStateResource": {
 			"globalState": "Trạng thái giao diện"
+		},
+		"vs/workbench/services/userDataProfile/browser/iconPicker": {
+			"changeIcon": "Đổi biểu tượng"
 		},
 		"vs/workbench/services/userDataProfile/browser/keybindingsResource": {
 			"keybindings": "Phím tắt"

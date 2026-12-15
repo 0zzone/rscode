@@ -56,7 +56,24 @@
 			"date.fromNow.years.plural": "{0} år",
 			"date.fromNow.years.plural.ago": "for {0} år siden",
 			"date.fromNow.years.singular": "{0} år",
-			"date.fromNow.years.singular.ago": "for {0} år siden"
+			"date.fromNow.years.singular.ago": "for {0} år siden",
+			"duration.d": "{0} dager",
+			"duration.h": "{0} t",
+			"duration.m": "{0} min",
+			"duration.ms": "{0} ms",
+			"duration.s": "{0} s"
+		},
+		"vs/base/common/errorMessage": {
+			"error.defaultMessage": "Det oppstod en ukjent feil. Se loggen for mer informasjon.",
+			"error.moreErrors": "{0} ({1} feil totalt)",
+			"nodeExceptionMessage": "Det oppstod en systemfeil ({0})",
+			"stackTrace.format": "{0}: {1}"
+		},
+		"vs/editor/browser/controller/editContext/screenReaderUtils": {
+			"accessibilityModeOff": "Editoren er ikke tilgjengelig for skjermlesere akkurat nå.",
+			"accessibilityOffAriaLabel": "{0} Bruk {1} for å aktivere modus optimalisert for skjermlesere.",
+			"accessibilityOffAriaLabelNoKb": "{0} For å aktivere modus optimalisert for skjermlesere åpner du hurtigvalget med {1} og kjører kommandoen Slå av/på tilgjengelighetsmodus for skjermleser. Kommandoen har for øyeblikket ingen hurtigtast.",
+			"accessibilityOffAriaLabelNoKbs": "{0} Åpne hurtigtasteditoren med {1}, tilordne en hurtigtast til kommandoen Slå av/på tilgjengelighetsmodus for skjermleser og kjør den."
 		},
 		"vs/editor/browser/editorExtensions": {
 			"miRedo": "Gjø&&r om",
@@ -577,9 +594,41 @@
 			"wrappingStrategy.advanced": "La nettleseren beregne hvor linjene brytes. Denne algoritmen er treg og kan føre til at programmet stopper opp ved store filer, men fungerer riktig i alle tilfeller.",
 			"wrappingStrategy.simple": "Forutsetter at alle tegn er like brede. Dette er en rask algoritme som fungerer med skrifter med fast bredde og visse skriftsystemer (som latinske tegn) der tegnene er like brede."
 		},
+		"vs/editor/common/languages": {
+			"Array": "tabell",
+			"Boolean": "boolsk verdi",
+			"Class": "klasse",
+			"Constant": "konstant",
+			"Constructor": "konstruktør",
+			"Enum": "opplisting",
+			"EnumMember": "medlem av opplisting",
+			"Event": "hendelse",
+			"Field": "felt",
+			"File": "fil",
+			"Function": "funksjon",
+			"Interface": "grensesnitt",
+			"Key": "nøkkel",
+			"Method": "metode",
+			"Module": "modul",
+			"Namespace": "navnerom",
+			"Null": "null",
+			"Number": "tall",
+			"Object": "objekt",
+			"Operator": "operator",
+			"Package": "pakke",
+			"Property": "egenskap",
+			"String": "streng",
+			"Struct": "struktur",
+			"TypeParameter": "typeparameter",
+			"Variable": "variabel"
+		},
 		"vs/editor/common/standaloneStrings": {
 			"acceptSuggestAction": "Bruk Godta forslag{0} for å godta det valgte forslaget.",
 			"announceCursorPosition": "Kjør kommandoen Les opp markørposisjon{0} for å høre gjeldende linje og kolonne.",
+			"auto_off": "Programmet er konfigurert til aldri å optimaliseres for bruk med skjermleser.",
+			"auto_on": "Programmet er konfigurert for optimal bruk med skjermleser.",
+			"changeConfigToOnMac": "Optimaliser programmet for bruk med skjermleser (Kommando+E).",
+			"changeConfigToOnWinLinux": "Optimaliser programmet for bruk med skjermleser (Ctrl+E).",
 			"codeFolding": "Bruk kommandoen Veksle mellom å folde sammen og ut{0} for å folde sammen kodeblokker og konsentrere deg om koden du er interessert i.",
 			"debug.startDebugging": "Kommandoen Feilsøk: Start feilsøking{0} starter en feilsøkingsøkt.",
 			"debugConsole.addToWatch": "Kommandoen Feilsøk: Legg til i overvåking{0} legger den merkede teksten til i overvåkingsvisningen.",
@@ -596,6 +645,8 @@
 			"listSignalSoundsCommand": "Kjør kommandoen List opp signallyder for å få en oversikt over alle lydene og gjeldende status for hver av dem.",
 			"readonlyDiffEditor": "Du er i en skrivebeskyttet rute i en diff-editor.",
 			"readonlyEditor": "Du er i en skrivebeskyttet kodeeditor.",
+			"screenReaderModeDisabled": "Modus optimalisert for skjermlesere er deaktivert.",
+			"screenReaderModeEnabled": "Modus optimalisert for skjermlesere er aktivert.",
 			"showOrFocusHover": "Vis svevevinduet eller flytt fokus til det{0} for å lese informasjon om gjeldende symbol.",
 			"stickScrollKb": "Bruk Flytt fokus til fast rulling{0} for å flytte fokus til de gjeldende nestede områdene.",
 			"suggestActionsKb": "Åpne forslagslisten{0} for å vise mulige forslag direkte i teksten.",
@@ -683,6 +734,9 @@
 			"codeActionAutoRun": "Kjør: {0}",
 			"codeActionWithKb": "Vis kodehandlinger ({0})",
 			"preferredcodeActionWithKb": "Vis kodehandlinger. Foretrukket hurtigløsning er tilgjengelig ({0})"
+		},
+		"vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant": {
+			"hoverAccessibilityColorParticipant": "Det finnes en fargevelger her."
 		},
 		"vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerActions": {
 			"showOrFocusStandaloneColorPicker": "Vis eller fokuser på frittstående fargevelger",
@@ -908,6 +962,9 @@
 			"acceptWord": "Godta ord",
 			"action.inlineSuggest.alwaysShowToolbar": "Vis alltid verktøylinjen"
 		},
+		"vs/editor/contrib/inlineCompletions/browser/hintsWidget/hoverParticipant": {
+			"hoverAccessibilityStatusBar": "Det finnes innebygde fullføringer her"
+		},
 		"vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget": {
 			"next": "Neste",
 			"previous": "Forrige"
@@ -1054,6 +1111,7 @@
 		},
 		"vs/editor/contrib/stickyScroll/browser/stickyScrollActions": {
 			"focusStickyScroll": "Fokuser på fast rulling i editoren",
+			"miStickyScroll": "&&Fast rulling",
 			"mitoggleStickyScroll": "Slå av/på fast &&rulling i editoren",
 			"stickyScroll": "Fast rulling",
 			"toggleEditorStickyScroll": "Slå av/på fast rulling i editoren",
@@ -1086,6 +1144,75 @@
 			"unicodeHighlight.characterIsNonBasicAscii": "Tegnet {0} er ikke et grunnleggende ASCII-tegn.",
 			"unicodeHighlight.configureUnicodeHighlightOptions": "Konfigurer alternativer for utheving av Unicode-tegn"
 		},
+		"vs/platform/accessibilitySignal/browser/accessibilitySignalService": {
+			"accessibility.signals.chatEditModifiedFile": "Filen ble endret fra chatten",
+			"accessibility.signals.chatRequestSent": "Chatforespørselen er sendt",
+			"accessibility.signals.chatUserActionRequired": "Chatten krever en handling fra deg",
+			"accessibility.signals.clear": "Tøm",
+			"accessibility.signals.codeActionRequestTriggered": "Forespørsel om kodehandling er sendt",
+			"accessibility.signals.editsKept": "Endringene er beholdt",
+			"accessibility.signals.editsUndone": "Endringene er angret",
+			"accessibility.signals.format": "Formater",
+			"accessibility.signals.lineHasBreakpoint": "Stoppunkt",
+			"accessibility.signals.lineHasError": "Feil på linjen",
+			"accessibility.signals.lineHasFoldedArea": "Foldet sammen",
+			"accessibility.signals.lineHasWarning": "Advarsel på linjen",
+			"accessibility.signals.nextEditSuggestion": "Forslag til neste endring",
+			"accessibility.signals.noInlayHints": "Ingen innebygde hint",
+			"accessibility.signals.notebookCellCompleted": "Notatblokkcellen er fullført",
+			"accessibility.signals.notebookCellFailed": "Notatblokkcellen mislyktes",
+			"accessibility.signals.onDebugBreak": "Stoppunkt",
+			"accessibility.signals.positionHasError": "Feil",
+			"accessibility.signals.positionHasWarning": "Advarsel",
+			"accessibility.signals.progress": "Fremdrift",
+			"accessibility.signals.save": "Lagre",
+			"accessibility.signals.taskCompleted": "Oppgaven er fullført",
+			"accessibility.signals.taskFailed": "Oppgaven mislyktes",
+			"accessibility.signals.terminalBell": "Terminalbjelle",
+			"accessibility.signals.terminalCommandFailed": "Kommandoen mislyktes",
+			"accessibility.signals.terminalCommandSucceeded": "Kommandoen ble kjørt",
+			"accessibility.signals.terminalQuickFix": "Hurtigløsning",
+			"accessibility.signals.voiceModeStarted": "Talemodus er startet",
+			"accessibility.signals.voiceModeStopped": "Talemodus er stoppet",
+			"accessibilitySignals.chatEditModifiedFile": "Chatten endret filen",
+			"accessibilitySignals.chatRequestSent": "Chatforespørselen er sendt",
+			"accessibilitySignals.chatResponseReceived": "Chatsvar mottatt",
+			"accessibilitySignals.chatUserActionRequired": "Chatten krever en handling fra deg",
+			"accessibilitySignals.clear": "Tøm",
+			"accessibilitySignals.codeActionApplied": "Kodehandling utført",
+			"accessibilitySignals.codeActionRequestTriggered": "Forespørsel om kodehandling er sendt",
+			"accessibilitySignals.confetti": "Konfetti",
+			"accessibilitySignals.diffLineDeleted": "Linje slettet i differansevisningen",
+			"accessibilitySignals.diffLineInserted": "Linje satt inn i differansevisningen",
+			"accessibilitySignals.diffLineModified": "Linje endret i differansevisningen",
+			"accessibilitySignals.editsKept": "Endringene er beholdt",
+			"accessibilitySignals.editsUndone": "Angre endringer",
+			"accessibilitySignals.format": "Formater",
+			"accessibilitySignals.lineHasBreakpoint.name": "Stoppunkt på linjen",
+			"accessibilitySignals.lineHasError.name": "Feil på linjen",
+			"accessibilitySignals.lineHasFoldedArea.name": "Sammenfoldet område på linjen",
+			"accessibilitySignals.lineHasInlineSuggestion.name": "Innebygd forslag på linjen",
+			"accessibilitySignals.lineHasWarning.name": "Advarsel på linjen",
+			"accessibilitySignals.nextEditSuggestion.name": "Forslag til neste endring på linjen",
+			"accessibilitySignals.noInlayHints": "Ingen innebygde hint på linjen",
+			"accessibilitySignals.notebookCellCompleted": "Notatblokkcellen er fullført",
+			"accessibilitySignals.notebookCellFailed": "Notatblokkcellen mislyktes",
+			"accessibilitySignals.onDebugBreak.name": "Feilsøkingsprogrammet stoppet ved et stoppunkt",
+			"accessibilitySignals.positionHasError.name": "Feil ved posisjonen",
+			"accessibilitySignals.positionHasWarning.name": "Advarsel ved posisjonen",
+			"accessibilitySignals.progress": "Fremdrift",
+			"accessibilitySignals.save": "Lagre",
+			"accessibilitySignals.taskCompleted": "Oppgaven er fullført",
+			"accessibilitySignals.taskFailed": "Oppgaven mislyktes",
+			"accessibilitySignals.terminalBell": "Terminalbjelle",
+			"accessibilitySignals.terminalCommandFailed": "Terminalkommandoen mislyktes",
+			"accessibilitySignals.terminalCommandSucceeded": "Terminalkommandoen ble kjørt",
+			"accessibilitySignals.terminalQuickFix.name": "Hurtigløsning i terminalen",
+			"accessibilitySignals.voiceModeStarted": "Talemodus er startet",
+			"accessibilitySignals.voiceModeStopped": "Talemodus er stoppet",
+			"accessibilitySignals.voiceRecordingStarted": "Taleopptaket er startet",
+			"accessibilitySignals.voiceRecordingStopped": "Taleopptaket er stoppet"
+		},
 		"vs/platform/action/common/actionCommonCategories": {
 			"developer": "Utvikler",
 			"file": "Fil",
@@ -1107,7 +1234,8 @@
 			"cancelButton": "Avbryt",
 			"moreFile": "...ytterligere 1 fil vises ikke",
 			"moreFiles": "...ytterligere {0} filer vises ikke",
-			"okButton": "&&OK"
+			"okButton": "&&OK",
+			"yesButton": "&&Ja"
 		},
 		"vs/platform/dialogs/electron-browser/dialog": {
 			"aboutDetail": "Versjon: {0}\nCommit: {1}\nDato: {2}\nElectron: {3}\nElectronBuildId: {4}\nChromium: {5}\nNode.js: {6}\nV8: {7}\n@github/copilot: {8}\n@microsoft/copilot-sdk: {9}\nOperativsystem: {10}"
@@ -1125,7 +1253,8 @@
 			"preferences": "Innstillinger"
 		},
 		"vs/platform/files/common/fileService": {
-			"err.read": "Kan ikke lese filen «{0}» ({1})"
+			"err.read": "Kan ikke lese filen «{0}» ({1})",
+			"err.write": "Kan ikke skrive til filen «{0}» ({1})"
 		},
 		"vs/platform/files/common/files": {
 			"sizeB": "{0} B",
@@ -1172,6 +1301,14 @@
 			"tree indent setting": "Angir innrykk i trær i piksler.",
 			"typeNavigationMode2": "Angir hvordan du navigerer ved å skrive i lister og trær i arbeidsbenken. Med `trigger` starter navigasjonen når kommandoen `list.triggerTypeNavigation` kjøres."
 		},
+		"vs/platform/log/common/log": {
+			"debug": "Feilsøking",
+			"error": "Feil",
+			"info": "Informasjon",
+			"off": "Av",
+			"trace": "Sporing",
+			"warn": "Advarsel"
+		},
 		"vs/platform/markers/common/markers": {
 			"sev.error": "Feil",
 			"sev.info": "Informasjon",
@@ -1214,6 +1351,11 @@
 			"meteredConnection.off": "Behandle aldri nettverkstilkoblingen som forbruksmålt.",
 			"meteredConnection.on": "Behandle alltid nettverkstilkoblingen som forbruksmålt. Automatiske oppdateringer og nedlastinger utsettes.",
 			"networkConfigurationTitle": "Nettverk"
+		},
+		"vs/platform/notification/common/notification": {
+			"severityPrefix.error": "Feil: {0}",
+			"severityPrefix.info": "Informasjon: {0}",
+			"severityPrefix.warning": "Advarsel: {0}"
 		},
 		"vs/platform/quickinput/browser/commandsQuickAccess": {
 			"canNotRun": "Det oppstod en feil under kjøring av kommandoen «{0}»",
@@ -1290,6 +1432,9 @@
 		"vs/platform/terminal/common/terminalProfiles": {
 			"terminalAutomaticProfile": "Finn standardverdien automatisk"
 		},
+		"vs/platform/terminal/node/ptyService": {
+			"terminal-history-restored": "Loggen er gjenopprettet"
+		},
 		"vs/platform/update/common/update.config.contribution": {
 			"default": "Aktiver automatisk søk etter oppdateringer. Code ser etter oppdateringer med jevne mellomrom.",
 			"deprecated": "Denne innstillingen er foreldet. Bruk «{0}» i stedet.",
@@ -1357,6 +1502,10 @@
 			"defaultSource": "Utvidelse",
 			"manageExtension": "Administrer utvidelse",
 			"ok": "&&OK"
+		},
+		"vs/workbench/api/browser/mainThreadOutputService": {
+			"status.showOutput": "Vis utdata",
+			"status.showOutputTooltip": "Vis utdatakanalen {0}"
 		},
 		"vs/workbench/api/browser/mainThreadProgress": {
 			"manageExtension": "Administrer utvidelse"
@@ -1456,6 +1605,7 @@
 			"panelAlignment": "Paneljustering",
 			"panelContainer": "Panel / {0}",
 			"primary sidebar": "Primært sidefelt",
+			"primary sidebar mnemonic": "&&Primært sidefelt",
 			"quickOpen": "Plassering av hurtiginndatafeltet",
 			"resetFocusedView.error.noFocusedView": "Ingen visning har fokus.",
 			"resetFocusedViewLocation": "Tilbakestill plasseringen av fokusert visning",
@@ -1587,6 +1737,7 @@
 			"focusAuxiliaryBar": "Fokuser i sekundært sidefelt",
 			"maximizeAuxiliaryBar": "Maksimer sekundært sidefelt",
 			"maximizeAuxiliaryBarTooltip": "Maksimer sekundært sidefelt",
+			"miCloseSecondarySideBar": "&&Sekundært sidefelt",
 			"nextAuxiliaryBarView": "Neste visning i sekundært sidefelt",
 			"openAndCloseAuxiliaryBar": "Åpne/vis og lukk/skjul sekundært sidefelt",
 			"previousAuxiliaryBarView": "Forrige visning i sekundært sidefelt",
@@ -1614,6 +1765,9 @@
 			"keep": "Behold «{0}»",
 			"numberBadge": "{0} ({1})",
 			"showBadge": "Vis merke"
+		},
+		"vs/workbench/browser/parts/compositePart": {
+			"viewsAndMoreActions": "Visninger og flere handlinger..."
 		},
 		"vs/workbench/browser/parts/editor/auxiliaryEditorPart": {
 			"disableCompactAuxiliaryWindow": "Slå av kompakt modus",
@@ -1676,7 +1830,8 @@
 			"cmd.focusAndSelect": "Fokuser på og velg i brødsmulestien",
 			"cmd.toggle": "Slå av/på brødsmulesti",
 			"cmd.toggle2": "Brødsmulesti",
-			"editorType.hover": "Editor: {0}"
+			"editorType.hover": "Editor: {0}",
+			"miBreadcrumbs2": "&&Brødsmulesti"
 		},
 		"vs/workbench/browser/parts/editor/diffEditorCommands": {
 			"compare": "Sammenligning",
@@ -2064,6 +2219,9 @@
 			"manage": "Administrer",
 			"manage profile": "Administrer {0} (profil)"
 		},
+		"vs/workbench/browser/parts/notifications/notificationAccessibleView": {
+			"notification.accessibleViewSrc": "{0} Kilde: {1}"
+		},
 		"vs/workbench/browser/parts/notifications/notificationsActions": {
 			"clearNotification": "Fjern varsel",
 			"clearNotifications": "Fjern alle varsler",
@@ -2096,6 +2254,12 @@
 			"toggleNotifications": "Vis eller skjul varsler"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsList": {
+			"notificationAccessibleViewHint": "Undersøk svaret i tilgjengelig visning med {0}",
+			"notificationAccessibleViewHintNoKb": "Undersøk svaret i tilgjengelig visning med kommandoen Åpne tilgjengelig visning, som for øyeblikket ikke har noen hurtigtast",
+			"notificationAriaLabel": "{0}, varsel",
+			"notificationAriaLabelHint": "{0}, varsel, {1}",
+			"notificationWithSourceAriaLabel": "{0}, kilde: {1}, varsel",
+			"notificationWithSourceAriaLabelHint": "{0}, kilde: {1}, varsel, {2}",
 			"notificationsList": "Varselliste"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsStatus": {
@@ -2140,6 +2304,7 @@
 			"closePanel": "Skjul panelet",
 			"focusPanel": "Fokuser i panelet",
 			"maximizePanel": "Maksimer panel",
+			"miTogglePanelMnemonic": "&&Panel",
 			"minimizePanel": "Gjenopprett panel",
 			"movePanelToSecondarySideBar": "Flytt panelvisninger til sekundært sidefelt",
 			"moveSidePanelToPanel": "Flytt visninger i sekundært sidefelt til panelet",
@@ -2565,8 +2730,39 @@
 			"verbosity.terminal.description": "Forklarer hvordan du åpner tilgjengelighetshjelpen for terminalen når den har fokus.",
 			"verbosity.walkthrough": "Forklarer hvordan du åpner veiledningen i en tilgjengelig visning."
 		},
+		"vs/workbench/contrib/accessibility/browser/accessibilityStatus": {
+			"screenReaderDetected": "Optimalisert for skjermlesere",
+			"screenReaderDetectedExplanation.answerLearnMore": "Finn ut mer",
+			"screenReaderDetectedExplanation.answerNo": "Nei",
+			"screenReaderDetectedExplanation.answerYes": "Ja",
+			"screenReaderDetectedExplanation.question": "En skjermleser er oppdaget. Vil du aktivere {0} for å optimalisere editoren for bruk med skjermleser?",
+			"status.editor.screenReaderMode": "Skjermlesermodus"
+		},
+		"vs/workbench/contrib/accessibility/browser/accessibleView": {
+			"accessibility-help": "Tilgjengelighetshjelp",
+			"accessibility-help-hint": "Tilgjengelighetshjelp, {0}",
+			"accessible-view": "Tilgjengelig visning",
+			"accessible-view-hint": "Tilgjengelig visning, {0}",
+			"accessibleHelpToolbar": "Tilgjengelighetshjelp",
+			"accessibleViewNextPreviousHint": "Vis neste element{0} eller forrige element{1}.",
+			"accessibleViewToolbar": "Tilgjengelig visning",
+			"acessibleViewDisableHint": "\nSlå av utførlige tilgjengelighetsmeldinger for denne funksjonen{0}.",
+			"ariaAccessibleViewActions": "Utforsk handlinger som å slå av dette hintet (Skift+Tab).",
+			"configureKb": "\nKonfigurer hurtigtaster for kommandoer som mangler dem {0}.",
+			"configureKbAssigned": "\nKonfigurer hurtigtaster for kommandoer som allerede har hurtigtaster {0}.",
+			"disableAccessibilityHelp": "Utførlige tilgjengelighetsmeldinger for {0} er nå slått av",
+			"exit": "\nLukk denne dialogboksen (Escape).",
+			"intro": "I tilgjengelig visning kan du gjøre følgende:\n",
+			"keybindings": "Konfigurer hurtigtaster",
+			"notificationLinks": "Hvis et varsel inneholder lenker, finner du dem på verktøylinjen. Bruk venstre og høyre pil for å finne en lenke og Enter for å åpne den.",
+			"openDoc": "\nÅpne et nettleservindu med mer informasjon om tilgjengelighet{0}.",
+			"selectKeybinding": "Velg en kommando-ID for å tilordne en hurtigtast",
+			"toolbar": "Gå til verktøylinjen (Skift+Tab)."
+		},
 		"vs/workbench/contrib/accessibility/browser/accessibleViewActions": {
 			"editor.action.accessibilityHelp": "Åpne tilgjengelighetshjelp",
+			"editor.action.accessibilityHelpConfigureAssignedKeybindings": "Tilgjengelighetshjelp – konfigurer tilordnede hurtigtaster",
+			"editor.action.accessibilityHelpConfigureUnassignedKeybindings": "Tilgjengelighetshjelp – konfigurer hurtigtaster som ikke er tilordnet",
 			"editor.action.accessibleView": "Åpne tilgjengelig visning",
 			"editor.action.accessibleViewAcceptInlineCompletionAction": "Godta innebygd fullføring",
 			"editor.action.accessibleViewDisableHint": "Deaktiver hint om tilgjengelig visning",
@@ -2582,7 +2778,12 @@
 			"accessibility.announcement.help": "Hjelp: List opp signalkunngjøringer",
 			"accessibility.announcement.help.description": "List opp alle tilgjengelighetskunngjøringer, varsler og punktskriftmeldinger, og konfigurer innstillingene for dem",
 			"accessibility.sound.help.description": "List opp alle tilgjengelighetslyder, lydsignaler og lydhint, og konfigurer innstillingene for dem",
-			"signals.sound.help": "Hjelp: List opp signallyder"
+			"announcement.help.placeholder": "Velg en talemelding du vil konfigurere",
+			"announcement.help.placeholder.disabled": "Skjermleseren er ikke aktiv. Talemeldinger er deaktivert som standard.",
+			"announcement.help.settings": "Konfigurer talemelding",
+			"signals.sound.help": "Hjelp: List opp signallyder",
+			"sounds.help.placeholder": "Velg en lyd du vil spille av og konfigurere",
+			"sounds.help.settings": "Konfigurer lyd"
 		},
 		"vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution": {
 			"agentsVoice.disconnect": "Koble fra stemmemodus",
@@ -3119,6 +3320,9 @@
 			"removeOptimizations": "Aktiver funksjonene likevel",
 			"reopenFilePrompt": "Åpne filen på nytt for at innstillingen skal tre i kraft."
 		},
+		"vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree": {
+			"title.template": "{0} ({1})"
+		},
 		"vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess": {
 			"gotoLine": "Gå til linje/kolonne...",
 			"gotoLineQuickAccess": "Gå til linje/kolonne",
@@ -3206,6 +3410,18 @@
 			"openComments": "Angir når kommentarpanelet skal åpnes.",
 			"reply": "Svar",
 			"useRelativeTime": "Avgjør om tidsstempler i kommentarer skal vise relativ tid (f.eks. «for 1 dag siden»)."
+		},
+		"vs/workbench/contrib/comments/browser/commentsAccessibility": {
+			"addCommentNoKb": "- Legg til en kommentar i gjeldende merking{0}.",
+			"commentCommands": "Her er noen nyttige kommentarkommandoer:",
+			"escape": "- Lukk kommentaren{0}.",
+			"intro": "Editoren inneholder områder du kan kommentere. Her er noen nyttige kommandoer:",
+			"introWidget": "Denne kontrollen inneholder et tekstfelt for nye kommentarer og handlinger du kan gå til med Tab når du har aktivert modusen der Tab flytter fokus, med kommandoen Slå av/på at tabulatortasten flytter fokus{0}.",
+			"next": "- Gå til neste område du kan kommentere{0}.",
+			"nextCommentThreadKb": "- Gå til neste kommentartråd{0}.",
+			"previous": "- Gå til forrige område du kan kommentere{0}.",
+			"previousCommentThreadKb": "- Gå til forrige kommentartråd{0}.",
+			"submitComment": "- Send inn kommentar{0}."
 		},
 		"vs/workbench/contrib/comments/browser/commentsController": {
 			"comments.addCommand.error": "Markøren må være i et område som kan kommenteres, for å legge til en kommentar.",
@@ -3770,6 +3986,7 @@
 		"vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution": {
 			"explorer.openInTerminalKind": "Angir hvilken terminal som startes når du åpner en fil fra utforskeren i en terminal",
 			"globalConsoleAction": "Åpne ny ekstern terminal",
+			"selectWorkspace": "Velg arbeidsområdemappe",
 			"sourceControlRepositories.openInTerminalKind": "Angir hvilken terminal som startes når du åpner et repositorium fra repositorievisningen for kildekontroll i en terminal",
 			"terminal.external.linuxExec": "Angir hvilken terminal som skal kjøres i Linux.",
 			"terminal.external.osxExec": "Angir hvilket terminalprogram som skal kjøres i macOS.",
@@ -4135,15 +4352,18 @@
 			"config.needed": "Det finnes flere formateringsverktøy for «{0}»-filer. Ett av dem bør angis som standard.",
 			"def": "(standard)",
 			"do.config": "&&Konfigurer...",
+			"do.config.command": "Konfigurer...",
 			"do.config.notification": "Konfigurer...",
 			"format.placeHolder": "Velg et formateringsverktøy",
 			"formatDocument.label.multiple": "Formater dokument med...",
 			"formatSelection.label.multiple": "Formater utvalg med...",
+			"formatter": "Formatering",
 			"formatter.default": "Angir et standardverktøy for formatering som har forrang fremfor alle andre formateringsinnstillinger. Verdien må være ID-en til en utvidelse som tilbyr formatering.",
 			"miss": "Konfigurer standard formateringsverktøy",
 			"miss.1": "Utvidelsen «{0}» er konfigurert som formateringsverktøy, men kan ikke formatere «{1}»-filer",
 			"miss.2": "Utvidelsen «{0}» er konfigurert som formateringsverktøy, men kan bare formatere hele «{1}»-filer, ikke utvalg eller deler av dem.",
-			"select": "Velg standard formateringsverktøy for «{0}»-filer"
+			"select": "Velg standard formateringsverktøy for «{0}»-filer",
+			"summary": "Konflikter mellom formateringsverktøy"
 		},
 		"vs/workbench/contrib/format/browser/formatActionsNone": {
 			"formatDocument.label.multiple": "Formater dokument",
@@ -4205,8 +4425,30 @@
 			"langDetection.name": "Språkgjenkjenning"
 		},
 		"vs/workbench/contrib/languageStatus/browser/languageStatus": {
+			"aria.1": "{0}, {1}",
+			"aria.2": "{0}",
+			"langStatus.aria": "Språkstatus i editoren: {0}",
 			"langStatus.name": "Språkstatus for editoren",
-			"reset": "Tilbakestill telleren for samhandling med språkstatus"
+			"name.pattern": "{0} (språkstatus)",
+			"pin": "Legg til på statuslinjen",
+			"reset": "Tilbakestill telleren for samhandling med språkstatus",
+			"unpin": "Fjern fra statuslinjen"
+		},
+		"vs/workbench/contrib/limitIndicator/browser/limitIndicator.contribution": {
+			"colorDecoratorsStatusItem.name": "Status for fargemarkører",
+			"colorDecoratorsStatusItem.source": "Fargemarkører",
+			"diagnosticHighlightsStatusItem.name": "Status for problemer",
+			"diagnosticHighlightsStatusItem.source": "Problemer",
+			"foldingRangesStatusItem.name": "Status for folding",
+			"foldingRangesStatusItem.source": "Folding",
+			"status.button.configure": "Konfigurer",
+			"status.limited.details": "bare {0} vises av ytelseshensyn",
+			"status.limitedColorDecorators.short": "Fargemarkører",
+			"status.limitedDiagnosticHighlights.details": "Av ytelseshensyn vises bare {0} problemer i editoren.",
+			"status.limitedDiagnosticHighlights.short": "Problemer",
+			"status.limitedDiagnostics.details": "Av ytelseshensyn er enkelte problemer skjult i problemvisningen.",
+			"status.limitedDiagnosticsAndHighlights.details": "Av ytelseshensyn er enkelte problemer skjult i problemvisningen, og bare {0} problemer vises i editoren.",
+			"status.limitedFoldingRanges.short": "Foldeområder"
 		},
 		"vs/workbench/contrib/list/browser/listResizeColumnAction": {
 			"list": "Liste",
@@ -4276,6 +4518,13 @@
 			"show window log": "Vis vinduslogg"
 		},
 		"vs/workbench/contrib/logs/common/logsActions": {
+			"all": "Alle",
+			"default": "Standard",
+			"extensionLogs": "Utvidelseslogger",
+			"loggers": "Logger",
+			"resetLogLevel": "Angi som standard loggnivå",
+			"selectLogLevelFor": " {0}: Velg loggnivå",
+			"selectlog": "Angi loggnivå",
 			"setLogLevel": "Angi loggnivå..."
 		},
 		"vs/workbench/contrib/logs/electron-browser/logsActions": {
@@ -4947,14 +5196,30 @@
 			"addCompoundLog": "Legg til sammensatt logg...",
 			"clearOutput.label": "Tøm utdata",
 			"exportLogs": "Eksporter logger...",
+			"extensionLogs": "Utvidelseslogger",
 			"importLog": "Importer logg...",
+			"importLogFile": "Importer loggfil",
+			"logFiles": "Loggfiler",
+			"logLevelDefault.label": "Angi som standard",
 			"miToggleOutput": "&&Utdata",
+			"nocustumoutput": "Ingen egendefinerte utdata å fjerne.",
 			"openLogFile": "Åpne logg...",
 			"output": "Utdata",
 			"output.smartScroll.enabled": "Slå smart rulling i utdatavisningen av eller på. Smart rulling låser rullingen automatisk når du klikker i utdatavisningen, og låser den opp når du klikker på siste linje.",
 			"removeLog": "Fjern utdata...",
+			"saveActiveOutputAs": "Lagre utdata som...",
+			"selectOutput": "Velg utdatakanal",
+			"selectlog": "Velg logg",
+			"selectlogFile": "Velg loggfil",
 			"showLogs": "Vis logger...",
-			"showOutputChannels": "Vis utdatakanaler..."
+			"showOutputChannels": "Vis utdatakanaler...",
+			"userLogs": "Brukerlogger"
+		},
+		"vs/workbench/contrib/output/browser/outputServices": {
+			"saveLog.dialogTitle": "Lagre utdata som"
+		},
+		"vs/workbench/contrib/output/browser/outputView": {
+			"outputView.filter.placeholder": "Filtrer (f.eks. tekst, !utelatTekst, tekst1,tekst2)"
 		},
 		"vs/workbench/contrib/performance/browser/performance.contribution": {
 			"cycles": "Skriv ut tjenestesykluser",
@@ -4988,6 +5253,7 @@
 			"editWhen": "Endre «when»-uttrykk",
 			"error": "Feilen «{0}» oppstod under redigering av hurtigtasten. Åpne «keybindings.json» og se etter feil.",
 			"keybinding": "Hurtigtast",
+			"noKeybinding": "Ingen hurtigtast tilordnet",
 			"recordKeysLabel": "Registrer tastetrykk",
 			"recording": "Registrerer tastetrykk",
 			"removeLabel": "Fjern hurtigtast",
@@ -5734,11 +6000,51 @@
 			"source.userSnippetGlobal": "Global brukerkodesnutt",
 			"source.workspaceSnippetGlobal": "Kodesnutt for arbeidsområdet"
 		},
+		"vs/workbench/contrib/snippets/browser/snippetsService": {
+			"invalid.language": "Ukjent språk i `contributes.{0}.language`. Oppgitt verdi: {1}",
+			"invalid.language.0": "Når språket utelates, må verdien for `contributes.{0}.path` være en `.code-snippets`-fil. Oppgitt verdi: {1}",
+			"invalid.path.0": "Forventet en streng i `contributes.{0}.path`. Oppgitt verdi: {1}",
+			"invalid.path.1": "Forventet at `contributes.{0}.path` ({1}) skulle ligge i mappen til utvidelsen ({2}). Dette kan gjøre det vanskelig å flytte utvidelsen."
+		},
 		"vs/workbench/contrib/surveys/browser/survey.contribution": {
 			"openSurvey": "Åpne undersøkelse"
 		},
 		"vs/workbench/contrib/tasks/browser/abstractTaskService": {
-			"ConfigureTaskRunnerAction.label": "Konfigurer oppgave"
+			"ConfigureTaskRunnerAction.label": "Konfigurer oppgave",
+			"TaskService.associate": "knytt til",
+			"TaskService.attachProblemMatcher.continueWithout": "Fortsett uten å søke gjennom utdataene fra oppgaven",
+			"TaskService.attachProblemMatcher.learnMoreAbout": "Finn ut mer om å søke gjennom utdataene fra oppgaven",
+			"TaskService.attachProblemMatcher.never": "Søk aldri gjennom utdataene fra denne oppgaven",
+			"TaskService.attachProblemMatcher.neverType": "Søk aldri gjennom utdataene fra {0}-oppgaver",
+			"TaskService.createJsonFile": "Opprett tasks.json fra en mal",
+			"TaskService.defaultBuildTaskExists": "{0} er allerede merket som standard byggeoppgave",
+			"TaskService.defaultTestTaskExists": "{0} er allerede merket som standard testoppgave.",
+			"TaskService.instanceToTerminate": "Velg en forekomst som skal avsluttes",
+			"TaskService.noBuildTask": "Fant ingen byggeoppgave å kjøre. Konfigurer byggeoppgave...",
+			"TaskService.noEntryToRun": "Konfigurer en oppgave",
+			"TaskService.noRunningTasks": "Ingen kjørende oppgaver å starte på nytt",
+			"TaskService.noTaskIsRunning": "Ingen oppgaver kjører",
+			"TaskService.noTaskRunning": "Ingen oppgaver kjører for øyeblikket",
+			"TaskService.noTaskToRestart": "Ingen oppgaver å starte på nytt",
+			"TaskService.noTestTaskTerminal": "Fant ingen testoppgave å kjøre. Konfigurer oppgaver...",
+			"TaskService.openJsonFile": "Åpne tasks.json",
+			"TaskService.pickBuildTask": "Velg byggeoppgaven som skal kjøres",
+			"TaskService.pickDefaultBuildTask": "Velg oppgaven som skal brukes som standard byggeoppgave",
+			"TaskService.pickDefaultTestTask": "Velg oppgaven som skal brukes som standard testoppgave",
+			"TaskService.pickRunTask": "Velg oppgaven som skal kjøres",
+			"TaskService.pickShowTask": "Velg oppgaven du vil vise utdata for",
+			"TaskService.pickTask": "Velg en oppgave du vil konfigurere",
+			"TaskService.pickTestTask": "Velg testoppgaven som skal kjøres",
+			"TaskService.requestTrust": "For å vise og kjøre oppgaver må noen av filene i dette arbeidsområdet kjøres som kode.",
+			"TaskService.taskToRestart": "Velg oppgaven som skal startes på nytt",
+			"TaskService.taskToTerminate": "Velg en oppgave som skal avsluttes",
+			"TaskService.template": "Velg en oppgavemal",
+			"TaskService.terminateAllRunningTasks": "Alle kjørende oppgaver",
+			"TaskSystem.InstancePolicy.warn": "Grensen for antall forekomster av denne oppgaven er nådd.",
+			"customizeParseErrors": "Det er feil i gjeldende oppgavekonfigurasjon. Rett feilene før du tilpasser en oppgave.",
+			"selectProblemMatcher": "Velg hvilke typer feil og advarsler det skal søkes etter i utdataene fra oppgaven",
+			"taskQuickPick.userSettings": "Bruker",
+			"taskRunningRemovingFolder": "Oppgaven «{0}» kjører."
 		},
 		"vs/workbench/contrib/tasks/browser/runAutomaticTasks": {
 			"workbench.action.tasks.manageAutomaticRunning": "Administrer automatiske oppgaver"
@@ -5784,7 +6090,78 @@
 			"workbench.action.tasks.openUserTasks": "Åpne brukeroppgaver",
 			"workbench.action.tasks.openWorkspaceFileTasks": "Åpne oppgaver for arbeidsområdet"
 		},
+		"vs/workbench/contrib/tasks/browser/taskQuickPick": {
+			"TaskQuickPick.changeSettingDetails": "Når du aktiverer gjenkjenning av {0}-oppgaver, kjøres filer som kode i alle arbeidsområder du åpner. Gjenkjenning av {0}-oppgaver er en brukerinnstilling og gjelder for alle arbeidsområder du åpner. \n\n Vil du aktivere gjenkjenning av {0}-oppgaver for alle arbeidsområder?",
+			"TaskQuickPick.changeSettingNo": "Nei",
+			"TaskQuickPick.changeSettingsOptions": "Gjenkjenning av {0}-oppgaver er slått av. Aktiver gjenkjenning av {1}-oppgaver...",
+			"TaskQuickPick.goBack": "Gå tilbake ↩",
+			"TaskQuickPick.noTasksForType": "Fant ingen {0}-oppgaver. Gå tilbake ↩",
+			"TaskService.pickRunTask": "Velg oppgaven som skal kjøres",
+			"configureTask": "Konfigurer oppgave",
+			"configured": "konfigurert",
+			"contributedTasks": "fra utvidelser",
+			"noProviderForTask": "Ingen oppgaveleverandør er registrert for oppgaver av typen «{0}».",
+			"recentlyUsed": "nylig brukt",
+			"removeRecent": "Fjern nylig brukt oppgave",
+			"taskQuickPick.showAll": "Vis alle oppgaver..."
+		},
+		"vs/workbench/contrib/tasks/browser/taskTerminalStatus": {
+			"taskTerminalStatus.active": "Oppgaven kjører",
+			"taskTerminalStatus.errors": "Oppgaven har feil",
+			"taskTerminalStatus.errorsInactive": "Oppgaven har feil og venter...",
+			"taskTerminalStatus.infos": "Oppgaven har informasjonsmeldinger",
+			"taskTerminalStatus.infosInactive": "Oppgaven har informasjonsmeldinger og venter...",
+			"taskTerminalStatus.succeeded": "Oppgaven er fullført",
+			"taskTerminalStatus.succeededInactive": "Oppgaven er fullført og venter...",
+			"taskTerminalStatus.warnings": "Oppgaven har advarsler",
+			"taskTerminalStatus.warningsInactive": "Oppgaven har advarsler og venter..."
+		},
+		"vs/workbench/contrib/tasks/browser/terminalTaskSystem": {
+			"closeTerminal": "Trykk på en tast for å lukke terminalen.",
+			"reuseTerminal": "Oppgaver vil bruke terminalen på nytt. Trykk på en tast for å lukke den.",
+			"task.executing": "Kjører oppgave: {0}",
+			"task.executing.shell-integration": "Kjører oppgave: {0}",
+			"task.executing.shellIntegration": "Kjører oppgave: {0}",
+			"task.executingInFolder": "Kjører oppgave i mappen {0}: {1}",
+			"unknownProblemMatcher": "Finner ikke mønsteret for problemgjenkjenning {0}. Mønsteret ignoreres"
+		},
+		"vs/workbench/contrib/tasks/common/problemMatcher": {
+			"ProblemMatcherParser.noDefinedPatter": "Feil: Mønsteret med identifikatoren {0} finnes ikke.",
+			"ProblemMatcherParser.noOwner": "Feil: Beskrivelsen angir ingen eier:\n{0}\n",
+			"ProblemMatcherParser.noProblemMatcher": "Feil: Beskrivelsen kan ikke konverteres til et mønster for problemgjenkjenning:\n{0}\n",
+			"ProblemMatcherParser.noValidIdentifier": "Feil: Mønsteregenskapen {0} er ikke et gyldig navn på en mønstervariabel.",
+			"ProblemMatcherParser.problemPattern.watchingMatcher": "Et mønster for problemgjenkjenning må angi både et startmønster og et sluttmønster for overvåking.",
+			"ProblemMatcherParser.unknownSeverity": "Informasjon: Ukjent alvorlighetsgrad {0}. Gyldige verdier er error, warning og info.\n",
+			"ProblemPatternParser.invalidRegexp": "Feil: Strengen {0} er ikke et gyldig regulært uttrykk.\n",
+			"ProblemPatternParser.loopProperty.notLast": "Egenskapen loop støttes bare for det siste linjemønsteret.",
+			"ProblemPatternParser.problemPattern.emptyPattern": "Mønsteret for problemgjenkjenning er ugyldig. Det må inneholde minst ett mønster.",
+			"ProblemPatternParser.problemPattern.kindProperty.notFirst": "Mønsteret for problemgjenkjenning er ugyldig. Egenskapen kind skal bare angis i det første elementet",
+			"ProblemPatternParser.problemPattern.missingLocation": "Mønsteret for problemgjenkjenning er ugyldig. Det må enten ha kind: \"file\" eller en treffgruppe for line eller location.",
+			"ProblemPatternParser.problemPattern.missingProperty": "Mønsteret for problemgjenkjenning er ugyldig. Det må minst inneholde en fil og en melding.",
+			"ProblemPatternParser.problemPattern.missingRegExp": "Mønsteret for problemgjenkjenning mangler et regulært uttrykk.",
+			"ProblemPatternRegistry.error": "Ugyldig mønster for problemgjenkjenning. Mønsteret ignoreres.",
+			"eslint-compact": "ESLint-problemer (compact)",
+			"eslint-stylish": "ESLint-problemer (stylish)",
+			"go": "Go-problemer",
+			"gulp-tsc": "Gulp TSC-problemer",
+			"jshint": "JSHint-problemer",
+			"jshint-stylish": "JSHint-problemer (stylish)",
+			"lessCompile": "Less-problemer",
+			"msCompile": "Problemer fra Microsoft-kompilatoren"
+		},
+		"vs/workbench/contrib/tasks/common/taskConfiguration": {
+			"ConfigurationParser.noTaskName": "Feil: En oppgave må ha egenskapen label. Oppgaven ignoreres.\n{0}\n",
+			"ConfigurationParser.noTypeDefinition": "Feil: Ingen oppgavetype med navnet «{0}» er registrert. Har du glemt å installere en utvidelse med en tilsvarende oppgaveleverandør?",
+			"taskConfiguration.noCommand": "Feil: Oppgaven «{0}» angir ingen kommando. Oppgaven ignoreres. Oppgavedefinisjon:\n{1}"
+		},
+		"vs/workbench/contrib/tasks/common/taskTemplates": {
+			"Maven": "Kjører vanlige Maven-kommandoer",
+			"dotnetCore": "Kjører byggekommandoen for .NET Core",
+			"externalCommand": "Eksempel på kjøring av en valgfri ekstern kommando",
+			"msbuild": "Kjører byggemålet"
+		},
 		"vs/workbench/contrib/tasks/common/tasks": {
+			"TaskDefinition.missingRequiredProperty": "Feil: Oppgaveidentifikatoren «{0}» mangler den obligatoriske egenskapen «{1}». Oppgaveidentifikatoren ignoreres.",
 			"tasksCategory": "Oppgaver"
 		},
 		"vs/workbench/contrib/telemetry/browser/telemetry.contribution": {
@@ -5814,13 +6191,17 @@
 			"workbench.action.terminal.new": "Opprett ny terminal",
 			"workbench.action.terminal.newInActiveWorkspace": "Opprett ny terminal (i aktivt arbeidsområde)",
 			"workbench.action.terminal.newWithProfile": "Opprett ny terminal (med profil)",
+			"workbench.action.terminal.newWorkspacePlaceholder": "Velg arbeidsmappe for den nye terminalen",
 			"workbench.action.terminal.openSettings": "Konfigurer terminalinnstillinger",
+			"workbench.action.terminal.overriddenCwdDescription": "(Overstyrt) {0}",
 			"workbench.action.terminal.relaunch": "Start aktiv terminal på nytt",
+			"workbench.action.terminal.rename.prompt": "Angi terminalnavn",
 			"workbench.action.terminal.resizePaneDown": "Endre terminalstørrelse nedover",
 			"workbench.action.terminal.resizePaneLeft": "Endre terminalstørrelse mot venstre",
 			"workbench.action.terminal.resizePaneRight": "Endre terminalstørrelse mot høyre",
 			"workbench.action.terminal.resizePaneUp": "Endre terminalstørrelse oppover",
 			"workbench.action.terminal.runActiveFile": "Kjør aktiv fil i aktiv terminal",
+			"workbench.action.terminal.runActiveFile.noFile": "Bare filer på disken kan kjøres i terminalen",
 			"workbench.action.terminal.runSelectedText": "Kjør merket tekst i aktiv terminal",
 			"workbench.action.terminal.scrollDown": "Rull ned (linje)",
 			"workbench.action.terminal.scrollDownPage": "Rull ned (side)",
@@ -5838,6 +6219,14 @@
 			"workbench.action.terminal.splitInActiveWorkspace": "Del terminal (i aktivt arbeidsområde)",
 			"workbench.action.terminal.switchTerminal": "Bytt terminal"
 		},
+		"vs/workbench/contrib/terminal/browser/terminalInstance": {
+			"changeColor": "Velg en farge for terminalen",
+			"launchFailed.errorMessage": "Kunne ikke starte terminalprosessen: {0}.",
+			"launchFailed.exitCodeAndCommandLine": "Kunne ikke starte terminalprosessen «{0}» (avslutningskode: {1}).",
+			"launchFailed.exitCodeOnly": "Kunne ikke starte terminalprosessen (avslutningskode: {0}).",
+			"terminated.exitCodeAndCommandLine": "Terminalprosessen «{0}» ble avsluttet med kode {1}.",
+			"terminated.exitCodeOnly": "Terminalprosessen ble avsluttet med kode {0}."
+		},
 		"vs/workbench/contrib/terminal/browser/terminalMenus": {
 			"miNewInNewWindow": "Nytt &&terminalvindu",
 			"miNewTerminal": "&&Ny terminal",
@@ -5847,11 +6236,50 @@
 			"workbench.action.terminal.changeColor": "Endre farge...",
 			"workbench.action.terminal.changeIcon": "Endre ikon...",
 			"workbench.action.terminal.clear": "Tøm",
+			"workbench.action.terminal.clearLong": "Tøm terminal",
 			"workbench.action.terminal.copySelection.short": "Kopier",
 			"workbench.action.terminal.copySelectionAsHtml": "Kopier som HTML",
 			"workbench.action.terminal.paste.short": "Lim inn",
 			"workbench.action.terminal.renameInstance": "Gi nytt navn...",
+			"workbench.action.terminal.runActiveFile": "Kjør aktiv fil",
+			"workbench.action.terminal.runSelectedText": "Kjør merket tekst",
 			"workbench.action.terminal.selectAll": "Merk alt"
+		},
+		"vs/workbench/contrib/terminal/browser/terminalProfileQuickpick": {
+			"ICreateContributedTerminalProfileOptions": "fra utvidelser",
+			"createQuickLaunchProfile": "Konfigurer terminalprofil",
+			"enterTerminalProfileName": "Angi navn på terminalprofilen",
+			"terminal.integrated.chooseDefaultProfile": "Velg standard terminalprofil",
+			"terminal.integrated.selectProfileToCreate": "Velg terminalprofilen som skal opprettes",
+			"terminalProfileAlreadyExists": "Det finnes allerede en terminalprofil med dette navnet",
+			"terminalProfiles": "profiler",
+			"terminalProfiles.detected": "oppdaget"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/decorationAddon": {
+			"gutter": "Kommandomarkeringer i margen",
+			"no": "Nei",
+			"overviewRuler": "Kommandomarkeringer på oversiktslinjalen",
+			"rerun": "Vil du kjøre kommandoen: {0}",
+			"terminal.copyCommand": "Kopier kommando",
+			"terminal.copyCommandAndOutput": "Kopier kommando og utdata",
+			"terminal.copyOutput": "Kopier utdata",
+			"terminal.copyOutputAsHtml": "Kopier utdata som HTML",
+			"terminal.learnShellIntegration": "Finn ut mer om skallintegrasjon",
+			"terminal.rerunCommand": "Kjør kommandoen på nytt",
+			"toggleVisibility": "Vis eller skjul",
+			"workbench.action.terminal.goToRecentDirectory": "Gå til nylig brukt mappe",
+			"workbench.action.terminal.runRecentCommand": "Kjør nylig brukt kommando",
+			"workbench.action.terminal.toggleVisibility": "Vis eller skjul",
+			"yes": "Ja"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/decorationStyles": {
+			"terminalPromptCommandFailed.duration": "Kommandoen ble kjørt {0}, tok {1} og mislyktes",
+			"terminalPromptCommandFailedWithExitCode.duration": "Kommandoen ble kjørt {0}, tok {1} og mislyktes (avslutningskode {2})",
+			"terminalPromptCommandSuccess.duration": "Kommandoen ble kjørt {0} og tok {1}",
+			"terminalPromptContextMenu": "Vis kommandohandlinger"
+		},
+		"vs/workbench/contrib/terminal/browser/xterm/xtermTerminal": {
+			"terminal.integrated.copySelection.noSelection": "Ingen tekst er merket for kopiering i terminalen"
 		},
 		"vs/workbench/contrib/terminal/common/terminalConfiguration": {
 			"cwd": "terminalens gjeldende arbeidsmappe.",
@@ -6020,11 +6448,14 @@
 			"workspaceFolderName": "verdien for `name` i arbeidsområdet terminalen ble startet i."
 		},
 		"vs/workbench/contrib/terminal/common/terminalStrings": {
+			"currentSessionCategory": "gjeldende økt",
 			"killTerminal": "Avslutt terminal",
 			"moveIntoNewWindow": "Flytt terminal til nytt vindu",
 			"moveToEditor": "Flytt terminal til editorområdet",
 			"newInNewWindow": "Nytt terminalvindu",
+			"previousSessionCategory": "forrige økt",
 			"splitTerminal": "Del terminal",
+			"task": "Oppgave",
 			"terminal.new": "Ny terminal",
 			"terminalCategory": "Terminal",
 			"unsplitTerminal": "Opphev deling av terminal",
@@ -6047,6 +6478,28 @@
 			"workbench.action.terminal.accessibleBufferGoToPreviousCommand": "Tilgjengelig buffer: Gå til forrige kommando",
 			"workbench.action.terminal.scrollToBottomAccessibleView": "Rull til bunnen av tilgjengelig visning",
 			"workbench.action.terminal.scrollToTopAccessibleView": "Rull til toppen av tilgjengelig visning"
+		},
+		"vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp": {
+			"focusAccessibleTerminalView": "Med kommandoen Gi terminalens tilgjengelige visning fokus<keybinding:{0}> kan skjermlesere lese innholdet i terminalen.",
+			"focusAfterRun": "Bruk `{0}` til å angi hva som får fokus etter at merket tekst er kjørt i terminalen.",
+			"focusViewOnExecution": "Aktiver `terminal.integrated.accessibleViewFocusOnCommandExecution` for å gi terminalens tilgjengelige visning fokus automatisk når en kommando kjøres i terminalen.",
+			"goToNextCommand": "Gå til neste kommando<keybinding:{0}> i tilgjengelig visning",
+			"goToPreviousCommand": "Gå til forrige kommando<keybinding:{0}> i tilgjengelig visning",
+			"goToRecentDirectory": "Gå til nylig brukt mappe<keybinding:{0}>",
+			"goToSymbol": "Gå til symbol<keybinding:{0}>",
+			"iconPicker": "Endre ikon åpner et søkbart rutenett med ikoner. Skriv inn et navn eller et søkeord for å filtrere, og trykk deretter på pil ned for å gå til rutenettet. Bruk piltastene for å flytte mellom ikonene, Home og End for å gå til det første og siste ikonet og pil opp fra øverste rad for å gå tilbake til søkefeltet. Bruk Tab og Skift+Tab for å flytte mellom søkefeltet, handlingen Tilbakestill til standard som følger etter feltet, og rutenettet. Trykk på Enter for å velge et ikon eller gjenopprette standardikonet for terminalen uten å endre fargen. Trykk på Escape for å avbryte uten å endre ikonet.",
+			"newWithProfile": "Med kommandoen Opprett ny terminal (med profil)<keybinding:{0}> kan du enkelt opprette en terminal med en bestemt profil.",
+			"noShellIntegration": "Skallintegrasjon er ikke aktivert. Enkelte tilgjengelighetsfunksjoner kan være utilgjengelige.",
+			"openDetectedLink": "Med kommandoen Åpne oppdaget lenke<keybinding:{0}> kan skjermleserbrukere enkelt åpne lenker som er funnet i terminalen.",
+			"preserveCursor": "Bruk `terminal.integrated.accessibleViewPreserveCursorPosition` til å tilpasse hvordan markøren oppfører seg når du veksler mellom terminalen og tilgjengelig visning.",
+			"runRecentCommand": "Kjør nylig brukt kommando<keybinding:{0}>",
+			"shellIntegration": "Terminalen har en funksjon som heter skallintegrasjon. Den gjør terminalen enklere å bruke og gir tilgang til nyttige kommandoer for skjermlesere, blant annet disse:",
+			"suggest": "Når forslagskontrollen i terminalen har fokus:",
+			"suggestCommands": "- Godta forslaget<keybinding:{0}> og konfigurer innstillingene for forslag<keybinding:{1}>.",
+			"suggestCommandsMore": "- Veksle mellom forslagskontrollen og terminalen<keybinding:{0}> og flytt fokus til eller fra detaljene<keybinding:{1}> for å finne ut mer om forslaget.",
+			"suggestConfigure": "-Konfigurer innstillingene for forslag<keybinding:{0}> ",
+			"suggestLearnMore": "- Finn ut mer om forslaget<keybinding:{0}>.",
+			"suggestTrigger": "Du kan be om fullføringer i terminalen manuelt<keybinding:{0}>. Fullføringer vises også mens du skriver."
 		},
 		"vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration": {
 			"terminal.integrated.accessibleViewFocusOnCommandExecution": "Gi terminalens tilgjengelige visning fokus når en kommando kjøres.",
@@ -6087,16 +6540,28 @@
 			"workbench.action.terminal.paste": "Lim inn i aktiv terminal",
 			"workbench.action.terminal.pasteSelection": "Lim inn utvalg i aktiv terminal"
 		},
+		"vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard": {
+			"confirmMoveTrashMessageFilesAndDirectories": "Er du sikker på at du vil lime inn {0} linjer med tekst i terminalen?",
+			"doNotAskAgain": "Ikke spør meg igjen",
+			"multiLinePasteButton": "&&Lim inn",
+			"multiLinePasteButton.oneLine": "Lim inn som &&én linje",
+			"preview": "Forhåndsvisning:"
+		},
 		"vs/workbench/contrib/terminalContrib/commandGuide/common/terminalCommandGuideConfiguration": {
 			"showCommandGuide": "Avgjør om kommandoveiledningen vises når du peker på en kommando i terminalen."
 		},
 		"vs/workbench/contrib/terminalContrib/developer/browser/terminal.developer.contribution": {
 			"workbench.action.terminal.recordSession": "Ta opp terminaløkt",
+			"workbench.action.terminal.recordSession.recording": "Tar opp terminaløkten...",
 			"workbench.action.terminal.restartPtyHost": "Start Pty-verten på nytt",
 			"workbench.action.terminal.showTextureAtlas": "Vis teksturatlas for terminalen",
-			"workbench.action.terminal.writeDataToTerminal": "Skriv data til terminalen"
+			"workbench.action.terminal.writeDataToTerminal": "Skriv data til terminalen",
+			"workbench.action.terminal.writeDataToTerminal.prompt": "Angi data som skal skrives direkte til terminalen uten å gå via pseudoterminalen"
 		},
 		"vs/workbench/contrib/terminalContrib/environmentChanges/browser/terminal.environmentChanges.contribution": {
+			"ScopedEnvironmentContributionInfo": "arbeidsområde",
+			"envChanges": "Endringer i terminalmiljøet",
+			"extension": "Utvidelse: {0}",
 			"workbench.action.terminal.showEnvironmentContributions": "Vis miljøbidrag"
 		},
 		"vs/workbench/contrib/terminalContrib/find/browser/terminal.find.contribution": {
@@ -6115,8 +6580,24 @@
 			"workbench.action.terminal.goToRecentDirectory": "Gå til nylig brukt mappe...",
 			"workbench.action.terminal.runRecentCommand": "Kjør nylig brukt kommando..."
 		},
+		"vs/workbench/contrib/terminalContrib/history/browser/terminalRunRecentQuickPick": {
+			"fuzzySearch": "Omtrentlig søk",
+			"openShellHistoryFile": "Åpne fil",
+			"removeCommand": "Fjern fra kommandologgen",
+			"selectRecentCommandMac": "Velg en kommando som skal kjøres (hold nede Tilvalg for å redigere kommandoen)",
+			"selectRecentDirectoryMac": "Velg en mappe du vil gå til (hold nede Tilvalg for å redigere kommandoen)",
+			"shellFileHistoryCategory": "Logg for {0}",
+			"viewCommandOutput": "Vis kommandoutdata"
+		},
 		"vs/workbench/contrib/terminalContrib/history/common/terminal.history": {
 			"terminal.integrated.shellIntegration.history": "Angir hvor mange nylig brukte kommandoer som lagres i terminalens kommandohistorikk. Bruk 0 for å deaktivere historikken."
+		},
+		"vs/workbench/contrib/terminalContrib/inlineHint/browser/terminal.initialHint.contribution": {
+			"disableInitialHint": "Deaktiver starthint",
+			"hintTextDismiss": "[[ikke vis]] dette igjen.",
+			"hintTextDismissCompact": "[[Ikke vis dette igjen]]",
+			"hintTextDismissProse": " Begynn å skrive for å skjule hintet eller ",
+			"showSuggestHint": "Vis forslag {0}. "
 		},
 		"vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration": {
 			"terminal.integrated.initialHint": "Avgjør om den første terminalen uten inndata skal vise et tips om tilgjengelige handlinger når den får fokus. Vises bare når {0} er deaktivert."
@@ -6127,6 +6608,17 @@
 			"workbench.action.terminal.openLastUrlLink": "Åpne siste URL-lenke",
 			"workbench.action.terminal.openLastUrlLink.description": "Åpner den sist oppdagede URL-/URI-lenken i terminalen"
 		},
+		"vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager": {
+			"followLink": "Følg lenke",
+			"followLinkUrl": "Lenke",
+			"terminalLinkHandler.followLinkAlt.mac": "tilvalg + klikk",
+			"terminalLinkHandler.followLinkCmd": "kommando + klikk"
+		},
+		"vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler": {
+			"terminalNotificationDisable": "Deaktiver terminalvarsler",
+			"terminalNotificationDismiss": "Lukk",
+			"terminalNotificationSource": "Terminal"
+		},
 		"vs/workbench/contrib/terminalContrib/notification/common/terminalNotificationConfiguration": {
 			"terminal.integrated.enableNotifications": "Avgjør om varsler sendt fra terminalen via OSC 99 skal vises. Varslene vises i programmet i stedet for på skrivebordet. Lyd, ikoner og filtrering støttes ikke."
 		},
@@ -6135,16 +6627,42 @@
 			"tasksQuickAccessHelp": "Vis alle åpne terminaler",
 			"tasksQuickAccessPlaceholder": "Skriv inn navnet på terminalen du vil åpne."
 		},
+		"vs/workbench/contrib/terminalContrib/quickAccess/browser/terminalQuickAccess": {
+			"renameTerminal": "Gi terminalen nytt navn",
+			"workbench.action.terminal.newWithProfilePlus": "Opprett ny terminal med profil...",
+			"workbench.action.terminal.newplus": "Opprett ny terminal"
+		},
+		"vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon": {
+			"codeAction.widget.id.quickfix": "Hurtigløsning",
+			"quickFix.command": "Kjør: {0}",
+			"quickFix.opener": "Åpne: {0}"
+		},
 		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminal.quickFix.contribution": {
 			"workbench.action.terminal.showQuickFixes": "Vis hurtigløsninger for terminalen"
+		},
+		"vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions": {
+			"terminal.freePort": "Frigjør port {0}"
 		},
 		"vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration": {
 			"resizeDimensionsOverlay.enabled": "Avgjør om antall kolonner og rader vises i et overlegg når du endrer størrelsen på terminalen."
 		},
 		"vs/workbench/contrib/terminalContrib/sendSequence/browser/terminal.sendSequence.contribution": {
-			"sendSequence": "Send sekvens"
+			"sendSequence": "Send sekvens",
+			"workbench.action.terminal.sendSequence.prompt": "Angi sekvensen som skal sendes til terminalen"
 		},
 		"vs/workbench/contrib/terminalContrib/sendSignal/browser/terminal.sendSignal.contribution": {
+			"SIGCONT": "Gjenoppta prosessen",
+			"SIGHUP": "Bryt forbindelsen",
+			"SIGINT": "Avbryt prosessen (Ctrl+C)",
+			"SIGKILL": "Tving prosessen til å avslutte",
+			"SIGQUIT": "Avslutt prosessen",
+			"SIGSTOP": "Stopp prosessen",
+			"SIGTERM": "Avslutt prosessen på en kontrollert måte",
+			"SIGUSR1": "Brukerdefinert signal 1",
+			"SIGUSR2": "Brukerdefinert signal 2",
+			"enterSignal": "Angi signalnavn (f.eks. SIGTERM, SIGKILL)",
+			"manualSignal": "Angi signal manuelt",
+			"selectSignal": "Velg signalet som skal sendes til terminalprosessen",
 			"sendSignal": "Send signal"
 		},
 		"vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminal.stickyScroll.contribution": {
@@ -7174,6 +7692,9 @@
 			"restartDisplayLanguageDetail1": "Du må starte {1} på nytt for å endre visningsspråket til {0}.",
 			"restartDisplayLanguageMessage1": "Vil du starte {0} på nytt for å bytte til {1}?"
 		},
+		"vs/workbench/services/log/common/logConstants": {
+			"window": "Vindu"
+		},
 		"vs/workbench/services/notification/common/notificationService": {
 			"neverShowAgain": "Ikke vis igjen"
 		},
@@ -7228,6 +7749,10 @@
 			"progress.title3": "[{0}] {1}: {2}",
 			"status.progress": "Fremdriftsmelding"
 		},
+		"vs/workbench/services/suggest/browser/simpleSuggestWidget": {
+			"suggestWidget.loading": "Laster inn...",
+			"suggestWidget.noSuggestions": "Ingen forslag."
+		},
 		"vs/workbench/services/textfile/browser/textFileService": {
 			"confirmMakeWriteable": "«{0}» er merket som skrivebeskyttet. Vil du lagre likevel?",
 			"confirmMakeWriteableDetail": "Du kan skrivebeskytte baner i innstillingene.",
@@ -7265,6 +7790,9 @@
 		},
 		"vs/workbench/services/userDataProfile/browser/globalStateResource": {
 			"globalState": "Tilstand for brukergrensesnittet"
+		},
+		"vs/workbench/services/userDataProfile/browser/iconPicker": {
+			"changeIcon": "Endre ikon"
 		},
 		"vs/workbench/services/userDataProfile/browser/keybindingsResource": {
 			"keybindings": "Hurtigtaster"
