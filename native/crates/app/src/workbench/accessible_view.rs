@@ -388,6 +388,9 @@ impl Workbench {
             true => "Pressing Tab in the current editor will move focus to the next focusable element. Toggle this behavior<keybinding:editor.action.toggleTabFocusMode>.",
             false => "Pressing Tab in the current editor will insert the tab character. Toggle this behavior<keybinding:editor.action.toggleTabFocusMode>.",
         });
+        // editorAccessibilityHelp.ts `getEditorGroupKeyRepeatInfo` names the defaults even after a remap.
+        let repeat = crate::nls::localize_key(Some("vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp#editor.groupKeyRepeat"), "For a second after the default shortcut Ctrl+K Ctrl+arrow (Cmd+K Cmd+arrow on macOS) focuses an editor group, or Ctrl+K arrow (Cmd+K arrow on macOS) moves one, Ctrl+arrow (Cmd+arrow on macOS) or an arrow alone, respectively, does so again in that arrow's direction, and each repeat restarts the second; a remapped shortcut does not start this.");
+        content.push(repeat.as_ref());
         content.extend([
             "Use code folding to collapse blocks of code and focus on the code you're interested in via the Toggle Folding Command<keybinding:editor.toggleFold>.",
             "Use Intellisense to improve coding efficiency and reduce errors. Trigger suggestions<keybinding:editor.action.triggerSuggest>.",
@@ -1126,6 +1129,10 @@ mod tests {
         assert!(help && view_focused);
         assert_eq!(lines[0], "The application is configured to never be optimized for usage with a Screen Reader.");
         assert_eq!(lines[2], "You are in a code editor.");
+        let repeat = lines.iter().find(|line| line.contains("each repeat restarts the second")).unwrap();
+        for shortcut in ["Ctrl+K Ctrl+arrow", "Cmd+K Cmd+arrow", "Ctrl+K arrow", "Cmd+K arrow"] {
+            assert!(repeat.contains(shortcut));
+        }
         let (go_to_symbol, alt) = if matches!(crate::keybindings::OS, crate::keybindings::Os::Macintosh) { ("Shift+Command+O", "Option") } else { ("Control+Shift+O", "Alt") };
         assert!(lines.iter().any(|line| *line == format!("Go to Symbol ({go_to_symbol}) to quickly navigate between symbols in the current file.")), "{lines:#?}");
         assert!(lines.iter().any(|line| line.contains("(unassigned keybinding)")));

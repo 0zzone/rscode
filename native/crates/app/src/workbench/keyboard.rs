@@ -38,6 +38,7 @@ pub struct Keybindings {
     /// Chords pressed so far in multi-chord mode, with their labels.
     chords: Vec<(Chord, String)>,
     chord_checker: Option<Task<()>>,
+    repeat: Option<Repeat>,
     /// The app's system-wide keybindings once this window started them (`AppSystemWide`), its own until then.
     system_wide: Rc<RefCell<SystemWide>>,
     /// `_logging`, toggled by Toggle Keyboard Shortcuts Troubleshooting.
@@ -50,6 +51,13 @@ pub struct Keybindings {
     single_modifier_clear: Option<Task<()>>,
 }
 
+/// abstractKeybindingService.ts `_repeat`. Check the deadline when resolving, even if a busy window runs timers late.
+struct Repeat {
+    prefix: Vec<Chord>,
+    modifiers: [bool; 4],
+    end: Instant,
+}
+
 /// keybindingService.ts `_keybindingHoldMode`: what to run when the held key goes up or the window loses focus.
 struct HoldMode {
     release: fn(&mut Workbench),
@@ -58,7 +66,7 @@ struct HoldMode {
 
 impl Default for Keybindings {
     fn default() -> Self {
-        Keybindings { defaults: Vec::new(), overrides: Vec::new(), user_file: None, watcher: None, reload: None, resolver: Resolver::new(Vec::new(), Vec::new()), generation: 0, chords: Vec::new(), chord_checker: None, system_wide: Rc::default(), logging: false, dispatching: None, hold_mode: None, single_modifier: None, single_modifier_clear: None }
+        Keybindings { defaults: Vec::new(), overrides: Vec::new(), user_file: None, watcher: None, reload: None, resolver: Resolver::new(Vec::new(), Vec::new()), generation: 0, chords: Vec::new(), chord_checker: None, repeat: None, system_wide: Rc::default(), logging: false, dispatching: None, hold_mode: None, single_modifier: None, single_modifier_clear: None }
     }
 }
 
@@ -207,8 +215,36 @@ impl Workbench {
         .detach();
     }
 
+    /// keybindingService.ts `endKeybindingRepeatOnInput`: pointer down, window blur or input taken by a widget.
+    pub(super) fn cancel_keybinding_repeat(&mut self) {
+        self.keybindings.repeat = None;
+    }
+
+    /// GPUI reports a modifier press as a change and a lone tap as a keystroke on release. Releasing Ctrl/Cmd
+    /// after a focus chord does not end the repeat, pressing a different modifier does.
+    pub(super) fn repeat_modifiers_changed(&mut self, modifiers: gpui::Modifiers) {
+        if let Some(repeat) = &self.keybindings.repeat
+            && modifiers.modified() && repeat.modifiers != [modifiers.control, modifiers.shift, modifiers.alt, modifiers.platform]
+        {
+            self.cancel_keybinding_repeat();
+        }
+    }
+
+    /// `softDispatch` and `_doDispatch` share resolution. Only dispatch consumes or starts a repeat.
+    pub(super) fn resolve_key(&self, chord: Chord, window: &Window, cx: &App, log: &mut Vec<String>) -> (Resolution, Option<&Item>) {
+        let current: Vec<Chord> = self.keybindings.chords.iter().map(|(chord, _)| *chord).collect();
+        // GPUI input boxes include fields without a scoped inputFocus key.
+        let prefix = self.keybindings.repeat.as_ref()
+            .filter(|repeat| repeat.modifiers == chord.modifiers() && cx.background_executor().now() < repeat.end && self.focused_input(window).is_none())
+            .map(|repeat| repeat.prefix.as_slice());
+        self.keybindings.resolver.resolve_logged(&self.keybinding_context(window), &current, chord, prefix, log)
+    }
+
     /// `_doDispatch`: runs the command bound to the key and keeps the key from the focused element.
-    pub(super) fn dispatch_key(&mut self, keystroke: &Keystroke, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn dispatch_key(&mut self, keystroke: &Keystroke, can_repeat: bool, window: &mut Window, cx: &mut Context<Self>) {
+        if !can_repeat {
+            self.cancel_keybinding_repeat();
+        }
         if self.keybindings.hold_mode.is_some() {
             // A lone modifier keystroke is that modifier's key up (see below), and every key up ends hold mode.
             if !is_lone_modifier_up(keystroke) {
@@ -233,23 +269,29 @@ impl Workbench {
         }
         // isKeyInComposition: the IME owns the keys while it composes.
         if self.marked_text.is_some() || self.input_composing() {
+            self.cancel_keybinding_repeat();
             self.log_keybinding("+ Ignoring keybinding dispatch because an IME composition is in progress.");
             return;
         }
         // The menu's own key handlers run before the window's keybindings.
         if self.menubar_key(keystroke, window, cx) || self.context_menu_key(keystroke, window, cx) || self.custom_dialog_key(keystroke, window, cx) || self.accessible_view_key(keystroke, window, cx) || self.icon_select_box_key(keystroke, window, cx) || self.update_tooltip_key(keystroke, window, cx) || self.breadcrumbs_picker_key(keystroke, window, cx) {
+            self.cancel_keybinding_repeat();
             cx.stop_propagation();
             return;
         }
         self.find_input_key_down(keystroke, window, cx);
         if self.find_input_keeps_arrow(keystroke, window) {
+            self.cancel_keybinding_repeat();
             return;
         }
         // GPUI on Linux names a dead key composition after its composed keysym ("aacute"), which has no VS Code key
         // code. It is not a modifier: the terminal still types its character, as xterm.js does from the keypress.
-        if chord.is_modifier_key() && !is_modifier_name(keystroke) && self.keybindings.chords.is_empty() && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx) {
-            cx.stop_propagation();
-            return;
+        if chord.is_modifier_key() && !is_modifier_name(keystroke) {
+            self.cancel_keybinding_repeat();
+            if self.keybindings.chords.is_empty() && self.terminal_key(keystroke, &Resolution::NoMatchingKb, window, cx) {
+                cx.stop_propagation();
+                return;
+            }
         }
         if chord.is_modifier_key() {
             self.log_keybinding("\\ Keyboard event cannot be dispatched in keydown phase.");
@@ -261,10 +303,11 @@ impl Workbench {
             }
             return;
         }
-        let current: Vec<Chord> = self.keybindings.chords.iter().map(|(chord, _)| *chord).collect();
-        let in_chord_mode = !current.is_empty();
+        let in_chord_mode = !self.keybindings.chords.is_empty();
         let mut log = Vec::new();
-        let resolution = self.keybindings.resolver.resolve_logged(&self.keybinding_context(window), &current, chord, &mut log);
+        let (resolution, winner) = self.resolve_key(chord, window, cx, &mut log);
+        let repeats = can_repeat && winner.is_some_and(|item| item.repeat.is_some() && item.chords.len() > 1) && matches!(resolution, Resolution::KbFound { .. });
+        let previous = self.keybindings.repeat.take();
         for line in &log {
             self.log_keybinding(line);
         }
@@ -301,6 +344,14 @@ impl Workbench {
         if self.content_hover_stop_key_down(keystroke, window, cx) || self.workbench_hover_key_down(keystroke, window, cx) {
             cx.stop_propagation();
             return;
+        }
+        // Start before execute_command, which may await extension activation. A click meanwhile must end it.
+        if repeats {
+            let prefix = match previous {
+                Some(repeat) => repeat.prefix,
+                None => self.keybindings.chords.iter().map(|(chord, _)| *chord).collect(),
+            };
+            self.keybindings.repeat = Some(Repeat { prefix, modifiers: chord.modifiers(), end: cx.background_executor().now() + Duration::from_secs(1) });
         }
         // hoverService.ts `_keyDown` with hideOnKeyDown, which every workbench hover delegate sets; a sticky hover
         // registers no key listener; QuickInputHoverDelegate turns hideOnKeyDown off.
@@ -375,6 +426,7 @@ impl Workbench {
             self.log_keybinding(&format!("+ Clearing single modifier due to modifier mismatch: {current} {modifier}"));
             return;
         }
+        self.cancel_keybinding_repeat();
         self.log_keybinding(&format!("/ Dispatching single modifier chord {modifier} {modifier}"));
         let in_chord_mode = !self.keybindings.chords.is_empty();
         let mut log = Vec::new();

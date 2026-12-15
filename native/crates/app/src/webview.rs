@@ -20,7 +20,7 @@ mod macos;
 #[cfg(target_os = "linux")]
 use linux::Native;
 #[cfg(target_os = "linux")]
-pub use linux::{ClipView, Retained, View, dispatch_page_keystroke, gpui_x_window, page_takes_keystroke, pump_gtk, place, supported};
+pub use linux::{ClipView, Retained, View, gpui_x_window, page_takes_keystroke, pump_gtk, place, supported};
 #[cfg(all(target_os = "linux", test))]
 pub use linux::set_test_keyboard_window;
 #[cfg(target_os = "macos")]
@@ -34,10 +34,16 @@ use windows::Native;
 #[cfg(target_os = "windows")]
 pub use windows::{ClipView, Retained, View, place, supported};
 
+thread_local! {
+    /// Set during `did-keydown` dispatch. A forwarded key cannot repeat a chord or go back to the page on Linux.
+    pub(crate) static PAGE_KEY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// A key the host page left unhandled (`did-keydown`), dispatched in GPUI.
-#[cfg(not(target_os = "linux"))]
 pub fn dispatch_page_keystroke(window: &mut gpui::Window, keystroke: gpui::Keystroke, cx: &mut gpui::App) {
+    let previous = PAGE_KEY.replace(true);
     window.dispatch_keystroke(keystroke, cx);
+    PAGE_KEY.set(previous);
 }
 
 /// Whether a webview's page takes `keystroke` on its way into GPUI, to hand it back as `did-keydown` (linux.rs). A

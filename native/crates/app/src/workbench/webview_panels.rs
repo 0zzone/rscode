@@ -310,7 +310,8 @@ impl Workbench {
                 )
                 .size_full(),
             )
-            .children(element.map(|element| div().absolute().top_0().left_0().size_full().child(element)))
+            // WebKit can hand an unhandled key directly to GPUI instead of forwarding did-keydown.
+            .children(element.map(|element| div().key_context("Webview").absolute().top_0().left_0().size_full().child(element)))
     }
 
     /// Native views draw over GPUI's layer: a quick input, menu or dialog on top of a webview would be hidden.
