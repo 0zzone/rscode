@@ -26,31 +26,35 @@ pub struct ViewContent {
     pub order: Option<f64>,
 }
 
-const OPEN_FOLDER: &str = "[Open Folder](command:workbench.action.files.openFolder)";
-
 /// explorerViewlet.ts and scm.contribution.ts registrations for a local desktop window (the remote one is left out).
 fn workbench_contents(view: &str) -> Vec<ViewContent> {
     let content = |content: String, when: &str, group: Option<&str>| ViewContent { content, when: Some(when.into()), precondition: None, group: group.map(str::to_owned), order: group.map(|_| 1.) };
     match view {
-        EXPLORER_EMPTY_VIEW => vec![
-            content("You have not yet added a folder to the workspace.\n[Open Folder](command:workbench.action.addRootFolder)".into(), "workbenchState == 'workspace' && openFolderWorkspaceSupport", Some("2_open")),
-            content(
-                "You have not yet opened a folder.\n[Open Folder](command:workbench.action.files.openFolderViaWorkspace)\n[Open Recent](command:workbench.action.openRecent)".into(),
-                "workbenchState == 'workspace' && !openFolderWorkspaceSupport",
-                Some("2_open"),
-            ),
-            content(
-                format!("You have not yet opened a folder.\n{OPEN_FOLDER}\nOpening a folder will close all currently open editors. To keep them open, [add a folder](command:workbench.action.addRootFolder) instead."),
-                "editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)",
-                Some("2_open"),
-            ),
-            content(format!("You have not yet opened a folder.\n{OPEN_FOLDER}"), "!editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)", Some("2_open")),
-        ],
         super::view_panes::SCM_HISTORY_VIEW => vec![content(
             crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no history items"), "The selected source control provider does not have any source control history items.").into_owned(),
             "scmHistoryItemCount == 0",
             None,
         )],
+        EXPLORER_EMPTY_VIEW => {
+            let open = crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/explorerViewlet#openFolder"), "Open Folder");
+            let recent = crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/explorerViewlet#openRecent"), "Open Recent");
+            let add = crate::nls::localize_key(Some("vs/workbench/contrib/files/browser/explorerViewlet#addAFolder"), "add a folder");
+            let open_folder = format!("[{open}](command:workbench.action.files.openFolder)");
+            vec![
+                content(crate::nls::localize_args("vs/workbench/contrib/files/browser/explorerViewlet#noWorkspaceHelp", "You have not yet added a folder to the workspace.\n{0}", &[&format!("[{open}](command:workbench.action.addRootFolder)")]), "workbenchState == 'workspace' && openFolderWorkspaceSupport", Some("2_open")),
+                content(
+                    crate::nls::localize_args("vs/workbench/contrib/files/browser/explorerViewlet#noFolderHelpWeb", "You have not yet opened a folder.\n{0}\n{1}", &[&format!("[{open}](command:workbench.action.files.openFolderViaWorkspace)"), &format!("[{recent}](command:workbench.action.openRecent)")]),
+                    "workbenchState == 'workspace' && !openFolderWorkspaceSupport",
+                    Some("2_open"),
+                ),
+                content(
+                    crate::nls::localize_args("vs/workbench/contrib/files/browser/explorerViewlet#noFolderButEditorsHelp", "You have not yet opened a folder.\n{0}\nOpening a folder will close all currently open editors. To keep them open, {1} instead.", &[&open_folder, &format!("[{add}](command:workbench.action.addRootFolder)")]),
+                    "editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)",
+                    Some("2_open"),
+                ),
+                content(crate::nls::localize_args("vs/workbench/contrib/files/browser/explorerViewlet#noFolderHelp", "You have not yet opened a folder.\n{0}", &[&open_folder]), "!editorIsOpen && (workbenchState != 'workspace' && remoteName == '' || workbenchState != 'workspace' && isWeb)", Some("2_open")),
+            ]
+        }
         SCM_VIEW => vec![
             content(crate::nls::localize_key(Some("vs/workbench/contrib/scm/browser/scm.contribution#no open repo"), "No source control providers registered.").into_owned(), "default", None),
             content(
@@ -278,10 +282,23 @@ mod tests {
     }
 
     #[test]
+    fn localized_empty_explorer_keeps_command_links() {
+        let _pack = crate::nls::test_pack::set(json!({
+            "vs/workbench/contrib/files/browser/explorerViewlet": {
+                "openFolder": "Otwórz folder",
+                "noFolderHelp": "Nie otwarto folderu.\n{0}"
+            }
+        }));
+        let contents = view_contents(EXPLORER_EMPTY_VIEW, &[]);
+        let shown = visible_contents(&contents, &context(&[("editorIsOpen", json!(false)), ("workbenchState", json!("empty")), ("remoteName", json!(""))]));
+        assert_eq!(shown[0].content, "Nie otwarto folderu.\n[Otwórz folder](command:workbench.action.files.openFolder)");
+    }
+
+    #[test]
     fn explorer_help_follows_open_editors() {
         let contents = view_contents(EXPLORER_EMPTY_VIEW, &[]);
         let shown = |open: bool| visible_contents(&contents, &context(&[("editorIsOpen", json!(open)), ("workbenchState", json!("empty")), ("remoteName", json!("")), ("openFolderWorkspaceSupport", json!(true))]));
-        assert!(shown(false)[0].content.ends_with(OPEN_FOLDER));
+        assert!(shown(false)[0].content.ends_with("[Open Folder](command:workbench.action.files.openFolder)"));
         assert!(shown(true)[0].content.contains("add a folder"));
         assert_eq!(shown(true).len(), 1);
     }
