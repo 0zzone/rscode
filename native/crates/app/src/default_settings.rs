@@ -4,7 +4,6 @@
 
 mod messages;
 
-use std::borrow::Cow;
 use std::cmp::Ordering;
 
 use config::model::is_override_key;
@@ -191,18 +190,21 @@ fn parse_setting(key: &str, property: &Property, target: Target) -> Option<Setti
         if !messages.description.is_empty() {
             localized_description = Some(messages::description_lines(key, messages.description, description));
         }
-        if !messages.deprecation.is_empty()
-            && let Some(message) = &mut deprecation_message
-            && let Cow::Owned(translated) = crate::nls::localize_formatted(Some(messages.deprecation), message)
-        {
-            *message = translated;
+        // A pack entry can borrow the process-wide language pack just like the English fallback.
+        let translate = |id: &str, text: &mut String| {
+            if !id.is_empty() {
+                let translated = crate::nls::localize_formatted(Some(id), text);
+                if translated != text.as_str() {
+                    *text = translated.into_owned();
+                }
+            }
+        };
+        if let Some(message) = &mut deprecation_message {
+            translate(messages.deprecation, message);
         }
         for (value, id) in enum_descriptions.iter_mut().flatten().zip(messages.options) {
-            if !id.is_empty()
-                && let Value::String(option) = value
-                && let Cow::Owned(translated) = crate::nls::localize_formatted(Some(id), option)
-            {
-                *option = translated;
+            if let Value::String(option) = value {
+                translate(id, option);
             }
         }
     }
