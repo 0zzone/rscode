@@ -25,7 +25,8 @@ pub(super) const SETTINGS_EDITOR_PATH: &str = "/settingseditor";
 pub(super) const KEYBINDINGS_EDITOR_PATH: &str = "/keybindingseditor";
 pub(super) const PROFILES_EDITOR_PATH: &str = "/profileseditor";
 pub(super) const WORKSPACE_TRUST_EDITOR_PATH: &str = "/workspacetrusteditor";
-const PREFERENCES_EDITOR_PATHS: [&str; 4] = [SETTINGS_EDITOR_PATH, KEYBINDINGS_EDITOR_PATH, PROFILES_EDITOR_PATH, WORKSPACE_TRUST_EDITOR_PATH];
+pub(super) const APPEARANCE_EDITOR_PATH: &str = "/appearanceeditor";
+const PREFERENCES_EDITOR_PATHS: [&str; 5] = [SETTINGS_EDITOR_PATH, KEYBINDINGS_EDITOR_PATH, PROFILES_EDITOR_PATH, WORKSPACE_TRUST_EDITOR_PATH, APPEARANCE_EDITOR_PATH];
 
 impl Workbench {
     /// `getEditorGroupFromOptions`: the modal group unless `workbench.editor.useModal` is `off` or extension tests run.
@@ -44,6 +45,7 @@ impl Workbench {
         // and Workspace Trust `RequiresModal`; editorGroupFinder.ts lets `useModal: off` win over the last two.
         let modal = match path {
             SETTINGS_EDITOR_PATH => self.uses_modal_group(),
+            APPEARANCE_EDITOR_PATH => true,
             _ => self.setting("workbench.editor.useModal") != json!("off"),
         };
         match modal {
@@ -83,7 +85,7 @@ impl Workbench {
     /// its state (`EditorInput.dispose`), and the focus a closed one had goes to the modal's new active editor, or back
     /// to where it was before the modal opened.
     pub(super) fn sync_preferences_editors(&mut self, cx: &mut Context<Self>) {
-        let alive = self.settings_editor.open || self.keybindings_editor.open || self.user_data_profiles.editor.open || self.trust_editor.open;
+        let alive = self.settings_editor.open || self.keybindings_editor.open || self.user_data_profiles.editor.open || self.trust_editor.open || self.appearance_editor.open;
         let Some(main_window) = self.auxiliary_windows.main_window.filter(|_| alive) else { return };
         let workbench = cx.entity();
         cx.defer(move |cx| {
@@ -104,6 +106,9 @@ impl Workbench {
         }
         if self.trust_editor.open && !self.preferences_editor_open(WORKSPACE_TRUST_EDITOR_PATH) {
             self.dispose_workspace_trust_editor(cx);
+        }
+        if self.appearance_editor.open && !self.preferences_editor_open(APPEARANCE_EDITOR_PATH) {
+            self.dispose_appearance_editor(cx);
         }
         let active = self.modal_active_editor().map(|editor| (editor.document().scheme.clone(), editor.document().path.clone()));
         let Some((scheme, path)) = active else {
@@ -129,7 +134,8 @@ impl Workbench {
             SETTINGS_EDITOR_PATH => self.settings_editor_focused(window),
             KEYBINDINGS_EDITOR_PATH => self.keybindings_editor_focused(window),
             PROFILES_EDITOR_PATH => self.profiles_editor_focused(window),
-            _ => self.workspace_trust_editor_focused(window),
+            WORKSPACE_TRUST_EDITOR_PATH => self.workspace_trust_editor_focused(window),
+            _ => self.appearance_editor_focused(window),
         }
     }
 
@@ -138,7 +144,8 @@ impl Workbench {
             SETTINGS_EDITOR_PATH => self.focus_settings_search(false, window, cx),
             KEYBINDINGS_EDITOR_PATH => self.focus_keybindings_search(window, cx),
             PROFILES_EDITOR_PATH => self.focus_profiles_editor(window, cx),
-            _ => self.focus_workspace_trust_editor(window, cx),
+            WORKSPACE_TRUST_EDITOR_PATH => self.focus_workspace_trust_editor(window, cx),
+            _ => self.focus_appearance_editor(window, cx),
         }
     }
 
@@ -232,14 +239,32 @@ impl Workbench {
         }
         context.insert("editorPartModal".into(), json!(true));
         context.insert("editorPartModalVisible".into(), json!(true));
-        context.insert("editorPartModalMaximized".into(), json!(self.keybindings_editor.maximized));
-        // Only the removed sessions workspace editor sets `canMaximize: false` (1.150.0).
-        context.insert("editorPartModalCanMaximize".into(), json!(true));
+        context.insert("editorPartModalMaximized".into(), json!(self.modal_can_maximize() && self.keybindings_editor.maximized));
+        context.insert("editorPartModalCanMaximize".into(), json!(self.modal_can_maximize()));
         context.insert("editorPartModalCanMoveToEditorArea".into(), json!(self.modal_can_move_to_editor_area()));
     }
 
-    /// mediaPlayerEditorInput.ts `getModalEditorOptions`: an expanded video goes back inline, not to the editor area.
+    /// `IModalEditorOptions.canMaximize`: false for the Appearance editor.
+    pub(super) fn modal_can_maximize(&self) -> bool {
+        !self.modal_shows(APPEARANCE_EDITOR_PATH)
+    }
+
+    /// `IModalEditorOptions.compactHeader`: true for the Appearance editor.
+    pub(super) fn modal_compact_header(&self) -> bool {
+        self.modal_shows(APPEARANCE_EDITOR_PATH)
+    }
+
+    /// `IModalEditorOptions.fitToContent`: preferred content `(width, height)` for the Appearance editor.
+    pub(super) fn modal_fit_content_size(&self) -> Option<(f32, f32)> {
+        self.modal_shows(APPEARANCE_EDITOR_PATH).then(|| self.appearance_editor_content_size())
+    }
+
+    /// mediaPlayerEditorInput.ts / appearanceEditor.ts `getModalEditorOptions`: an expanded video or the Appearance
+    /// editor never moves to the editor area.
     pub(super) fn modal_can_move_to_editor_area(&self) -> bool {
+        if self.modal_shows(APPEARANCE_EDITOR_PATH) {
+            return false;
+        }
         let Some(modal) = self.modal_active_editor() else { return true };
         !self.webview_panels.panels.iter().any(|panel| panel.media.as_ref().is_some_and(|media| media.expanded) && panel.shows(modal))
     }
@@ -255,6 +280,7 @@ impl Workbench {
                 Some(SETTINGS_EDITOR_PATH) => Some(self.settings_editor_widget(window, cx)),
                 Some(PROFILES_EDITOR_PATH) => Some(self.profiles_editor_widget(window, cx)),
                 Some(WORKSPACE_TRUST_EDITOR_PATH) => Some(self.workspace_trust_editor_widget(window, cx)),
+                Some(APPEARANCE_EDITOR_PATH) => Some(self.appearance_editor_widget(window, cx)),
                 _ => Some(self.keybindings_editor_widget(window, cx)),
             };
         }

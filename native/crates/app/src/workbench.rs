@@ -603,8 +603,8 @@ pub struct Workbench {
     pub(crate) workspace_storage: Arc<Mutex<Storage>>,
     pub(crate) user_data_profiles: user_data_profile::UserDataProfiles,
     icon_select: icon_select_box::IconSelect,
-    /// The terminal Appearance item or panel the context menu shows.
-    appearance: Option<appearance_customization::Appearance>,
+    /// The terminal Edit Tab... Appearance editor modal (`workbench/browser/appearanceCustomization`).
+    pub(super) appearance_editor: appearance_customization::AppearanceEditor,
     part_grid: part_grid::PartGrid,
     part_views: HashMap<part_view::CachedPart, gpui::Entity<part_view::PartView>>,
     zen_mode: zen_mode::ZenMode,
@@ -1007,7 +1007,7 @@ impl Workbench {
             workspace_storage: Arc::new(Mutex::new(Storage::in_memory())),
             user_data_profiles: Default::default(),
             icon_select: Default::default(),
-            appearance: None,
+            appearance_editor: Default::default(),
             part_grid: part_grid::PartGrid::default(),
             part_views: HashMap::new(),
             zen_mode: Default::default(),
@@ -1185,6 +1185,7 @@ impl Workbench {
         workbench.register_settings_import_commands();
         workbench.register_workspace_trust_commands();
         workbench.register_workspace_trust_editor_commands();
+        workbench.register_appearance_customization_commands();
         workbench.register_host_commands();
         workbench.register_activation_error_commands();
         workbench.register_extension_bisect_commands();
