@@ -255,6 +255,15 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// customize_layout.rs and quick_access.rs store the owning key before each label.
+			if ((surface === 'customize_layout' && symbol === 'SECTIONS')
+				|| (surface === 'quick_access' && (symbol === 'HELP_ENTRIES' || symbol === 'PROVIDER_HELP'))) {
+				const key = prefix.match(/"(vs\/[^"]+#[^"]+)"\s*,\s*$/)?.[1];
+				if (key) {
+					add(location, surface, english, key, true, false, 'keyed picker label');
+					continue;
+				}
+			}
 			// command_palette.rs editor_action_picks reads (id, label, key, precondition).
 			if (symbol === 'EDITOR_ACTIONS' && frame?.arg === 1 && source.file.endsWith('/command_palette.rs')) {
 				const key = source.text.slice(end, end + 512).match(/^\s*,\s*"(vs\/[^"]+#[^"]+)"/)?.[1];

@@ -1148,8 +1148,8 @@ fn build_workbench_menus(stable: bool) -> Vec<MenuItem> {
                 (MenuId::ExtensionContext, "Auto Update (Publisher)") => crate::nls::localize_key(Some("vs/workbench/contrib/extensions/browser/extensionsActions#toggleAutoUpdatesForPublisherLabel"), title),
                 _ => crate::nls::localize_in(&scope, title),
             };
-            if let std::borrow::Cow::Owned(value) = value {
-                *title = value;
+            if value != title.as_str() {
+                *title = value.into_owned();
             }
         };
         translate(&mut item.title);

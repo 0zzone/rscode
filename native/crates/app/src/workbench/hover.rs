@@ -28,6 +28,12 @@ mod tests;
 /// contributed view can share a title with a built-in action.
 fn action_title<'a>(command: &str, title: &'a str) -> std::borrow::Cow<'a, str> {
     let key = match (command, title) {
+        ("workbench.action.navigateBack", "Go Back") => "vs/workbench/browser/parts/editor/editorActions#navigateBack",
+        ("workbench.action.navigateForward", "Go Forward") => "vs/workbench/browser/parts/editor/editorActions#navigateForward",
+        ("workbench.action.customizeLayout", "Customize Layout...") => "vs/workbench/browser/actions/layoutActions#customizeLayout",
+        ("workbench.action.toggleSidebarVisibility", "Toggle Primary Side Bar") => "vs/workbench/browser/actions/layoutActions#toggleSideBar",
+        ("workbench.action.togglePanel", "Toggle Panel") => "vs/workbench/browser/parts/panel/panelActions#togglePanel",
+        ("workbench.action.toggleAuxiliaryBar", "Toggle Secondary Side Bar") => "vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions#toggleSecondarySideBar",
         ("editor.closeTestPeek", "Close") => "vs/workbench/contrib/testing/browser/testingOutputPeek#close",
         ("workbench.action.openSettingsJson", "Open Settings (JSON)") => "vs/workbench/contrib/preferences/browser/preferences.contribution#openSettingsJson",
         ("workbench.action.openGlobalKeybindingsFile", "Open Keyboard Shortcuts (JSON)") => "vs/workbench/contrib/preferences/browser/preferences.contribution#openGlobalKeybindingsFile",
