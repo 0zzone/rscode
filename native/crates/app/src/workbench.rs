@@ -1772,7 +1772,7 @@ impl Workbench {
             let active = view.is_some_and(|view| self.side_bar_view == view) && self.side_bar_visible();
             let drag_icon = self.codicon_svg(icon);
             let icon = if active { self.active_view_icon(icon) } else { self.inactive_view_icon(icon, self.activity_item_foreground("activity", command, window, cx)) };
-            let item = self.activity_composite_item(self.action_bar_item("activity", command, icon.id(command), cx), "activity", command, title, drag_icon, active, cx)
+            let item = self.activity_composite_item(self.action_bar_item("activity", command, icon.id(command), cx), "activity", command, title, view_containers::IconSvg::File(drag_icon), active, cx)
                 .debug_selector(move || command.to_owned())
                 .cursor_pointer()
                 .child(self.composite_hover(title, command, hover))
@@ -1859,7 +1859,7 @@ impl Workbench {
         let active = self.side_bar_view == SideBarView::Testing && self.side_bar_visible();
         let icon = if active { self.active_view_icon("beaker") } else { self.inactive_view_icon("beaker", self.activity_item_foreground("activity", "workbench.view.testing", window, cx)) };
         let command = "workbench.view.testing";
-        Some(self.activity_composite_item(self.action_bar_item("activity", command, icon.id(command), cx), "activity", command, "Testing", self.codicon_svg("beaker"), active, cx).debug_selector(move || command.to_owned()).cursor_pointer().child(self.composite_hover("Testing", command, hover)).on_click(cx.listener(move |workbench, event: &ClickEvent, window, cx| workbench.activity_item_clicked(active, command, event, window, cx))))
+        Some(self.activity_composite_item(self.action_bar_item("activity", command, icon.id(command), cx), "activity", command, "Testing", view_containers::IconSvg::File(self.codicon_svg("beaker")), active, cx).debug_selector(move || command.to_owned()).cursor_pointer().child(self.composite_hover("Testing", command, hover)).on_click(cx.listener(move |workbench, event: &ClickEvent, window, cx| workbench.activity_item_clicked(active, command, event, window, cx))))
     }
 
     /// The checked view: a 32px rounded indicator behind the icon (activityaction.css); High Contrast

@@ -246,6 +246,7 @@ impl Workbench {
         let removed = self.removed_view_containers(&containers);
         self.tree_views.views = contributed_views(extensions);
         self.tree_views.containers = containers;
+        self.load_raster_icons(cx);
         self.dispose_removed_view_commands();
         self.register_view_container_commands();
         let mut shown = Vec::new();
