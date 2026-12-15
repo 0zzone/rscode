@@ -36,6 +36,26 @@ fn explorer_panes(workbench: &gpui::Entity<Workbench>, cx: &mut VisualTestContex
 }
 
 #[gpui::test]
+fn view_customizations_reuse_the_parsed_maps_until_profile_storage_changes(cx: &mut TestAppContext) {
+    let profile = Arc::new(Mutex::new(Storage::in_memory()));
+    let (workbench, cx) = open(profile.clone(), cx);
+    let customizations = |cx: &mut VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.view_customizations());
+    let initial = customizations(cx);
+    assert!(Rc::ptr_eq(&initial, &customizations(cx)));
+
+    profile.lock().unwrap().set(VIEWS_CUSTOMIZATIONS_KEY, json!({ "viewContainerLocations": { SCM_CONTAINER: 2 }, "viewLocations": null }).to_string());
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.container_location(SCM_CONTAINER)), Part::AuxiliaryBar);
+    let imported = customizations(cx);
+    assert_eq!(imported["viewLocations"], json!({}));
+    assert!(Rc::ptr_eq(&imported, &customizations(cx)));
+
+    let next_profile = Arc::new(Mutex::new(Storage::in_memory()));
+    workbench.update(cx, |workbench, _| workbench.restore_profile_state(next_profile.clone(), next_profile));
+    assert_eq!(workbench.read_with(cx, |workbench, _| workbench.container_location(SCM_CONTAINER)), Part::SideBar);
+    assert_eq!(*customizations(cx), *initial);
+}
+
+#[gpui::test]
 fn move_view_lists_only_the_visible_views(cx: &mut TestAppContext) {
     let (workbench, cx) = open(Arc::new(Mutex::new(Storage::in_memory())), cx);
     // layoutActions.ts lists `visibleViewDescriptors`: Open Editors is hidden by default.

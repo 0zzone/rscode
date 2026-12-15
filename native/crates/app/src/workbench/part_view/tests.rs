@@ -7,7 +7,7 @@ use config::registry::Registry;
 use config::service::Settings;
 use config::workspace::Workspace;
 use exthost::scan::scan_extension;
-use gpui::{Modifiers, ScrollDelta, ScrollEvent, TestAppContext, VisualTestContext, point};
+use gpui::{Modifiers, MouseButton, ScrollDelta, ScrollEvent, TestAppContext, VisualTestContext, point, px};
 
 use crate::host_sync::HostSync;
 use crate::languages::Languages;
@@ -49,6 +49,43 @@ fn part_renders(workbench: &gpui::Entity<Workbench>, part: Part, cx: &mut Visual
 
 fn view_renders(workbench: &gpui::Entity<Workbench>, part: CachedPart, cx: &mut VisualTestContext) -> usize {
     workbench.read_with(cx, |workbench, cx| workbench.part_view_entity(part).expect("the part draws").read(cx).renders)
+}
+
+/// GridView's LeafNode::layout skips a view whose bounds did not change during a sash drag.
+#[gpui::test]
+fn a_side_bar_sash_drag_draws_only_the_parts_that_resize(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = explorer("sash", cx);
+    let side_bar = |cx: &mut VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.part_grid.grid.as_ref().unwrap().part_bounds(Part::SideBar).unwrap());
+    let [x, _, width, _] = side_bar(cx);
+    let sash = point(px(x + width + 2.), px(300.));
+    cx.simulate_mouse_move(sash, None, Modifiers::none());
+    cx.simulate_mouse_down(sash, MouseButton::Left, Modifiers::none());
+    cx.run_until_parked();
+    draw(cx);
+
+    let counts = |cx: &mut VisualTestContext| {
+        [CachedPart::Grid(Part::SideBar), CachedPart::Grid(Part::Editor), CachedPart::Grid(Part::ActivityBar), CachedPart::TitleBar, CachedPart::StatusBar].map(|part| view_renders(&workbench, part, cx))
+    };
+    let before = counts(cx);
+    let moved = sash + point(px(40.), px(0.));
+    cx.simulate_mouse_move(moved, MouseButton::Left, Modifiers::none());
+    cx.run_until_parked();
+    draw(cx);
+    assert_eq!(side_bar(cx)[2], width + 40.);
+    let after = counts(cx);
+    let [side_bar_draws, editor_draws, activity_bar, title_bar, status_bar] = std::array::from_fn(|i| after[i] - before[i]);
+    assert!(side_bar_draws > 0 && editor_draws > 0, "both sides of the sash draw again");
+    assert_eq!([activity_bar, title_bar, status_bar], [0; 3], "parts with unchanged bounds stay cached");
+
+    let same_width = moved + point(px(0.), px(5.));
+    cx.simulate_mouse_move(same_width, MouseButton::Left, Modifiers::none());
+    cx.run_until_parked();
+    draw(cx);
+    assert_eq!(side_bar(cx)[2], width + 40., "moving along the sash keeps the same width");
+    // The pointer can update the side bar's hover state independently of the split.
+    assert_eq!(counts(cx)[1..], after[1..], "the pointer does not redraw the rest of the window");
+    cx.simulate_mouse_up(same_width, MouseButton::Left, Modifiers::none());
+    let _ = std::fs::remove_dir_all(dir);
 }
 
 /// A frame with nothing changed reuses the side bar; a change of the workbench draws it again; a scroll of the
