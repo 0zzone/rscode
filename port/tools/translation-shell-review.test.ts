@@ -27,3 +27,26 @@ test('only Markdown links composed from placeholders are syntax', () => {
 	expect(welcome('[Open](command:workbench.action.files.openFolder)')).toBeUndefined();
 	expect(welcome('No folder is open')).toBeUndefined();
 });
+
+test('extension RPC identifiers and element selectors only apply in reviewed declarations', () => {
+	const tree = app + 'workbench/tree_view.rs';
+	expect(shellInvariant(tree, 'fetch_tree_children', '$getChildren')).toBe('extension host RPC method');
+	expect(shellInvariant(tree, 'fetch_tree_children', 'No children')).toBeUndefined();
+	expect(shellInvariant(tree, 'tree_row', '$getChildren')).toBeUndefined();
+	expect(shellInvariant(tree, 'tree_row', 'tree-row-{handle}')).toBeDefined();
+	expect(shellInvariant(tree, 'fetch_tree_children', 'tree-row-{handle}')).toBeUndefined();
+	expect(shellInvariant(tree, 'tree_row', 'Open {handle}')).toBeUndefined();
+});
+
+test('technical syntax does not exclude dialog text, status messages or nested markup', () => {
+	expect(shellInvariant(app + 'contextkey.rs', 'serialize', "{key} not in '{value_key}'")).toBeDefined();
+	expect(shellInvariant(app + 'shell_env.rs', 'shell_command', 'printf {mark}; env -0; printf {mark}')).toBeDefined();
+	expect(shellInvariant(app + 'shell_env.rs', 'shell_command', 'Unable to resolve your shell environment')).toBeUndefined();
+	const keyboard = app + 'workbench/keyboard.rs';
+	expect(shellInvariant(keyboard, 'finish_dispatch', '+ Invoking command {command}.')).toBeDefined();
+	expect(shellInvariant(keyboard, 'finish_dispatch', 'The key combination ({}, {}) is not a command.')).toBeUndefined();
+	const markup = app + 'workbench/markdown_document.rs';
+	expect(shellInvariant(markup, 'render_markdown_document', '<img{src} alt="{}"{title}>')).toBeDefined();
+	expect(shellInvariant(markup, 'render_markdown_document', '<img{src} alt="Missing image"{title}>')).toBeUndefined();
+	expect(shellInvariant(app + 'workbench/welcome_page.rs', 'welcome_recent_list', '\u00a0to start.')).toBeUndefined();
+});

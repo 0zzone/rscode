@@ -1,3 +1,5 @@
+import { extensionsInvariant } from './translation-extensions-review.ts';
+import { filesInvariant } from './translation-files-review.ts';
 import { editorInvariant } from './translation-editor-review.ts';
 import { shellInvariant } from './translation-shell-review.ts';
 import { terminalInvariant } from './translation-terminal-review.ts';
@@ -291,6 +293,8 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
 			// Match parser inputs by declaration so identical UI labels still need a lookup.
 			const invariant = invariantTables[surface + '/' + symbol]
+				?? extensionsInvariant(source.file, symbol, english)
+				?? filesInvariant(source.file, symbol, english)
 				?? editorInvariant(source.file, symbol, english)
 				?? shellInvariant(source.file, symbol, english)
 				?? terminalInvariant(source.file, symbol, english);
