@@ -153,6 +153,11 @@ fn arguments(template: &str, formatted: &str) -> Option<Vec<String>> {
     arguments.into_iter().collect()
 }
 
+/// src/vs/nls.ts `localize` and `_format`: substitute once after lookup. A path containing `{1}` stays literal.
+pub fn localize_args(key: &str, english: &str, arguments: &[&str]) -> String {
+    format(&localize_key(Some(key), english), arguments)
+}
+
 /// strings.ts `format`: each `{n}` of `message` replaced by argument n; one without an argument stays.
 fn format(message: &str, arguments: &[impl AsRef<str>]) -> String {
     let mut text = String::with_capacity(message.len());
