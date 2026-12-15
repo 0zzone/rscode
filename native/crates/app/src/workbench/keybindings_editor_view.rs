@@ -42,7 +42,14 @@ const ACTIONS_COLUMN_WIDTH: f32 = 40.;
 const COLUMN_WEIGHTS: [f32; 4] = [0.3, 0.2, 0.35, 0.15];
 /// `ColumnHeader.minimumSize` (tableWidget.ts) for a column without `minimumWidth`.
 const MIN_COLUMN_WIDTH: f32 = 120.;
-fn column_labels() -> [String; 4] { [crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#command"), "Command").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#keybinding"), "Keybinding").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#when"), "When").into_owned(), crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#source"), "Source").into_owned()] }
+fn column_labels() -> [String; 4] {
+    [
+        crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#command"), "Command").into_owned(),
+        crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#keybinding"), "Keybinding").into_owned(),
+        crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#when"), "When").into_owned(),
+        crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingsEditor#source"), "Source").into_owned(),
+    ]
+}
 /// `--vscode-sash-size`.
 pub(super) const SASH_SIZE: f32 = 4.;
 /// `workbench.sash.hoverDelay` default.
@@ -241,7 +248,13 @@ pub fn copied_entry(entry: &Entry) -> String {
     serde_json::to_string_pretty(&object).expect("a JSON object serializes")
 }
 
-fn conflict_message(existing: usize) -> Option<String> { match existing { 0 => None, 1 => Some(crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingWidgets#defineKeybinding.oneExists"), "1 existing command has this keybinding").into_owned()),count => Some(crate::nls::localize_args("vs/workbench/contrib/preferences/browser/keybindingWidgets#defineKeybinding.existing", "{0} existing commands have this keybinding", &[&count.to_string()])), } }
+fn conflict_message(existing: usize) -> Option<String> {
+    match existing {
+        0 => None,
+        1 => Some(crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/keybindingWidgets#defineKeybinding.oneExists"), "1 existing command has this keybinding").into_owned()),
+        count => Some(crate::nls::localize_args("vs/workbench/contrib/preferences/browser/keybindingWidgets#defineKeybinding.existing", "{0} existing commands have this keybinding", &[&count.to_string()])),
+    }
+}
 
 /// `onContextMenu`: the row's actions, enabled as its keybinding allows.
 pub fn context_menu_actions(entry: &Entry) -> Vec<MenuAction> {
@@ -945,12 +958,12 @@ impl Workbench {
         };
         let diff_actions: Vec<_> = diff_actions.into_iter().filter_map(|(order, action)| {
             let (title, command) = match order {
-                10. => ("Previous Change", "workbench.action.compareEditor.previousChange"),
-                11. => ("Next Change", "workbench.action.compareEditor.nextChange"),
-                16. => ("Reopen as Text", "workbench.action.reopenTextEditor"),
+                10. => (crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editor.contribution#navigate.prev.label"), "Previous Change").into_owned(), "workbench.action.compareEditor.previousChange"),
+                11. => (crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editor.contribution#navigate.next.label"), "Next Change").into_owned(), "workbench.action.compareEditor.nextChange"),
+                16. => (crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editor.contribution#reopenAsText"), "Reopen as Text").into_owned(), "workbench.action.reopenTextEditor"),
                 _ => return None,
             };
-            Some((order, title.to_string(), action.debug_selector(move || format!("modal-editor-action-{command}"))))
+            Some((order, title, action.debug_selector(move || format!("modal-editor-action-{command}"))))
         }).collect();
         let modal = div()
             .id("modal-editor")
@@ -1034,12 +1047,13 @@ impl Workbench {
             }))
             .map(|row| match header.resource {
                 Some(resource) => row.child(div().flex_1().min_w_0().flex().items_center().text_size(px(12.)).child(resource)),
-                None => row.child(self.icon(header.icon, 16., 16., foreground).mr(px(6.))).child(div().flex_1().text_size(px(12.)).font_weight(FontWeight::SEMIBOLD).truncate().child(match header.json_command {
- "workbench.action.openSettingsJson" => crate::nls::localize_key(Some("vs/workbench/services/preferences/common/preferencesEditorInput#settingsEditor2InputName"), "Settings").into_owned(),
- "workbench.action.openGlobalKeybindingsFile" => crate::nls::localize_key(Some("vs/workbench/services/preferences/browser/keybindingsEditorInput#keybindingsInputName"), "Keyboard Shortcuts").into_owned(),
- _ if header.title == "Profiles" => crate::nls::localize_key(Some("vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor#userDataProfiles"), "Profiles").into_owned(),
- _ => header.title.to_owned(),
- })),
+                None => row.child(self.icon(header.icon, 16., 16., foreground).mr(px(6.))).child(div().flex_1().text_size(px(12.)).font_weight(FontWeight::SEMIBOLD).truncate().child(match header.title {
+                    "Settings" => crate::nls::localize_key(Some("vs/workbench/services/preferences/common/preferencesEditorInput#settingsEditor2InputName"), "Settings").into_owned(),
+                    "Keyboard Shortcuts" => crate::nls::localize_key(Some("vs/workbench/services/preferences/browser/keybindingsEditorInput#keybindingsInputName"), "Keyboard Shortcuts").into_owned(),
+                    "Profiles" => crate::nls::localize_key(Some("vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor#userDataProfiles"), "Profiles").into_owned(),
+                    "Workspace Trust" => crate::nls::localize_key(Some("vs/workbench/services/workspaces/browser/workspaceTrustEditorInput#workspaceTrustEditorInputName"), "Workspace Trust").into_owned(),
+                    title => title.to_owned(),
+                })),
             })
             // `ModalEditorEditorTitle`, then a separator and `ModalEditorTitle`, 4px apart; the separator only
             // follows editor actions.
@@ -1047,7 +1061,12 @@ impl Workbench {
                 if !header.json_command.is_empty() {
                     // preferences.contribution.ts: Open Keyboard Shortcuts (JSON) has no order, the others order 1.
                     let order = if header.json_command == "workbench.action.openGlobalKeybindingsFile" { 0. } else { 1. };
-                    editor_actions.push((order, header.json_title.to_string(), action("go-to-file", header.json_title, header.json_command, header.json_args)));
+                    let title = match header.json_command {
+                        "workbench.action.openGlobalKeybindingsFile" => crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/preferences.contribution#openGlobalKeybindingsFile"), "Open Keyboard Shortcuts (JSON)").into_owned(),
+                        "workbench.action.openSettingsJson" => crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/preferences.contribution#openSettingsJson"), "Open Settings (JSON)").into_owned(),
+                        _ => header.json_title.to_owned(),
+                    };
+                    editor_actions.push((order, title, action("go-to-file", header.json_title, header.json_command, header.json_args)));
                 }
                 // menuService.ts compareMenuItems: by order, then by title.
                 editor_actions.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| crate::command_palette::locale_compare(&a.1, &b.1)));
@@ -1090,7 +1109,7 @@ impl Workbench {
             .when(open, |button| button.bg(self.color("toolbar.activeBackground")))
             .cursor_pointer()
             .hover(|button| button.bg(self.color("toolbar.hoverBackground")))
-            .child(self.hover_target("modal-editor-more-hover", super::hover::HoverContent::Text("More Actions...".into()), super::hover::HoverOptions::mouse()))
+            .child(self.hover_target("modal-editor-more-hover", super::hover::HoverContent::Text(crate::nls::localize_key(Some("vs/base/browser/ui/toolbar/toolbar#moreActions"), "More Actions...").into_owned()), super::hover::HoverOptions::mouse()))
             .on_mouse_down(MouseButton::Left, cx.listener(move |workbench, _: &gpui::MouseDownEvent, window, cx| {
                 cx.stop_propagation();
                 workbench.show_context_menu_actions(secondary.clone(), &context, bounds.get(), args.clone(), window, cx);
