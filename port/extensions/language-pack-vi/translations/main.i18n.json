@@ -35,30 +35,54 @@
 			"date.fromNow.days.singular.ago": "{0} ngày trước",
 			"date.fromNow.hours.plural": "{0} giờ",
 			"date.fromNow.hours.plural.ago": "{0} giờ trước",
+			"date.fromNow.hours.plural.ago.fullWord": "{0} giờ trước",
+			"date.fromNow.hours.plural.fullWord": "{0} giờ",
 			"date.fromNow.hours.singular": "{0} giờ",
 			"date.fromNow.hours.singular.ago": "{0} giờ trước",
+			"date.fromNow.hours.singular.ago.fullWord": "{0} giờ trước",
+			"date.fromNow.hours.singular.fullWord": "{0} giờ",
 			"date.fromNow.in": "sau {0}",
 			"date.fromNow.minutes.plural": "{0} phút",
 			"date.fromNow.minutes.plural.ago": "{0} phút trước",
+			"date.fromNow.minutes.plural.ago.fullWord": "{0} phút trước",
+			"date.fromNow.minutes.plural.fullWord": "{0} phút",
 			"date.fromNow.minutes.singular": "{0} phút",
 			"date.fromNow.minutes.singular.ago": "{0} phút trước",
+			"date.fromNow.minutes.singular.ago.fullWord": "{0} phút trước",
+			"date.fromNow.minutes.singular.fullWord": "{0} phút",
 			"date.fromNow.months.plural": "{0} tháng",
 			"date.fromNow.months.plural.ago": "{0} tháng trước",
+			"date.fromNow.months.plural.ago.fullWord": "{0} tháng trước",
+			"date.fromNow.months.plural.fullWord": "{0} tháng",
 			"date.fromNow.months.singular": "{0} tháng",
 			"date.fromNow.months.singular.ago": "{0} tháng trước",
+			"date.fromNow.months.singular.ago.fullWord": "{0} tháng trước",
+			"date.fromNow.months.singular.fullWord": "{0} tháng",
 			"date.fromNow.now": "bây giờ",
 			"date.fromNow.seconds.plural": "{0} giây",
 			"date.fromNow.seconds.plural.ago": "{0} giây trước",
+			"date.fromNow.seconds.plural.ago.fullWord": "{0} giây trước",
+			"date.fromNow.seconds.plural.fullWord": "{0} giây",
 			"date.fromNow.seconds.singular": "{0} giây",
 			"date.fromNow.seconds.singular.ago": "{0} giây trước",
+			"date.fromNow.seconds.singular.ago.fullWord": "{0} giây trước",
+			"date.fromNow.seconds.singular.fullWord": "{0} giây",
 			"date.fromNow.weeks.plural": "{0} tuần",
 			"date.fromNow.weeks.plural.ago": "{0} tuần trước",
+			"date.fromNow.weeks.plural.ago.fullWord": "{0} tuần trước",
+			"date.fromNow.weeks.plural.fullWord": "{0} tuần",
 			"date.fromNow.weeks.singular": "{0} tuần",
 			"date.fromNow.weeks.singular.ago": "{0} tuần trước",
+			"date.fromNow.weeks.singular.ago.fullWord": "{0} tuần trước",
+			"date.fromNow.weeks.singular.fullWord": "{0} tuần",
 			"date.fromNow.years.plural": "{0} năm",
 			"date.fromNow.years.plural.ago": "{0} năm trước",
+			"date.fromNow.years.plural.ago.fullWord": "{0} năm trước",
+			"date.fromNow.years.plural.fullWord": "{0} năm",
 			"date.fromNow.years.singular": "{0} năm",
 			"date.fromNow.years.singular.ago": "{0} năm trước",
+			"date.fromNow.years.singular.ago.fullWord": "{0} năm trước",
+			"date.fromNow.years.singular.fullWord": "{0} năm",
 			"duration.d": "{0} ngày",
 			"duration.h": "{0} giờ",
 			"duration.m": "{0} phút",
@@ -774,8 +798,22 @@
 			"pasteAs": "Dán dưới dạng...",
 			"pasteAsText": "Dán dưới dạng văn bản"
 		},
+		"vs/editor/contrib/dropOrPasteInto/browser/copyPasteController": {
+			"noPreferences": "trống",
+			"pasteAsError": "Không tìm thấy thao tác dán nào cho '{0}'",
+			"pasteAsPickerPlaceholder": "Chọn thao tác dán",
+			"pasteIntoEditorProgress": "Đang xử lý thao tác dán. Bấm để hủy và dán theo cách thông thường",
+			"postPasteWidgetTitle": "Hiện tùy chọn dán..."
+		},
+		"vs/editor/contrib/dropOrPasteInto/browser/defaultProviders": {
+			"text.label": "Chèn văn bản thuần túy"
+		},
 		"vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController": {
-			"dropIntoEditorProgress": "Đang xử lý thao tác thả. Bấm để hủy"
+			"dropIntoEditorProgress": "Đang xử lý thao tác thả. Bấm để hủy",
+			"postDropWidgetTitle": "Hiện tùy chọn thả..."
+		},
+		"vs/editor/contrib/dropOrPasteInto/browser/postEditWidget": {
+			"applyError": "Lỗi khi áp dụng chỉnh sửa '{0}':\n{1}"
 		},
 		"vs/editor/contrib/find/browser/findController": {
 			"findMatchAction.goToMatch": "Đi tới kết quả...",
@@ -1140,11 +1178,23 @@
 		"vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter": {
 			"action.unicodeHighlight.disableHighlightingInComments": "Tắt tô sáng ký tự trong chú thích",
 			"action.unicodeHighlight.disableHighlightingInStrings": "Tắt tô sáng ký tự trong chuỗi",
+			"action.unicodeHighlight.disableHighlightingOfAmbiguousCharacters": "Tắt tô sáng các ký tự dễ nhầm lẫn",
+			"action.unicodeHighlight.disableHighlightingOfInvisibleCharacters": "Tắt tô sáng các ký tự vô hình",
+			"action.unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters": "Tắt tô sáng các ký tự ngoài bộ ASCII cơ bản",
+			"unicodeHighlight.allowCommonCharactersInLanguage": "Cho phép các ký tự Unicode phổ biến hơn trong ngôn ngữ \"{0}\".",
 			"unicodeHighlight.characterIsAmbiguous": "Ký tự {0} có thể bị nhầm với ký tự {1} thường gặp hơn trong mã nguồn.",
 			"unicodeHighlight.characterIsAmbiguousASCII": "Ký tự {0} có thể bị nhầm với ký tự ASCII {1} thường gặp hơn trong mã nguồn.",
 			"unicodeHighlight.characterIsInvisible": "Ký tự {0} là ký tự vô hình.",
 			"unicodeHighlight.characterIsNonBasicAscii": "Ký tự {0} không thuộc bộ ký tự ASCII cơ bản.",
-			"unicodeHighlight.configureUnicodeHighlightOptions": "Cấu hình tùy chọn tô sáng Unicode"
+			"unicodeHighlight.configureUnicodeHighlightOptions": "Cấu hình tùy chọn tô sáng Unicode",
+			"unicodeHighlight.disableHighlightingOfAmbiguousCharacters.shortLabel": "Tắt tô sáng ký tự dễ nhầm lẫn",
+			"unicodeHighlight.disableHighlightingOfInvisibleCharacters.shortLabel": "Tắt tô sáng ký tự vô hình",
+			"unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters.shortLabel": "Tắt tô sáng ký tự ngoài ASCII",
+			"unicodeHighlight.excludeCharFromBeingHighlighted": "Không tô sáng {0}",
+			"unicodeHighlight.excludeInvisibleCharFromBeingHighlighted": "Không tô sáng {0} (ký tự vô hình)",
+			"unicodeHighlighting.thisDocumentHasManyAmbiguousUnicodeCharacters": "Tài liệu này chứa nhiều ký tự Unicode dễ nhầm lẫn",
+			"unicodeHighlighting.thisDocumentHasManyInvisibleUnicodeCharacters": "Tài liệu này chứa nhiều ký tự Unicode vô hình",
+			"unicodeHighlighting.thisDocumentHasManyNonBasicAsciiUnicodeCharacters": "Tài liệu này chứa nhiều ký tự Unicode ngoài bộ ASCII cơ bản"
 		},
 		"vs/platform/accessibilitySignal/browser/accessibilitySignalService": {
 			"accessibility.signals.chatEditModifiedFile": "Đã sửa tệp theo đề xuất trong cuộc trò chuyện",
@@ -1232,6 +1282,24 @@
 		"vs/platform/chat/common/sessionArchiveActions": {
 			"chatSession.markAllAsDone": "Đánh dấu tất cả là đã xong"
 		},
+		"vs/platform/contextkey/common/contextkey": {
+			"contextkey.parser.error.closingParenthesis": "dấu ngoặc đơn đóng ')'",
+			"contextkey.parser.error.emptyString": "Biểu thức khóa ngữ cảnh trống",
+			"contextkey.parser.error.emptyString.hint": "Bạn quên nhập biểu thức? Bạn cũng có thể nhập 'false' hoặc 'true' để kết quả luôn là sai hoặc đúng tương ứng.",
+			"contextkey.parser.error.expectedButGot": "Cần có: {0}\nĐã nhận: '{1}'.",
+			"contextkey.parser.error.noInAfterNot": "'in' sau 'not'.",
+			"contextkey.parser.error.unexpectedEOF": "Biểu thức kết thúc đột ngột",
+			"contextkey.parser.error.unexpectedEOF.hint": "Bạn quên nhập khóa ngữ cảnh?",
+			"contextkey.parser.error.unexpectedToken": "Token không mong đợi",
+			"contextkey.parser.error.unexpectedToken.hint": "Bạn quên đặt && hoặc || trước token?"
+		},
+		"vs/platform/contextkey/common/scanner": {
+			"contextkey.scanner.hint.didYouForgetToEscapeSlash": "Bạn quên thêm ký tự thoát cho dấu '/' (gạch chéo)? Hãy đặt hai dấu gạch chéo ngược trước dấu này, ví dụ: '\\\\/'.",
+			"contextkey.scanner.hint.didYouForgetToOpenOrCloseQuote": "Bạn quên mở hoặc đóng dấu nháy?",
+			"contextkey.scanner.hint.didYouMean1": "Ý bạn là {0}?",
+			"contextkey.scanner.hint.didYouMean2": "Ý bạn là {0} hay {1}?",
+			"contextkey.scanner.hint.didYouMean3": "Ý bạn là {0}, {1} hay {2}?"
+		},
 		"vs/platform/dialogs/common/dialogs": {
 			"cancelButton": "Hủy",
 			"moreFile": "...còn 1 tệp chưa hiển thị",
@@ -1249,14 +1317,29 @@
 			"openWorkspace": "&&Mở",
 			"openWorkspaceTitle": "Mở không gian làm việc từ tệp"
 		},
+		"vs/platform/extensionManagement/common/abstractExtensionManagementService": {
+			"incompatible platform": "Tiện ích mở rộng '{0}' không có trên {1} cho nền tảng {2}.",
+			"notFoundCompatibleDependency": "Không thể cài đặt tiện ích mở rộng '{0}' vì tiện ích này không tương thích với phiên bản {1} hiện tại (phiên bản {2}).",
+			"notFoundReleaseExtension": "Không thể cài đặt bản phát hành của tiện ích mở rộng '{0}' vì tiện ích này chưa có bản phát hành."
+		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Tiện ích mở rộng",
 			"extensions.allowed": "Chỉ định danh sách tiện ích mở rộng được phép sử dụng. Việc hạn chế các tiện ích mở rộng chưa được phê duyệt giúp duy trì môi trường phát triển an toàn và nhất quán. Xem phần [Cấu hình tiện ích mở rộng được phép](https://aka.ms/vscode/enterprise/extensions/allowed) để biết cách thiết lập.",
 			"preferences": "Tùy chọn"
 		},
+		"vs/platform/extensionManagement/common/extensionManagementCLI": {
+			"notInstalled": "Chưa cài đặt tiện ích mở rộng '{0}'."
+		},
+		"vs/platform/extensionManagement/common/extensionManagementUtil": {
+			"blocked by marketplace": "Chợ tiện ích đã chặn tiện ích mở rộng này. Bạn không được sử dụng tiện ích này."
+		},
+		"vs/platform/extensionManagement/node/extensionManagementService": {
+			"signature verification failed": "Không xác minh được chữ ký do lỗi '{0}'."
+		},
 		"vs/platform/files/common/fileService": {
 			"err.read": "Không thể đọc tệp '{0}' ({1})",
-			"err.write": "Không thể ghi tệp '{0}' ({1})"
+			"err.write": "Không thể ghi tệp '{0}' ({1})",
+			"unableToMoveCopyError3": "Không thể di chuyển/sao chép '{0}' vì '{1}' đã tồn tại ở đích."
 		},
 		"vs/platform/files/common/files": {
 			"sizeB": "{0}B",
@@ -1471,6 +1554,9 @@
 			"confirmClearDetail": "Không thể hoàn tác thao tác này!",
 			"confirmClearRecentsMessage": "Bạn có muốn xóa toàn bộ danh sách tệp và không gian làm việc đã mở gần đây không?"
 		},
+		"vs/workbench/api/browser/mainThreadCustomEditors": {
+			"vetoExtHostRestart": "Trình soạn thảo do tiện ích mở rộng cung cấp cho '{0}' vẫn đang mở và sẽ bị đóng nếu bạn tiếp tục."
+		},
 		"vs/workbench/api/browser/mainThreadExtensionService": {
 			"disabledDep": "Không thể kích hoạt tiện ích mở rộng '{0}' vì tiện ích này phụ thuộc vào '{1}' đang bị tắt. Bạn có muốn bật tiện ích đó và tải lại cửa sổ không?",
 			"disabledDepNoAction": "Không thể kích hoạt tiện ích mở rộng '{0}' vì tiện ích này phụ thuộc vào '{1}' đang bị tắt.",
@@ -1525,6 +1611,39 @@
 			"folderStatusMessageAddSingleFolder": "Tiện ích mở rộng '{0}' đã thêm 1 thư mục vào không gian làm việc",
 			"folderStatusMessageRemoveMultipleFolders": "Tiện ích mở rộng '{0}' đã xóa {1} thư mục khỏi không gian làm việc",
 			"folderStatusMessageRemoveSingleFolder": "Tiện ích mở rộng '{0}' đã xóa 1 thư mục khỏi không gian làm việc"
+		},
+		"vs/workbench/api/browser/viewsExtensionPoint": {
+			"view container id": "ID",
+			"view container location": "Vị trí",
+			"view container title": "Tiêu đề",
+			"view id": "ID",
+			"view name title": "Tên",
+			"views": "Chế độ xem",
+			"viewsContainers": "Vùng chứa chế độ xem"
+		},
+		"vs/workbench/api/common/configurationExtensionPoint": {
+			"default": "Mặc định",
+			"default override value": "Giá trị ghi đè",
+			"description": "Mô tả",
+			"language": "Ngôn ngữ",
+			"setting": "Cài đặt",
+			"setting name": "ID",
+			"settings": "Cài đặt",
+			"settings default overrides": "Giá trị ghi đè mặc định của cài đặt"
+		},
+		"vs/workbench/api/common/jsonValidationExtensionPoint": {
+			"fileMatch": "Mẫu khớp tệp",
+			"invalid.fileMatch": "Phải khai báo 'configuration.jsonValidation.fileMatch' dưới dạng chuỗi hoặc mảng chuỗi.",
+			"invalid.jsonValidation": "'configuration.jsonValidation' phải là một mảng",
+			"invalid.jsonValidationRegistry": "'configuration.jsonValidationRegistry' phải là một mảng",
+			"invalid.jsonValidationRegistry.path": "`contributes.{0}.url` ({1}) phải nằm trong thư mục của tiện ích mở rộng ({2}). Nếu không, tiện ích mở rộng có thể không hoạt động khi chuyển sang môi trường khác.",
+			"invalid.jsonValidationRegistry.schema": "'configuration.jsonValidationRegistry.url' phải là URI tuyệt đối hoặc bắt đầu bằng './' để tham chiếu đến sổ đăng ký nằm trong tiện ích mở rộng.",
+			"invalid.jsonValidationRegistry.url": "'configuration.jsonValidationRegistry.url' phải là URI hoặc đường dẫn tương đối",
+			"invalid.path.1": "`contributes.{0}.url` ({1}) phải nằm trong thư mục của tiện ích mở rộng ({2}). Nếu không, tiện ích mở rộng có thể không hoạt động khi chuyển sang môi trường khác.",
+			"invalid.url": "'configuration.jsonValidation.url' phải là URL hoặc đường dẫn tương đối",
+			"invalid.url.schema": "'configuration.jsonValidation.url' phải là URL tuyệt đối hoặc bắt đầu bằng './' để tham chiếu đến lược đồ nằm trong tiện ích mở rộng.",
+			"jsonValidation": "Xác thực JSON",
+			"schema": "Lược đồ"
 		},
 		"vs/workbench/browser/actions/developerActions": {
 			"inspect context keys": "Kiểm tra khóa ngữ cảnh",
@@ -1715,6 +1834,9 @@
 			"addFolderToWorkspace": "Thêm thư mục vào không gian làm việc...",
 			"addFolderToWorkspaceTitle": "Thêm thư mục vào không gian làm việc",
 			"workspaceFolderPickerPlaceholder": "Chọn thư mục trong không gian làm việc"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomization": {
+			"appearance": "Giao diện"
 		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
 			"activity bar position": "Vị trí thanh hoạt động",
@@ -2639,6 +2761,16 @@
 			"zenMode.silentNotifications": "Bật chế độ không làm phiền cho thông báo khi ở chế độ Zen. Khi bật, chỉ thông báo lỗi mới hiện lên.",
 			"zenModeConfigurationTitle": "Chế độ Zen"
 		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Xanh dương",
+			"appearanceColor.cyan": "Xanh lơ",
+			"appearanceColor.gray": "Xám",
+			"appearanceColor.green": "Xanh lá",
+			"appearanceColor.magenta": "Đỏ tím",
+			"appearanceColor.red": "Đỏ",
+			"appearanceColor.white": "Trắng",
+			"appearanceColor.yellow": "Vàng"
+		},
 		"vs/workbench/common/configuration": {
 			"applicationConfigurationTitle": "Ứng dụng",
 			"newWindowProfile": "Hồ sơ dùng khi mở cửa sổ mới. Nếu chỉ định tên hồ sơ, cửa sổ mới sẽ dùng hồ sơ đó. Nếu không, cửa sổ mới sẽ dùng hồ sơ của cửa sổ hiện hoạt hoặc hồ sơ mặc định nếu không có cửa sổ hiện hoạt.",
@@ -2824,6 +2956,12 @@
 		"vs/workbench/contrib/authentication/browser/actions/manageTrustedMcpServersForAccountAction": {
 			"accounts": "Tài khoản",
 			"manageTrustedMcpServersForAccount": "Quản lý máy chủ MCP tin cậy cho tài khoản"
+		},
+		"vs/workbench/contrib/authentication/browser/authentication.contribution": {
+			"authentication": "Xác thực",
+			"authenticationMcpAuthorizationServers": "Máy chủ ủy quyền MCP",
+			"authenticationid": "ID",
+			"authenticationlabel": "Nhãn"
 		},
 		"vs/workbench/contrib/browserView/electron-browser/browserEditor": {
 			"browserCategory": "Trình duyệt"
@@ -3470,6 +3608,15 @@
 		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
 			"builtinProviderDisplayName": "Tích hợp sẵn"
 		},
+		"vs/workbench/contrib/customEditor/common/customTextEditorModel": {
+			"vetoExtHostRestart": "Trình soạn thảo văn bản do tiện ích mở rộng cung cấp cho '{0}' vẫn đang mở và sẽ bị đóng nếu bạn tiếp tục."
+		},
+		"vs/workbench/contrib/customEditor/common/extensionPoint": {
+			"customEditors": "Trình soạn thảo tùy chỉnh",
+			"customEditors filenamePattern": "Mẫu tên tệp",
+			"customEditors priority": "Mức ưu tiên",
+			"customEditors view type": "Loại chế độ xem"
+		},
 		"vs/workbench/contrib/debug/browser/baseDebugView": {
 			"debug.lazyButton.tooltip": "Bấm để mở rộng"
 		},
@@ -3734,6 +3881,7 @@
 		},
 		"vs/workbench/contrib/debug/browser/debugService": {
 			"1activeSession": "1 phiên đang hoạt động",
+			"active debug session": "Một phiên gỡ lỗi vẫn đang chạy và sẽ kết thúc nếu bạn tiếp tục.",
 			"active debug session removing folder": "Một phiên gỡ lỗi đang chạy.",
 			"compoundMustHaveConfigurations": "Cấu hình kết hợp phải có thuộc tính \"configurations\" để khởi chạy nhiều cấu hình.",
 			"configMissing": "Thiếu cấu hình '{0}' trong 'launch.json'.",
@@ -3816,6 +3964,11 @@
 			"paused": "Đã tạm dừng",
 			"running": "Đang chạy"
 		},
+		"vs/workbench/contrib/debug/common/debugSchemas": {
+			"debugger name": "Tên",
+			"debugger type": "Loại",
+			"debuggers": "Trình gỡ lỗi"
+		},
 		"vs/workbench/contrib/debug/common/debugSource": {
 			"unknownSource": "Không rõ nguồn"
 		},
@@ -3826,6 +3979,10 @@
 		},
 		"vs/workbench/contrib/debug/common/disassemblyViewInput": {
 			"disassemblyInputName": "Mã hợp ngữ"
+		},
+		"vs/workbench/contrib/dropOrPasteInto/browser/commands": {
+			"configureDefaultDrop.label": "Cấu hình thao tác thả ưu tiên...",
+			"configureDefaultPaste.label": "Cấu hình thao tác dán ưu tiên..."
 		},
 		"vs/workbench/contrib/dropOrPasteInto/browser/configurationSchema": {
 			"dropPreferredDescription": "Chọn kiểu chỉnh sửa ưu tiên khi thả nội dung.\n\nĐây là danh sách các kiểu chỉnh sửa theo thứ tự ưu tiên. Thao tác chỉnh sửa khả dụng đầu tiên thuộc kiểu được ưu tiên sẽ được dùng.",
@@ -3843,18 +4000,66 @@
 		"vs/workbench/contrib/extensions/browser/abstractRuntimeExtensionsEditor": {
 			"showRuntimeExtensions": "Hiển thị tiện ích mở rộng đang chạy"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionEditor": {
+			"Changelog title": "Nhật ký thay đổi",
+			"Install Info": "Cài đặt",
+			"Marketplace": "Chợ tiện ích",
+			"Marketplace Info": "Chợ tiện ích",
+			"Readme title": "Tệp README",
+			"Version": "Phiên bản",
+			"builtin": "Tích hợp sẵn",
+			"categories": "Danh mục",
+			"changelog": "Nhật ký thay đổi",
+			"details": "Chi tiết",
+			"features": "Tính năng",
+			"id": "Mã định danh",
+			"last released": "Phát hành lần cuối",
+			"last updated": "Cập nhật lần cuối",
+			"license": "Giấy phép",
+			"noChangelog": "Không có nhật ký thay đổi.",
+			"noReadme": "Không có tệp README.",
+			"other": "Cục bộ",
+			"published": "Đã phát hành",
+			"repository": "Kho lưu trữ",
+			"resources": "Tài nguyên",
+			"size": "Kích thước",
+			"source": "Nguồn",
+			"vsix": "VSIX"
+		},
 		"vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant": {
 			"restartExtensionHost.reason": "Đang thay đổi độ tin cậy của không gian làm việc"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionFeaturesTab": {
+			"activation": "Kích hoạt",
+			"messaages": "Thông báo ({0})",
+			"noFeatures": "Tiện ích mở rộng này không cung cấp tính năng nào.",
+			"runtime": "Trạng thái khi chạy",
+			"uncaught errors": "Lỗi chưa được xử lý ({0})"
+		},
+		"vs/workbench/contrib/extensions/browser/extensionRecommendationNotificationService": {
+			"donotShowAgain": "Không hiện lại cho kho lưu trữ này",
+			"extensionFromPublisher": "tiện ích mở rộng '{0}' của {1}",
+			"extensionsFromMultiplePublishers": "các tiện ích mở rộng của {0}, {1} và các nhà phát hành khác",
+			"extensionsFromPublisher": "các tiện ích mở rộng của {0}",
+			"extensionsFromPublishers": "các tiện ích mở rộng của {0} và {1}",
+			"install": "Cài đặt",
+			"recommended": "Bạn có muốn cài đặt {0} được đề xuất cho {1} không?",
+			"show recommendations": "Hiện đề xuất",
+			"this repository": "kho lưu trữ này"
+		},
 		"vs/workbench/contrib/extensions/browser/extensions.contribution": {
 			"InstallFromVSIX": "Cài đặt từ VSIX...",
+			"InstallVSIXAction.successNoReload": "Đã cài đặt xong tiện ích mở rộng.",
+			"InstallVSIXs.successNoReload": "Đã cài đặt xong các tiện ích mở rộng.",
 			"autoRestart": "Tự khởi động lại tiện ích mở rộng sau khi cập nhật nếu cửa sổ không có tiêu điểm. Bạn có thể mất dữ liệu nếu đang mở sổ tay hoặc trình soạn thảo tùy chỉnh.",
+			"builtin filter": "Tích hợp sẵn",
 			"checkForUpdates": "Kiểm tra bản cập nhật tiện ích mở rộng",
 			"clearExtensionsSearchResults": "Xóa kết quả tìm kiếm tiện ích mở rộng",
 			"disableAll": "Vô hiệu hóa tất cả tiện ích mở rộng đã cài đặt",
 			"disableAllWorkspace": "Vô hiệu hóa tất cả tiện ích mở rộng đã cài đặt cho không gian làm việc này",
 			"disableAutoUpdate": "Tắt tự động cập nhật cho tiện ích mở rộng",
 			"disablePreRleaseLabel": "Chuyển sang bản phát hành chính thức",
+			"disabled filter": "Đã vô hiệu hóa",
 			"download VSIX": "Tải VSIX xuống",
 			"download pre-release": "Tải VSIX bản thử nghiệm xuống",
 			"download specific version": "Tải VSIX của phiên bản cụ thể xuống...",
@@ -3862,6 +4067,8 @@
 			"enableAllWorkspace": "Bật tất cả tiện ích mở rộng cho không gian làm việc này",
 			"enableAutoUpdate": "Bật tự động cập nhật cho tiện ích mở rộng",
 			"enablePreRleaseLabel": "Chuyển sang bản phát hành thử nghiệm",
+			"enabled filter": "Đã bật",
+			"extension updates filter": "Bản cập nhật",
 			"extensionUpdates": "Hiển thị bản cập nhật tiện ích mở rộng",
 			"extensions": "Tiện ích mở rộng",
 			"extensions.affinity": "Cấu hình tiện ích mở rộng để chạy trong một tiến trình máy chủ tiện ích mở rộng khác.",
@@ -3886,14 +4093,24 @@
 			"extensionsWebWorker.auto": "Khởi chạy máy chủ tiện ích mở rộng Web Worker khi một tiện ích mở rộng web cần đến.",
 			"extensionsWebWorker.false": "Không bao giờ khởi chạy máy chủ tiện ích mở rộng Web Worker.",
 			"extensionsWebWorker.true": "Luôn khởi chạy máy chủ tiện ích mở rộng Web Worker.",
+			"featured filter": "Nổi bật",
+			"filter by category": "Danh mục",
 			"focusExtensions": "Chuyển tiêu điểm đến khung nhìn Tiện ích mở rộng",
 			"handleUriConfirmedExtensions": "Không yêu cầu xác nhận khi tiện ích mở rộng có trong danh sách này xử lý URI.",
 			"install": "Cài đặt",
+			"installButton": "&&Cài đặt",
 			"installExtensionFromLocation": "Cài đặt tiện ích mở rộng từ vị trí...",
 			"installExtensions": "Cài đặt tiện ích mở rộng",
+			"installFromVSIX": "Cài đặt từ VSIX",
+			"installed filter": "Đã cài đặt",
 			"installedExtensions": "Hiển thị tiện ích mở rộng đã cài đặt",
 			"miPreferencesExtensions": "Tiện &&ích mở rộng",
 			"miViewExtensions": "Tiện &&ích mở rộng",
+			"most popular filter": "Phổ biến nhất",
+			"most popular recommended": "Được đề xuất",
+			"noUpdatesAvailable": "Tất cả tiện ích mở rộng đều đã được cập nhật.",
+			"notFound": "Không tìm thấy tiện ích mở rộng '{0}'.",
+			"recently published filter": "Mới phát hành",
 			"recentlyPublishedExtensions": "Hiển thị tiện ích mở rộng mới phát hành",
 			"refreshExtension": "Làm mới",
 			"showBuiltInExtensions": "Hiển thị tiện ích mở rộng tích hợp sẵn",
@@ -3906,6 +4123,14 @@
 			"showRecommendedExtensions": "Hiển thị tiện ích mở rộng được đề xuất",
 			"showRecommendedKeymapExtensionsShort": "Sơ đồ phím",
 			"showWorkspaceUnsupportedExtensions": "Hiển thị tiện ích mở rộng không được không gian làm việc hỗ trợ",
+			"sort by installs": "Số lượt cài đặt",
+			"sort by name": "Tên",
+			"sort by published date": "Ngày phát hành",
+			"sort by rating": "Điểm đánh giá",
+			"sort by update date": "Ngày cập nhật",
+			"sorty by": "Sắp xếp theo",
+			"trustedPublishers": "Quản lý nhà phát hành tiện ích mở rộng đáng tin cậy",
+			"trustedPublishersPlaceholder": "Chọn nhà phát hành bạn tin cậy",
 			"updateAll": "Cập nhật tất cả tiện ích mở rộng",
 			"workbench.extensions.action.addExtensionToWorkspaceRecommendations": "Thêm vào danh sách đề xuất của không gian làm việc",
 			"workbench.extensions.action.addToWorkspaceFolderIgnoredRecommendations": "Thêm tiện ích mở rộng vào danh sách đề xuất bị bỏ qua của thư mục không gian làm việc",
@@ -3918,20 +4143,55 @@
 			"workbench.extensions.action.manageTrustedPublishers": "Quản lý nhà phát hành tiện ích mở rộng đáng tin cậy",
 			"workbench.extensions.action.removeExtensionFromWorkspaceRecommendations": "Xóa khỏi danh sách đề xuất của không gian làm việc",
 			"workbench.extensions.action.toggleApplyToAllProfiles": "Áp dụng tiện ích mở rộng cho tất cả hồ sơ",
-			"workbench.extensions.action.undoIgnoredRecommendation": "Hoàn tác bỏ qua đề xuất"
+			"workbench.extensions.action.undoIgnoredRecommendation": "Hoàn tác bỏ qua đề xuất",
+			"workbench.extensions.search.description": "Tìm một tiện ích mở rộng cụ thể",
+			"workspace unsupported filter": "Không hỗ trợ không gian làm việc này"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsActions": {
+			"OpenExtensionsFile.failed": "Không thể tạo tệp 'extensions.json' trong thư mục '.vscode' ({0}).",
+			"Uninstalling": "Đang gỡ cài đặt",
+			"builtin": "Không thể gỡ cài đặt tiện ích mở rộng '{0}' vì đây là tiện ích mở rộng tích hợp sẵn",
 			"configureWorkspaceFolderRecommendedExtensions": "Cấu hình tiện ích mở rộng được đề xuất (Thư mục không gian làm việc)",
 			"configureWorkspaceRecommendedExtensions": "Cấu hình tiện ích mở rộng được đề xuất (Không gian làm việc)",
+			"current": "hiện tại",
+			"disableForWorkspaceAction": "Vô hiệu hóa (Không gian làm việc)",
+			"disableGloballyAction": "Vô hiệu hóa",
+			"enableAutoUpdateLabel": "Tự động cập nhật",
+			"enableForWorkspaceAction": "Bật (Không gian làm việc)",
+			"enableGloballyAction": "Bật",
 			"id required": "Cần có ID tiện ích mở rộng.",
+			"install": "Cài đặt",
 			"install another version": "Cài đặt phiên bản cụ thể...",
+			"install anyway": "Vẫn cài đặt",
+			"install pre-release": "Cài đặt bản thử nghiệm",
+			"install pre-release version": "Cài đặt phiên bản thử nghiệm",
 			"install previous version": "Cài đặt phiên bản cụ thể của tiện ích mở rộng...",
+			"install release version": "Cài đặt bản phát hành chính thức",
+			"installing": "Đang cài đặt",
+			"no versions": "Tiện ích mở rộng này không có phiên bản nào khác.",
+			"not signed": "Tiện ích mở rộng '{0}' có nguồn gốc không xác định. Bạn có chắc chắn muốn cài đặt không?",
+			"not signed detail": "Tiện ích mở rộng chưa được ký.",
+			"notInstalled": "Chưa cài đặt tiện ích mở rộng '{0}'. Hãy dùng ID đầy đủ của tiện ích mở rộng, bao gồm cả nhà phát hành, ví dụ: ms-dotnettools.csharp.",
+			"pre-release": "bản thử nghiệm",
+			"restart extensions": "Khởi động lại tiện ích mở rộng",
+			"select color theme": "Chọn chủ đề màu",
+			"select file icon theme": "Chọn chủ đề biểu tượng tệp",
+			"select product icon theme": "Chọn chủ đề biểu tượng sản phẩm",
+			"selectVersion": "Chọn phiên bản để cài đặt",
 			"toggleAutoUpdatesForPublisherLabel": "Tự động cập nhật (theo nhà phát hành)",
+			"uninstallAction": "Gỡ cài đặt",
+			"update": "Cập nhật",
+			"update to": "Cập nhật lên v{0}",
 			"workbench.extensions.action.setColorTheme": "Đặt chủ đề màu",
 			"workbench.extensions.action.setFileIconTheme": "Đặt chủ đề biểu tượng tệp",
 			"workbench.extensions.action.setProductIconTheme": "Đặt chủ đề biểu tượng sản phẩm"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsCopyActions": {
+			"extensionInfoDescription": "Mô tả: {0}",
+			"extensionInfoId": "ID: {0}",
+			"extensionInfoName": "Tên: {0}",
+			"extensionInfoPublisher": "Nhà phát hành: {0}",
+			"extensionInfoVersion": "Phiên bản: {0}",
 			"workbench.extensions.action.copyExtension": "Sao chép",
 			"workbench.extensions.action.copyExtensionId": "Sao chép ID tiện ích mở rộng",
 			"workbench.extensions.action.copyLink": "Sao chép liên kết"
@@ -3951,6 +4211,10 @@
 			"disabledExtensions": "Đã vô hiệu hóa",
 			"enabled": "Đã bật",
 			"enabledExtensions": "Đã bật",
+			"extensionToReload": "{0} tiện ích mở rộng cần khởi động lại",
+			"extensionToUpdate": "{0} tiện ích mở rộng cần cập nhật",
+			"extensionsToReload": "{0} tiện ích mở rộng cần khởi động lại",
+			"extensionsToUpdate": "{0} tiện ích mở rộng cần cập nhật",
 			"installed": "Đã cài đặt",
 			"marketPlace": "Chợ tiện ích",
 			"otherRecommendedExtensions": "Đề xuất khác",
@@ -3958,6 +4222,7 @@
 			"recently updated": "Cập nhật gần đây",
 			"recommendedExtensions": "Được đề xuất",
 			"restart required": "Yêu cầu khởi động lại",
+			"searchExtensions": "Tìm tiện ích mở rộng trên Chợ tiện ích",
 			"untrustedPartiallySupportedExtensions": "Bị giới hạn trong Chế độ hạn chế",
 			"untrustedUnsupportedExtensions": "Bị vô hiệu hóa trong Chế độ hạn chế",
 			"virtualPartiallySupportedExtensions": "Bị giới hạn trong Không gian làm việc ảo",
@@ -3965,8 +4230,34 @@
 			"workspaceRecommendedExtensions": "Đề xuất cho không gian làm việc",
 			"workspaceUnsupported": "Không gian làm việc không hỗ trợ"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionsViews": {
+			"no extensions found": "Không tìm thấy tiện ích mở rộng nào.",
+			"no local extensions": "Không có tiện ích mở rộng nào để cài đặt.",
+			"offline error": "Không thể tìm kiếm trên Chợ tiện ích khi ngoại tuyến. Hãy kiểm tra kết nối mạng."
+		},
+		"vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+			"allplatforms": "Tất cả nền tảng",
+			"download": "Tải xuống",
+			"download title": "Chọn thư mục để tải tệp VSIX xuống",
+			"download.completed": "Đã tải tệp VSIX xuống thành công",
+			"download.failed": "Lỗi khi tải tệp VSIX xuống: {0}",
+			"downloading...": "Đang tải tệp VSIX xuống...",
+			"extension not found": "Không tìm thấy tiện ích mở rộng '{0}'.",
+			"installButtonLabel": "&&Cài đặt tiện ích mở rộng",
+			"installButtonLabelWithAction": "&&Cài đặt tiện ích mở rộng và {0}",
+			"installExtensionMessage": "Bạn có muốn cài đặt tiện ích mở rộng '{0}' của '{1}' không?",
+			"no versions": "Tiện ích mở rộng này không có phiên bản nào khác.",
+			"not found": "Không thể cài đặt tiện ích mở rộng '{0}' vì không tìm thấy tiện ích này.",
+			"not found version": "Không thể cài đặt tiện ích mở rộng '{0}' vì không tìm thấy phiên bản '{1}' được yêu cầu.",
+			"platform placeholder": "Chọn nền tảng đích cho tệp VSIX cần tải xuống",
+			"pre-release": "bản thử nghiệm",
+			"selectVersion": "Chọn phiên bản để tải xuống"
+		},
 		"vs/workbench/contrib/extensions/common/extensions": {
 			"extensions": "Tiện ích mở rộng"
+		},
+		"vs/workbench/contrib/extensions/common/extensionsInput": {
+			"extensionsInputName": "Tiện ích mở rộng: {0}"
 		},
 		"vs/workbench/contrib/extensions/electron-browser/debugExtensionHostAction": {
 			"debugExtensionHost": "Gỡ lỗi máy chủ tiện ích mở rộng trong cửa sổ mới",
@@ -4506,6 +4797,12 @@
 			"openContainer": "Mở thư mục chứa tệp",
 			"revealInMac": "Hiển thị trong Finder",
 			"revealInWindows": "Hiển thị trong File Explorer"
+		},
+		"vs/workbench/contrib/localization/common/localization.contribution": {
+			"language id": "ID ngôn ngữ",
+			"localizations": "Gói ngôn ngữ",
+			"localizations language name": "Tên ngôn ngữ",
+			"localizations localized language name": "Tên ngôn ngữ (đã bản địa hóa)"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
 			"available": "Có sẵn",
@@ -5093,6 +5390,14 @@
 			"showFoldingControls.mouseover": "Chỉ hiện nút thu gọn khi di chuột lên.",
 			"showFoldingControls.never": "Ẩn nút thu gọn và thu hẹp lề."
 		},
+		"vs/workbench/contrib/notebook/browser/notebookExtensionPoint": {
+			"Notebook id": "ID",
+			"Notebook mimetypes": "Loại MIME",
+			"Notebook name": "Tên",
+			"Notebook renderer name": "Tên",
+			"notebookRenderer": "Trình kết xuất sổ tay",
+			"notebooks": "Sổ tay"
+		},
 		"vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl": {
 			"workbench.notebook.clearNotebookKernelsMRUCache": "Xóa bộ nhớ đệm MRU của kernel Notebook"
 		},
@@ -5146,6 +5451,9 @@
 		"vs/workbench/contrib/notebook/browser/viewParts/notebookViewZones": {
 			"workbench.notebook.developer.addViewZones": "Bật/tắt vùng xem Notebook"
 		},
+		"vs/workbench/contrib/notebook/common/notebookEditorInput": {
+			"vetoExtHostRestart": "Không thể lưu sổ tay do tiện ích mở rộng cung cấp cho '{0}'."
+		},
 		"vs/workbench/contrib/onboarding/browser/onboarding.contribution": {
 			"onboarding.resetShownState": "Đặt lại trạng thái đã hiển thị hướng dẫn làm quen"
 		},
@@ -5188,6 +5496,15 @@
 			"outline.showIcons": "Hiện biểu tượng bên cạnh các mục trong dàn ý.",
 			"outline.showProblem": "Hiện lỗi và cảnh báo trên các mục trong dàn ý. Không có hiệu lực khi tắt {0}.",
 			"outlineConfigurationTitle": "Dàn ý"
+		},
+		"vs/workbench/contrib/outline/browser/outlineActions": {
+			"collapse": "Thu gọn tất cả",
+			"expand": "Mở rộng tất cả",
+			"filterOnType": "Lọc khi nhập",
+			"followCur": "Theo dõi con trỏ",
+			"sortByKind": "Sắp xếp theo: Danh mục",
+			"sortByName": "Sắp xếp theo: Tên",
+			"sortByPosition": "Sắp xếp theo: Vị trí"
 		},
 		"vs/workbench/contrib/outline/browser/outlinePane": {
 			"loading": "Đang tải ký hiệu trong tài liệu '{0}'...",
@@ -5463,6 +5780,21 @@
 		"vs/workbench/contrib/processExplorer/browser/processExplorer.contribution": {
 			"miOpenProcessExplorerer": "&&Mở Trình khám phá tiến trình",
 			"openProcessExplorer": "Mở Trình khám phá tiến trình"
+		},
+		"vs/workbench/contrib/processExplorer/browser/processExplorerControl": {
+			"copy": "Sao chép",
+			"copyAll": "Sao chép tất cả",
+			"debug": "Gỡ lỗi",
+			"forceKillProcess": "Buộc kết thúc tiến trình",
+			"killProcess": "Kết thúc tiến trình",
+			"processCpu": "CPU (%)",
+			"processExplorer": "Trình khám phá tiến trình",
+			"processMemory": "Bộ nhớ (MB)",
+			"processName": "Tên tiến trình",
+			"processPid": "PID"
+		},
+		"vs/workbench/contrib/processExplorer/browser/processExplorerEditorInput": {
+			"processExplorerInputName": "Trình khám phá tiến trình"
 		},
 		"vs/workbench/contrib/quickaccess/browser/commandsQuickAccess": {
 			"clearButtonLabel": "&&Xóa",
@@ -6968,14 +7300,29 @@
 		},
 		"vs/workbench/contrib/themes/browser/themes.contribution": {
 			"browseColorThemeInMarketPlace.label": "Duyệt chủ đề màu trong Marketplace",
+			"defaultDark": "Tối mặc định",
+			"defaultLight": "Sáng mặc định",
+			"defaultProductIconThemeLabel": "Mặc định",
+			"fileIconThemeCategory": "chủ đề biểu tượng tệp",
 			"generateColorTheme.label": "Tạo chủ đề màu từ cài đặt hiện tại",
+			"manage extension": "Quản lý tiện ích mở rộng",
 			"miSelectTheme": "&&Chủ đề",
+			"noIconThemeDesc": "Tắt biểu tượng tệp",
+			"noIconThemeLabel": "Không có",
+			"productIconThemeCategory": "chủ đề biểu tượng sản phẩm",
 			"selectIconTheme.label": "Chủ đề biểu tượng tệp",
 			"selectProductIconTheme.label": "Chủ đề biểu tượng sản phẩm",
 			"selectTheme.label": "Chủ đề màu",
 			"themes": "Chủ đề",
+			"themes.category.dark": "chủ đề tối",
+			"themes.category.hc": "chủ đề có độ tương phản cao",
+			"themes.category.light": "chủ đề sáng",
+			"themes.configure.switchingDisabled": "Đã tắt tính năng nhận diện chế độ màu của hệ thống. Bấm để cấu hình.",
+			"themes.selectIconTheme": "Chọn chủ đề biểu tượng tệp (dùng phím lên/xuống để xem trước)",
 			"themes.selectIconTheme.label": "Chủ đề biểu tượng tệp",
+			"themes.selectProductIconTheme": "Chọn chủ đề biểu tượng sản phẩm (dùng phím lên/xuống để xem trước)",
 			"themes.selectProductIconTheme.label": "Chủ đề biểu tượng sản phẩm",
+			"themes.selectTheme.default": "Chọn chủ đề màu (đã tắt tính năng nhận diện chế độ màu của hệ thống)",
 			"toggleLightDarkThemes.label": "Chuyển đổi giữa chủ đề sáng/tối",
 			"tryNewDefaultThemes": "Dùng thử các chủ đề mặc định mới"
 		},
@@ -7585,9 +7932,14 @@
 			"restart": "Khởi động lại"
 		},
 		"vs/workbench/services/actions/common/menusExtensionPoint": {
+			"command name": "ID",
+			"command title": "Tiêu đề",
+			"commands": "Lệnh",
 			"dup0": "Lệnh `{0}` đã được đăng ký",
 			"dup1": "Lệnh `{0}` đã được {1} ({2}) đăng ký",
 			"dupe.command": "Mục menu dùng cùng một lệnh cho cả lệnh mặc định và lệnh thay thế",
+			"keyboard shortcuts": "Phím tắt",
+			"menuContexts": "Ngữ cảnh menu",
 			"missing.submenu": "Mục menu tham chiếu đến menu con `{0}` chưa được định nghĩa trong phần 'submenus'.",
 			"nonempty": "giá trị không được để trống.",
 			"opticon": "có thể bỏ qua thuộc tính `icon`, nếu có thì phải dùng chuỗi hoặc giá trị dạng `{dark, light}`",
@@ -7607,6 +7959,21 @@
 		},
 		"vs/workbench/services/configuration/browser/configurationService": {
 			"setting description": "Chọn các cài đặt áp dụng cho mọi hồ sơ."
+		},
+		"vs/workbench/services/configurationResolver/common/variableResolver": {
+			"canNotFindFolder": "Không thể phân giải biến {0}. Không có thư mục '{1}'.",
+			"canNotResolveColumnNumber": "Không thể phân giải biến {0}. Hãy chọn một cột trong trình soạn thảo đang hoạt động.",
+			"canNotResolveFile": "Không thể phân giải biến {0}. Hãy mở một trình soạn thảo.",
+			"canNotResolveFolderForFile": "Biến {0}: không tìm thấy thư mục không gian làm việc chứa '{1}'.",
+			"canNotResolveLineNumber": "Không thể phân giải biến {0}. Hãy chọn một dòng trong trình soạn thảo đang hoạt động.",
+			"canNotResolveSelectedText": "Không thể phân giải biến {0}. Hãy chọn một đoạn văn bản trong trình soạn thảo đang hoạt động.",
+			"canNotResolveUserHome": "Không thể phân giải biến {0}. Chưa xác định đường dẫn UserHome",
+			"canNotResolveWorkspaceFolder": "Không thể phân giải biến {0}. Hãy mở một thư mục.",
+			"canNotResolveWorkspaceFolderMultiRoot": "Không thể phân giải biến {0} trong không gian làm việc có nhiều thư mục. Hãy giới hạn phạm vi của biến bằng dấu ':' và tên một thư mục trong không gian làm việc.",
+			"configNoString": "Không thể phân giải biến {0} vì '{1}' là một giá trị có cấu trúc.",
+			"configNotFound": "Không thể phân giải biến {0} vì không tìm thấy cài đặt '{1}'.",
+			"missingConfigName": "Không thể phân giải biến {0} vì chưa cung cấp tên cài đặt.",
+			"missingEnvVarName": "Không thể phân giải biến {0} vì chưa cung cấp tên biến môi trường."
 		},
 		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
 			"allFiles": "Tất cả tệp",
@@ -7660,19 +8027,86 @@
 			"editor.hiddenEditorTypes": "Chọn các loại trình soạn thảo cần ẩn trong bộ chọn loại trình soạn thảo. Loại hiện hoạt vẫn hiển thị."
 		},
 		"vs/workbench/services/extensionManagement/browser/extensionBisect": {
+			"I cannot reproduce": "Tôi không tái hiện được lỗi",
+			"This is Bad": "Tôi tái hiện được lỗi",
+			"bisect": "Tính năng chia đôi tìm lỗi tiện ích mở rộng đang chạy và đã vô hiệu hóa {0} tiện ích mở rộng. Hãy kiểm tra xem lỗi có còn xảy ra không rồi chọn một trong các tùy chọn sau để tiếp tục.",
+			"bisect.plural": "Tính năng chia đôi tìm lỗi tiện ích mở rộng đang chạy và đã vô hiệu hóa {0} tiện ích mở rộng. Hãy kiểm tra xem lỗi có còn xảy ra không rồi chọn một trong các tùy chọn sau để tiếp tục.",
+			"bisect.singular": "Tính năng chia đôi tìm lỗi tiện ích mở rộng đang chạy và đã vô hiệu hóa 1 tiện ích mở rộng. Hãy kiểm tra xem lỗi có còn xảy ra không rồi chọn một trong các tùy chọn sau để tiếp tục.",
+			"continue": "Tiếp tục",
+			"detail.start": "Tính năng chia đôi tìm lỗi tiện ích mở rộng sẽ dùng thuật toán tìm kiếm nhị phân để xác định tiện ích mở rộng gây lỗi. Trong quá trình này, cửa sổ sẽ tải lại nhiều lần (~{0} lần). Sau mỗi lần tải lại, bạn cần xác nhận xem lỗi có còn xảy ra không.",
+			"done.detail": "Quá trình chia đôi tìm lỗi đã hoàn tất và xác định được tiện ích mở rộng gây lỗi là {0}.",
+			"done.detail2": "Quá trình chia đôi tìm lỗi đã hoàn tất nhưng không xác định được tiện ích mở rộng nào gây lỗi. Lỗi có thể nằm ở {0}.",
+			"done.disbale": "Tiếp tục vô hiệu hóa tiện ích mở rộng này",
+			"done.msg": "Chia đôi tìm lỗi tiện ích mở rộng",
+			"msg.next": "Chia đôi tìm lỗi tiện ích mở rộng",
+			"msg.start": "Chia đôi tìm lỗi tiện ích mở rộng",
+			"msg2": "&&Bắt đầu chia đôi tìm lỗi tiện ích mở rộng",
+			"next.bad": "Tôi &&tái hiện được lỗi",
+			"next.cancel": "&&Hủy chia đôi tìm lỗi",
+			"next.good": "Tôi &&không tái hiện được lỗi",
+			"next.stop": "&&Dừng chia đôi tìm lỗi",
 			"title.isBad": "Tiếp tục chia đôi tìm lỗi tiện ích mở rộng",
 			"title.start": "Bắt đầu chia đôi tìm lỗi tiện ích mở rộng",
 			"title.stop": "Dừng chia đôi tìm lỗi tiện ích mở rộng"
 		},
+		"vs/workbench/services/extensionManagement/browser/extensionEnablementService": {
+			"cannot change disablement environment": "Không thể thay đổi trạng thái bật/tắt của tiện ích mở rộng {0} vì môi trường đã vô hiệu hóa tiện ích này",
+			"cannot change enablement dependency": "Không thể bật tiện ích mở rộng '{0}' vì tiện ích này phụ thuộc vào tiện ích mở rộng '{1}' mà bạn không thể bật",
+			"cannot change enablement environment": "Không thể thay đổi trạng thái bật/tắt của tiện ích mở rộng {0} vì môi trường đã bật tiện ích này",
+			"cannot change enablement virtual workspace": "Không thể thay đổi trạng thái bật/tắt của tiện ích mở rộng {0} vì tiện ích này không hỗ trợ không gian làm việc ảo",
+			"cannot change invalid extension enablement": "Không thể thay đổi trạng thái bật/tắt của tiện ích mở rộng {0} vì tiện ích này không hợp lệ",
+			"cannot disable language pack extension": "Không thể thay đổi trạng thái bật/tắt của tiện ích mở rộng {0} vì tiện ích này cung cấp gói ngôn ngữ.",
+			"noWorkspace": "Không có không gian làm việc."
+		},
+		"vs/workbench/services/extensionManagement/common/extensionManagementService": {
+			"allUnverifed": "Tất cả nhà phát hành đều [**chưa** được xác minh]({0}).",
+			"checkAllTrustedPublishersTitle": "Bạn có tin cậy nhà phát hành \"{0}\" và {1} nhà phát hành khác không?",
+			"checkTrustedPublisherTitle": "Bạn có tin cậy nhà phát hành \"{0}\" không?",
+			"checkTwoTrustedPublishersTitle": "Bạn có tin cậy hai nhà phát hành \"{0}\" và \"{1}\" không?",
+			"extension published by message": "Tiện ích mở rộng {0} do {1} phát hành.",
+			"firstTimeInstallingMessage": "Đây là lần đầu tiên bạn cài đặt tiện ích mở rộng của các nhà phát hành này.",
+			"learnMore": "&&Tìm hiểu thêm",
+			"message1": "Tiện ích mở rộng {0} do {1} phát hành. Đây là tiện ích mở rộng đầu tiên của nhà phát hành này mà bạn cài đặt.",
+			"message2": "{0} không kiểm soát được hoạt động của các tiện ích mở rộng bên thứ ba, kể cả cách các tiện ích đó quản lý dữ liệu cá nhân của bạn. Chỉ tiếp tục nếu bạn tin cậy nhà phát hành.",
+			"message3": "Khi bạn cài đặt tiện ích mở rộng này, [các tiện ích mở rộng]({0}) do {1} và {2} phát hành cũng sẽ được cài đặt.",
+			"message4": "{0} không kiểm soát được hoạt động của các tiện ích mở rộng bên thứ ba, kể cả cách các tiện ích đó quản lý dữ liệu cá nhân của bạn. Chỉ tiếp tục nếu bạn tin cậy các nhà phát hành.",
+			"multiInstallMessage": "Đây là lần đầu tiên bạn cài đặt tiện ích mở rộng của hai nhà phát hành {0} và {1}.",
+			"singleUntrustedPublisher": "Khi bạn cài đặt tiện ích mở rộng này, [các tiện ích mở rộng]({0}) do {1} phát hành cũng sẽ được cài đặt.",
+			"trust and install": "Tin cậy nhà phát hành & &&cài đặt",
+			"trust publishers and install": "Tin cậy các nhà phát hành & &&cài đặt",
+			"unverifiedPublisherWithName": "{0} [**chưa** được xác minh]({1}).",
+			"unverifiedPublishers": "{0} và {1} đều [**chưa** được xác minh]({2}).",
+			"verifiedPublisherWithName": "{0} đã xác minh quyền sở hữu {1}."
+		},
+		"vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig": {
+			"select for add": "Thêm đề xuất tiện ích mở rộng vào",
+			"select for remove": "Xóa đề xuất tiện ích mở rộng khỏi",
+			"workspace": "Không gian làm việc",
+			"workspace folder": "Thư mục không gian làm việc"
+		},
 		"vs/workbench/services/extensions/browser/extensionUrlHandler": {
+			"confirmUrl": "Cho phép tiện ích mở rộng '{0}' mở URI này?",
 			"extensions": "Tiện ích mở rộng",
-			"manage": "Quản lý các URI tiện ích mở rộng được ủy quyền..."
+			"installDetail": "Tiện ích mở rộng này muốn mở một URI:",
+			"manage": "Quản lý các URI tiện ích mở rộng được ủy quyền...",
+			"open": "&&Mở",
+			"openUri": "Mở URI",
+			"rememberConfirmUrl": "Không hỏi lại về tiện ích mở rộng này"
+		},
+		"vs/workbench/services/extensions/common/abstractExtensionService": {
+			"activation": "Sự kiện kích hoạt",
+			"extensionStopVetoMessage": "Vui lòng xác nhận việc khởi động lại các tiện ích mở rộng.",
+			"proceedAnyways": "Vẫn khởi động lại"
 		},
 		"vs/workbench/services/extensions/common/extensionHostManager": {
 			"measureExtHostLatency": "Đo độ trễ máy chủ tiện ích mở rộng"
 		},
+		"vs/workbench/services/extensions/common/extensionsProposedApi": {
+			"enabledProposedAPIs": "Đề xuất API"
+		},
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
-			"restartExtensionHost": "Khởi động lại máy chủ tiện ích mở rộng"
+			"restartExtensionHost": "Khởi động lại máy chủ tiện ích mở rộng",
+			"restartExtensionHost.reason": "Yêu cầu trực tiếp"
 		},
 		"vs/workbench/services/keybinding/browser/keybindingService": {
 			"invalid.keybindings": "`contributes.{0}` không hợp lệ: {1}",
@@ -7687,6 +8121,14 @@
 		},
 		"vs/workbench/services/label/common/labelService": {
 			"workspaceNameVerbose": "{0} (Không gian làm việc)"
+		},
+		"vs/workbench/services/language/common/languageService": {
+			"file extensions": "Phần mở rộng tệp",
+			"grammar": "Ngữ pháp",
+			"language id": "ID",
+			"language name": "Tên",
+			"languages": "Ngôn ngữ lập trình",
+			"snippets": "Đoạn mã"
 		},
 		"vs/workbench/services/localization/electron-browser/localeService": {
 			"installing": "Đang cài đặt hỗ trợ ngôn ngữ {0}...",
@@ -7763,6 +8205,30 @@
 			"overwriteIrreversible": "Tệp hoặc thư mục tên là '{0}' đã tồn tại trong thư mục '{1}'. Nếu thay thế, bạn sẽ ghi đè nội dung hiện tại.",
 			"replaceButtonLabel": "&&Thay thế"
 		},
+		"vs/workbench/services/themes/common/colorExtensionPoint": {
+			"colors": "Màu sắc",
+			"defaultDark": "Mặc định cho chủ đề tối",
+			"defaultHC": "Mặc định cho chủ đề có độ tương phản cao",
+			"defaultLight": "Mặc định cho chủ đề sáng",
+			"description": "Mô tả",
+			"id": "ID",
+			"invalid.colorConfiguration": "'configuration.colors' phải là một mảng",
+			"invalid.default.colorType": "{0} phải là giá trị màu ở dạng thập lục phân (#RRGGBB[AA] hoặc #RGB[A]) hoặc mã định danh của một màu có thể tùy chỉnh theo chủ đề dùng làm giá trị mặc định.",
+			"invalid.defaults": "Phải khai báo 'configuration.colors.defaults' và cung cấp cả 'light' và 'dark'",
+			"invalid.defaults.highContrast": "Nếu được khai báo, 'configuration.colors.defaults.highContrast' phải là một chuỗi.",
+			"invalid.defaults.highContrastLight": "Nếu được khai báo, 'configuration.colors.defaults.highContrastLight' phải là một chuỗi.",
+			"invalid.description": "Phải khai báo 'configuration.colors.description' và không được để trống",
+			"invalid.id": "Phải khai báo 'configuration.colors.id' và không được để trống",
+			"invalid.id.format": "'configuration.colors.id' chỉ được chứa chữ cái, chữ số và dấu chấm, đồng thời không được bắt đầu bằng dấu chấm"
+		},
+		"vs/workbench/services/themes/common/iconExtensionPoint": {
+			"invalid.icons.configuration": "'configuration.icons' phải là một đối tượng có các thuộc tính là tên biểu tượng.",
+			"invalid.icons.default": "'configuration.icons.default' phải là tham chiếu đến ID của một biểu tượng chủ đề khác (chuỗi) hoặc định nghĩa biểu tượng (đối tượng) có các thuộc tính `fontPath` và `fontCharacter`.",
+			"invalid.icons.default.fontPath.extension": "`contributes.icons.default.fontPath` phải có phần mở rộng tệp là 'woff', 'woff2' hoặc 'ttf', nhưng phần mở rộng hiện tại là '{0}'.",
+			"invalid.icons.default.fontPath.path": "`contributes.icons.default.fontPath` ({0}) phải nằm trong thư mục của tiện ích mở rộng ({0}).",
+			"invalid.icons.description": "Phải khai báo 'configuration.icons.description' và không được để trống",
+			"invalid.icons.id.format": "Các khóa của 'configuration.icons' biểu thị ID biểu tượng và chỉ được chứa chữ cái, chữ số và dấu gạch nối. Mỗi khóa phải có ít nhất hai phần theo dạng `component-iconname`."
+		},
 		"vs/workbench/services/themes/common/themeConfiguration": {
 			"autoDetectHighContrast": "Tự động chuyển sang chủ đề tương phản cao nếu hệ điều hành đang dùng chủ đề tương phản cao. Chủ đề cần dùng do {0} và {1} quy định.",
 			"colorTheme": "Chủ đề màu của giao diện làm việc khi chưa bật {0}.",
@@ -7780,6 +8246,24 @@
 			"sizeCustomizations": "Tùy chỉnh góc và khoảng cách giữa các bảng theo pixel. Dùng panels.cornerRadius (0–8) cho bán kính góc chung, có thể ghi đè theo từng khu vực. Dùng panels.spacing (0–16) cho khoảng cách giữa các bảng. Bảng trong cửa sổ Tác tử cũng hỗ trợ ghi đè bằng agentsWindow. Bố cục thu gọn vẫn không có khe hở và các cạnh ghép vẫn vuông góc. Các điều khiển, cửa sổ bật lên, giao diện gốc của hệ điều hành và lề sát cạnh cửa sổ không thay đổi.",
 			"workbenchColors": "Ghi đè màu của chủ đề màu đang chọn."
 		},
+		"vs/workbench/services/themes/common/themeExtensionPoints": {
+			"color themes": "Chủ đề màu",
+			"file icon themes": "Chủ đề biểu tượng tệp",
+			"product icon themes": "Chủ đề biểu tượng sản phẩm",
+			"themes": "Chủ đề"
+		},
+		"vs/workbench/services/themes/common/tokenClassificationExtensionPoint": {
+			"invalid.description": "Phải khai báo 'configuration.{0}.description' và không được để trống",
+			"invalid.id": "Phải khai báo 'configuration.{0}.id' và không được để trống",
+			"invalid.id.format": "'configuration.{0}.id' phải tuân theo mẫu letterOrDigit[-_letterOrDigit]*",
+			"invalid.semanticTokenModifierConfiguration": "'configuration.semanticTokenModifier' phải là một mảng",
+			"invalid.semanticTokenScopes.configuration": "'configuration.semanticTokenScopes' phải là một mảng",
+			"invalid.semanticTokenScopes.language": "'configuration.semanticTokenScopes.language' phải là một chuỗi",
+			"invalid.semanticTokenScopes.scopes": "Phải khai báo 'configuration.semanticTokenScopes.scopes' dưới dạng đối tượng",
+			"invalid.semanticTokenScopes.scopes.value": "Các giá trị của 'configuration.semanticTokenScopes.scopes' phải là mảng chuỗi",
+			"invalid.semanticTokenTypeConfiguration": "'configuration.semanticTokenType' phải là một mảng",
+			"invalid.superType.format": "'configuration.{0}.superType' phải tuân theo mẫu letterOrDigit[-_letterOrDigit]*"
+		},
 		"vs/workbench/services/themes/electron-browser/themes.contribution": {
 			"window.systemColorTheme": "Đặt chế độ màu cho các thành phần giao diện gốc như hộp thoại, menu và thanh tiêu đề. Bạn có thể chọn chủ đề hệ thống tối cho cửa sổ ngay cả khi hệ điều hành dùng chế độ sáng. Bạn cũng có thể tự động điều chỉnh theo {0}.\n\nLưu ý: Cài đặt này bị bỏ qua khi bật {1}.",
 			"window.systemColorTheme.auto": "Dùng màu sáng cho các thành phần giao diện gốc khi chủ đề sáng và màu tối khi chủ đề tối.",
@@ -7788,7 +8272,8 @@
 			"window.systemColorTheme.light": "Dùng màu sáng cho các thành phần giao diện gốc."
 		},
 		"vs/workbench/services/userDataProfile/browser/extensionsResource": {
-			"extensions": "Tiện ích mở rộng"
+			"extensions": "Tiện ích mở rộng",
+			"installingExtension": "Đang cài đặt tiện ích mở rộng {0}..."
 		},
 		"vs/workbench/services/userDataProfile/browser/globalStateResource": {
 			"globalState": "Trạng thái giao diện"
@@ -7808,6 +8293,7 @@
 		"vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService": {
 			"export profile dialog": "Lưu hồ sơ",
 			"export success": "Đã xuất hồ sơ '{0}'.",
+			"installing extensions": "Đang cài đặt tiện ích mở rộng...",
 			"profile already exists": "Đã có hồ sơ mang tên '{0}'. Bạn có muốn thay thế nội dung của hồ sơ đó không?"
 		},
 		"vs/workbench/services/userDataProfile/browser/userDataProfileManagement": {
