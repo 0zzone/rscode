@@ -937,12 +937,8 @@ impl Workbench {
                 if focus == Some(next) || self.scm_single_selection() {
                     return true;
                 }
-                // `expandMultiSelection`: moving back into the selection drops the row left, else the new row joins.
                 let mut selection = self.scm_tree_selection(&keys);
-                match selection.contains(&next) {
-                    true => selection.retain(|index| Some(*index) != focus),
-                    false => selection.push(next),
-                }
+                crate::list_tree::expand_multi_selection(&mut selection, focus.as_ref(), &next);
                 selection.sort_unstable();
                 self.select_scm_tree_rows(&keys, &selection);
                 next
