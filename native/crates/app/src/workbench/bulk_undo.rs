@@ -24,7 +24,7 @@ impl Workbench {
         }
         let group = undo.group;
         let element = UndoElement::File(undo);
-        self.editors.undo_redo.borrow_mut().push("Workspace Edit".into(), element.resources(), group, 0, false, element);
+        self.editors.undo_redo.borrow_mut().push(crate::nls::localize_key(Some("vs/workbench/contrib/bulkEdit/browser/bulkEditService#workspaceEdit"), "Workspace Edit").into_owned(), element.resources(), group, 0, false, element);
     }
 
     /// `UndoCommand` / `RedoCommand` in a text editor: `undo(model.uri)` / `redo(model.uri)`.
