@@ -556,6 +556,8 @@ fn file_transfer_items(paths: &[PathBuf]) -> (Vec<Value>, Vec<(String, PathBuf)>
             "application/unknown" => "",
             mime => mime,
         };
+        // dataTransfer.ts `createFileDataTransferItemFromFile`: `URI.file(path)`, a native path, not `URI.parse`
+        // (a `?`, `#` or drive letter in the path would be a URI part).
         let file_data = json!({ "name": name, "uri": crate::editor::uri_value("file", path), "id": id });
         items.push(json!([mime, { "id": id, "asString": "", "fileData": file_data }]));
         files.push((id, path.clone()));

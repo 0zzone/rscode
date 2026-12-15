@@ -1241,3 +1241,32 @@ fn the_host_sees_the_code_editors_of_the_rendered_cells(cx: &mut TestAppContext)
     let held: Vec<usize> = editor_cells(cx).into_iter().filter(|index| *index != 0).collect();
     assert!(last.iter().all(|index| held.contains(index)) && held.len() > last.len(), "the templates the fewer rows at the end left keep their cells' models: {held:?} for {last:?}");
 }
+
+/// openDocumentLink.ts and editorGroupFinder.ts: the resolved notebook editor opens in MODAL_GROUP.
+/// The modal renders its cell list and the host sees the new active notebook editor.
+#[gpui::test]
+fn workbench_open_shows_a_notebook_in_the_modal_group(cx: &mut TestAppContext) {
+    let (workbench, cx, _receiver) = workbench_with_cells(json!([]), cx);
+    let uri = config::uri::Uri::file("/notes/linked.ipynb").to_json();
+    let key = crate::notebook::uri_string(&uri);
+    let data = json!({ "cells": [{ "cellKind": 2, "language": "python", "source": "linked", "outputs": [], "metadata": {} }], "metadata": {} });
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.extensions.push(scan_extension(&workbench.app_root.join("extensions/ipynb"), true).unwrap());
+        workbench.host.notebooks.held.push(key.clone());
+        workbench.add_notebook(uri.clone(), "jupyter-notebook", &data, false, cx);
+        drop(workbench.execute_command("_workbench.open", vec![uri, json!([-4, null])], window, cx));
+        workbench.host.notebooks.held.clear();
+    });
+    cx.run_until_parked();
+    workbench.update_in(cx, |workbench, window, _| {
+        let tab = workbench.modal_active_editor().expect("the notebook opens in the modal group");
+        assert_eq!(workbench.editor_name(tab), "linked.ipynb");
+        assert!(workbench.modal_group_focused(window));
+        let editor = workbench.active_notebook_editor().unwrap();
+        assert_eq!(editor.notebook, key);
+        assert!(workbench.host.notebooks.sent_visible.contains(&editor.id));
+        assert_eq!(workbench.host.notebooks.sent_active.as_ref(), Some(&editor.id));
+        let list = workbench.list_scroller(crate::workbench::list_scroll::ListId::Notebook(tab.model_id));
+        assert!(list.bounds().size.height > gpui::px(0.), "the modal draws the notebook list");
+    });
+}

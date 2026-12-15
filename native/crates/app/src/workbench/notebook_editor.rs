@@ -1860,7 +1860,7 @@ mod cell_actions;
 mod dnd;
 mod find;
 mod folding;
-mod outputs;
+pub(super) mod outputs;
 mod overview_ruler;
 #[cfg(test)]
 mod tests;

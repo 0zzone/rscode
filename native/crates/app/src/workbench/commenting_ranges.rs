@@ -258,7 +258,7 @@ impl Workbench {
     }
 
     /// `addCommentAtLine2`: the controller creates a template thread, which comes back through `$createCommentThread`.
-    fn create_comment_thread_template(&mut self, controller: u64, uri: Value, range: Value) {
+    pub(super) fn create_comment_thread_template(&mut self, controller: u64, uri: Value, range: Value) {
         drop(self.host.call("ExtHostComments", "$createCommentThreadTemplate", vec![json!(controller), uri, range]));
     }
 
@@ -268,12 +268,16 @@ impl Workbench {
         if let Some(owner) = self.comments.controllers.iter_mut().find(|candidate| candidate.handle == controller) {
             owner.threads.retain(|candidate| candidate.handle != thread);
         }
-        let forms: Vec<Option<u64>> = self.comments.forms.iter().filter(|form| form.controller == controller && form.thread == thread).map(|form| form.comment).collect();
-        for comment in forms {
-            self.close_comment_editor(controller, thread, comment);
-        }
+        self.close_comment_forms(controller, Some(thread));
         self.sync_comment_widgets();
         cx.notify();
+    }
+
+    pub(super) fn close_comment_forms(&mut self, controller: u64, thread: Option<u64>) {
+        let forms: Vec<_> = self.comments.forms.iter().filter(|form| form.controller == controller && thread.is_none_or(|id| id == form.thread)).map(|form| (form.thread, form.comment)).collect();
+        for (thread, comment) in forms {
+            self.close_comment_editor(controller, thread, comment);
+        }
     }
 }
 

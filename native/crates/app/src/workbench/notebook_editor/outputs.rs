@@ -334,6 +334,49 @@ fn output_text(cell: &notebook::Cell, index: usize, mime: Option<&str>) -> Optio
     Some(output_item_text(&item.mime, &item.data))
 }
 
+impl Workbench {
+    /// cellOutputTextHelper.ts `getAllOutputsText` (1.151.0): the text of each output in the mime its presentation
+    /// picked (the first with a renderer, an output without one skipped), a picked image or missing item read from
+    /// the first item that is no image, the stream outputs from one on joined; several under `Cell output N of M`.
+    pub(in crate::workbench) fn cell_outputs_text(&self, view_type: &str, cell: &notebook::Cell) -> String {
+        all_outputs_text(cell, |output| self.output_presentations(view_type, output).into_iter().find(|(_, renderer)| renderer.is_some()).map(|(mime, _)| mime))
+    }
+}
+
+/// `getAllOutputsText` with the picked mime of each output.
+pub(in crate::workbench) fn all_outputs_text(cell: &notebook::Cell, picked: impl Fn(&notebook::Output) -> Option<String>) -> String {
+    let mut texts = Vec::new();
+    let mut index = 0;
+    while index < cell.outputs.len() {
+        let output = &cell.outputs[index];
+        index += 1;
+        let Some(mime) = picked(output) else { continue };
+        let mut item = output.items.iter().find(|item| item.mime == mime);
+        if item.is_none() || mime.starts_with("image") {
+            item = output.items.iter().find(|item| !item.mime.starts_with("image"));
+        }
+        let Some(item) = item else { continue };
+        if is_text_stream_mime(&mime) {
+            // `getOutputStreamText`: the stream outputs from this one on, counted to skip.
+            let mut text = String::new();
+            for output in &cell.outputs[index - 1..] {
+                let Some(stream) = output.items.iter().find(|item| is_text_stream_mime(&item.mime)) else { break };
+                text.push_str(&String::from_utf8_lossy(&stream.data));
+                index += 1;
+            }
+            index -= 1;
+            texts.push(text.trim().to_owned());
+        } else {
+            texts.push(output_item_text(&mime, &item.data));
+        }
+    }
+    match texts.len() {
+        0 => String::new(),
+        1 => texts.remove(0),
+        count => texts.iter().enumerate().map(|(index, text)| format!("Cell output {} of {count}\n{text}", index + 1)).collect::<Vec<_>>().join("\n"),
+    }
+}
+
 /// `getOutputText`: the first 100000 bytes, an error as its stack (or name and message) without ANSI colors.
 fn output_item_text(mime: &str, data: &[u8]) -> String {
     const CHAR_LIMIT: usize = 100_000;

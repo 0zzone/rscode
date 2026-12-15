@@ -37,7 +37,7 @@ fn ordinary_terminal_keys_skip_context_but_conditional_bindings_get_one_fresh_sn
             snapshots.set(snapshots.get() + 1);
             HashMap::from([("terminalFocus".to_owned(), Value::Bool(focused)), ("terminalFindFocused".to_owned(), Value::Bool(false))]).into()
         }));
-        resolver.resolve_logged(&context, &[], parse_keybinding(key)[0], &mut Vec::new())
+        resolver.resolve(&context, &[], parse_keybinding(key)[0])
     };
     assert_eq!(resolve("a", true), Resolution::NoMatchingKb);
     assert!(matches!(resolve("b", true), Resolution::KbFound { command, .. } if command == "always"));
@@ -72,7 +72,7 @@ fn workbench_with(items: Vec<Item>, cx: &mut TestAppContext) -> (Entity<Workbenc
 
 /// Presses `key` and returns the commands it ran, the chord status and the status bar message after it.
 fn press(workbench: &Entity<Workbench>, key: &str, cx: &mut VisualTestContext, calls: &Calls) -> (Vec<String>, Option<String>, Option<String>) {
-    workbench.update_in(cx, |workbench, window, cx| workbench.dispatch_key(&crate::parse_keystroke(key).unwrap(), window, cx));
+    workbench.update_in(cx, |workbench, window, cx| workbench.dispatch_key(&crate::parse_keystroke(key).unwrap(), true, window, cx));
     cx.run_until_parked();
     let ran = calls.borrow_mut().drain(..).map(|(id, _)| id).collect();
     workbench.read_with(cx, |workbench, _| (ran, workbench.chord_status(), workbench.status_message.as_ref().map(|(message, _)| message.clone())))
@@ -422,4 +422,131 @@ fn a_key_any_webview_hands_back_runs_its_keybinding(cx: &mut TestAppContext) {
     ran.push(("welcome".into(), calls.borrow_mut().drain(..).map(|(command, _)| command).collect()));
     let once = |id: &str| (id.to_string(), vec!["quickOpen".to_string()]);
     assert_eq!(ran, [once(&ids[0]), once(&ids[1]), once(&ids[2]), once("welcome")]);
+}
+
+/// keybindingRepeat.test.ts registers the editorActions.ts defaults and records the commands instead of moving groups.
+fn group_keybindings() -> Vec<Item> {
+    let mut items: Vec<_> = crate::keybindings::default_keybindings(&[]).into_iter().filter(|item| {
+        item.command.starts_with("workbench.action.moveActiveEditorGroup") ||
+            matches!(item.command.as_str(), "workbench.action.focusLeftGroup" | "workbench.action.focusRightGroup" | "workbench.action.focusAboveGroup" | "workbench.action.focusBelowGroup")
+    }).collect();
+    items.extend([kb_item("left", "cursorLeft", None), kb_item("right", "cursorRight", None)]);
+    items
+}
+
+fn run_keys(keys: &str, cx: &mut VisualTestContext, calls: &Calls) -> Vec<String> {
+    cx.simulate_keystrokes(&crate::keybindings::primary_keys(keys));
+    cx.run_until_parked();
+    calls.borrow_mut().drain(..).map(|(id, _)| id).collect()
+}
+
+/// abstractKeybindingService.test.ts: each repeat restarts the second. At exactly 1000 ms the repeat expires.
+#[gpui::test]
+fn keybinding_repeat_restarts_the_second_and_requires_the_same_modifiers(cx: &mut TestAppContext) {
+    use std::time::Duration;
+    let (workbench, cx, calls) = workbench_with(group_keybindings(), cx);
+    focus_an_element(&workbench, cx);
+    assert_eq!(run_keys("secondary-k right left", cx, &calls), ["workbench.action.moveActiveEditorGroupRight", "workbench.action.moveActiveEditorGroupLeft"]);
+    cx.executor().advance_clock(Duration::from_millis(999));
+    assert_eq!(run_keys("right", cx, &calls), ["workbench.action.moveActiveEditorGroupRight"]);
+    cx.executor().advance_clock(Duration::from_millis(999));
+    assert_eq!(run_keys("left", cx, &calls), ["workbench.action.moveActiveEditorGroupLeft"]);
+    cx.executor().advance_clock(Duration::from_secs(1));
+    assert_eq!(run_keys("right", cx, &calls), ["cursorRight"]);
+    assert_eq!(run_keys("secondary-k secondary-right secondary-up secondary-left right", cx, &calls), ["workbench.action.focusRightGroup", "workbench.action.focusAboveGroup", "workbench.action.focusLeftGroup", "cursorRight"]);
+    assert_eq!(run_keys("secondary-k down up x left", cx, &calls), ["workbench.action.moveActiveEditorGroupDown", "workbench.action.moveActiveEditorGroupUp", "cursorLeft"]);
+}
+
+/// abstractKeybindingService.test.ts: a user's binding wins even if it is only the first key of a chord.
+#[gpui::test]
+fn keybinding_repeat_respects_user_and_extension_bindings_and_removals(cx: &mut TestAppContext) {
+    let mut items = group_keybindings();
+    let primary = if crate::keybindings::OS == crate::keybindings::Os::Macintosh { "cmd" } else { "ctrl" };
+    let mut extension = kb_item(&format!("{primary}+left"), "extensionCommand", None);
+    extension.extension = Some(crate::keybindings::ExtensionSource { id: "test.repeat".into(), is_builtin: true, display_name: None });
+    items.push(extension);
+    let user = |key: &str, command: &str| Item::new(parse_keybinding(key), command, None, None, false);
+    items.extend([user("left x", "userChord"), user("right", "userRight")]);
+    let (workbench, cx, calls) = workbench_with(items, cx);
+    let ran = run_keys("secondary-k right left x secondary-k right right secondary-k secondary-right secondary-left", cx, &calls);
+    assert_eq!(ran, ["workbench.action.moveActiveEditorGroupRight", "userChord", "workbench.action.moveActiveEditorGroupRight", "userRight", "workbench.action.focusRightGroup", "extensionCommand"]);
+
+    workbench.update(cx, |workbench, _| {
+        workbench.set_default_keybindings(group_keybindings());
+        workbench.set_user_keybindings(vec![
+            user(&format!("{primary}+k left"), "-workbench.action.moveActiveEditorGroupLeft"),
+            user(&format!("{primary}+k down"), "workbench.action.moveActiveEditorGroupDown"),
+        ]);
+    });
+    let ran = run_keys("secondary-k right left secondary-k down right", cx, &calls);
+    assert_eq!(ran, ["workbench.action.moveActiveEditorGroupRight", "cursorLeft", "workbench.action.moveActiveEditorGroupDown", "cursorRight"]);
+}
+
+/// keybindingRepeat.test.ts: stopped input ends a repeat, even if the command has yet to complete.
+#[gpui::test]
+fn keybinding_repeat_ends_on_mouse_down_window_blur_or_handled_input(cx: &mut TestAppContext) {
+    let (workbench, cx, calls) = workbench_with(group_keybindings(), cx);
+    workbench.update_in(cx, |workbench, window, cx| {
+        workbench.watch_window_focus(window, cx);
+        window.activate_window();
+    });
+    focus_an_element(&workbench, cx);
+    let start = |cx: &mut VisualTestContext| assert_eq!(run_keys("secondary-k right", cx, &calls), ["workbench.action.moveActiveEditorGroupRight"]);
+    let ended = |cx: &mut VisualTestContext| assert_eq!(run_keys("left", cx, &calls), ["cursorLeft"]);
+    start(cx);
+    cx.simulate_mouse_down(gpui::point(gpui::px(50.), gpui::px(50.)), gpui::MouseButton::Left, gpui::Modifiers::none());
+    ended(cx);
+    start(cx);
+    cx.deactivate_window();
+    ended(cx);
+    start(cx);
+    workbench.update(cx, |workbench, _| workbench.marked_text = Some(0..1));
+    assert!(run_keys("left", cx, &calls).is_empty());
+    workbench.update(cx, |workbench, _| workbench.marked_text = None);
+    ended(cx);
+    start(cx);
+    set_context(&workbench, "inputFocus", Some(true), cx);
+    ended(cx);
+    set_context(&workbench, "inputFocus", None, cx);
+    run_keys("secondary-k", cx, &calls);
+    cx.update(|window, cx| crate::webview::dispatch_page_keystroke(window, crate::parse_keystroke("right").unwrap(), cx));
+    assert_eq!(run_keys("left", cx, &calls), ["workbench.action.moveActiveEditorGroupRight", "cursorLeft"]);
+}
+
+/// abstractKeybindingService.test.ts: soft dispatch must not consume the repeat. A matching modifier can be
+/// pressed again, but a different one and a dispatched single-modifier chord both end it.
+#[gpui::test]
+fn keybinding_repeat_soft_dispatch_and_modifiers(cx: &mut TestAppContext) {
+    let mut items = group_keybindings();
+    items.push(kb_item("shift shift", "shiftCommand", None));
+    let (workbench, cx, calls) = workbench_with(items, cx);
+    focus_an_element(&workbench, cx);
+    run_keys("secondary-k right", cx, &calls);
+    let soft = workbench.update_in(cx, |workbench, window, cx| workbench.resolve_key(parse_keybinding("left")[0], window, cx, &mut Vec::new()).0);
+    assert!(matches!(soft, crate::keybindings::Resolution::KbFound { command, .. } if command == "workbench.action.moveActiveEditorGroupLeft"));
+    assert_eq!(run_keys("left", cx, &calls), ["workbench.action.moveActiveEditorGroupLeft"]);
+    tap(gpui::Modifiers::shift(), cx, &calls);
+    assert_eq!(run_keys("left", cx, &calls), ["cursorLeft"]);
+    run_keys("secondary-k secondary-right", cx, &calls);
+    tap(if crate::keybindings::OS == crate::keybindings::Os::Macintosh { meta() } else { gpui::Modifiers::control() }, cx, &calls);
+    assert_eq!(run_keys("secondary-left", cx, &calls), ["workbench.action.focusLeftGroup"]);
+    run_keys("secondary-k right", cx, &calls);
+    workbench.update_in(cx, |workbench, window, cx| {
+        for _ in 0..2 {
+            workbench.single_modifier_dispatch(parse_keybinding("shift")[0], window, cx);
+        }
+    });
+    assert_eq!(run_keys("right", cx, &calls), ["shiftCommand", "cursorRight"]);
+}
+
+/// abstractKeybindingService.test.ts: a menu's key neither repeats a command nor starts a repeat.
+#[gpui::test]
+fn keybinding_repeat_ends_on_a_native_menu_command(cx: &mut TestAppContext) {
+    use crate::workbench::menubar::{RunMenuCommand, install};
+    let (_workbench, cx, calls) = workbench_with(group_keybindings(), cx);
+    cx.update(|_, cx| install(cx));
+    run_keys("secondary-k right", cx, &calls);
+    cx.dispatch_action(RunMenuCommand { id: "workbench.action.moveActiveEditorGroupLeft".into() });
+    cx.run_until_parked();
+    assert_eq!(run_keys("right", cx, &calls), ["workbench.action.moveActiveEditorGroupLeft", "cursorRight"]);
 }

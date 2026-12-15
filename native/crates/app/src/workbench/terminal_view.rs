@@ -431,10 +431,10 @@ impl Workbench {
             }
             Outcome::done()
         });
-        // terminalActions.ts `registerTerminalAppearanceActions`: with the appearance items, the panel on its own.
+        // terminalActions.ts `registerTerminalAppearanceActions`: with appearance customization on, opens Edit Terminal Tab.
         self.commands.register("workbench.action.terminal.changeColor", |workbench, _, window, cx| {
             match workbench.terminal_view.active_instance_id() {
-                Some(id) if workbench.appearance_customization_enabled() => workbench.show_terminal_appearance(id, super::appearance_customization::Row::Color, window, cx),
+                Some(id) if workbench.appearance_customization_enabled() => workbench.open_terminal_appearance_editor(vec![id], Some(super::appearance_customization::Row::Color), window, cx),
                 Some(id) => workbench.show_terminal_color_picker(id, window, cx),
                 None => {}
             }
@@ -442,7 +442,7 @@ impl Workbench {
         });
         self.commands.register("workbench.action.terminal.changeIcon", |workbench, _, window, cx| {
             match workbench.terminal_view.active_instance_id() {
-                Some(id) if workbench.appearance_customization_enabled() => workbench.show_terminal_appearance(id, super::appearance_customization::Row::Icon, window, cx),
+                Some(id) if workbench.appearance_customization_enabled() => workbench.open_terminal_appearance_editor(vec![id], Some(super::appearance_customization::Row::Icon), window, cx),
                 Some(id) => workbench.show_terminal_icon_picker(id, window, cx),
                 None => {}
             }
