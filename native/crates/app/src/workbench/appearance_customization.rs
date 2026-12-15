@@ -10,7 +10,9 @@ use gpui::{AnyElement, BoxShadow, Context, Keystroke, Rgba, Window, div, point, 
 use super::Workbench;
 use super::context_menu::ContextMenu;
 use super::icon_select_box::{Grid, IconSelectBox, IconTarget, grid};
+use super::hover::{HoverContent, HoverOptions};
 use crate::menus::MenuAction;
+use crate::nls::localize_key;
 
 #[cfg(test)]
 mod tests;
@@ -20,23 +22,28 @@ mod tests;
 const ITEM_ID: &str = "appearanceCustomization.appearance";
 
 pub(super) fn item() -> MenuAction {
-    MenuAction::Command { id: ITEM_ID.into(), title: "Appearance".into(), enabled: true, checked: false, alt: None }
+    MenuAction::Command { id: ITEM_ID.into(), title: localize_key(Some("vs/workbench/browser/appearanceCustomization/appearanceCustomization#appearance"), "Appearance").into_owned(), enabled: true, checked: false, alt: None }
 }
 
 pub(super) fn is_item(action: &MenuAction) -> bool {
     matches!(action, MenuAction::Command { id, .. } if id == ITEM_ID)
 }
 
+fn preset_color_label(index: usize) -> String {
+    let (_, key, label) = PRESET_COLORS[index];
+    localize_key(Some(key), label).into_owned()
+}
+
 /// appearanceValue.ts `APPEARANCE_PRESET_COLORS`: the bright ANSI colors, by theme color id and name.
-pub const PRESET_COLORS: [(&str, &str); 8] = [
-    ("terminal.ansiBrightRed", "Red"),
-    ("terminal.ansiBrightYellow", "Yellow"),
-    ("terminal.ansiBrightGreen", "Green"),
-    ("terminal.ansiBrightCyan", "Cyan"),
-    ("terminal.ansiBrightBlue", "Blue"),
-    ("terminal.ansiBrightMagenta", "Magenta"),
-    ("terminal.ansiBrightBlack", "Gray"),
-    ("terminal.ansiBrightWhite", "White"),
+const PRESET_COLORS: [(&str, &str, &str); 8] = [
+    ("terminal.ansiBrightRed", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.red", "Red"),
+    ("terminal.ansiBrightYellow", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.yellow", "Yellow"),
+    ("terminal.ansiBrightGreen", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.green", "Green"),
+    ("terminal.ansiBrightCyan", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.cyan", "Cyan"),
+    ("terminal.ansiBrightBlue", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.blue", "Blue"),
+    ("terminal.ansiBrightMagenta", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.magenta", "Magenta"),
+    ("terminal.ansiBrightBlack", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.gray", "Gray"),
+    ("terminal.ansiBrightWhite", "vs/workbench/common/appearanceCustomization/appearanceValue#appearanceColor.white", "White"),
 ];
 
 /// appearanceCustomizationWidget.ts `presetIcons`.
@@ -455,7 +462,9 @@ impl Workbench {
             (Row::Color, index) => {
                 let ink = self.theme.color("menu.border").unwrap_or(self.color("descriptionForeground"));
                 let swatch = div().size(px(SWATCH)).rounded_full().border_1().border_color(ink).bg(self.color(PRESET_COLORS[index].0));
-                div().size(px(CHOICE)).flex().items_center().justify_center().child(swatch)
+                // appearanceCustomizationWidget.ts `createChoice` defaults the hover to the color label.
+                let hover = self.hover_target(("appearance-color-hover", index), HoverContent::Text(preset_color_label(index)), HoverOptions::action_item());
+                div().size(px(CHOICE)).flex().items_center().justify_center().child(swatch).child(hover)
             }
         };
         let checked = self.appearance_checked(appearance.terminal, row, index);

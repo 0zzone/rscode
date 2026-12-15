@@ -41,7 +41,7 @@ fn the_appearance_item_replaces_the_change_color_and_change_icon_items_in_place(
 /// terminalActions.test.ts "offers the shared bright presets": appearanceValue.ts `APPEARANCE_PRESET_COLORS`.
 #[test]
 fn terminals_offer_the_shared_bright_presets() {
-    let palette: Vec<String> = PRESET_COLORS.iter().map(|(id, label)| format!("{id} {label}")).collect();
+    let palette: Vec<String> = PRESET_COLORS.iter().enumerate().map(|(index, (id, _, _))| format!("{id} {}", super::preset_color_label(index))).collect();
     assert_eq!(
         palette,
         [
@@ -238,4 +238,16 @@ fn a_terminal_editor_tab_menu_has_the_appearance_item(cx: &mut TestAppContext) {
         assert_eq!(items[appearance + 1], "workbench.action.terminal.moveToTerminalPanel");
         assert_eq!(workbench.appearance.as_ref().unwrap().terminal, id);
     });
+}
+
+#[test]
+fn localized_appearance_labels_keep_action_and_color_ids() {
+    let _pack = crate::nls::test_pack::set(json!({
+        "vs/workbench/browser/appearanceCustomization/appearanceCustomization": { "appearance": "Utseende" },
+        "vs/workbench/common/appearanceCustomization/appearanceValue": { "appearanceColor.gray": "Grå" }
+    }));
+    assert!(matches!(super::item(), MenuAction::Command { id, title, .. } if id == "appearanceCustomization.appearance" && title == "Utseende"));
+    assert_eq!(super::preset_color_label(6), "Grå");
+    assert_eq!(PRESET_COLORS[6].0, "terminal.ansiBrightBlack");
+    assert_eq!(super::preset_color_label(0), "Red");
 }
