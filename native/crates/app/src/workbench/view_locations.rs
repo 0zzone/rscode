@@ -24,6 +24,11 @@ mod tests;
 
 /// The stored `views.customizations` text and what it parses to.
 pub(super) type CustomizationsCache = RefCell<Option<(Option<String>, Rc<Value>)>>;
+// How often the movable view list was built (tests): the cache must keep this at one build per input.
+#[cfg(test)]
+thread_local! {
+    static MOVABLE_VIEWS_BUILDS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
 
 /// viewDescriptorService.ts `VIEWS_CUSTOMIZATIONS`, in profile storage.
 pub(super) const VIEWS_CUSTOMIZATIONS_KEY: &str = "views.customizations";
@@ -98,7 +103,9 @@ impl Workbench {
         {
             return customizations.clone();
         }
-        let parsed: Option<Value> = stored.and_then(|stored| serde_json::from_str(stored).ok());
+        let stored = stored.map(str::to_owned);
+        drop(storage);
+        let parsed: Option<Value> = stored.as_deref().and_then(|stored| serde_json::from_str(stored).ok());
         let mut customizations = parsed.filter(Value::is_object).unwrap_or_else(|| json!({}));
         for key in ["viewContainerLocations", "viewLocations", "viewContainerBadgeEnablementStates"] {
             if !customizations[key].is_object() {
@@ -106,7 +113,7 @@ impl Workbench {
             }
         }
         let customizations = Rc::new(customizations);
-        *cache = Some((stored.map(str::to_owned), customizations.clone()));
+        *cache = Some((stored, customizations.clone()));
         customizations
     }
 
@@ -116,7 +123,24 @@ impl Workbench {
 
     /// The views with `canMoveView`, in their containers' order: the side bar's, the panel's, then the extensions'
     /// tree views.
-    pub(super) fn movable_views(&self) -> Vec<MovableView> {
+    pub(super) fn movable_views(&self) -> Rc<[MovableView]> {
+        if let Some(views) = self.movable_views_cache.borrow().as_ref() {
+            return views.clone();
+        }
+        let views: Rc<[MovableView]> = self.build_movable_views().into();
+        *self.movable_views_cache.borrow_mut() = Some(views.clone());
+        views
+    }
+
+    /// Where `movable_views` counts its builds in tests, so a test can tell a rebuild from a cached list.
+    #[cfg(test)]
+    pub(super) fn movable_views_builds(&self) -> usize {
+        MOVABLE_VIEWS_BUILDS.with(|builds| builds.get())
+    }
+
+    fn build_movable_views(&self) -> Vec<MovableView> {
+        #[cfg(test)]
+        MOVABLE_VIEWS_BUILDS.with(|builds| builds.set(builds.get() + 1));
         let view = |id, name, default_container, icon| MovableView { id, name, default_container, icon };
         let mut views = vec![
             view(OPEN_EDITORS_VIEW, "Open Editors", EXPLORER_CONTAINER, "book"),
@@ -168,7 +192,7 @@ impl Workbench {
     }
 
     pub(super) fn movable_view(&self, id: &str) -> Option<MovableView> {
-        self.movable_views().into_iter().find(|view| view.id == id)
+        self.movable_views().iter().find(|view| view.id == id).copied()
     }
 
     /// viewPane.ts `getIcon`: the view's `containerIcon`, else views.ts `defaultViewIcon`.
@@ -256,7 +280,7 @@ impl Workbench {
     // Upstream sorts a container's views by descriptor `order` (none last); the movable views' order matches it for
     // the Explorer's views moved beside a panel view (move-view.json), not in general (port/notes.md).
     pub(super) fn views_in(&self, container: &str) -> Vec<MovableView> {
-        self.movable_views().into_iter().filter(|view| self.view_container(view) == container).collect()
+        self.movable_views().iter().filter(|view| self.view_container(view) == container).copied().collect()
     }
 
     /// `hideIfEmpty`: the Explorer, Search and Source Control leave the activity bar while none of their views shows.

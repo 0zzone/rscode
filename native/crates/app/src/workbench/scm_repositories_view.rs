@@ -776,7 +776,7 @@ impl Workbench {
 
     /// listService.ts keys of the focused Repositories tree: `listFocus`, `listSupportsMultiselect` and the focused
     /// row's `WorkbenchTreeElement*` keys.
-    pub(super) fn scm_repositories_list_context(&self, window: &Window, context: &mut HashMap<String, serde_json::Value>) {
+    pub(super) fn scm_repositories_list_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         if !self.scm.repositories.focus.is_focused(window) {
             return;
         }

@@ -116,7 +116,7 @@ pub struct NotebookViews {
     /// notebook.
     pub(super) running_sources: HashMap<String, String>,
     heading_levels: std::cell::RefCell<HashMap<u32, (u32, Option<u8>)>>,
-    base_context: std::cell::RefCell<Option<HashMap<String, Value>>>,
+    base_context: std::cell::RefCell<Option<crate::contextkey::KeyContext>>,
 }
 
 impl NotebookViews {
@@ -755,7 +755,7 @@ impl Workbench {
 
     /// notebookContextKeys.ts and notebookCellList.ts keys of the active notebook editor: focus in the list or a cell
     /// editor, the focused cell's type and edit mode, and where the cell editor's cursor sits.
-    pub(super) fn notebook_context(&self, cell_editor: &OpenEditor, editor_focused: bool, window: &Window, context: &mut HashMap<String, Value>) {
+    pub(super) fn notebook_context(&self, cell_editor: &OpenEditor, editor_focused: bool, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let list_focused = self.notebook_views.list_focus.is_focused(window);
         // An interactive window or REPL editor: `isCompositeNotebook` inside it; its input editor is no cell editor.
         let composite = self.active_interactive();

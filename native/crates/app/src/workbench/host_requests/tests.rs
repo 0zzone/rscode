@@ -505,3 +505,16 @@ fn open_document_in_another_casing_finds_the_model_in_another_group(cx: &mut Tes
     assert_eq!(opened.unwrap()["path"], file_uri(&dir.join("far.js"))["path"]);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[gpui::test]
+fn open_document_rejects_an_existing_model_over_the_sync_limit(cx: &mut TestAppContext) {
+    let (dir, workbench, cx) = workbench_in("large-model-sync", cx);
+    let uri = file_uri(&dir.join("far.js"));
+    open(&workbench, vec![uri.clone()], cx).unwrap();
+    workbench.update(cx, |workbench, cx| {
+        workbench.editors.active_mut().unwrap().document_mut().too_large_for_syncing = true;
+        let error = workbench.try_open_document(&uri, &json!({}), &Value::Null, false, cx).unwrap_err();
+        assert!(error.to_string().contains("Files above 50MB"));
+    });
+    std::fs::remove_dir_all(dir).unwrap();
+}

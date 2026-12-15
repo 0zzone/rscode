@@ -440,7 +440,7 @@ impl Workbench {
     }
 
     /// contextkeys.ts `IsAuxiliaryWindowFocusedContext`, and the auxiliary part's `IsAuxiliaryWindowContext`.
-    pub(super) fn auxiliary_window_context(&self, window: &Window, context: &mut std::collections::HashMap<String, Value>) {
+    pub(super) fn auxiliary_window_context(&self, window: &Window, context: &mut crate::contextkey::KeyContext) {
         let auxiliary = self.auxiliary_part_of_window(window).is_some();
         context.insert("isAuxiliaryWindowFocusedContext".into(), json!(auxiliary));
         context.insert("isAuxiliaryWindow".into(), json!(auxiliary));
