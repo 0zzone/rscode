@@ -520,36 +520,36 @@ impl Workbench {
     /// terminalAccessibilityHelp.ts `provideContent`, without the voice and Windows parts.
     fn terminal_accessibility_help(&self, id: u32) -> String {
         let mut content = vec![
-            "The Focus Accessible Terminal View command<keybinding:workbench.action.terminal.focusAccessibleBuffer> enables screen readers to read terminal contents.".to_owned(),
-            "Customize the behavior of the cursor when toggling between the terminal and accessible view with `terminal.integrated.accessibleViewPreserveCursorPosition.`".to_owned(),
-            "The Open Detected Link command<keybinding:workbench.action.terminal.openDetectedLink> enables screen readers to easily open links found in the terminal.".to_owned(),
-            "The Create New Terminal (With Profile) command<keybinding:workbench.action.terminal.newWithProfile> allows for easy terminal creation using a specific profile.".to_owned(),
-            "Configure what gets focused after running selected text in the terminal with `terminal.integrated.focusAfterRun`.".to_owned(),
-            "Change Icon opens a searchable icon grid. Enter a name to filter, then press Down Arrow to enter the grid. Arrow keys move between icons, Home and End move to the first and last icon, and Up Arrow from the top row returns to search. Tab and Shift+Tab move between search, the grid, and the Reset to default button below the grid. Press Enter to choose an icon or reset the default terminal icon without changing its color. Escape cancels without changing the icon.".to_owned(),
+            crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#focusAccessibleTerminalView", "The Focus Accessible Terminal View command<keybinding:{0}> enables screen readers to read terminal contents.", &["workbench.action.terminal.focusAccessibleBuffer"]),
+            crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#preserveCursor"), "Customize the behavior of the cursor when toggling between the terminal and accessible view with `terminal.integrated.accessibleViewPreserveCursorPosition.`").into_owned(),
+            crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#openDetectedLink", "The Open Detected Link command<keybinding:{0}> enables screen readers to easily open links found in the terminal.", &["workbench.action.terminal.openDetectedLink"]),
+            crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#newWithProfile", "The Create New Terminal (With Profile) command<keybinding:{0}> allows for easy terminal creation using a specific profile.", &["workbench.action.terminal.newWithProfile"]),
+            crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#focusAfterRun", "Configure what gets focused after running selected text in the terminal with `{0}`.", &["terminal.integrated.focusAfterRun"]),
+            crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#iconPicker"), "Change Icon opens a searchable icon grid. Enter a name or search term to filter, then press Down Arrow to enter the grid. Arrow keys move between icons, Home and End move to the first and last icon, and Up Arrow from the top row returns to search. Tab and Shift+Tab move between search, the Reset to Default action after it, and the grid. Press Enter to choose an icon or reset the default terminal icon without changing its color. Escape cancels without changing the icon.").into_owned(),
         ];
         if self.setting("terminal.integrated.accessibleViewFocusOnCommandExecution") != json!(true) {
-            content.push("Enable `terminal.integrated.accessibleViewFocusOnCommandExecution` to automatically focus the terminal accessible view when a command is executed in the terminal.".into());
+            content.push(crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#focusViewOnExecution"), "Enable `terminal.integrated.accessibleViewFocusOnCommandExecution` to automatically focus the terminal accessible view when a command is executed in the terminal.").into_owned());
         }
         if self.setting("terminal.integrated.suggest.enabled") == json!(true) {
             content.extend([
-                "The terminal request completions command can be invoked manually<keybinding:workbench.action.terminal.triggerSuggest>, but also appears while typing.",
-                "When the terminal suggest widget is focused:",
-                "- Accept the suggestion<keybinding:workbench.action.terminal.acceptSelectedSuggestion> and configure suggest settings<keybinding:workbench.action.terminal.configureSuggestSettings>.",
-                "- Toggle between the widget and terminal<keybinding:workbench.action.terminal.suggestToggleDetails> and toggle details focus<keybinding:workbench.action.terminal.suggestToggleDetailsFocus> to learn more about the suggestion.",
-                "- Learn more about the suggestion<keybinding:workbench.action.terminal.suggestLearnMore>.",
-                "-Configure suggest settings<keybinding:workbench.action.terminal.configureSuggestSettings> ",
-            ].map(str::to_owned));
+                crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggestTrigger", "The terminal request completions command can be invoked manually<keybinding:{0}>, but also appears while typing.", &["workbench.action.terminal.triggerSuggest"]),
+                crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggest"), "When the terminal suggest widget is focused:").into_owned(),
+                crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggestCommands", "- Accept the suggestion<keybinding:{0}> and configure suggest settings<keybinding:{1}>.", &["workbench.action.terminal.acceptSelectedSuggestion", "workbench.action.terminal.configureSuggestSettings"]),
+                crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggestCommandsMore", "- Toggle between the widget and terminal<keybinding:{0}> and toggle details focus<keybinding:{1}> to learn more about the suggestion.", &["workbench.action.terminal.suggestToggleDetails", "workbench.action.terminal.suggestToggleDetailsFocus"]),
+                crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggestLearnMore", "- Learn more about the suggestion<keybinding:{0}>.", &["workbench.action.terminal.suggestLearnMore"]),
+                crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#suggestConfigure", "-Configure suggest settings<keybinding:{0}> ", &["workbench.action.terminal.configureSuggestSettings"]),
+            ]);
         }
         match self.terminal_view.instance(id).is_some_and(|instance| instance.shell_integration.has_command_detection) {
             true => content.extend([
-                "The terminal has a feature called shell integration that offers an enhanced experience and provides useful commands for screen readers such as:",
-                "- Go to Next Command<keybinding:workbench.action.terminal.accessibleBufferGoToNextCommand> in the accessible view",
-                "- Go to Previous Command<keybinding:workbench.action.terminal.accessibleBufferGoToPreviousCommand> in the accessible view",
-                "- Go to Symbol<keybinding:editor.action.accessibleViewGoToSymbol>",
-                "- Run Recent Command<keybinding:workbench.action.terminal.runRecentCommand>",
-                "- Go to Recent Directory<keybinding:workbench.action.terminal.goToRecentDirectory>",
-            ].map(str::to_owned)),
-            false => content.push("Shell integration is not enabled. Some accessibility features may not be available.".into()),
+                crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#shellIntegration"), "The terminal has a feature called shell integration that offers an enhanced experience and provides useful commands for screen readers such as:").into_owned(),
+                format!("- {}", crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#goToNextCommand", "Go to Next Command<keybinding:{0}> in the accessible view", &["workbench.action.terminal.accessibleBufferGoToNextCommand"])),
+                format!("- {}", crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#goToPreviousCommand", "Go to Previous Command<keybinding:{0}> in the accessible view", &["workbench.action.terminal.accessibleBufferGoToPreviousCommand"])),
+                format!("- {}", crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#goToSymbol", "Go to Symbol<keybinding:{0}>", &["editor.action.accessibleViewGoToSymbol"])),
+                format!("- {}", crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#runRecentCommand", "Run Recent Command<keybinding:{0}>", &["workbench.action.terminal.runRecentCommand"])),
+                format!("- {}", crate::nls::localize_args("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#goToRecentDirectory", "Go to Recent Directory<keybinding:{0}>", &["workbench.action.terminal.goToRecentDirectory"])),
+            ]),
+            false => content.push(crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp#noShellIntegration"), "Shell integration is not enabled. Some accessibility features may not be available.").into_owned()),
         }
         content.join("\n")
     }

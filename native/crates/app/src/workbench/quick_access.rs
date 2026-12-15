@@ -157,7 +157,7 @@ impl Provider {
             Provider::Files => Some(crate::nls::localize_args("vs/workbench/contrib/search/browser/searchQuickAccess.contribution#anythingQuickAccessPlaceholder", quick_open::PLACEHOLDER, &[goto_line::GO_TO_LINE_PREFIX, goto_symbol::PREFIX])),
             Provider::GotoLine | Provider::GotoOffset => Some(crate::nls::localize_key(Some("vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess#gotoLineQuickAccessPlaceholder"), goto_line::PLACEHOLDER).into_owned()),
             Provider::Help => Some(crate::nls::localize_args("vs/workbench/contrib/quickaccess/browser/quickAccess.contribution#helpQuickAccessPlaceholder", "Type '{0}' to get help on the actions you can take from here.", &[HELP_PREFIX])),
-            Provider::Terminal => Some(crate::nls::localize_key(Some("vs/workbench/contrib/terminalContrib/quickAccess/browser/terminal.quickAccess.contribution#tasksQuickAccessPlaceholder"), terminal_quick_access::PLACEHOLDER).into_owned()),
+            Provider::Terminal => Some(terminal_quick_access::placeholder()),
             Provider::Editors(_) => Some(crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/editor.contribution#editorQuickAccessPlaceholder"), editor_quick_access::PLACEHOLDER).into_owned()),
             Provider::Symbols => Some(crate::nls::localize_key(Some("vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess#gotoSymbolQuickAccessPlaceholder"), goto_symbol::PLACEHOLDER).into_owned()),
             Provider::WorkspaceSymbols => Some(crate::nls::localize_key(Some("vs/workbench/contrib/search/browser/searchQuickAccess.contribution#symbolsQuickAccessPlaceholder"), workspace_symbols::PLACEHOLDER).into_owned()),
