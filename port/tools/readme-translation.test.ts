@@ -181,3 +181,31 @@ test('removed session accessibility hints do not exclude persistent terminal ses
 		localize_key(Some("vs/workbench/contrib/terminal/common/terminalConfiguration#terminal.integrated.enablePersistentSessions"), "Persistent sessions");` }]);
 	expect(sites.map(site => site.english)).toEqual(['Persistent sessions']);
 });
+
+test('removed TOC entries stay excluded when a different feature uses the same text', () => {
+	const labels = new Map([['Appearance', [{ module: files, key: 'appearance' }]], ['Browser', [{ module: files, key: 'browser' }]]]);
+	const sites = inventory(labels, empty, units, [{ file: 'app/settings_editor.rs', text: `
+		const TOC_DATA: &[TocNode] = &[
+			leaf("workbench/browser", || "Browser".into(), &[]),
+			leaf("chat/appearance", || "Appearance".into(), &[]),
+			leaf("workbench/appearance", || "Appearance".into(), &[]),
+		];` }]);
+	expect(sites.filter(site => site.status === 'missing lookup').map(site => site.english)).toEqual(['Appearance']);
+});
+
+test('menu title overrides apply only to the registered scope and count once', () => {
+	const sites = inventory(index, empty, units, [{ file: 'app/menus.rs', text: `
+		const APPEARANCE_TOGGLES: [ToggleRow; 2] = [
+			(MenuId::First, "copy", "Copy Path", "", 0., "", ""),
+			(MenuId::Second, "copy", "Copy Path", "", 0., "", ""),
+		];
+		fn build_workbench_menus() {
+			match (menu, title) {
+				(MenuId::First, "Copy Path") => crate::nls::localize_key(Some("${files}#first"), title),
+				_ => crate::nls::localize_in(scope, title),
+			}
+		}` }]);
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => [site.status, site.keys[0].key])).toEqual([
+		['lookup', 'first'], ['missing lookup', 'copy'],
+	]);
+});

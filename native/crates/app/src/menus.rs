@@ -1141,6 +1141,11 @@ fn build_workbench_menus(stable: bool) -> Vec<MenuItem> {
         let translate = |title: &mut String| {
             // Short titles and stable-only entries absent from the OSS reference's menu dump.
             let value = match (item.menu, title.as_str()) {
+                (MenuId::MenubarAppearanceMenu, "&&Primary Side Bar") => crate::nls::localize_key(Some("vs/workbench/browser/actions/layoutActions#primary sidebar mnemonic"), title),
+                (MenuId::MenubarAppearanceMenu, "&&Secondary Side Bar") => crate::nls::localize_key(Some("vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions#miCloseSecondarySideBar"), title),
+                (MenuId::MenubarAppearanceMenu, "&&Panel") => crate::nls::localize_key(Some("vs/workbench/browser/parts/panel/panelActions#miTogglePanelMnemonic"), title),
+                (MenuId::MenubarAppearanceMenu, "&&Breadcrumbs") => crate::nls::localize_key(Some("vs/workbench/browser/parts/editor/breadcrumbsControl#miBreadcrumbs2"), title),
+                (MenuId::MenubarAppearanceMenu, "&&Sticky Scroll") => crate::nls::localize_key(Some("vs/editor/contrib/stickyScroll/browser/stickyScrollActions#miStickyScroll"), title),
                 (MenuId::GlobalActivity, "Keyboard Shortcuts") => crate::nls::localize_key(Some("vs/workbench/contrib/preferences/browser/preferences.contribution#keyboardShortcuts"), title),
                 (MenuId::GlobalActivity, "Snippets") => crate::nls::localize_key(Some("vs/workbench/contrib/snippets/browser/commands/configureSnippets#userSnippets"), title),
                 (MenuId::GlobalActivity, "Show Update Release Notes") => crate::nls::localize_key(Some("vs/workbench/contrib/update/browser/update#showUpdateReleaseNotes"), title),

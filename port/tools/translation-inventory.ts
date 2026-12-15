@@ -197,6 +197,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 	const ids = new Set(reference.commandPalette.map(item => item.id));
 	const registered = new Set<string>();
 	const mainLabels = new Map<string, string>();
+	const menuOverrides = new Map<string, string>();
 	const seen = new Set<string>();
 	const constants = new Map<string, Set<string>>();
 	const resolve = (path: string, file: string) => {
@@ -229,7 +230,13 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 		const names = new Set<string>();
 		registrations.set(source.file, names);
 		const module = source.file.split('/').pop()!.replace(/\.rs$/, '');
-		for (const { location, english, at } of literals(source, names)) {
+		for (const { location, english, at, end, prefix } of literals(source, names)) {
+			if (location.symbol === 'build_workbench_menus') {
+				const menu = prefix.match(/^MenuId::(\w+),\s*$/)?.[1];
+				const key = source.text.slice(end, end + 512).match(/^\)\s*=>\s*crate::nls::localize_key\(Some\("(vs\/[^"]+#[^"]+)"\), title\)/)?.[1];
+				if (menu && key) menuOverrides.set(menu + '/' + english, key);
+			}
+			if (english === 'miPreferences' && source.text.slice(at - 11, at) === 'main_label(') mainLabels.set('&&Preferences', menubar + english);
 			if (location.symbol === 'top_level_label') {
 				const key = source.text.slice(at + english.length + 2, at + english.length + 80).match(/^\s*=>\s*"(\w+)"/)?.[1];
 				if (key) mainLabels.set('&&' + english, menubar + key);
@@ -255,6 +262,23 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// Inactive Settings groups share labels like Appearance with active groups.
+			// Limit exclusions to the particular TOC node and its ledger decision.
+			if (surface === 'settings_editor' && symbol === 'TOC_DATA') {
+				const node = prefix.match(/^\s*(?:id:\s*)?"([^"]+)",\s*(?:label:\s*)?\|\|\s*$/)?.[1];
+				const key = node?.startsWith('chat/') ? 'chat' : node?.split('/').pop();
+				if (key && !included({ module: 'vs/workbench/contrib/preferences/browser/settingsLayout', key })) continue;
+			}
+			if (symbol === 'build_workbench_menus' && /^MenuId::\w+,\s*$/.test(prefix) && /^\)\s*=>\s*crate::nls::localize_key/.test(source.text.slice(end))) continue;
+			if (symbol === 'build_movable_views' && call === 'view' && frame?.arg === 1) {
+				const id = prefix.split(',')[0].trim();
+				const scope = resolve(id, source.file);
+				const key = id === 'FILE_VIEW' ? 'vs/workbench/contrib/files/browser/explorerViewlet#folders'
+					: id === 'NOTEBOOK_VARIABLES_VIEW' ? 'vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariables#notebookVariables'
+					: reference.nlsKeys[scope ?? '']?.[english];
+				add(location, scope ?? surface, english, key, !!key, false, 'composite_label');
+				continue;
+			}
 			// customize_layout.rs and quick_access.rs store the owning key before each label.
 			if ((surface === 'customize_layout' && symbol === 'SECTIONS')
 				|| (surface === 'goto_symbol' && frame?.arg === 1)
@@ -331,7 +355,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const menu = frame?.arg === titleArg && prefix.match(/^\s*MenuId::(\w+)\s*,/)?.[1]
 				|| prefix.match(/^\s*menu:\s*MenuId::(\w+),[^{}]*title:\s*$/)?.[1];
 			if (menu) {
-				const key = menu === 'MenubarMainMenu' ? mainLabels.get(english) : reference.nlsKeys[menu]?.[english];
+				const key = menu === 'MenubarMainMenu' ? mainLabels.get(english) : menuOverrides.get(menu + '/' + english) ?? reference.nlsKeys[menu]?.[english];
 				add(location, menu, english, key, !!key, false, 'menu_group_actions');
 				continue;
 			}
