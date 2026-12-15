@@ -7,6 +7,8 @@
 
 #[cfg_attr(not(test), expect(dead_code, reason = "the code action menu of milestone 13 is its first desktop caller"))]
 mod action_list;
+#[cfg(target_os = "macos")]
+mod touch_bar;
 mod app_icon;
 mod accessibility_signals;
 mod anything_quick_access;
@@ -299,6 +301,8 @@ fn main() -> anyhow::Result<()> {
     let window_args = [args.as_slice(), &exthost::proposed_api::argv_json_arguments(&output::log_levels::argv_file(&home))].concat();
     let app = AppState { args: window_args, runtime, user_data, app_root, builtins, user_extensions_folder: extensions_folder, shared_storage };
     let startup = WindowRequest { workspace, files, development, host_debug: ExtensionHostDebug::from_args(&args), open_url, screenshot, screenshot_keys, screenshot_input, export_default_keybindings, profile: cli_profile, ..WindowRequest::default() };
+    #[cfg(target_os = "macos")]
+    touch_bar::ignore_stale_finder_observers();
     let application = application();
     // A click on the Dock icon without a window opens an empty one, as `app.on('activate')` does in app.ts.
     application.on_reopen(|cx| {
