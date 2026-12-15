@@ -164,7 +164,7 @@ impl Workbench {
                 return Outcome::done();
             }
             if let Some(tree) = &workbench.folder {
-                tree.forget_provider_children();
+                tree.refresh();
             }
             workbench.side_bar_view = SideBarView::Explorer;
             cx.notify();
@@ -1562,7 +1562,7 @@ async fn apply_bulk_edit(workbench: &WeakEntity<Workbench>, cx: &mut AsyncWindow
         .update(cx, |workbench, cx| {
             workbench.follow_explorer_moves(&undo);
             if let Some(tree) = &workbench.folder {
-                tree.forget_provider_children();
+                tree.refresh();
             }
             let group = undo.group;
             let element = UndoElement::File(undo);

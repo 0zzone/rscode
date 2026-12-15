@@ -343,8 +343,8 @@ impl FileTree {
     /// explorerService.ts `onDidRunOperation` for a move: the moved item and the items under it keep their
     /// focus, selection and expansion, as upstream moves the model element itself.
     pub fn move_item(&mut self, old: &Path, new: &Path) {
-        // Joining an empty rest would add a trailing slash.
         self.invalidate_rows();
+        // Joining an empty rest would add a trailing slash.
         let moved = |path: &PathBuf| path.strip_prefix(old).ok().map(|rest| if rest.as_os_str().is_empty() { new.to_path_buf() } else { new.join(rest) });
         for path in self.focused.iter_mut().chain(self.anchor.iter_mut()).chain(self.selected.iter_mut()) {
             if let Some(path_moved) = moved(path) {
@@ -540,6 +540,12 @@ impl FileTree {
         });
         self.provider_children.borrow_mut().insert(folder, Some(children));
         self.invalidate_rows();
+    }
+
+    pub fn refresh(&self) {
+        self.entries_cache.borrow_mut().clear();
+        self.children_cache.borrow_mut().clear();
+        self.forget_provider_children();
     }
 
     /// Refresh Explorer and a provider's change events: the provider folders are read again when the rows next
