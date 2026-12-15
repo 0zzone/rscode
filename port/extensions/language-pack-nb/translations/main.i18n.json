@@ -93,6 +93,14 @@
 			"nodeExceptionMessage": "Det oppstod en systemfeil ({0})",
 			"stackTrace.format": "{0}: {1}"
 		},
+		"vs/code/electron-main/app": {
+			"cancel": "&&Nei",
+			"confirmOpenDetail": "Hvis du ikke startet denne forespørselen, kan det være et forsøk på å angripe systemet ditt. Trykk på «Nei» med mindre du selv uttrykkelig startet forespørselen.",
+			"confirmOpenMessageFileOrFolder": "Et eksternt program vil åpne «{0}» i {1}. Vil du åpne denne filen eller mappen?",
+			"confirmOpenMessageWorkspace": "Et eksternt program vil åpne «{0}» i {1}. Vil du åpne denne arbeidsområdefilen?",
+			"doNotAskAgainLocal": "Tillat åpning av lokale baner uten å spørre",
+			"open": "&&Ja"
+		},
 		"vs/editor/browser/controller/editContext/screenReaderUtils": {
 			"accessibilityModeOff": "Editoren er ikke tilgjengelig for skjermlesere akkurat nå.",
 			"accessibilityOffAriaLabel": "{0} Bruk {1} for å aktivere modus optimalisert for skjermlesere.",
@@ -1517,6 +1525,25 @@
 		},
 		"vs/platform/terminal/node/ptyService": {
 			"terminal-history-restored": "Loggen er gjenopprettet"
+		},
+		"vs/platform/undoRedo/common/undoRedoService": {
+			"cannotResourceRedoDueToInProgressUndoRedo": "Kan ikke gjøre om «{0}» fordi en angre- eller gjør om-operasjon allerede pågår.",
+			"cannotResourceUndoDueToInProgressUndoRedo": "Kan ikke angre «{0}» fordi en angre- eller gjør om-operasjon allerede pågår.",
+			"cannotWorkspaceRedo": "Kan ikke gjøre om «{0}» i alle filer. {1}",
+			"cannotWorkspaceRedoDueToChanges": "Kan ikke gjøre om «{0}» i alle filer fordi det er gjort endringer i {1}",
+			"cannotWorkspaceRedoDueToInMeantimeUndoRedo": "Kan ikke gjøre om «{0}» i alle filer fordi en angre- eller gjør om-operasjon ble utført i mellomtiden",
+			"cannotWorkspaceRedoDueToInProgressUndoRedo": "Kan ikke gjøre om «{0}» i alle filer fordi en angre- eller gjør om-operasjon allerede pågår i {1}",
+			"cannotWorkspaceUndo": "Kan ikke angre «{0}» i alle filer. {1}",
+			"cannotWorkspaceUndoDueToChanges": "Kan ikke angre «{0}» i alle filer fordi det er gjort endringer i {1}",
+			"cannotWorkspaceUndoDueToInMeantimeUndoRedo": "Kan ikke angre «{0}» i alle filer fordi en angre- eller gjør om-operasjon ble utført i mellomtiden",
+			"cannotWorkspaceUndoDueToInProgressUndoRedo": "Kan ikke angre «{0}» i alle filer fordi en angre- eller gjør om-operasjon allerede pågår i {1}",
+			"confirmDifferentSource": "Vil du angre «{0}»?",
+			"confirmDifferentSource.yes": "&&Ja",
+			"confirmWorkspace": "Vil du angre «{0}» i alle filer?",
+			"externalRemoval": "Følgende filer er lukket og endret på disken: {0}.",
+			"noParallelUniverses": "Følgende filer er endret på en inkompatibel måte: {0}.",
+			"nok": "Angre i denne &&filen",
+			"ok": "&&Angre i {0} filer"
 		},
 		"vs/platform/update/common/update.config.contribution": {
 			"default": "Aktiver automatisk søk etter oppdateringer. Code ser etter oppdateringer med jevne mellomrom.",

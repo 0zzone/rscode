@@ -95,6 +95,14 @@
 			"nodeExceptionMessage": "Đã xảy ra lỗi hệ thống ({0})",
 			"stackTrace.format": "{0}: {1}"
 		},
+		"vs/code/electron-main/app": {
+			"cancel": "&&Không",
+			"confirmOpenDetail": "Nếu bạn không khởi tạo yêu cầu này, đây có thể là một nỗ lực tấn công hệ thống của bạn. Hãy nhấn 'Không' trừ khi chính bạn đã chủ động khởi tạo yêu cầu này.",
+			"confirmOpenMessageFileOrFolder": "Một ứng dụng bên ngoài muốn mở '{0}' trong {1}. Bạn có muốn mở tệp hoặc thư mục này không?",
+			"confirmOpenMessageWorkspace": "Một ứng dụng bên ngoài muốn mở '{0}' trong {1}. Bạn có muốn mở tệp không gian làm việc này không?",
+			"doNotAskAgainLocal": "Cho phép mở đường dẫn cục bộ mà không cần hỏi",
+			"open": "&&Có"
+		},
 		"vs/editor/browser/controller/editContext/screenReaderUtils": {
 			"accessibilityModeOff": "Hiện không thể sử dụng trình soạn thảo với công nghệ hỗ trợ.",
 			"accessibilityOffAriaLabel": "{0} Để bật chế độ tối ưu cho trình đọc màn hình, hãy dùng {1}",
@@ -1519,6 +1527,25 @@
 		},
 		"vs/platform/terminal/node/ptyService": {
 			"terminal-history-restored": "Đã khôi phục lịch sử"
+		},
+		"vs/platform/undoRedo/common/undoRedoService": {
+			"cannotResourceRedoDueToInProgressUndoRedo": "Không thể làm lại '{0}' vì đang có thao tác hoàn tác hoặc làm lại.",
+			"cannotResourceUndoDueToInProgressUndoRedo": "Không thể hoàn tác '{0}' vì đang có thao tác hoàn tác hoặc làm lại.",
+			"cannotWorkspaceRedo": "Không thể làm lại '{0}' trên tất cả các tệp. {1}",
+			"cannotWorkspaceRedoDueToChanges": "Không thể làm lại '{0}' trên tất cả các tệp vì đã có thay đổi trong {1}",
+			"cannotWorkspaceRedoDueToInMeantimeUndoRedo": "Không thể làm lại '{0}' trên tất cả các tệp vì trong lúc đó đã có thao tác hoàn tác hoặc làm lại",
+			"cannotWorkspaceRedoDueToInProgressUndoRedo": "Không thể làm lại '{0}' trên tất cả các tệp vì đang có thao tác hoàn tác hoặc làm lại trong {1}",
+			"cannotWorkspaceUndo": "Không thể hoàn tác '{0}' trên tất cả các tệp. {1}",
+			"cannotWorkspaceUndoDueToChanges": "Không thể hoàn tác '{0}' trên tất cả các tệp vì đã có thay đổi trong {1}",
+			"cannotWorkspaceUndoDueToInMeantimeUndoRedo": "Không thể hoàn tác '{0}' trên tất cả các tệp vì trong lúc đó đã có thao tác hoàn tác hoặc làm lại",
+			"cannotWorkspaceUndoDueToInProgressUndoRedo": "Không thể hoàn tác '{0}' trên tất cả các tệp vì đang có thao tác hoàn tác hoặc làm lại trong {1}",
+			"confirmDifferentSource": "Bạn có muốn hoàn tác '{0}' không?",
+			"confirmDifferentSource.yes": "&&Có",
+			"confirmWorkspace": "Bạn có muốn hoàn tác '{0}' trên tất cả các tệp không?",
+			"externalRemoval": "Các tệp sau đã bị đóng và sửa đổi trên đĩa: {0}.",
+			"noParallelUniverses": "Các tệp sau đã bị thay đổi theo cách không tương thích: {0}.",
+			"nok": "Hoàn tác trong &&tệp này",
+			"ok": "&&Hoàn tác trong {0} tệp"
 		},
 		"vs/platform/update/common/update.config.contribution": {
 			"default": "Bật kiểm tra bản cập nhật tự động. Code sẽ tự kiểm tra định kỳ.",
