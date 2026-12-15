@@ -14,6 +14,10 @@ use std::time::UNIX_EPOCH;
 use config::configuration::Overrides;
 use config::service::Settings;
 use files::glob;
+use icu_datetime::DateTimeFormatter;
+use icu_datetime::fieldsets::YMDT;
+use icu_datetime::input::{Date, DateTime, Time};
+use icu_datetime::options::TimePrecision;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -228,12 +232,40 @@ pub fn all_files(history_home: &Path) -> Vec<Resource> {
     files
 }
 
-/// localHistoryCommands.ts `toLocalHistoryEntryDateLabel`: `Intl.DateTimeFormat('en', { year: 'numeric', month:
-/// 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' })` in the local time zone, `/` replaced by `-`.
+/// localHistory.ts `getLocalHistoryDateFormatter`. The display language is fixed until restart.
+fn date_formatter(language: &str) -> Option<DateTimeFormatter<YMDT>> {
+    let locale = language.parse::<icu_locale_core::Locale>().ok()?;
+    DateTimeFormatter::try_new(locale.into(), YMDT::long().with_time_precision(TimePrecision::Minute)).ok()
+}
+
+pub fn format_date(timestamp: i64) -> String {
+    static FORMATTER: LazyLock<Option<DateTimeFormatter<YMDT>>> = LazyLock::new(|| date_formatter(&exthost::language_packs::nls().language));
+    format_date_with(FORMATTER.as_ref(), timestamp)
+}
+
+fn format_date_with(formatter: Option<&DateTimeFormatter<YMDT>>, timestamp: i64) -> String {
+    use chrono::{Datelike, TimeZone, Timelike};
+    let Some(local) = chrono::Local.timestamp_millis_opt(timestamp).single() else {
+        return String::new();
+    };
+    if let Some(formatter) = formatter
+        && let Ok(date) = Date::try_new_iso(local.year(), local.month() as u8, local.day() as u8)
+        && let Ok(time) = Time::try_new(local.hour() as u8, local.minute() as u8, 0, 0)
+    {
+        // V8's Intl.DateTimeFormat uses a regular space before the day period.
+        let text = formatter.format(&DateTime { date, time }).to_string();
+        return if text.contains('\u{202f}') { text.replace('\u{202f}', " ") } else { text };
+    }
+    local.format("%B %-d, %Y at %-I:%M %p").to_string()
+}
+
+/// localHistoryCommands.ts `toLocalHistoryEntryDateLabel`. Slashes break editor labels.
 pub fn date_label(timestamp: i64) -> String {
-    use chrono::TimeZone;
-    let date = chrono::Local.timestamp_millis_opt(timestamp).single().expect("a local history timestamp is a valid time");
-    date.format("%B %-d, %Y at %-I:%M %p").to_string()
+    command_date_label(format_date(timestamp))
+}
+
+fn command_date_label(text: String) -> String {
+    if text.contains('/') { text.replace('/', "-") } else { text }
 }
 
 fn write_listing(folder: &Path, resource: &str, entries: Vec<Entry>) -> io::Result<()> {

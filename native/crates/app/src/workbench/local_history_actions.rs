@@ -149,7 +149,7 @@ impl Workbench {
         json!({
             "handle": entry.id,
             "label": label,
-            "tooltip": { "value": format!("$(history) {}\n\n{label}{description}", local_history::date_label(entry.timestamp)), "supportThemeIcons": true },
+            "tooltip": { "value": format!("$(history) {}\n\n{label}{description}", local_history::format_date(entry.timestamp)), "supportThemeIcons": true },
             "source": LOCAL_HISTORY_SOURCE,
             "timestamp": entry.timestamp,
             "themeIcon": { "id": "circle-outline" },

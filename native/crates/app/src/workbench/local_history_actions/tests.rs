@@ -104,6 +104,9 @@ fn the_timeline_lists_the_entries_and_their_commands_run(cx: &mut TestAppContext
     assert_eq!(timeline.items[0].command.as_ref().unwrap()["id"], "_workbench.diff");
     assert_eq!(timeline.items[0].theme_icon, Some(("circle-outline".into(), None)));
 
+    let date = local_history::format_date(entries[1].timestamp);
+    assert_eq!(timeline.items[0].tooltip.as_deref(), Some(&*format!("$(history) {date}\n\nSecond")));
+
     let item = |handle: &str| serde_json::json!({ "handle": handle, "source": "timeline.localHistory", "uri": uri });
     let second = item(&entries[1].id);
     workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command("workbench.action.localHistory.compareWithPrevious", vec![second.clone()], window, cx)));

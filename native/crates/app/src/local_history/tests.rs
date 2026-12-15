@@ -172,3 +172,29 @@ fn local_history_localizes_registered_sources_only() {
     assert_eq!(source_label(Some("File Saved")), "File Saved");
     assert_eq!(source_label(Some("renamed.source")), "File Renamed");
 }
+
+#[test]
+fn local_history_dates_follow_the_display_language() {
+    use chrono::TimeZone;
+    let date = chrono::Local.with_ymd_and_hms(2024, 1, 2, 15, 4, 59).unwrap();
+    for (language, expected) in [
+        ("en", "January 2, 2024 at 3:04 PM"),
+        ("en-GB", "2 January 2024 at 15:04"),
+        ("de", "2. Januar 2024 um 15:04"),
+        ("fr", "2 janvier 2024 à 15:04"),
+        ("ja", "2024年1月2日 15:04"),
+        ("th", "2 มกราคม 2567 เวลา 15:04"),
+        ("invalid_locale", "January 2, 2024 at 3:04 PM"),
+    ] {
+        assert_eq!(format_date_with(date_formatter(language).as_ref(), date.timestamp_millis()), expected, "{language}");
+    }
+}
+
+#[test]
+fn only_command_dates_replace_slashes() {
+    use chrono::TimeZone;
+    let date = chrono::Local.with_ymd_and_hms(2024, 1, 2, 15, 4, 0).unwrap();
+    let text = format_date_with(date_formatter("az").as_ref(), date.timestamp_millis());
+    assert_eq!(text, "2 yanvar 2024/15:04");
+    assert_eq!(command_date_label(text), "2 yanvar 2024-15:04");
+}
