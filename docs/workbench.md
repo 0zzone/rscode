@@ -20,7 +20,7 @@ The window is a title bar, a grid of parts, and a status bar.
 
 - `app/src/workbench/layout.rs::Part` names the grid parts: activity bar, side bar, editor, panel, auxiliary bar. `app/src/workbench/layout.rs::Grid` is upstream's grid of `layout.ts` for the floating (modern) layout. It computes each part's rectangle from the window size, the part sizes and the positions of the side bar and the panel.
 - `app/src/workbench/part_grid.rs::PartGrid` holds part sizes and visibility, stores them under upstream's `LayoutStateModel` keys, and has the layout commands and the sashes between parts.
-- `app/src/workbench/part_view.rs::CachedPart` lists what draws as its own cached view: each grid part, the title bar and the status bar. `Workbench::render` places these views. A cached view draws again only after a `notify`.
+- `app/src/workbench/part_view.rs::CachedPart` lists what draws as its own cached view: each grid part, the title bar and the status bar. `Workbench::render` places these views. A sash notifies the layout dependency read by `app/src/workbench/part_grid.rs::middle_section`, so the workbench can place the parts again and GPUI can reuse the ones with unchanged bounds.
 - Sizes are upstream's CSS pixels, taken from the reference's CSS and checked with `port/tools/pixel-check` and `port/tools/ref-dom`. Do not tune a size by eye.
 
 **Invariant:** a `notify` of the `Workbench` draws every part. A change that stays inside one part must notify that part's view: `app/src/workbench/part_view.rs::notify_editor_view` is the pattern. `app/src/workbench/part_view/tests.rs` counts renders per part and fails when a scroll in one part draws another.

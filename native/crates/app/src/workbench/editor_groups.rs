@@ -1395,17 +1395,24 @@ impl Workbench {
             |_, _, _| (),
             move |_, _, window, _| {
                 let moved = workbench.clone();
-                window.on_mouse_event(move |event: &MouseMoveEvent, _, _, cx| {
+                window.on_mouse_event(move |event: &MouseMoveEvent, phase, _, cx| {
+                    if phase != DispatchPhase::Capture {
+                        return;
+                    }
                     moved.update(cx, |workbench, cx| {
                         let grid = workbench.editor_groups.grid.as_mut().expect("a sash drags in the grid");
                         let Some((_, orientation)) = grid.dragged_sash() else { return };
                         let position = if orientation == Orientation::Horizontal { event.position.x } else { event.position.y };
-                        grid.drag_sash(f32::from(position), event.modifiers.alt);
-                        cx.notify();
+                        if grid.drag_sash(f32::from(position), event.modifiers.alt) {
+                            workbench.notify_editor_view(cx);
+                        }
                     });
                 });
                 let released = workbench.clone();
-                window.on_mouse_event(move |_: &MouseUpEvent, _, _, cx| {
+                window.on_mouse_event(move |_: &MouseUpEvent, phase, _, cx| {
+                    if phase != DispatchPhase::Capture {
+                        return;
+                    }
                     released.update(cx, |workbench, cx| {
                         workbench.editor_groups.grid.as_mut().expect("a sash drags in the grid").end_sash_drag();
                         cx.notify();
