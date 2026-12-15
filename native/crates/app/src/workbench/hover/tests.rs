@@ -582,15 +582,26 @@ fn tab_in_a_hover_sets_up_the_focus_trap_after_its_actions_render(cx: &mut TestA
         window.focus(&workbench.status_bar_focus, cx);
         let bounds = Bounds { origin: point(px(100.), px(100.)), size: size(px(50.), px(20.)) };
         workbench.show_focused_hover(super::HoverTarget { id: "target".into(), content: super::HoverContent::Text("Status".into()), options: HoverOptions::managed(), bounds, mouse_x: None }, true, window, cx);
-        workbench.add_shown_hover_actions(vec!["Open".into()], cx);
     });
     let focused = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.hovers.shown.as_ref().map(|shown| shown.focused_link));
-    assert_eq!(focused(cx), Some(None));
+    let replace = |cx: &mut gpui::VisualTestContext, value: &str| workbench.update_in(cx, |workbench, window, cx| {
+        let content = super::HoverContent::Markdown(serde_json::json!({ "value": value, "isTrusted": true }));
+        workbench.replace_shown_hover(&"target".into(), Some(content), window);
+        cx.notify();
+    });
     cx.simulate_keystrokes("tab");
-    assert_eq!(focused(cx), Some(Some(0)), "the action added after show is a tab stop");
-    workbench.update(cx, |workbench, cx| workbench.add_shown_hover_actions(vec!["Copy".into()], cx));
-    cx.simulate_keystrokes("shift-tab shift-tab");
-    assert_eq!(focused(cx), Some(Some(1)), "Shift+Tab from the container reaches the action added after the trap was used");
+    assert_eq!(focused(cx), Some(None), "a loading hover keeps the focus");
+    replace(cx, "[Open](https://example.com)");
+    cx.simulate_keystrokes("tab");
+    assert_eq!(focused(cx), Some(Some(0)));
+    replace(cx, "[Open](https://example.com) [Toggle](command:workbench.action.toggleSidebarVisibility)");
+    assert_eq!(focused(cx), Some(None), "replacing focused content returns focus to the container");
+    cx.simulate_keystrokes("shift-tab");
+    assert_eq!(focused(cx), Some(Some(1)));
+    let before = workbench.read_with(cx, |workbench, _| workbench.side_bar_visible());
+    cx.simulate_keystrokes("enter");
+    assert_eq!(focused(cx), None);
+    assert_ne!(workbench.read_with(cx, |workbench, _| workbench.side_bar_visible()), before);
 }
 
 /// statusbarActions.ts: in the focused status bar Home, End and the arrows move an entry focus through the drawn
