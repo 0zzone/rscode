@@ -253,7 +253,7 @@
 			"focusNotifications": "Flytt fokus til varselboblene{0} for å navigere mellom dem med tastaturet. Utfør hovedhandlingen for varselet som har fokus{1}.",
 			"goToSymbol": "Bruk Gå til symbol{0} for å gå raskt fra ett symbol til et annet i gjeldende fil.",
 			"intellisense": "Bruk IntelliSense for å skrive kode mer effektivt og gjøre færre feil. Vis forslag{0}.",
-			"listAnnouncementsCommand": "Kjør kommandoen Vis signalmeldinger for å få en oversikt over meldingene og gjeldende status for hver av dem.",
+			"listAnnouncementsCommand": "Kjør kommandoen List opp signalkunngjøringer for å få en oversikt over meldingene og gjeldende status for hver av dem.",
 			"listSignalSoundsCommand": "Kjør kommandoen List opp signallyder for å få en oversikt over alle lydene og gjeldende status for hver av dem.",
 			"readonlyDiffEditor": "Du er i en skrivebeskyttet rute i en diff-editor.",
 			"readonlyEditor": "Du er i en skrivebeskyttet kodeeditor.",
@@ -396,10 +396,10 @@
 			"startReplace": "Erstatt"
 		},
 		"vs/editor/contrib/find/browser/findWidget": {
-			"ariaSearchNoResult": "Fant {0} for «{1}»",
-			"ariaSearchNoResultEmpty": "Fant {0}",
-			"ariaSearchNoResultWithLineNum": "Fant {0} for «{1}» ved {2}",
-			"ariaSearchNoResultWithLineNumNoCurrentMatch": "Fant {0} for «{1}»",
+			"ariaSearchNoResult": "{0} for «{1}»",
+			"ariaSearchNoResultEmpty": "{0}",
+			"ariaSearchNoResultWithLineNum": "{0} for «{1}» ved {2}",
+			"ariaSearchNoResultWithLineNumNoCurrentMatch": "{0} for «{1}»",
 			"label.closeButton": "Lukk",
 			"label.matchesLocation": "{0} av {1}",
 			"label.nextMatchButton": "Neste treff",
@@ -706,13 +706,23 @@
 			"suggest.reset.label": "Tilbakestill størrelsen på forslagslisten"
 		},
 		"vs/editor/contrib/suggest/browser/suggestWidget": {
-			"suggestWidget.loading": "Laster inn..."
+			"suggestWidget.loading": "Laster inn...",
+			"suggestWidget.noSuggestions": "Ingen forslag."
 		},
 		"vs/editor/contrib/toggleTabFocusMode/browser/toggleTabFocusMode": {
 			"tabMovesFocusDescriptions": "Avgjør om tabulatortasten flytter fokus rundt i arbeidsbenken eller setter inn tabulatortegn i gjeldende editor. Dette kalles også tabulatorfangst, tabulatornavigering eller tabulatorfokusmodus.",
 			"toggle.tabMovesFocus": "Slå av/på at tabulatortasten flytter fokus",
 			"toggle.tabMovesFocus.off": "Når du trykker på Tab, settes det nå inn et tabulatortegn",
 			"toggle.tabMovesFocus.on": "Når du trykker på Tab, flyttes nå fokus til neste element som kan få fokus"
+		},
+		"vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter": {
+			"action.unicodeHighlight.disableHighlightingInComments": "Deaktiver utheving av tegn i kommentarer",
+			"action.unicodeHighlight.disableHighlightingInStrings": "Deaktiver utheving av tegn i strenger",
+			"unicodeHighlight.characterIsAmbiguous": "Tegnet {0} kan forveksles med tegnet {1}, som er vanligere i kildekode.",
+			"unicodeHighlight.characterIsAmbiguousASCII": "Tegnet {0} kan forveksles med ASCII-tegnet {1}, som er vanligere i kildekode.",
+			"unicodeHighlight.characterIsInvisible": "Tegnet {0} er usynlig.",
+			"unicodeHighlight.characterIsNonBasicAscii": "Tegnet {0} er ikke et grunnleggende ASCII-tegn.",
+			"unicodeHighlight.configureUnicodeHighlightOptions": "Konfigurer alternativer for utheving av Unicode-tegn"
 		},
 		"vs/platform/action/common/actionCommonCategories": {
 			"developer": "Utvikler",
@@ -1438,6 +1448,10 @@
 			"editorType.setDefault": "Angi som standard for «{0}»",
 			"editorType.setDefaultDiff": "Angi som standard for «{0}» (bare diff)",
 			"textDiffEditor": "Diff-editor for tekst"
+		},
+		"vs/workbench/browser/parts/globalCompositeBar": {
+			"manage": "Administrer",
+			"manage profile": "Administrer {0} (profil)"
 		},
 		"vs/workbench/browser/parts/notifications/notificationsActions": {
 			"clearNotification": "Fjern varsel",
@@ -2182,7 +2196,7 @@
 			"voiceCategory": "Stemme"
 		},
 		"vs/workbench/contrib/codeEditor/browser/diffEditorHelper": {
-			"hintTimeout": "Diff-algoritmen ble stoppet før den var ferdig (etter {0} ms.)",
+			"hintTimeout": "Diff-algoritmen ble stoppet før den var ferdig (etter {0} ms)",
 			"hintWhitespace": "Vis forskjeller i blanktegn",
 			"removeTimeout": "Fjern grense"
 		},
@@ -2421,6 +2435,9 @@
 			"running": "Kjører",
 			"showMoreAndOrigin": "Vis {0} til: {1}",
 			"showMoreStackFrames": "Vis {0} stakkrammer til"
+		},
+		"vs/workbench/contrib/debug/browser/callStackWidget": {
+			"stackFrameLocation": "Linje {0}, kolonne {1}"
 		},
 		"vs/workbench/contrib/debug/browser/debug.contribution": {
 			"SetNextStatement": "Angi neste setning",
@@ -3711,19 +3728,30 @@
 			"untrustedSetting": "Denne innstillingen kan bare brukes i et klarert arbeidsområde."
 		},
 		"vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+			"folderSettings": "Mappe",
 			"userSettings": "Bruker",
 			"workspaceSettings": "Arbeidsområde"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsEditor2": {
+			"SearchSettings.AriaLabel": "Søk i innstillinger",
 			"clearInput": "Tøm søkefeltet for innstillinger",
-			"filterInput": "Filtrer innstillinger"
+			"filterInput": "Filtrer innstillinger",
+			"moreThanOneResult": "Fant {0} innstillinger",
+			"noResults": "Fant ingen innstillinger",
+			"oneResult": "Fant 1 innstilling"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators": {
+			"advancedLabel": "Avansert",
+			"alsoConfiguredIn": "Også endret i",
+			"configuredIn": "Endret i",
+			"defaultOverriddenLabel": "Standardverdien er endret",
 			"experimentalLabel": "Eksperimentelt",
+			"policyDescription": "Organisasjonen din administrerer denne innstillingen, og den faktiske verdien kan ikke endres.",
 			"policyFilterLink": "Vis policyinnstillinger",
 			"previewLabel": "Forhåndsvisning",
 			"user": "Bruker",
-			"workspace": "Arbeidsområde"
+			"workspace": "Arbeidsområde",
+			"workspaceUntrustedLabel": "Krever at arbeidsområdet er klarert"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsLayout": {
 			"accessibility": "Tilgjengelighet",
@@ -3776,16 +3804,59 @@
 			"zenMode": "Zen-modus"
 		},
 		"vs/workbench/contrib/preferences/browser/settingsSearchMenu": {
+			"advancedSettingsSearch": "Avansert",
+			"expAssignmentSettingsSearch": "Tildelt av ExP",
 			"experimental": "Eksperimentelt",
-			"previewSettings": "Forhåndsvisning"
+			"extSettingsSearch": "Utvidelses-ID...",
+			"featureSettingsSearch": "Funksjon...",
+			"idSettingsSearch": "Innstillings-ID...",
+			"langSettingsSearch": "Språk...",
+			"modifiedSettingsSearch": "Endret",
+			"onlineSettingsSearch": "Nettjenester",
+			"policySettingsSearch": "Organisasjonens policyer",
+			"previewSettings": "Forhåndsvisning",
+			"stableSettings": "Stabil",
+			"tagSettingsSearch": "Tagg..."
 		},
 		"vs/workbench/contrib/preferences/browser/settingsTree": {
+			"copySettingAsJSONLabel": "Kopier innstilling som JSON",
+			"copySettingAsURLLabel": "Kopier innstilling som nettadresse",
+			"copySettingIdLabel": "Kopier innstillings-ID",
+			"editInSettingsJson": "Rediger i settings.json",
 			"extensions": "Utvidelser",
+			"modified": "Innstillingen er konfigurert på gjeldende nivå.",
+			"resetSettingLabel": "Tilbakestill innstilling",
 			"settingsContextMenuTitle": "Flere handlinger..."
 		},
 		"vs/workbench/contrib/preferences/browser/settingsWidgets": {
+			"addItem": "Legg til element",
+			"addPattern": "Legg til mønster",
 			"cancelButton": "Avbryt",
-			"okButton": "OK"
+			"editExcludeItem": "Rediger utelatelsesregel",
+			"editIncludeItem": "Rediger inkluderingsregel",
+			"editItem": "Rediger element",
+			"excludePatternHintLabel": "Utelat filer som samsvarer med `{0}`",
+			"excludePatternInputPlaceholder": "Mønster for utelatelse...",
+			"excludeSiblingHintLabel": "Utelat filer som samsvarer med `{0}`, bare når det finnes en fil som samsvarer med `{1}`",
+			"excludeSiblingInputPlaceholder": "Når mønsteret finnes...",
+			"includePatternHintLabel": "Inkluder filer som samsvarer med `{0}`",
+			"includePatternInputPlaceholder": "Mønster for inkludering...",
+			"includeSiblingHintLabel": "Inkluder filer som samsvarer med `{0}`, bare når det finnes en fil som samsvarer med `{1}`",
+			"includeSiblingInputPlaceholder": "Når mønsteret finnes...",
+			"itemInputPlaceholder": "Element...",
+			"listSiblingHintLabel": "Listeelement `{0}` med søskenelement `${1}`",
+			"listSiblingInputPlaceholder": "Søskenelement...",
+			"listValueHintLabel": "Listeelement `{0}`",
+			"objectKeyHeader": "Element",
+			"objectKeyInputPlaceholder": "Nøkkel",
+			"objectPairHintLabel": "Egenskapen `{0}` er satt til `{1}`.",
+			"objectValueHeader": "Verdi",
+			"objectValueInputPlaceholder": "Verdi",
+			"okButton": "OK",
+			"removeExcludeItem": "Fjern utelatelsesregel",
+			"removeIncludeItem": "Fjern inkluderingsregel",
+			"removeItem": "Fjern element",
+			"resetItem": "Tilbakestill element"
 		},
 		"vs/workbench/contrib/preferences/common/preferences": {
 			"experimentalIndicatorDescription": "Eksperimentell innstilling: Denne innstillingen styrer en ny funksjon som er under aktiv utvikling og kan være ustabil. Den kan bli endret eller fjernet.",
@@ -4102,10 +4173,21 @@
 			"snippets": "Kodesnutter"
 		},
 		"vs/workbench/contrib/snippets/browser/commands/configureSnippets": {
-			"openSnippet.label": "Konfigurer kodesnutter"
+			"bad_name1": "Ugyldig filnavn",
+			"bad_name2": "«{0}» er ikke et gyldig filnavn",
+			"bad_name3": "«{0}» finnes allerede",
+			"global.scope": "(global)",
+			"group.global": "Eksisterende kodesnutter",
+			"name": "Skriv inn navnet på kodesnuttfilen",
+			"new.folder": "Ny kodesnuttfil for «{0}»...",
+			"new.global": "Ny global kodesnuttfil...",
+			"new.global.sep": "Nye kodesnutter",
+			"openSnippet.label": "Konfigurer kodesnutter",
+			"openSnippet.pickLanguage": "Velg en kodesnuttfil eller opprett kodesnutter"
 		},
 		"vs/workbench/contrib/snippets/browser/commands/fileTemplateSnippets": {
-			"label": "Fyll filen med kodesnutt"
+			"label": "Fyll filen med kodesnutt",
+			"placeholder": "Velg en kodesnutt"
 		},
 		"vs/workbench/contrib/snippets/browser/commands/insertSnippet": {
 			"snippet.suggestions.label": "Sett inn kodesnutt"
@@ -4114,7 +4196,18 @@
 			"label": "Omslutt med kodesnutt..."
 		},
 		"vs/workbench/contrib/snippets/browser/snippetCodeActionProvider": {
-			"more": "Mer..."
+			"more": "Mer...",
+			"overflow.start.title": "Start med kodesnutt",
+			"title": "Start med: {0}"
+		},
+		"vs/workbench/contrib/snippets/browser/snippetPicker": {
+			"disableSnippet": "Skjul i IntelliSense",
+			"enable.snippet": "Vis i IntelliSense",
+			"isDisabled": "(skjult i IntelliSense)",
+			"pick.noSnippetAvailable": "Ingen kodesnutter tilgjengelig",
+			"pick.placeholder": "Velg en kodesnutt",
+			"sep.userSnippet": "Brukerkodesnutter",
+			"sep.workspaceSnippet": "Kodesnutter for arbeidsområdet"
 		},
 		"vs/workbench/contrib/snippets/browser/snippetsFile": {
 			"source.userSnippet": "Brukerkodesnutt",
@@ -4384,19 +4477,36 @@
 			"testing.toggleToolbarTitle": "Vis verktøylinjen for testdekning"
 		},
 		"vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils": {
-			"testing.coverageForTest": "Viser «{0}»"
+			"testing.allTests": "Hele kjøringen",
+			"testing.coverageForTest": "Viser «{0}»",
+			"testing.pickTest": "Velg en test du vil vise dekning for"
 		},
 		"vs/workbench/contrib/testing/browser/testCoverageView": {
-			"testing.changeCoverageFilter": "Filtrer dekning etter test"
+			"filteredToTest": "Viser dekning for «{0}»",
+			"testing.changeCoverageFilter": "Filtrer dekning etter test",
+			"testing.coverageSortByCoverage": "Sorter etter dekning",
+			"testing.coverageSortByCoverageDescription": "Filer og deklarasjoner sorteres etter samlet dekning",
+			"testing.coverageSortByLocation": "Sorter etter plassering",
+			"testing.coverageSortByLocationDescription": "Filene sorteres alfabetisk og deklarasjonene etter posisjon",
+			"testing.coverageSortByName": "Sorter etter navn",
+			"testing.coverageSortByNameDescription": "Filer og deklarasjoner sorteres alfabetisk",
+			"testing.coverageSortPlaceholder": "Sorter visningen Testdekning..."
 		},
 		"vs/workbench/contrib/testing/browser/testExplorerActions": {
+			"configureProfile": "Velg en profil som skal oppdateres",
+			"debug test": "Feilsøk test",
 			"debugAllTests": "Feilsøk alle tester",
+			"hideTest": "Skjul test",
+			"noTestsAtCursor": "Fant ingen tester her",
+			"run test": "Kjør test",
+			"run with cover test": "Kjør test med dekning",
 			"runAllTests": "Kjør alle tester",
 			"runAllWithCoverage": "Kjør alle tester med dekning",
 			"testing.cancelRun": "Avbryt testkjøring",
 			"testing.cancelTestRefresh": "Avbryt oppdatering av tester",
 			"testing.clearCoverage": "Fjern dekning",
 			"testing.clearResults": "Fjern alle resultater",
+			"testing.collapseAll": "Fold sammen alle tester",
 			"testing.configureProfile": "Konfigurer testprofiler",
 			"testing.coverageAtCursor": "Kjør testen ved markøren med dekning",
 			"testing.coverageCurrentFile": "Kjør testene i gjeldende fil med dekning",
@@ -4406,8 +4516,11 @@
 			"testing.debugFailTests": "Feilsøk mislykkede tester",
 			"testing.debugFailedFromLastRun": "Feilsøk mislykkede tester fra siste kjøring",
 			"testing.debugLastRun": "Feilsøk siste kjøring",
+			"testing.editFocusedTest": "Gå til test",
 			"testing.goToRelatedCode": "Gå til relatert kode",
 			"testing.goToRelatedTest": "Gå til relatert test",
+			"testing.noCoverage": "Ingen informasjon om dekning er tilgjengelig fra siste testkjøring.",
+			"testing.noProfiles": "Fant ingen testprofiler med kontinuerlig kjøring aktivert",
 			"testing.openCoverage": "Åpne dekning",
 			"testing.openOutputPeek": "Kikk på utdata",
 			"testing.peekToRelatedCode": "Kikk på relatert kode",
@@ -4418,17 +4531,92 @@
 			"testing.refreshTests": "Oppdater tester",
 			"testing.runAtCursor": "Kjør testen ved markøren",
 			"testing.runCurrentFile": "Kjør testene i gjeldende fil",
+			"testing.runUsing": "Kjør med profil...",
+			"testing.selectContinuousProfiles": "Velg profiler som skal kjøres når filer endres:",
 			"testing.showMostRecentOutput": "Vis utdata",
+			"testing.sortByDuration": "Sorter etter varighet",
+			"testing.sortByLocation": "Sorter etter plassering",
+			"testing.sortByStatus": "Sorter etter status",
 			"testing.startContinuous": "Start kontinuerlig kjøring",
+			"testing.startContinuousRunUsing": "Start kontinuerlig kjøring med...",
 			"testing.stopContinuous": "Stopp kontinuerlig kjøring",
-			"testing.toggleInlineTestOutput": "Slå av/på innebygde testutdata"
+			"testing.toggleContinuousRunOff": "Slå av kontinuerlig kjøring",
+			"testing.toggleContinuousRunOn": "Slå på kontinuerlig kjøring",
+			"testing.toggleInlineTestOutput": "Slå av/på innebygde testutdata",
+			"testing.viewAsList": "Vis som liste",
+			"testing.viewAsTree": "Vis som tre",
+			"unhideTest": "Vis skjult test"
+		},
+		"vs/workbench/contrib/testing/browser/testResultsView/testResultsOutput": {
+			"caseNoOutput": "Testtilfellet rapporterte ingen utdata.",
+			"runNoOutput": "Det ble ikke registrert noen utdata fra testkjøringen."
+		},
+		"vs/workbench/contrib/testing/browser/testResultsView/testResultsTree": {
+			"closeTestCoverage": "Lukk testdekning",
+			"debug test": "Feilsøk test",
+			"messageMoreLines1": "+ 1 linje til",
+			"messageMoreLinesN": "+ {0} linjer til",
+			"nOlderResults": "{0} eldre resultater",
+			"oneOlderResult": "1 eldre resultat",
+			"openTestCoverage": "Vis testdekning",
+			"run test": "Kjør test",
+			"testing.cancelRun": "Avbryt testkjøring",
+			"testing.debugFailedFromLastRun": "Feilsøk mislykkede tester",
+			"testing.debugLastRun": "Feilsøk siste kjøring",
+			"testing.goToError": "Gå til feil",
+			"testing.goToTest": "Gå til test",
+			"testing.reRunFailedFromLastRun": "Kjør mislykkede tester på nytt",
+			"testing.reRunLastRun": "Kjør siste kjøring på nytt",
+			"testing.reRunTest": "Kjør testen på nytt",
+			"testing.revealInExplorer": "Vis i testutforskeren",
+			"testing.showResultOutput": "Vis utdata for resultatet"
 		},
 		"vs/workbench/contrib/testing/browser/testing.contribution": {
 			"miViewTesting": "Testin&&g",
+			"noTestProvidersRegistered": "Det er ennå ikke funnet noen tester i dette arbeidsområdet.",
+			"searchForAdditionalTestExtensions": "Installer flere testutvidelser...",
 			"test": "Testing",
 			"testCoverage": "Testdekning",
 			"testExplorer": "Testutforsker",
 			"testResultsPanelName": "Testresultater"
+		},
+		"vs/workbench/contrib/testing/browser/testingConfigurationUi": {
+			"testConfigurationUi.pick": "Velg testprofilen du vil bruke"
+		},
+		"vs/workbench/contrib/testing/browser/testingDecorations": {
+			"actual.title": "Faktisk",
+			"coverage test": "Kjør med dekning",
+			"debug all test": "Feilsøk alle tester",
+			"debug test": "Feilsøk test",
+			"expected.title": "Forventet",
+			"peek failure": "Kikk på feil",
+			"reveal test": "Vis i testutforskeren",
+			"run all test": "Kjør alle tester",
+			"run all test with coverage": "Kjør alle tester med dekning",
+			"run test": "Kjør test",
+			"selectTestToRun": "Velg en test som skal kjøres",
+			"testOverflowItems": "{0} tester til...",
+			"testing.cancelRun": "Avbryt testkjøring",
+			"testing.runUsing": "Kjør med profil..."
+		},
+		"vs/workbench/contrib/testing/browser/testingExplorerFilter": {
+			"testExplorerFilter": "Filtrer (f.eks. tekst, !utelat, @tag)",
+			"testing.filters.currentFile": "Vis bare i aktiv fil",
+			"testing.filters.fuzzyMatch": "Omtrentlig samsvar",
+			"testing.filters.openedFiles": "Vis bare i åpne filer",
+			"testing.filters.removeTestExclusions": "Vis alle skjulte tester",
+			"testing.filters.showExcludedTests": "Vis skjulte tester",
+			"testing.filters.showOnlyExecuted": "Vis bare kjørte tester",
+			"testing.filters.showOnlyFailed": "Vis bare mislykkede tester"
+		},
+		"vs/workbench/contrib/testing/browser/testingExplorerView": {
+			"configureTestProfiles": "Konfigurer testprofiler",
+			"defaultTestProfile": "{0} (standard)",
+			"noResults": "Ingen testresultater ennå.",
+			"selectDefaultConfigs": "Velg standardprofil",
+			"testingCountBadgeFailed": "{0} mislykkede tester",
+			"testingCountBadgePassed": "{0} beståtte tester",
+			"testingCountBadgeSkipped": "{0} tester hoppet over"
 		},
 		"vs/workbench/contrib/testing/browser/testingOutputPeek": {
 			"close": "Lukk",
@@ -4443,7 +4631,13 @@
 			"testConfigurationTitle": "Testing"
 		},
 		"vs/workbench/contrib/testing/common/constants": {
-			"testGroup.debug": "Feilsøking"
+			"testGroup.coverage": "Dekning",
+			"testGroup.debug": "Feilsøking",
+			"testGroup.run": "Kjør"
+		},
+		"vs/workbench/contrib/testing/common/testServiceImpl": {
+			"testError": "Det oppstod en feil under forsøk på å kjøre tester: {0}",
+			"testTrust": "Når du kjører tester, kan det bli kjørt kode i arbeidsområdet."
 		},
 		"vs/workbench/contrib/themes/browser/themes.contribution": {
 			"browseColorThemeInMarketPlace.label": "Bla gjennom fargetemaer i markedsplassen",
@@ -4585,13 +4779,22 @@
 		"vs/workbench/contrib/userDataProfile/browser/userDataProfile": {
 			"New Profile Window": "Nytt vindu med profil",
 			"create profile": "Ny profil...",
+			"current": "Gjeldende",
 			"delete profile": "Slett profil...",
+			"delete specific profile": "Slett profil...",
 			"export profile": "Eksporter profil...",
+			"export profile in share": "Eksporter profil ({0})...",
 			"manage profiles": "Profiler",
 			"miOpenProfiles": "&&Profiler",
+			"new window with profile": "Nytt vindu med profil",
 			"newWindowWithProfile": "Nytt vindu med profil...",
+			"open": "Åpne profilen {0}",
 			"open profiles": "Åpne profiler (brukergrensesnitt)",
+			"pick profile": "Velg profil",
+			"pick profile to delete": "Velg profiler som skal slettes",
+			"profiles": "Profil ({0})",
 			"save profile as": "Lagre gjeldende profil som...",
+			"selectProfile": "Velg profil",
 			"switchProfile": "Bytt profil..."
 		},
 		"vs/workbench/contrib/userDataProfile/browser/userDataProfileActions": {
@@ -5122,6 +5325,9 @@
 		"vs/workbench/services/userDataProfile/browser/extensionsResource": {
 			"extensions": "Utvidelser"
 		},
+		"vs/workbench/services/userDataProfile/browser/globalStateResource": {
+			"globalState": "Tilstand for brukergrensesnittet"
+		},
 		"vs/workbench/services/userDataProfile/browser/keybindingsResource": {
 			"keybindings": "Hurtigtaster"
 		},
@@ -5135,6 +5341,9 @@
 			"export profile dialog": "Lagre profil",
 			"export success": "Profilen «{0}» er eksportert.",
 			"profile already exists": "Det finnes allerede en profil med navnet «{0}». Vil du erstatte innholdet i den?"
+		},
+		"vs/workbench/services/userDataProfile/browser/userDataProfileManagement": {
+			"switch profile": "Bytter til en profil"
 		},
 		"vs/workbench/services/userDataProfile/common/userDataProfile": {
 			"profile": "Profil",
