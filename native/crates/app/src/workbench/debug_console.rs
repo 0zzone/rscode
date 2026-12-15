@@ -94,7 +94,7 @@ impl Workbench {
         self.register_panel_view(PanelView {
             id: DEBUG_PANEL_ID,
             view_id: REPL_VIEW_ID,
-            title: "Debug Console",
+            title: super::tree_view::static_id(&crate::nls::localize_key(Some("vs/workbench/contrib/debug/browser/debug.contribution#debugPanel"), "Debug Console")),
             open: |workbench, window, cx| workbench.open_debug_console(true, window, cx),
             render: |workbench, window, cx| workbench.debug_console_body(window, cx).into_any_element(),
             actions: |workbench, window, cx| {
