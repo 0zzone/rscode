@@ -21,6 +21,8 @@ mod tests;
 /// has none, so the Keyboard Shortcuts editor's is the port's, in the same scheme, as are the Profiles and Workspace
 /// Trust editors'.
 pub const PREFERENCES_EDITOR_SCHEME: &str = "vscode-settings";
+/// editorService.ts `MODAL_GROUP`, as a `viewColumn` or an open's `position`.
+pub(super) const MODAL_GROUP_POSITION: i64 = -4;
 pub(super) const SETTINGS_EDITOR_PATH: &str = "/settingseditor";
 pub(super) const KEYBINDINGS_EDITOR_PATH: &str = "/keybindingseditor";
 pub(super) const PROFILES_EDITOR_PATH: &str = "/profileseditor";
@@ -65,6 +67,16 @@ impl Workbench {
     /// goes to the modal part. Returns whether it does.
     pub(super) fn enter_modal_group_for_all(&mut self, window: &Window, cx: &App) -> bool {
         if self.setting("workbench.editor.useModal") != json!("all") {
+            return false;
+        }
+        self.enter_modal_group(window, cx);
+        true
+    }
+
+    /// editorGroupFinder.ts `doFindGroup`: an open that asks for `MODAL_GROUP` (`position` -4) goes to the modal part
+    /// unless `workbench.editor.useModal` is `off`. Returns whether it does.
+    pub(super) fn enter_requested_modal_group(&mut self, position: &Value, window: &Window, cx: &App) -> bool {
+        if position.as_i64() != Some(MODAL_GROUP_POSITION) || self.setting("workbench.editor.useModal") == json!("off") {
             return false;
         }
         self.enter_modal_group(window, cx);
