@@ -182,7 +182,9 @@ pub fn proxy_id(name: &str) -> u8 {
 }
 
 pub fn proxy_name(rpc_id: u8) -> &'static str {
-    proxy_ids::PROXY_NAMES.get(rpc_id as usize - 1).copied().unwrap_or("<unknown proxy>")
+    // The ids are one-based, so 0 is no proxy; the subtraction is checked to keep a raw-from-the-wire 0 from
+    // underflowing where overflow checks are on (#632).
+    rpc_id.checked_sub(1).and_then(|index| proxy_ids::PROXY_NAMES.get(index as usize)).copied().unwrap_or("<unknown proxy>")
 }
 
 pub enum Incoming {
@@ -529,5 +531,10 @@ mod tests {
         let error = bun_version_error(exe).expect("no such executable");
         assert!(error.contains("1.4.5"), "{error}");
         assert!(error.contains("bun-that-does-not-exist-42"), "{error}");
+    }
+
+    #[test]
+    fn proxy_name_tolerates_rpc_id_zero() {
+        assert_eq!(proxy_name(0), "<unknown proxy>");
     }
 }

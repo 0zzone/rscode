@@ -8,11 +8,12 @@
 // folder's ELF files, plus what the app runs without linking it (`unlinked`). The version is the display version,
 // `-insider` written `~insider` so an Insiders build sorts before the stable build, then upstream's revision.
 // Usage: port/tools/linux/deb <folder> <file.deb>, on the folder's arch (package-linux runs it). Needs dpkg-dev.
-import { chmodSync, closeSync, cpSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { displayVersion } from '../app-files.ts';
 import { vscodeSrc } from '../vscode-src.ts';
+import { elfFiles, fill, writeSystemFiles } from './system-files.ts';
 
 function fail(message: string): never {
 	console.error(`deb: ${message}`);
@@ -48,48 +49,21 @@ try {
 	mkdirSync(dirname(app), { recursive: true });
 	await Bun.$`cp -a ${folder} ${app}`;
 
-	const fill = (text: string) => text
-		.replaceAll('@@NAME_LONG@@', product.nameLong)
-		.replaceAll('@@NAME_SHORT@@', product.nameShort)
-		.replaceAll('@@DESKTOP_NAME@@', product.linuxDesktopName)
-		.replaceAll('@@NAME@@', name)
-		.replaceAll('@@APPNAME@@', name)
-		.replaceAll('@@EXEC@@', `/usr/share/${name}/${name}`)
-		.replaceAll('@@ICON@@', product.linuxIconName)
-		.replaceAll('@@URLPROTOCOL@@', product.urlProtocol);
-	const upstream = (path: string) => join(vscodeSrc, path);
-	const port = (path: string) => join(import.meta.dir, path);
-	for (const [from, to, mode] of [
-		[upstream('resources/linux/code.desktop'), `usr/share/applications/${product.linuxDesktopName}.desktop`, 0o644],
-		[upstream('resources/linux/code-url-handler.desktop'), `usr/share/applications/${product.linuxDesktopName}.UrlHandler.desktop`, 0o644],
-		[upstream('resources/linux/code-workspace.xml'), `usr/share/mime/packages/${name}-workspace.xml`, 0o644],
-		[upstream('resources/completions/bash/code'), `usr/share/bash-completion/completions/${name}`, 0o644],
-		[upstream('resources/completions/zsh/_code'), `usr/share/zsh/vendor-completions/_${name}`, 0o644],
-		[port('code.appdata.xml'), `usr/share/appdata/${product.linuxDesktopName}.appdata.xml`, 0o644],
-		[upstream('resources/linux/debian/prerm.template'), 'DEBIAN/prerm', 0o755],
-		[port('debian/postinst'), 'DEBIAN/postinst', 0o755],
-		[port('debian/postrm'), 'DEBIAN/postrm', 0o755],
-	] as const) {
-		mkdirSync(dirname(join(pkg, to)), { recursive: true, mode: 0o755 });
-		writeFileSync(join(pkg, to), fill(readFileSync(from, 'utf8')));
-		chmodSync(join(pkg, to), mode);
+	writeSystemFiles(pkg, folder, product, 'usr/share/zsh/vendor-completions');
+	mkdirSync(join(pkg, 'DEBIAN'), { mode: 0o755 });
+	for (const [from, to] of [
+		[join(vscodeSrc, 'resources/linux/debian/prerm.template'), 'DEBIAN/prerm'],
+		[join(import.meta.dir, 'debian/postinst'), 'DEBIAN/postinst'],
+		[join(import.meta.dir, 'debian/postrm'), 'DEBIAN/postrm'],
+	]) {
+		writeFileSync(join(pkg, to), fill(product, readFileSync(from, 'utf8')));
+		chmodSync(join(pkg, to), 0o755);
 	}
-	mkdirSync(join(pkg, 'usr/share/pixmaps'), { mode: 0o755 });
-	cpSync(join(folder, `${product.linuxIconName}.png`), join(pkg, `usr/share/pixmaps/${product.linuxIconName}.png`));
-	chmodSync(join(pkg, `usr/share/pixmaps/${product.linuxIconName}.png`), 0o644);
 	// After every file is in: mkdirSync's mode is masked by the umask, and dpkg-deb refuses a DEBIAN folder below 0755.
 	await Bun.$`chmod -R u+rwX,go+rX,go-w ${pkg}`;
 
-	// The files package-linux checks for the arch (executables, .node, .so), the ELF ones; each one's folder is searched
-	// for the libraries it links, as dependencies-generator.ts passes `-l<its folder>`.
-	const candidates = (await Bun.$`find ${app} -type f ${['(', '-name', '*.node', '-o', '-name', '*.so', '-o', '-perm', '-u+x', ')']}`.text()).split('\n').filter(Boolean);
-	const elves = candidates.filter(file => {
-		const fd = openSync(file, 'r');
-		const magic = Buffer.alloc(4);
-		readSync(fd, magic, 0, 4, 0);
-		closeSync(fd);
-		return magic.toString('latin1') === '\x7fELF';
-	});
+	// Each ELF file's folder is searched for the libraries it links, as dependencies-generator.ts passes `-l<its folder>`.
+	const elves = await elfFiles(app);
 	writeFileSync(join(work, 'debian/control'), `Source: ${name}\n\nPackage: ${name}\nArchitecture: any\n`);
 	const libraryDirs = [...new Set(elves.map(file => `-l${dirname(file)}`))];
 	const shlibs = (await Bun.$`dpkg-shlibdeps -O ${libraryDirs} ${elves.map(file => `-e${file}`)}`.cwd(work).text())
