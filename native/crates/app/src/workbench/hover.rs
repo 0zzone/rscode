@@ -28,6 +28,9 @@ mod tests;
 /// contributed view can share a title with a built-in action.
 fn action_title<'a>(command: &str, title: &'a str) -> std::borrow::Cow<'a, str> {
     let key = match (command, title) {
+        ("editor.closeTestPeek", "Close") => "vs/workbench/contrib/testing/browser/testingOutputPeek#close",
+        ("workbench.action.openSettingsJson", "Open Settings (JSON)") => "vs/workbench/contrib/preferences/browser/preferences.contribution#openSettingsJson",
+        ("workbench.action.openGlobalKeybindingsFile", "Open Keyboard Shortcuts (JSON)") => "vs/workbench/contrib/preferences/browser/preferences.contribution#openGlobalKeybindingsFile",
         ("workbench.files.action.createFileFromExplorer", "New File...") => "vs/workbench/contrib/files/browser/views/explorerView#createNewFile",
         ("workbench.files.action.createFolderFromExplorer", "New Folder...") => "vs/workbench/contrib/files/browser/views/explorerView#createNewFolder",
         ("workbench.files.action.refreshFilesExplorer", "Refresh Explorer") => "vs/workbench/contrib/files/browser/views/explorerView#refreshExplorer",

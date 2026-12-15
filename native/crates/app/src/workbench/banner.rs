@@ -85,7 +85,7 @@ impl Workbench {
         Some(BannerItem {
             id: "appRootWarning.banner",
             icon: "warning",
-            message: format!("Files you store within the installation folder ('{}') may be OVERWRITTEN or DELETED IRREVERSIBLY without warning at update time.", crate::quick_input::path_label(install_location, None)),
+            message: crate::nls::localize_args("vs/workbench/electron-browser/window#appRootWarning.banner", "Files you store within the installation folder ('{0}') may be OVERWRITTEN or DELETED IRREVERSIBLY without warning at update time.", &[&crate::quick_input::path_label(install_location, None)]),
             actions: Vec::new(),
             on_close: None,
             priority: 0,
@@ -144,6 +144,11 @@ impl Workbench {
         let focused = self.banner.focus.is_focused(window).then_some(self.banner.focused_action).flatten();
         let mut actions = div().flex_grow(1.).flex_shrink_0().flex().items_center().whitespace_nowrap();
         for (index, (label, href)) in item.actions.iter().copied().enumerate() {
+            let title = match (item.id, label) {
+                ("workbench.banner.restrictedMode", "Manage") => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspace.contribution#restrictedModeBannerManage"), "Manage"),
+                ("workbench.banner.restrictedMode", "Learn More") => crate::nls::localize_key(Some("vs/workbench/contrib/workspace/browser/workspace.contribution#restrictedModeBannerLearnMore"), "Learn More"),
+                _ => std::borrow::Cow::Borrowed(label),
+            };
             actions = actions.child(
                 div()
                     .id(label)
@@ -152,7 +157,7 @@ impl Workbench {
                     .underline()
                     .cursor_pointer()
                     .when(focused == Some(index), |link| link.border_1().border_color(focus_border))
-                    .child(label)
+                    .child(title.into_owned())
                     .on_click(cx.listener(move |workbench, _, window, cx| workbench.open_notification_link(href, window, cx))),
             );
         }
@@ -166,7 +171,7 @@ impl Workbench {
             .when(focused == Some(item.actions.len()), |button| button.border_1().border_color(focus_border))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             .on_click(cx.listener(move |workbench, _: &ClickEvent, _, cx| workbench.close_banner(id, on_close, cx)))
-            .child(self.hover_target("banner.close", HoverContent::Text("Close Banner".into()), HoverOptions::mouse()));
+            .child(self.hover_target("banner.close", HoverContent::Text(crate::nls::localize_key(Some("vs/workbench/browser/parts/banner/bannerPart#closeBanner"), "Close Banner").into_owned()), HoverOptions::mouse()));
         let action_hrefs: Vec<&'static str> = item.actions.iter().map(|(_, href)| *href).collect();
         Some(
             div()
