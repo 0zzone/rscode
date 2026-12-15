@@ -1,5 +1,11 @@
 # Display language verification for rscode#764
 
+## Integration with VS Code 1.151.0
+
+After merging the uplift, the application suite passed 4,420 tests and ignored 32. The extension host passed 147 tests. Tooling and extension tests passed 90 and skipped 16. The six bundled pack tests also passed without an upstream checkout. Workspace Clippy, ledger and documentation checks passed. The release build, GUI checks and frame measurements below predate the uplift.
+
+## VS Code 1.150.0 verification
+
 The release build passed. The application suite passed 4,316 tests and ignored 31. The extension host passed 146 tests. Inventory, tooling and bundled pack tests passed 83 and skipped 12. Ledger and documentation checks passed.
 
 ## Display language
