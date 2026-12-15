@@ -110,31 +110,25 @@ static TEMPLATES: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
 });
 
 /// The `{n}` of `text` as (start, end, n).
-fn placeholders(text: &str) -> Vec<(usize, usize, usize)> {
-    let mut found = Vec::new();
-    let mut rest = 0;
-    while let Some(open) = text[rest..].find('{').map(|at| rest + at) {
-        let digits = text[open + 1..].bytes().take_while(u8::is_ascii_digit).count();
-        let close = open + 1 + digits;
-        match text[open + 1..close].parse() {
-            Ok(index) if text[close..].starts_with('}') => {
-                found.push((open, close + 1, index));
-                rest = close + 1;
-            }
-            _ => rest = open + 1,
+fn placeholders(text: &str) -> impl Iterator<Item = (usize, usize, usize)> + '_ {
+    text.match_indices('{').filter_map(move |(open, _)| {
+        let start = open + 1;
+        let close = start + text[start..].bytes().take_while(u8::is_ascii_digit).count();
+        if text.as_bytes().get(close) != Some(&b'}') {
+            return None;
         }
-    }
-    found
+        Some((open, close + 1, text[start..close].parse().ok()?))
+    })
 }
 
 fn has_argument(text: &str) -> bool {
-    !placeholders(text).is_empty()
+    placeholders(text).next().is_some()
 }
 
 /// The arguments `formatted` has at `template`'s `{n}`: each is the shortest text up to the literal after it, the
 /// last one the rest. None when the literals do not line up or an `{n}` repeats with another text.
 fn arguments(template: &str, formatted: &str) -> Option<Vec<String>> {
-    let holes = placeholders(template);
+    let holes: Vec<_> = placeholders(template).collect();
     let mut arguments: Vec<Option<String>> = Vec::new();
     let mut rest = formatted.strip_prefix(&template[..holes.first()?.0])?;
     for (position, &(_, end, index)) in holes.iter().enumerate() {
