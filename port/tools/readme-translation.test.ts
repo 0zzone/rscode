@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { inventory } from './translation-inventory.ts';
-import { portStrings } from './readme-translation.ts';
+import { coverage, portStrings } from './readme-translation.ts';
 
 const chat = 'vs/workbench/contrib/chat/browser/actions';
 const files = 'vs/workbench/contrib/files/browser/actions';
@@ -81,6 +81,8 @@ test('palette, scoped menu and untranslated secondary uses are independent sites
 	const scan = () => inventory(index, reference, units, sources, { [files]: { copy: 'Kopiuj ścieżkę', menu: '' } });
 	const sites = scan();
 	expect(scan()).toEqual(sites);
+	const counts = coverage(sites, { [files]: { copy: 'Kopiuj ścieżkę', menu: '' } });
+	expect([counts.matched, counts.routed.length, counts.translated]).toEqual([3, 2, 1]);
 	expect(sites.filter(site => site.english === 'Copy Path').map(site => [site.surface, site.status, site.keys])).toEqual([
 		['ExplorerContext', 'missing lookup', [copy]],
 		['MenubarFileMenu', 'missing pack entry', [{ module: files, key: 'menu' }]],

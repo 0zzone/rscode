@@ -45,23 +45,26 @@ if (import.meta.main) {
 			pack: pack ? [counts.get('lookup') ?? 0, routed] : undefined }));
 		process.exit(0);
 	}
-	const ported = distinctStrings(sites);
-	const routed = [...ported.values()].filter(string => string.routed);
+	const { matched, routed, review } = coverage(sites);
+	const distinct = distinctStrings(sites);
+	const lookedUp = [...distinct.values()].filter(string => string.routed).length;
 	const ownPacks = ownLanguagePacks();
 	checkPlaceholders(ownPacks, index);
 	const packs = [...(await Promise.all(packIds.map(languagePack))), ...ownPacks];
 
 	const lines = [
-		`**RSCode looks up ${routed.length} of ${ported.size} detected UI strings in the selected language pack (${percent(routed.length, ported.size)}%).** The estimate matches English text in RSCode against VS Code ${version} messages. It skips omitted features and checks command and view IDs against the source. It counts shared text once, even if some uses still show English. The offline inventory (\`bun port/tools/readme-translation.ts --inventory\`) tracks each use separately, including ${sites.filter(site => site.status === 'missing lookup').length} possible missing lookups. Unmatched text awaits review and is excluded from coverage.`,
+		`**RSCode checks the selected language pack at ${routed.length} of ${matched} detected UI sites (${percent(routed.length, matched)}%).** A command in the palette and the same command in a menu count separately. Across ${distinct.size} distinct English messages, ${lookedUp} have at least one lookup.`,
 		'',
-		'Pack coverage measures how many of those lookups return a translation. UI coverage uses all detected strings, including those RSCode still displays in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).',
+		`These estimates match the port against VS Code ${version} and skip features marked removed or inapplicable in the ledger. The [offline inventory](port/tools/readme-translation.ts) flags ${matched - routed.length} possible missing lookups. Another ${review} unmatched strings await review and are excluded from both percentages. Run \`bun port/tools/readme-translation.ts --inventory\` to see each use.`,
 		'',
-		'| Language | Version | Pack coverage | UI coverage |',
+		'Pack coverage shows how many lookup sites have a translation. Estimated UI coverage divides the same count by all matched sites, including those still in English. Packs come from Open VSX or ship with RSCode (`port/extensions/language-pack-*`).',
+		'',
+		'| Language | Version | Pack coverage | Estimated UI coverage |',
 		'|---|---|---:|---|',
 	];
 	for (const pack of packs) {
-		const translated = routed.filter(string => string.keys.some(key => pack.contents[key.module]?.[key.key])).length;
-		lines.push(`| ${pack.name} (${pack.locale}) | ${pack.version} | ${translated} / ${routed.length} (${percent(translated, routed.length)}%) | ${bar(translated, ported.size)} |`);
+		const translated = coverage(sites, pack.contents).translated;
+		lines.push(`| ${pack.name} (${pack.locale}) | ${pack.version} | ${translated} / ${routed.length} (${percent(translated, routed.length)}%) | ${bar(translated, matched)} |`);
 	}
 
 	const readmePath = join(root, 'README.md');
@@ -90,6 +93,15 @@ function upstreamIndex() {
 		}
 	}
 	return messages;
+}
+
+// Keep each lookup tied to its own keys even when another surface uses the same English default.
+export function coverage(sites: ReturnType<typeof inventory>, pack?: Record<string, Record<string, string>>) {
+	const routed = sites.filter(site => site.status === 'lookup' || site.status === 'missing pack entry');
+	const matched = routed.length + sites.filter(site => site.status === 'missing lookup').length;
+	const review = sites.filter(site => site.status === 'review').length;
+	const translated = routed.filter(site => site.keys.some(({ module, key }) => !!pack?.[module]?.[key])).length;
+	return { matched, routed, review, translated };
 }
 
 // The port's UI strings by English text: whether a call of app/src/nls.rs looks them up, and the keys it can find.
