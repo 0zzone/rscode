@@ -122,7 +122,7 @@ type Frame = { start: number; arg: number; call: string; symbol: string; test: b
 // Keep offsets into the original source. Skip comments, chars, byte strings and test items as tokens,
 // so braces in a raw string or a nested block comment cannot end a test module.
 function* literals({ file, text }: Source, registrations?: Set<string>) {
-	const token = /\/\/[^\n]*|\/\*|(?:b|c)?r(#*)"[\s\S]*?"\1|(?:b|c)?"(?:[^"\\]|\\[\s\S])*"|'(?:\\(?:u\{[\da-fA-F]+\}|x..|.)|[^'\\\n])'|#\[\s*(?:cfg\(\s*test\s*\)|(?:\w+::)?test)\s*\]|\b(?:fn|const|static|mod)\s+(?:mut\s+)?(\w+)|[(){}\[\],;]/g;
+	const token = /\/\/[^\n]*|\/\*|(?:b|c)?r(#*)"[\s\S]*?"\1|(?:b|c)?"(?:[^"\\]|\\[\s\S])*"|'(?:\\(?:u\{[\da-fA-F]+\}|x..|.)|[^'\\\n])'|#\[\s*(?:cfg\(\s*test\s*\)|(?:\w+::)?test)\s*\]|(?<!')\b(?:fn|const(?!\s+fn\b)|static|mod)\s+(?:mut\s+)?(\w+)|[(){}\[\],;]/g;
 	const stack: Frame[] = [];
 	let test = false;
 	let symbol = '';
@@ -387,6 +387,13 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			if (view) {
 				const key = reference.nlsKeys[view]?.[english];
 				add(location, view, english, key, !!key, false, 'view title');
+				continue;
+			}
+			if ((symbol === 'EDITOR_ACTIONS' && call === 'Some' && parent?.arg === 3)
+				|| (symbol === 'APPEARANCE_TOGGLES' && (frame?.arg ?? 0) > 2)
+				|| (symbol === 'SCM_MENUS' && ((frame?.arg ?? 0) > 2 || (call === 'Some' && (parent?.arg ?? 0) > 2)))
+				|| (symbol === 'TOC_DATA' && /^[\w.-]+\*$/.test(english))) {
+				add(location, surface, english, undefined, false, false, 'registration group, context expression or settings pattern', 'false positive');
 				continue;
 			}
 			// Generated from vs/base/common/keyCodes.ts. These strings are key names and

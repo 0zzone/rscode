@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { inventory } from './translation-inventory.ts';
-import { coverage, portStrings } from './readme-translation.ts';
+import { coverage, indexMessages, portStrings } from './readme-translation.ts';
 
 const chat = 'vs/workbench/contrib/chat/browser/actions';
 const files = 'vs/workbench/contrib/files/browser/actions';
@@ -217,4 +217,20 @@ test('invariant CLI help and schema types leave matching UI and validation label
 		{ file: 'app/settings_editor.rs', text: 'fn value_type() { has("string"); } fn button() { label("Options"); label("string"); }' },
 	]);
 	expect(sites.map(site => site.status)).toEqual(['invariant', 'invariant', 'missing lookup', 'missing lookup']);
+});
+
+test('translator comments before and after the key retain their module and message', () => {
+	const messages = indexMessages([[files, `
+		localize({ comment: ['{0} is a file'], key: 'before' }, "Open {0}");
+		localize2({ key: "after", comment: ["{0} is a file"] }, 'Open {0}');
+	`]]);
+	expect(messages.get('Open {0}')).toEqual([{ module: files, key: 'before' }, { module: files, key: 'after' }]);
+});
+
+test('static lifetimes keep their enclosing symbol and editor action preconditions are metadata', () => {
+	const sites = inventory(index, empty, units, [{ file: 'app/command_palette.rs', text: `
+		const fn label() -> &'static str { "Copy Path" }
+		const EDITOR_ACTIONS: &[Row] = &[("go", "Copy Path", "${files}#action", Some("a && b"))];` }]);
+	expect(sites.find(site => site.status === 'missing lookup')?.symbol).toBe('label');
+	expect(sites.find(site => site.english === 'a && b')?.status).toBe('false positive');
 });

@@ -79,12 +79,22 @@ if (import.meta.main) {
 
 // English message to its `localize` calls, as app/build.rs indexes src/vs.
 function upstreamIndex() {
-	const call = /\blocalize2?\(\s*(?:'([^']+)'|"([^"]+)"|\{\s*key:\s*['"]([^'"]+)['"](?:[^{}]|\{[^{}]*\})*\})\s*,\s*(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`)/g;
 	const src = join(vscodeSrc, 'src');
+	function* sources() {
+		for (const file of files(join(src, 'vs'), '.ts').sort()) {
+			const module = relative(src, file).replace(/\.ts$/, '').replaceAll('\\', '/');
+			yield [module, readFileSync(file, 'utf8')] as const;
+		}
+	}
+	return indexMessages(sources());
+}
+
+// The LocalizeInfo object may put the translator comment before the key (debug.contribution.ts).
+export function indexMessages(sources: Iterable<readonly [string, string]>) {
+	const call = /\blocalize2?\(\s*(?:'([^']+)'|"([^"]+)"|\{(?:[^{}]|\{[^{}]*\})*?\bkey\s*:\s*['"]([^'"]+)['"](?:[^{}]|\{[^{}]*\})*\})\s*,\s*(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`)/g;
 	const messages = new Map<string, { module: string; key: string }[]>();
-	for (const file of files(join(src, 'vs'), '.ts').sort()) {
-		const module = relative(src, file).replace(/\.ts$/, '').replaceAll('\\', '/');
-		for (const match of readFileSync(file, 'utf8').matchAll(call)) {
+	for (const [module, source] of sources) {
+		for (const match of source.matchAll(call)) {
 			const key = match[1] ?? match[2] ?? match[3];
 			const message = unescape(match[4] ?? match[5] ?? match[6]);
 			const keys = messages.get(message) ?? [];
