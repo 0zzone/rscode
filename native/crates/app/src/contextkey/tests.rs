@@ -542,7 +542,9 @@ fn key_context_reads_as_the_settings_keys_with_the_workbench_keys_over_them() {
     let mut context = KeyContext::new(config.clone());
     let mut copied: HashMap<String, Value> = (*config).clone();
     let both = |context: &mut KeyContext, copied: &mut HashMap<String, Value>, key: &str, value: Value| {
-        assert_eq!(context.insert(key.into(), value.clone()), copied.insert(key.into(), value), "{key}");
+        context.insert(key.into(), value.clone());
+        copied.insert(key.into(), value);
+        assert_eq!(context.get(key), copied.get(key), "{key}");
     };
     both(&mut context, &mut copied, "editorFocus", json!(true));
     both(&mut context, &mut copied, "config.editor.fontSize", json!(20));

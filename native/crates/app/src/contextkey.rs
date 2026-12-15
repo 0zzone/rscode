@@ -55,13 +55,11 @@ impl KeyContext {
         self.get(key).is_some()
     }
 
-    /// Sets `key`, returning the value it had.
-    pub fn insert(&mut self, key: String, value: Value) -> Option<Value> {
-        let shadowed = if self.keys.contains_key(&key) { None } else { self.get(&key).cloned() };
+    pub fn insert(&mut self, key: String, value: Value) {
         if !self.removed.is_empty() {
             self.removed.retain(|removed| *removed != key);
         }
-        self.keys.insert(key, value).or(shadowed)
+        self.keys.insert(key, value);
     }
 
     /// Sets `key` unless it has a value (`entry(key).or_insert(value)`).
