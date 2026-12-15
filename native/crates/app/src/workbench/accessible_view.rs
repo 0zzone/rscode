@@ -412,8 +412,8 @@ impl Workbench {
             texts.push(match &part.content {
                 PartContent::Marker(marker) => super::content_hover_view::marker_accessible_content(marker),
                 PartContent::Markdown(contents) => contents.iter().filter(|content| !crate::markdown::is_empty(content)).map(|content| plain_text(&parse(&MarkdownString::from_value(content)))).collect::<Vec<_>>().join("\n"),
-                PartContent::ColorPicker => "There is a color picker here.".to_owned(),
-                PartContent::InlineCompletions => "There are inline completions here".to_owned(),
+                PartContent::ColorPicker => crate::nls::localize_key(Some("vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant#hoverAccessibilityColorParticipant"), "There is a color picker here.").into_owned(),
+                PartContent::InlineCompletions => crate::nls::localize_key(Some("vs/editor/contrib/inlineCompletions/browser/hintsWidget/hoverParticipant#hoverAccessibilityStatusBar"), "There are inline completions here").into_owned(),
             });
         }
         if let Some(PartContent::Marker(marker)) = parts.iter().map(|part| &part.content).find(|content| matches!(content, PartContent::Marker(_))) {
