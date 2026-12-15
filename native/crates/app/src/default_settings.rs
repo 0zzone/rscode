@@ -2,6 +2,9 @@
 //! editor and the default settings JSON are built from, and `DefaultRawSettingsEditorModel.content`, the text of
 //! `vscode://defaultsettings/defaultSettings.jsonc` (Preferences: Open Default Settings (JSON)).
 
+mod messages;
+
+use std::borrow::Cow;
 use std::cmp::Ordering;
 
 use config::model::is_override_key;
@@ -172,16 +175,39 @@ fn parse_setting(key: &str, property: &Property, target: Target) -> Option<Setti
         enum_values = items["enum"].as_array().cloned();
         enum_descriptions = enum_descriptions_of(items);
     }
+    // preferencesModels.ts receives localized core schemas. Extension manifests already
+    // resolved their own package.nls values, even when the English happens to match.
+    let mut localized_description = None;
+    let mut deprecation_message = text("markdownDeprecationMessage").or(text("deprecationMessage")).map(str::to_string);
+    if property.source.is_none() && let Some(messages) = messages::messages(key) {
+        if !messages.description.is_empty() {
+            localized_description = Some(messages::description_lines(key, messages.description, description));
+        }
+        if !messages.deprecation.is_empty()
+            && let Some(message) = &mut deprecation_message
+            && let Cow::Owned(translated) = crate::nls::localize_formatted(Some(messages.deprecation), message)
+        {
+            *message = translated;
+        }
+        for (value, id) in enum_descriptions.iter_mut().flatten().zip(messages.options) {
+            if !id.is_empty()
+                && let Value::String(option) = value
+                && let Cow::Owned(translated) = crate::nls::localize_formatted(Some(id), option)
+            {
+                *option = translated;
+            }
+        }
+    }
     Some(Setting {
         key: key.to_string(),
         value: property.default.clone(),
-        description: description.split('\n').map(str::to_string).collect(),
+        description: localized_description.unwrap_or_else(|| description.split('\n').map(str::to_owned).collect()),
         description_is_markdown: text("markdownDescription").is_some(),
         schema: (**schema).clone(),
         scope: Some(property.scope),
         restricted: property.restricted,
         extension_id: property.source.clone(),
-        deprecation_message: text("markdownDeprecationMessage").or(text("deprecationMessage")).map(str::to_string),
+        deprecation_message,
         deprecation_is_info: schema["deprecationMessageSeverity"] == "info",
         deprecation_show_in_settings: schema["deprecationMessageShowInSettings"] == true,
         enum_values,
