@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { inventory } from './translation-inventory.ts';
 import { portStrings } from './readme-translation.ts';
 
 const chat = 'vs/workbench/contrib/chat/browser/actions';
@@ -19,7 +20,7 @@ test('omitted features contribute neither localized nor untranslated texts, incl
 		commandPalette: [{ id: 'chat.open', title: 'Open Chat', titleKey: chat + '#open', category: 'Unused', categoryKey: files + '#unused' }],
 		nlsKeys: { MenubarViewMenu: { Open: chat + '#open' } },
 	};
-	const result = portStrings(index, reference, units, ['"chat.open" "Chat" "Open" "Sessions"']);
+	const result = portStrings(index, reference, units, ['commands.register("chat.open", handler); "Chat" "Open" "Sessions"']);
 	expect([...result.keys()]).toEqual(['Open']);
 	expect(result.get('Open')).toEqual({ routed: false, keys: [{ module: files, key: 'open' }] });
 });
@@ -35,7 +36,9 @@ test('only referenced commands, views and menu labels count, including generated
 	const result = portStrings(new Map(), reference, units, [`#[cfg(test)]
 mod tests;
 // "missing"
-"files" "Files" "Open" "Hidden"
+localize_in("files", "Files");
+(MenuId::MenubarFileMenu, None, "open", "Open", "group");
+"Hidden"
 #[cfg(test)]
 mod tests_inline {
     "missing" "Other"
@@ -49,4 +52,81 @@ test('a shared label counts once, with its display language key, and a similarly
 	const result = portStrings(index, { commandPalette: [], nlsKeys: {} }, units, ['"Open" "Clone a remote repository" main_label("miOpen", "Open")']);
 	expect(result.size).toBe(2);
 	expect(result.get('Open')).toEqual({ routed: true, keys: [{ module: 'vs/platform/menubar/electron-main/menubar', key: 'miOpen' }] });
+});
+
+const empty = { commandPalette: [], nlsKeys: {} };
+const copy = { module: files, key: 'copy' };
+const index = new Map([['Copy Path', [copy]], ['Open {0}', [{ module: files, key: 'open' }]]]);
+
+test('palette, scoped menu and untranslated secondary uses are independent sites', () => {
+	const reference = {
+		commandPalette: [
+			{ id: 'copy', title: 'Copy Path', titleKey: files + '#copy' },
+			{ id: 'unused', title: 'Unused', titleKey: files + '#unused' },
+		],
+		nlsKeys: { MenubarFileMenu: { 'Copy Path': files + '#menu' }, MenubarEditMenu: { 'Copy Path': files + '#wrong' } },
+	};
+	const sources = [{ file: 'menus.rs', text: `
+		fn register_commands() { commands.register("copy", handler); execute("unused"); }
+		fn unrelated() { execute("unused"); }
+		const WORKBENCH_MENUS: &[Row] = &[
+		  (MenuId::ExplorerContext, None, "copy", "Copy Path", "group"),
+		  (MenuId::MenubarFileMenu, None, "copy", "Copy Path", "group"),
+		];` }];
+	const scan = () => inventory(index, reference, units, sources, { [files]: { copy: 'Kopiuj ścieżkę', menu: '' } });
+	const sites = scan();
+	expect(scan()).toEqual(sites);
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => [site.surface, site.status, site.keys])).toEqual([
+		['ExplorerContext', 'missing lookup', [copy]],
+		['MenubarFileMenu', 'missing pack entry', [{ module: files, key: 'menu' }]],
+		['Command Palette', 'lookup', [copy]],
+	]);
+	expect(sites.some(site => site.english === 'Unused')).toBe(false);
+});
+
+test('balanced test bodies and comments do not swallow production code or move source locations', () => {
+	const sources = [{ file: 'workbench/explorer.rs', text: `#[cfg(test)] mod tests;
+		/* "Copy Path" /* nested */ */ // "Copy Path"
+		#[cfg(test)] mod inline { fn check() { let s = "}"; label("Copy Path"); } }
+		fn context_menu() { label(r#"Copy Path"#); } // "Copy Path"
+		#[test] fn check() { label("Copy Path"); }` }];
+	const sites = inventory(index, empty, units, sources);
+	expect(sites).toHaveLength(1);
+	expect(sites[0]).toMatchObject({ file: sources[0].file, line: 4, symbol: 'context_menu', issue: 770, english: 'Copy Path' });
+});
+
+test('formatted defaults, lookup arguments, identifiers and unmatched UI remain inspectable', () => {
+	const sites = inventory(index, empty, units, [{ file: 'problems_view.rs', text: `
+		fn render() {
+			format!("Open {name}");
+			crate::nls::localize_args("${files}#open", "Opening {0}", &[arg]);
+			localize_formatted(Some("${files}#open"), "Open Folder");
+			localize_key(Some("${files}#copy"), "Copy Path").replace("{0}", "Open {0}");
+			label("Unindexed message");
+			label("Ctrl+P");
+			commands.register("editor.action.example", handler);
+		}` }]);
+	expect(sites.find(site => site.english === 'Open {name}')).toMatchObject({ issue: 776, dynamic: true, status: 'missing lookup', keys: index.get('Open {0}') });
+	expect(sites.find(site => site.english === 'Opening {0}')).toMatchObject({ status: 'lookup', keys: index.get('Open {0}') });
+	expect(sites.find(site => site.english === 'Open Folder')?.status).toBe('lookup');
+	expect(sites.find(site => site.english === 'Open {0}')?.status).toBe('missing lookup');
+	expect(sites.find(site => site.english === 'Unindexed message')?.status).toBe('review');
+	expect(sites.find(site => site.english === 'Ctrl+P')?.status).toBe('invariant');
+	expect(sites.find(site => site.english === 'editor.action.example')?.status).toBe('false positive');
+});
+
+test('all ten surface tickets receive candidates, including previously unmatched labels', () => {
+	const files = ['quick_input', 'opener', 'explorer', 'diff_editor', 'settings', 'extensions', 'scm', 'terminal', 'debug', 'webview'];
+	const sites = inventory(index, empty, units, files.map(file => ({ file: file + '.rs', text: 'fn show() { label("New Label"); }' })));
+	expect(sites.map(site => site.issue)).toEqual([768, 769, 770, 771, 772, 773, 774, 775, 776, 777]);
+});
+
+test('scoped constants resolve by module and pack gaps use the exact lookup key', () => {
+	const reference = { commandPalette: [], nlsKeys: { files: { 'Copy Path': files + '#menu' }, other: { 'Copy Path': files + '#copy' } } };
+	const sites = inventory(index, reference, units, [
+		{ file: 'files.rs', text: 'pub const VIEW: &str = "files";' },
+		{ file: 'other.rs', text: 'pub const VIEW: &str = "other";' },
+		{ file: 'view.rs', text: 'fn title() { localize_in(files::VIEW, "Copy Path"); localize_key(None, "Copy Path"); }' },
+	], { [files]: { copy: 'Kopiuj ścieżkę' } });
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => site.status)).toEqual(['missing pack entry', 'lookup']);
 });
