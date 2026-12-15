@@ -23,6 +23,77 @@ use crate::notifications::{Node, parse_linked_text};
 #[cfg(test)]
 mod tests;
 
+/// menuEntryActionViewItem.ts `getTooltip` appends the shortcut to the localized action title.
+/// Resolve only built-in pairs when the hover opens. A command may have several titles, and a
+/// contributed view can share a title with a built-in action.
+fn action_title<'a>(command: &str, title: &'a str) -> std::borrow::Cow<'a, str> {
+    let key = match (command, title) {
+        ("workbench.files.action.createFileFromExplorer", "New File...") => "vs/workbench/contrib/files/browser/views/explorerView#createNewFile",
+        ("workbench.files.action.createFolderFromExplorer", "New Folder...") => "vs/workbench/contrib/files/browser/views/explorerView#createNewFolder",
+        ("workbench.files.action.refreshFilesExplorer", "Refresh Explorer") => "vs/workbench/contrib/files/browser/views/explorerView#refreshExplorer",
+        ("workbench.files.action.collapseExplorerFolders", "Collapse Folders in Explorer") => "vs/workbench/contrib/files/browser/views/explorerView#collapseExplorerFolders",
+        ("workbench.action.files.newUntitledFile", "New Untitled Text File") => "vs/workbench/contrib/files/browser/views/openEditorsView#newUntitledFile",
+        ("workbench.action.toggleEditorGroupLayout", "Toggle Vertical/Horizontal Editor Layout") => "vs/workbench/contrib/files/browser/views/openEditorsView#flipLayout",
+        ("workbench.action.files.saveAll", "Save All") => "vs/workbench/contrib/files/browser/fileConstants#saveAll",
+        ("workbench.action.closeAllEditors", "Close All Editors") => "vs/workbench/browser/parts/editor/editorActions#closeAllEditors",
+        ("workbench.action.disableCompactAuxiliaryWindow", "Turn Off Compact Mode") => "vs/workbench/browser/parts/editor/auxiliaryEditorPart#disableCompactAuxiliaryWindow",
+        ("workbench.action.enableCompactAuxiliaryWindow", "Turn On Compact Mode") => "vs/workbench/browser/parts/editor/auxiliaryEditorPart#enableCompactAuxiliaryWindow",
+        ("workbench.action.disableWindowAlwaysOnTop", "Turn Off Always on Top") => "vs/workbench/electron-browser/actions/windowActions#disableWindowAlwaysOnTop",
+        ("workbench.action.enableWindowAlwaysOnTop", "Turn On Always on Top") => "vs/workbench/electron-browser/actions/windowActions#enableWindowAlwaysOnTop",
+        ("workbench.action.unlockEditorGroup", "Unlock Group") => "vs/workbench/browser/parts/editor/editor.contribution#unlockGroupAction",
+        ("workbench.action.lockEditorGroup", "Lock Group") => "vs/workbench/browser/parts/editor/editor.contribution#lockGroupAction",
+        ("workbench.action.closeGroup", "Close Group") => "vs/workbench/browser/parts/editor/editor.contribution#closeGroupAction",
+        ("workbench.action.compareEditor.previousChange", "Previous Change") => "vs/workbench/browser/parts/editor/editor.contribution#navigate.prev.label",
+        ("workbench.action.compareEditor.nextChange", "Next Change") => "vs/workbench/browser/parts/editor/editor.contribution#navigate.next.label",
+        ("toggle.diff.ignoreTrimWhitespace", "Show Leading/Trailing Whitespace Differences") => "vs/workbench/browser/parts/editor/editor.contribution#ignoreTrimWhitespace.label",
+        ("diffEditor.toggleCollapseUnchangedRegions", "Toggle Collapse Unchanged Regions") => "vs/editor/browser/widget/diffEditor/commands#toggleCollapseUnchangedRegions",
+        ("editor.action.increaseHoverVerbosityLevel", "Increase Hover Verbosity") => "vs/editor/contrib/hover/browser/markdownHoverParticipant#increaseVerbosity",
+        ("editor.action.decreaseHoverVerbosityLevel", "Decrease Hover Verbosity") => "vs/editor/contrib/hover/browser/markdownHoverParticipant#decreaseVerbosity",
+        ("editor.action.marker.next", "Go to Next Problem (Error, Warning, Info)") => "vs/editor/contrib/gotoError/browser/gotoError#markerAction.next.label",
+        ("editor.action.marker.prev", "Go to Previous Problem (Error, Warning, Info)") => "vs/editor/contrib/gotoError/browser/gotoError#markerAction.previous.label",
+        ("closeMarkersNavigation", "Close") => "vs/editor/contrib/peekView/browser/peekView#label.close",
+        ("notification.clear", "Clear Notification") => "vs/workbench/browser/parts/notifications/notificationsActions#clearNotification",
+        ("notification.collapse", "Collapse Notification") => "vs/workbench/browser/parts/notifications/notificationsActions#collapseNotification",
+        ("notification.expand", "Expand Notification") => "vs/workbench/browser/parts/notifications/notificationsActions#expandNotification",
+        ("notifications.clearAll", "Clear All Notifications") => "vs/workbench/browser/parts/notifications/notificationsActions#clearNotifications",
+        ("notifications.hideList", "Hide Notifications") => "vs/workbench/browser/parts/notifications/notificationsActions#hideNotificationsCenter",
+        ("notifications.toggleList", "Toggle Notifications") => "vs/workbench/browser/parts/notifications/notificationsCommands#toggleNotifications",
+        ("settings.action.clearSearchResults", "Clear Settings Search Input") => "vs/workbench/contrib/preferences/browser/settingsEditor2#clearInput",
+        ("settings.action.suggestFilters", "Filter Settings") => "vs/workbench/contrib/preferences/browser/settingsEditor2#filterInput",
+        ("settings.action.showContextMenu", "More Actions...") => "vs/workbench/contrib/preferences/browser/settingsTree#settingsContextMenuTitle",
+        ("keybindings.editor.clearSearchResults", "Clear Keybindings Search Input") => "vs/workbench/contrib/preferences/browser/keybindingsEditor#clearInput",
+        ("keybindings.editor.recordSearchKeys", "Record Keys") => "vs/workbench/contrib/preferences/browser/keybindingsEditor#recordKeysLabel",
+        ("keybindings.editor.toggleSortByPrecedence", "Sort by Precedence (Highest first)") => "vs/workbench/contrib/preferences/browser/keybindingsEditor#sortByPrecedeneLabel",
+        ("keybindings.editor.defineKeybinding", "Change Keybinding") => "vs/workbench/contrib/preferences/browser/keybindingsEditor#editKeybindingLabel",
+        ("keybindings.editor.defineKeybinding", "Add Keybinding") => "vs/workbench/contrib/preferences/browser/keybindingsEditor#addKeybindingLabel",
+        ("workbench.action.moveModalEditorToMain", "Open Modal Editor in Main Window") => "vs/workbench/browser/parts/editor/editorCommands#moveToMainWindow",
+        ("workbench.action.toggleModalEditorMaximized", "Restore Modal Editor") => "vs/workbench/browser/parts/editor/editorCommands#restoreModalEditorSize",
+        ("workbench.action.toggleModalEditorMaximized", "Maximize Modal Editor") => "vs/workbench/browser/parts/editor/editorCommands#toggleModalEditorMaximized",
+        ("workbench.action.closeModalEditor", "Close Modal Editor") => "vs/workbench/browser/parts/editor/editorCommands#closeModalEditor",
+        ("workbench.action.toggleMaximizedPanel", "Maximize Panel Size") => "vs/workbench/browser/parts/panel/panelActions#maximizePanel",
+        ("workbench.action.toggleMaximizedPanel", "Restore Panel Size") => "vs/workbench/browser/parts/panel/panelActions#minimizePanel",
+        ("workbench.action.closePanel", "Hide Panel") => "vs/workbench/browser/parts/panel/panelActions#closePanel",
+        ("workbench.action.toggleMaximizedAuxiliaryBar", "Restore Secondary Side Bar") => "vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions#restoreAuxiliaryBar",
+        ("workbench.action.toggleMaximizedAuxiliaryBar", "Maximize Secondary Side Bar") => "vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions#maximizeAuxiliaryBarTooltip",
+        ("workbench.action.closeAuxiliaryBar", "Hide Secondary Side Bar") => "vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions#closeSecondarySideBar",
+        ("additionalComposites.action", "Additional Views") => "vs/workbench/browser/parts/compositeBarActions#additionalViews",
+        ("merge.openResult", "Open File") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#openfile",
+        ("merge.goToPreviousUnhandledConflict", "Go to Previous Unhandled Conflict") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#merge.goToPreviousUnhandledConflict",
+        ("merge.goToNextUnhandledConflict", "Go to Next Unhandled Conflict") => "vs/workbench/contrib/mergeEditor/browser/commands/commands#merge.goToNextUnhandledConflict",
+        ("multiDiffEditor.goToFile", "Open File") => "vs/workbench/contrib/multiDiffEditor/browser/actions#goToFile",
+        ("multiDiffEditor.goToPreviousChange", "Go to Previous Change") => "vs/workbench/contrib/multiDiffEditor/browser/actions#goToPreviousChange",
+        ("multiDiffEditor.goToNextChange", "Go to Next Change") => "vs/workbench/contrib/multiDiffEditor/browser/actions#goToNextChange",
+        ("multiDiffEditor.collapseAll", "Collapse All Diffs") => "vs/workbench/contrib/multiDiffEditor/browser/actions#collapseAllDiffs",
+        ("multiDiffEditor.expandAll", "Expand All Diffs") => "vs/workbench/contrib/multiDiffEditor/browser/actions#ExpandAllDiffs",
+        ("workbench.actions.view.problems", _) => return crate::nls::localize_in("workbench.panel.markers", title),
+        ("workbench.action.output.toggleOutput", _) => return crate::nls::localize_in("workbench.panel.output", title),
+        ("workbench.debug.action.toggleRepl", _) => return crate::nls::localize_in("workbench.panel.repl", title),
+        ("workbench.action.terminal.toggleTerminal", _) => return crate::nls::localize_in("terminal", title),
+        _ => return std::borrow::Cow::Borrowed(title),
+    };
+    crate::nls::localize_key(Some(key), title)
+}
+
 /// hoverWidget.ts `Constants`.
 const POINTER_SIZE: f32 = 3.;
 const HOVER_BORDER_WIDTH: f32 = 2.;
@@ -613,7 +684,7 @@ impl Workbench {
         match content {
             HoverContent::Text(text) | HoverContent::Preview(text) | HoverContent::Policy(text) => text.clone(),
             HoverContent::Markdown(markdown) => markdown_value(markdown),
-            HoverContent::Action { title, command } => self.keybindings.resolver.append_keybinding(title, command, &self.key_context(window)),
+            HoverContent::Action { title, command } => self.keybindings.resolver.append_keybinding(&action_title(command, title), command, &self.key_context(window)),
             HoverContent::Composite { title, container } => self.composite_title(title, container, window),
             HoverContent::LanguageStatus => self.language_status_hover_text(),
             HoverContent::Update => "Update".into(),
