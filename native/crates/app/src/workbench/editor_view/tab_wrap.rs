@@ -130,6 +130,13 @@ impl Workbench {
         (overflows && height <= wrap.group_height.get()).then_some((rows, cuts))
     }
 
+    /// tabs.css `.wrapping .tab.sizing-fit { max-width: min(100%, var(--tab-sizing-fit-max-width), ...) }`.
+    pub(super) fn wrapped_fit_tab_max_width(&self) -> Option<f32> {
+        let padding = if self.connected_editor_tabs() { CONNECTED_PADDING } else { 0. };
+        let width = self.tab_wrap(self.editors.id).strip_width.get() - padding;
+        (width > 0.).then(|| super::tab_scroll::FIT_TAB_MAX_WIDTH.min(width))
+    }
+
     pub(super) fn wrapped_strip_height(&self, rows: usize) -> f32 {
         let padding = if self.connected_editor_tabs() { CONNECTED_PADDING + 1. } else { 0. };
         rows as f32 * WRAPPED_TAB_ROW_HEIGHT + padding

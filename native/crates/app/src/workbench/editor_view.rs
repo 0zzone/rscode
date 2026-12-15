@@ -515,6 +515,17 @@ impl Workbench {
         self.setting("workbench.experimental.modernUIEditorTabStyle") == json!("connected")
     }
 
+    /// The widest a Fit tab on `row` of the active group may be (1.151.0, #350299): the bar's `fit_tab_max_width`, or
+    /// in a wrapped strip 400px and at most the strip (tabs.css `.wrapping .tab.sizing-fit`). `None` before the first
+    /// layout.
+    fn fit_tab_max_width(&self, row: TabRow) -> Option<f32> {
+        match row {
+            TabRow::Main { wrapped: true, .. } | TabRow::Upper { wrapped: true, .. } => self.wrapped_fit_tab_max_width(),
+            TabRow::Main { .. } => self.tab_scroll(self.editors.id, false).fit_max_width.get(),
+            TabRow::Upper { .. } => self.tab_scroll(self.editors.id, true).fit_max_width.get(),
+        }
+    }
+
     /// multiRowEditorTabsControl.ts `two-tab-bars`: `workbench.editor.pinnedTabsOnSeparateRow` with both sticky and
     /// other tabs in the group.
     fn two_tab_bars(&self) -> bool {
@@ -668,6 +679,11 @@ impl Workbench {
         // Compact sticky tabs show only the icon and no actions, shrink ones cut the label.
         let sticky_sizing = self.sticky_tab_width(index).or(cut);
         let compact = sticky_sizing == Some(28.);
+        // A Fit tab sized to its label is capped (1.151.0, #350299); its name then ends in an ellipsis.
+        let fit_max_width = match sticky_sizing {
+            Some(_) => None,
+            None => self.fit_tab_max_width(row),
+        };
         let readonly = self.readonly(&editor.document().scheme, &editor.document().path).is_some();
         // modernTabColorCustomizations.ts: the group's tab colors with the user's legacy `tab.*` customizations.
         let colors = self.theme.editor_tab_colors(!self.editor_groups.drawing_inactive, !pill);
@@ -716,7 +732,11 @@ impl Workbench {
                     let rest = div().min_w_0().overflow_hidden().text_ellipsis().child(rest.to_string());
                     label.min_w_0().overflow_hidden().child(div().min_w_0().overflow_hidden().flex().child(div().flex_none().child(first.to_string())).child(rest))
                 }
-                None => label.child(self.editor_name(editor)),
+                None => match fit_max_width {
+                    // tabs.css `.tab.sizing-fit > .tab-label { overflow: hidden }`, the name's `text-overflow: ellipsis`.
+                    Some(_) => label.min_w_0().overflow_hidden().child(div().min_w_0().overflow_hidden().text_ellipsis().child(self.editor_name(editor))),
+                    None => label.child(self.editor_name(editor)),
+                },
             })
             .children(self.untitled_description(editor).map(|description| {
                 // iconlabel.css `.label-description`: 0.9em at 0.7 opacity (0.95 in light themes), 0.5em after the name.
@@ -808,6 +828,7 @@ impl Workbench {
                 tab.child(divider.debug_selector(move || format!("tab-divider-{index}")))
             })
             .when_some(sticky_sizing, |tab, width| tab.w(px(width)))
+            .when_some(fit_max_width, |tab, width| tab.max_w(px(width)))
             .map(|tab| match (file_icon, compact) {
                 (Some(icon), true) => tab.pl(px(5.)).child(icon.mt(px(content_top))),
                 (None, true) => tab.px(px(4.)).child(label.flex_1().justify_center()),
