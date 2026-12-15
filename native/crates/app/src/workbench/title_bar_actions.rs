@@ -80,7 +80,7 @@ impl Workbench {
         items.sort_by(|a, b| compare_menu_items(a, b));
         let mut buttons = Vec::new();
         for item in items {
-            let title = crate::nls::localize_in("TitleBar", &item.title).into_owned();
+            let title = item.title.clone();
             let (id, button) = match &item.entry {
                 Entry::Command { id, .. } if id == "notifications.toggleList" => (id.clone(), self.notifications_title_bar_item(foreground, cx)),
                 Entry::Command { id, .. } => (id.clone(), self.command_button(id, title, Vec::new(), foreground, cx)),
