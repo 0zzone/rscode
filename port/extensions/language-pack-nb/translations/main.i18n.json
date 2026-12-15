@@ -33,30 +33,54 @@
 			"date.fromNow.days.singular.ago": "for {0} dag siden",
 			"date.fromNow.hours.plural": "{0} t",
 			"date.fromNow.hours.plural.ago": "for {0} t siden",
+			"date.fromNow.hours.plural.ago.fullWord": "for {0} timer siden",
+			"date.fromNow.hours.plural.fullWord": "{0} timer",
 			"date.fromNow.hours.singular": "{0} t",
 			"date.fromNow.hours.singular.ago": "for {0} t siden",
+			"date.fromNow.hours.singular.ago.fullWord": "for {0} time siden",
+			"date.fromNow.hours.singular.fullWord": "{0} time",
 			"date.fromNow.in": "om {0}",
 			"date.fromNow.minutes.plural": "{0} min",
 			"date.fromNow.minutes.plural.ago": "for {0} min siden",
+			"date.fromNow.minutes.plural.ago.fullWord": "for {0} minutter siden",
+			"date.fromNow.minutes.plural.fullWord": "{0} minutter",
 			"date.fromNow.minutes.singular": "{0} min",
 			"date.fromNow.minutes.singular.ago": "for {0} min siden",
+			"date.fromNow.minutes.singular.ago.fullWord": "for {0} minutt siden",
+			"date.fromNow.minutes.singular.fullWord": "{0} minutt",
 			"date.fromNow.months.plural": "{0} md.",
 			"date.fromNow.months.plural.ago": "for {0} md. siden",
+			"date.fromNow.months.plural.ago.fullWord": "for {0} måneder siden",
+			"date.fromNow.months.plural.fullWord": "{0} måneder",
 			"date.fromNow.months.singular": "{0} md.",
 			"date.fromNow.months.singular.ago": "for {0} md. siden",
+			"date.fromNow.months.singular.ago.fullWord": "for {0} måned siden",
+			"date.fromNow.months.singular.fullWord": "{0} måned",
 			"date.fromNow.now": "nå",
 			"date.fromNow.seconds.plural": "{0} sek",
 			"date.fromNow.seconds.plural.ago": "for {0} sek siden",
+			"date.fromNow.seconds.plural.ago.fullWord": "for {0} sekunder siden",
+			"date.fromNow.seconds.plural.fullWord": "{0} sekunder",
 			"date.fromNow.seconds.singular": "{0} sek",
 			"date.fromNow.seconds.singular.ago": "for {0} sek siden",
+			"date.fromNow.seconds.singular.ago.fullWord": "for {0} sekund siden",
+			"date.fromNow.seconds.singular.fullWord": "{0} sekund",
 			"date.fromNow.weeks.plural": "{0} uker",
 			"date.fromNow.weeks.plural.ago": "for {0} uker siden",
+			"date.fromNow.weeks.plural.ago.fullWord": "for {0} uker siden",
+			"date.fromNow.weeks.plural.fullWord": "{0} uker",
 			"date.fromNow.weeks.singular": "{0} uke",
 			"date.fromNow.weeks.singular.ago": "for {0} uke siden",
+			"date.fromNow.weeks.singular.ago.fullWord": "for {0} uke siden",
+			"date.fromNow.weeks.singular.fullWord": "{0} uke",
 			"date.fromNow.years.plural": "{0} år",
 			"date.fromNow.years.plural.ago": "for {0} år siden",
+			"date.fromNow.years.plural.ago.fullWord": "for {0} år siden",
+			"date.fromNow.years.plural.fullWord": "{0} år",
 			"date.fromNow.years.singular": "{0} år",
 			"date.fromNow.years.singular.ago": "for {0} år siden",
+			"date.fromNow.years.singular.ago.fullWord": "for {0} år siden",
+			"date.fromNow.years.singular.fullWord": "{0} år",
 			"duration.d": "{0} dager",
 			"duration.h": "{0} t",
 			"duration.m": "{0} min",
@@ -772,8 +796,22 @@
 			"pasteAs": "Lim inn som...",
 			"pasteAsText": "Lim inn som tekst"
 		},
+		"vs/editor/contrib/dropOrPasteInto/browser/copyPasteController": {
+			"noPreferences": "tom",
+			"pasteAsError": "Fant ingen innlimingshandlinger for «{0}»",
+			"pasteAsPickerPlaceholder": "Velg innlimingshandling",
+			"pasteIntoEditorProgress": "Behandler innlimingen. Klikk for å avbryte og lime inn på vanlig måte",
+			"postPasteWidgetTitle": "Vis innlimingsalternativer..."
+		},
+		"vs/editor/contrib/dropOrPasteInto/browser/defaultProviders": {
+			"text.label": "Sett inn ren tekst"
+		},
 		"vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController": {
-			"dropIntoEditorProgress": "Behandler slipp. Klikk for å avbryte"
+			"dropIntoEditorProgress": "Behandler slipp. Klikk for å avbryte",
+			"postDropWidgetTitle": "Vis alternativer for slipp..."
+		},
+		"vs/editor/contrib/dropOrPasteInto/browser/postEditWidget": {
+			"applyError": "Kunne ikke bruke endringen «{0}»:\n{1}"
 		},
 		"vs/editor/contrib/find/browser/findController": {
 			"findMatchAction.goToMatch": "Gå til treff...",
@@ -1138,11 +1176,23 @@
 		"vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter": {
 			"action.unicodeHighlight.disableHighlightingInComments": "Deaktiver utheving av tegn i kommentarer",
 			"action.unicodeHighlight.disableHighlightingInStrings": "Deaktiver utheving av tegn i strenger",
+			"action.unicodeHighlight.disableHighlightingOfAmbiguousCharacters": "Deaktiver utheving av tvetydige tegn",
+			"action.unicodeHighlight.disableHighlightingOfInvisibleCharacters": "Deaktiver utheving av usynlige tegn",
+			"action.unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters": "Deaktiver utheving av tegn utenfor det grunnleggende ASCII-tegnsettet",
+			"unicodeHighlight.allowCommonCharactersInLanguage": "Tillat Unicode-tegn som er vanligere på språket «{0}».",
 			"unicodeHighlight.characterIsAmbiguous": "Tegnet {0} kan forveksles med tegnet {1}, som er vanligere i kildekode.",
 			"unicodeHighlight.characterIsAmbiguousASCII": "Tegnet {0} kan forveksles med ASCII-tegnet {1}, som er vanligere i kildekode.",
 			"unicodeHighlight.characterIsInvisible": "Tegnet {0} er usynlig.",
 			"unicodeHighlight.characterIsNonBasicAscii": "Tegnet {0} er ikke et grunnleggende ASCII-tegn.",
-			"unicodeHighlight.configureUnicodeHighlightOptions": "Konfigurer alternativer for utheving av Unicode-tegn"
+			"unicodeHighlight.configureUnicodeHighlightOptions": "Konfigurer alternativer for utheving av Unicode-tegn",
+			"unicodeHighlight.disableHighlightingOfAmbiguousCharacters.shortLabel": "Deaktiver utheving av tvetydige tegn",
+			"unicodeHighlight.disableHighlightingOfInvisibleCharacters.shortLabel": "Deaktiver utheving av usynlige tegn",
+			"unicodeHighlight.disableHighlightingOfNonBasicAsciiCharacters.shortLabel": "Deaktiver utheving av tegn utenfor ASCII",
+			"unicodeHighlight.excludeCharFromBeingHighlighted": "Ikke uthev {0}",
+			"unicodeHighlight.excludeInvisibleCharFromBeingHighlighted": "Ikke uthev {0} (usynlig tegn)",
+			"unicodeHighlighting.thisDocumentHasManyAmbiguousUnicodeCharacters": "Dokumentet inneholder mange tvetydige Unicode-tegn",
+			"unicodeHighlighting.thisDocumentHasManyInvisibleUnicodeCharacters": "Dokumentet inneholder mange usynlige Unicode-tegn",
+			"unicodeHighlighting.thisDocumentHasManyNonBasicAsciiUnicodeCharacters": "Dokumentet inneholder mange Unicode-tegn utenfor det grunnleggende ASCII-tegnsettet"
 		},
 		"vs/platform/accessibilitySignal/browser/accessibilitySignalService": {
 			"accessibility.signals.chatEditModifiedFile": "Filen ble endret fra chatten",
@@ -1230,6 +1280,24 @@
 		"vs/platform/chat/common/sessionArchiveActions": {
 			"chatSession.markAllAsDone": "Merk alle som ferdige"
 		},
+		"vs/platform/contextkey/common/contextkey": {
+			"contextkey.parser.error.closingParenthesis": "sluttparentes ')'",
+			"contextkey.parser.error.emptyString": "Tomt kontekstnøkkeluttrykk",
+			"contextkey.parser.error.emptyString.hint": "Glemte du å skrive et uttrykk? Du kan også skrive 'false' eller 'true' for at uttrykket alltid skal være henholdsvis usant eller sant.",
+			"contextkey.parser.error.expectedButGot": "Forventet: {0}\nMottok: '{1}'.",
+			"contextkey.parser.error.noInAfterNot": "'in' etter 'not'.",
+			"contextkey.parser.error.unexpectedEOF": "Uventet slutt på uttrykket",
+			"contextkey.parser.error.unexpectedEOF.hint": "Glemte du å angi en kontekstnøkkel?",
+			"contextkey.parser.error.unexpectedToken": "Uventet symbol",
+			"contextkey.parser.error.unexpectedToken.hint": "Glemte du å sette && eller || foran symbolet?"
+		},
+		"vs/platform/contextkey/common/scanner": {
+			"contextkey.scanner.hint.didYouForgetToEscapeSlash": "Glemte du å maskere skråstreken '/'? Sett to omvendte skråstreker foran den, for eksempel '\\\\/'.",
+			"contextkey.scanner.hint.didYouForgetToOpenOrCloseQuote": "Glemte du et innledende eller avsluttende anførselstegn?",
+			"contextkey.scanner.hint.didYouMean1": "Mente du {0}?",
+			"contextkey.scanner.hint.didYouMean2": "Mente du {0} eller {1}?",
+			"contextkey.scanner.hint.didYouMean3": "Mente du {0}, {1} eller {2}?"
+		},
 		"vs/platform/dialogs/common/dialogs": {
 			"cancelButton": "Avbryt",
 			"moreFile": "...ytterligere 1 fil vises ikke",
@@ -1247,14 +1315,29 @@
 			"openWorkspace": "&&Åpne",
 			"openWorkspaceTitle": "Åpne arbeidsområde fra fil"
 		},
+		"vs/platform/extensionManagement/common/abstractExtensionManagementService": {
+			"incompatible platform": "Utvidelsen «{0}» er ikke tilgjengelig i {1} for plattformen {2}.",
+			"notFoundCompatibleDependency": "Kan ikke installere utvidelsen «{0}» fordi den ikke er kompatibel med gjeldende versjon av {1} (versjon {2}).",
+			"notFoundReleaseExtension": "Kan ikke installere den stabile versjonen av utvidelsen «{0}» fordi den ikke finnes i en stabil versjon."
+		},
 		"vs/platform/extensionManagement/common/extensionManagement": {
 			"extensions": "Utvidelser",
 			"extensions.allowed": "Angi hvilke utvidelser som er tillatt. Ved å begrense bruken av uautoriserte utvidelser kan du opprettholde et sikkert og ensartet utviklingsmiljø. Se [Konfigurer tillatte utvidelser](https://aka.ms/vscode/enterprise/extensions/allowed) for mer informasjon.",
 			"preferences": "Innstillinger"
 		},
+		"vs/platform/extensionManagement/common/extensionManagementCLI": {
+			"notInstalled": "Utvidelsen «{0}» er ikke installert."
+		},
+		"vs/platform/extensionManagement/common/extensionManagementUtil": {
+			"blocked by marketplace": "Marketplace har blokkert denne utvidelsen. Den må ikke brukes."
+		},
+		"vs/platform/extensionManagement/node/extensionManagementService": {
+			"signature verification failed": "Signaturkontrollen mislyktes med feilen «{0}»."
+		},
 		"vs/platform/files/common/fileService": {
 			"err.read": "Kan ikke lese filen «{0}» ({1})",
-			"err.write": "Kan ikke skrive til filen «{0}» ({1})"
+			"err.write": "Kan ikke skrive til filen «{0}» ({1})",
+			"unableToMoveCopyError3": "Kan ikke flytte eller kopiere «{0}» fordi «{1}» allerede finnes på målplasseringen."
 		},
 		"vs/platform/files/common/files": {
 			"sizeB": "{0} B",
@@ -1469,6 +1552,9 @@
 			"confirmClearDetail": "Denne handlingen kan ikke angres!",
 			"confirmClearRecentsMessage": "Vil du tømme listen over nylig åpnede filer og arbeidsområder?"
 		},
+		"vs/workbench/api/browser/mainThreadCustomEditors": {
+			"vetoExtHostRestart": "En editor for «{0}» fra en utvidelse er fortsatt åpen og vil bli lukket hvis du fortsetter."
+		},
 		"vs/workbench/api/browser/mainThreadExtensionService": {
 			"disabledDep": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som er deaktivert. Vil du aktivere utvidelsen og laste inn vinduet på nytt?",
 			"disabledDepNoAction": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som er deaktivert.",
@@ -1523,6 +1609,39 @@
 			"folderStatusMessageAddSingleFolder": "Utvidelsen «{0}» la til én mappe i arbeidsområdet",
 			"folderStatusMessageRemoveMultipleFolders": "Utvidelsen «{0}» fjernet {1} mapper fra arbeidsområdet",
 			"folderStatusMessageRemoveSingleFolder": "Utvidelsen «{0}» fjernet én mappe fra arbeidsområdet"
+		},
+		"vs/workbench/api/browser/viewsExtensionPoint": {
+			"view container id": "ID",
+			"view container location": "Plassering",
+			"view container title": "Tittel",
+			"view id": "ID",
+			"view name title": "Navn",
+			"views": "Visninger",
+			"viewsContainers": "Visningsbeholdere"
+		},
+		"vs/workbench/api/common/configurationExtensionPoint": {
+			"default": "Standard",
+			"default override value": "Overstyringsverdi",
+			"description": "Beskrivelse",
+			"language": "Språk",
+			"setting": "Innstilling",
+			"setting name": "ID",
+			"settings": "Innstillinger",
+			"settings default overrides": "Overstyringer av standardinnstillinger"
+		},
+		"vs/workbench/api/common/jsonValidationExtensionPoint": {
+			"fileMatch": "Filmønster",
+			"invalid.fileMatch": "'configuration.jsonValidation.fileMatch' må defineres som en streng eller en matrise med strenger.",
+			"invalid.jsonValidation": "'configuration.jsonValidation' må være en matrise",
+			"invalid.jsonValidationRegistry": "'configuration.jsonValidationRegistry' må være en matrise",
+			"invalid.jsonValidationRegistry.path": "Forventet at `contributes.{0}.url` ({1}) skulle ligge i mappen til utvidelsen ({2}). Dette kan gjøre at utvidelsen ikke fungerer hvis den flyttes.",
+			"invalid.jsonValidationRegistry.schema": "'configuration.jsonValidationRegistry.url' må være en absolutt URI eller begynne med './' for å vise til et register i utvidelsen.",
+			"invalid.jsonValidationRegistry.url": "'configuration.jsonValidationRegistry.url' må være en URI eller en relativ bane",
+			"invalid.path.1": "Forventet at `contributes.{0}.url` ({1}) skulle ligge i mappen til utvidelsen ({2}). Dette kan gjøre at utvidelsen ikke fungerer hvis den flyttes.",
+			"invalid.url": "'configuration.jsonValidation.url' må være en URL eller en relativ bane",
+			"invalid.url.schema": "'configuration.jsonValidation.url' må være en absolutt URL eller begynne med './' for å vise til skjemaer i utvidelsen.",
+			"jsonValidation": "JSON-validering",
+			"schema": "Skjema"
 		},
 		"vs/workbench/browser/actions/developerActions": {
 			"inspect context keys": "Inspiser kontekstnøkler",
@@ -1713,6 +1832,9 @@
 			"addFolderToWorkspace": "Legg til mappe i arbeidsområdet...",
 			"addFolderToWorkspaceTitle": "Legg til mappe i arbeidsområdet",
 			"workspaceFolderPickerPlaceholder": "Velg arbeidsområdemappe"
+		},
+		"vs/workbench/browser/appearanceCustomization/appearanceCustomization": {
+			"appearance": "Utseende"
 		},
 		"vs/workbench/browser/parts/activitybar/activitybarPart": {
 			"activity bar position": "Plassering av aktivitetsfeltet",
@@ -2637,6 +2759,16 @@
 			"zenMode.silentNotifications": "Avgjør om Ikke forstyrr skal aktiveres for varsler i zen-modus. Når dette er aktivert, vises bare feilvarsler som popup-varsler.",
 			"zenModeConfigurationTitle": "Zen-modus"
 		},
+		"vs/workbench/common/appearanceCustomization/appearanceValue": {
+			"appearanceColor.blue": "Blå",
+			"appearanceColor.cyan": "Cyan",
+			"appearanceColor.gray": "Grå",
+			"appearanceColor.green": "Grønn",
+			"appearanceColor.magenta": "Magenta",
+			"appearanceColor.red": "Rød",
+			"appearanceColor.white": "Hvit",
+			"appearanceColor.yellow": "Gul"
+		},
 		"vs/workbench/common/configuration": {
 			"applicationConfigurationTitle": "Program",
 			"newWindowProfile": "Angir profilen som brukes i nye vinduer. Hvis du angir et profilnavn, brukes den profilen. Ellers brukes profilen til det aktive vinduet eller standardprofilen hvis ingen vinduer er aktive.",
@@ -2822,6 +2954,12 @@
 		"vs/workbench/contrib/authentication/browser/actions/manageTrustedMcpServersForAccountAction": {
 			"accounts": "Kontoer",
 			"manageTrustedMcpServersForAccount": "Administrer klarerte MCP-servere for konto"
+		},
+		"vs/workbench/contrib/authentication/browser/authentication.contribution": {
+			"authentication": "Autentisering",
+			"authenticationMcpAuthorizationServers": "Autorisasjonsservere for MCP",
+			"authenticationid": "ID",
+			"authenticationlabel": "Etikett"
 		},
 		"vs/workbench/contrib/browserView/electron-browser/browserEditor": {
 			"browserCategory": "Nettleser"
@@ -3468,6 +3606,15 @@
 		"vs/workbench/contrib/customEditor/common/contributedCustomEditors": {
 			"builtinProviderDisplayName": "Innebygd"
 		},
+		"vs/workbench/contrib/customEditor/common/customTextEditorModel": {
+			"vetoExtHostRestart": "En teksteditor for «{0}» fra en utvidelse er fortsatt åpen og vil bli lukket hvis du fortsetter."
+		},
+		"vs/workbench/contrib/customEditor/common/extensionPoint": {
+			"customEditors": "Egendefinerte editorer",
+			"customEditors filenamePattern": "Filnavnmønster",
+			"customEditors priority": "Prioritet",
+			"customEditors view type": "Visningstype"
+		},
 		"vs/workbench/contrib/debug/browser/baseDebugView": {
 			"debug.lazyButton.tooltip": "Klikk for å utvide"
 		},
@@ -3732,6 +3879,7 @@
 		},
 		"vs/workbench/contrib/debug/browser/debugService": {
 			"1activeSession": "1 aktiv økt",
+			"active debug session": "En feilsøkingsøkt kjører fortsatt og vil bli avsluttet hvis du fortsetter.",
 			"active debug session removing folder": "En feilsøkingsøkt kjører.",
 			"compoundMustHaveConfigurations": "En sammensatt konfigurasjon må ha attributtet «configurations» for å starte flere konfigurasjoner.",
 			"configMissing": "Konfigurasjonen «{0}» mangler i «launch.json».",
@@ -3814,6 +3962,11 @@
 			"paused": "Satt på pause",
 			"running": "Kjører"
 		},
+		"vs/workbench/contrib/debug/common/debugSchemas": {
+			"debugger name": "Navn",
+			"debugger type": "Type",
+			"debuggers": "Feilsøkingsprogrammer"
+		},
 		"vs/workbench/contrib/debug/common/debugSource": {
 			"unknownSource": "Ukjent kilde"
 		},
@@ -3824,6 +3977,10 @@
 		},
 		"vs/workbench/contrib/debug/common/disassemblyViewInput": {
 			"disassemblyInputName": "Disassemblering"
+		},
+		"vs/workbench/contrib/dropOrPasteInto/browser/commands": {
+			"configureDefaultDrop.label": "Konfigurer foretrukket slipphandling...",
+			"configureDefaultPaste.label": "Konfigurer foretrukket innlimingshandling..."
 		},
 		"vs/workbench/contrib/dropOrPasteInto/browser/configurationSchema": {
 			"dropPreferredDescription": "Angir foretrukket endringstype når du slipper innhold.\n\nDette er en prioritert liste over endringstyper. Den første tilgjengelige endringen av en foretrukket type brukes.",
@@ -3841,18 +3998,66 @@
 		"vs/workbench/contrib/extensions/browser/abstractRuntimeExtensionsEditor": {
 			"showRuntimeExtensions": "Vis kjørende utvidelser"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionEditor": {
+			"Changelog title": "Endringslogg",
+			"Install Info": "Installasjon",
+			"Marketplace": "Markedsplass",
+			"Marketplace Info": "Markedsplass",
+			"Readme title": "Les meg",
+			"Version": "Versjon",
+			"builtin": "Innebygd",
+			"categories": "Kategorier",
+			"changelog": "Endringslogg",
+			"details": "Detaljer",
+			"features": "Funksjoner",
+			"id": "Identifikator",
+			"last released": "Sist utgitt",
+			"last updated": "Sist oppdatert",
+			"license": "Lisens",
+			"noChangelog": "Ingen endringslogg tilgjengelig.",
+			"noReadme": "Ingen README-fil tilgjengelig.",
+			"other": "Lokal",
+			"published": "Publisert",
+			"repository": "Repositorium",
+			"resources": "Ressurser",
+			"size": "Størrelse",
+			"source": "Kilde",
+			"vsix": "VSIX"
+		},
 		"vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant": {
 			"restartExtensionHost.reason": "Endrer klarering av arbeidsområdet"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionFeaturesTab": {
+			"activation": "Aktivering",
+			"messaages": "Meldinger ({0})",
+			"noFeatures": "Utvidelsen bidrar ikke med noen funksjoner.",
+			"runtime": "Kjøretidsstatus",
+			"uncaught errors": "Uhåndterte feil ({0})"
+		},
+		"vs/workbench/contrib/extensions/browser/extensionRecommendationNotificationService": {
+			"donotShowAgain": "Ikke vis igjen for dette repositoriet",
+			"extensionFromPublisher": "utvidelsen «{0}» fra {1}",
+			"extensionsFromMultiplePublishers": "utvidelser fra {0}, {1} og andre",
+			"extensionsFromPublisher": "utvidelser fra {0}",
+			"extensionsFromPublishers": "utvidelser fra {0} og {1}",
+			"install": "Installer",
+			"recommended": "Vil du installere {0} som anbefales for {1}?",
+			"show recommendations": "Vis anbefalinger",
+			"this repository": "dette repositoriet"
+		},
 		"vs/workbench/contrib/extensions/browser/extensions.contribution": {
 			"InstallFromVSIX": "Installer fra VSIX...",
+			"InstallVSIXAction.successNoReload": "Utvidelsen er installert.",
+			"InstallVSIXs.successNoReload": "Utvidelsene er installert.",
 			"autoRestart": "Start utvidelser på nytt automatisk etter oppdatering hvis vinduet ikke har fokus. Du kan miste data hvis du har åpne notatblokker eller egendefinerte editorer.",
+			"builtin filter": "Innebygd",
 			"checkForUpdates": "Se etter oppdateringer for utvidelser",
 			"clearExtensionsSearchResults": "Tøm søkeresultater for utvidelser",
 			"disableAll": "Deaktiver alle installerte utvidelser",
 			"disableAllWorkspace": "Deaktiver alle installerte utvidelser for dette arbeidsområdet",
 			"disableAutoUpdate": "Deaktiver automatisk oppdatering av utvidelser",
 			"disablePreRleaseLabel": "Bytt til stabil versjon",
+			"disabled filter": "Deaktivert",
 			"download VSIX": "Last ned VSIX",
 			"download pre-release": "Last ned forhåndsversjon som VSIX",
 			"download specific version": "Last ned bestemt versjon som VSIX...",
@@ -3860,6 +4065,8 @@
 			"enableAllWorkspace": "Aktiver alle utvidelser for dette arbeidsområdet",
 			"enableAutoUpdate": "Aktiver automatisk oppdatering av utvidelser",
 			"enablePreRleaseLabel": "Bytt til forhåndsversjon",
+			"enabled filter": "Aktivert",
+			"extension updates filter": "Oppdateringer",
 			"extensionUpdates": "Vis oppdateringer for utvidelser",
 			"extensions": "Utvidelser",
 			"extensions.affinity": "Konfigurer en utvidelse til å kjøre i en annen vertsprosess for utvidelser.",
@@ -3884,14 +4091,24 @@
 			"extensionsWebWorker.auto": "Start utvidelsesverten for Web Worker når en nettutvidelse trenger den.",
 			"extensionsWebWorker.false": "Start aldri utvidelsesverten for Web Worker.",
 			"extensionsWebWorker.true": "Start alltid utvidelsesverten for Web Worker.",
+			"featured filter": "Utvalgte",
+			"filter by category": "Kategori",
 			"focusExtensions": "Fokuser på utvidelsesvisningen",
 			"handleUriConfirmedExtensions": "Utvidelser som er oppført her, kan håndtere en URI uten at du blir bedt om bekreftelse.",
 			"install": "Installer",
+			"installButton": "&&Installer",
 			"installExtensionFromLocation": "Installer utvidelse fra plassering...",
 			"installExtensions": "Installer utvidelser",
+			"installFromVSIX": "Installer fra VSIX",
+			"installed filter": "Installert",
 			"installedExtensions": "Vis installerte utvidelser",
 			"miPreferencesExtensions": "Utvid&&elser",
 			"miViewExtensions": "Ut&&videlser",
+			"most popular filter": "Mest populære",
+			"most popular recommended": "Anbefalt",
+			"noUpdatesAvailable": "Alle utvidelsene er oppdatert.",
+			"notFound": "Fant ikke utvidelsen «{0}».",
+			"recently published filter": "Nylig publisert",
 			"recentlyPublishedExtensions": "Vis nylig publiserte utvidelser",
 			"refreshExtension": "Oppdater",
 			"showBuiltInExtensions": "Vis innebygde utvidelser",
@@ -3904,6 +4121,14 @@
 			"showRecommendedExtensions": "Vis anbefalte utvidelser",
 			"showRecommendedKeymapExtensionsShort": "Tastetilordninger",
 			"showWorkspaceUnsupportedExtensions": "Vis utvidelser som ikke støttes av arbeidsområdet",
+			"sort by installs": "Antall installasjoner",
+			"sort by name": "Navn",
+			"sort by published date": "Publiseringsdato",
+			"sort by rating": "Vurdering",
+			"sort by update date": "Oppdateringsdato",
+			"sorty by": "Sorter etter",
+			"trustedPublishers": "Administrer klarerte utgivere av utvidelser",
+			"trustedPublishersPlaceholder": "Velg hvilke utgivere du stoler på",
 			"updateAll": "Oppdater alle utvidelser",
 			"workbench.extensions.action.addExtensionToWorkspaceRecommendations": "Legg til i anbefalingene for arbeidsområdet",
 			"workbench.extensions.action.addToWorkspaceFolderIgnoredRecommendations": "Legg til utvidelse i ignorerte anbefalinger for arbeidsområdemappen",
@@ -3916,20 +4141,55 @@
 			"workbench.extensions.action.manageTrustedPublishers": "Administrer klarerte utgivere av utvidelser",
 			"workbench.extensions.action.removeExtensionFromWorkspaceRecommendations": "Fjern fra anbefalingene for arbeidsområdet",
 			"workbench.extensions.action.toggleApplyToAllProfiles": "Bruk utvidelsen i alle profiler",
-			"workbench.extensions.action.undoIgnoredRecommendation": "Angre ignorering av anbefaling"
+			"workbench.extensions.action.undoIgnoredRecommendation": "Angre ignorering av anbefaling",
+			"workbench.extensions.search.description": "Søk etter en bestemt utvidelse",
+			"workspace unsupported filter": "Arbeidsområdet støttes ikke"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsActions": {
+			"OpenExtensionsFile.failed": "Kunne ikke opprette filen «extensions.json» i mappen «.vscode» ({0}).",
+			"Uninstalling": "Avinstallerer",
+			"builtin": "Utvidelsen «{0}» er innebygd og kan ikke avinstalleres",
 			"configureWorkspaceFolderRecommendedExtensions": "Konfigurer anbefalte utvidelser (arbeidsområdemappe)",
 			"configureWorkspaceRecommendedExtensions": "Konfigurer anbefalte utvidelser (arbeidsområde)",
+			"current": "gjeldende",
+			"disableForWorkspaceAction": "Deaktiver (arbeidsområde)",
+			"disableGloballyAction": "Deaktiver",
+			"enableAutoUpdateLabel": "Automatisk oppdatering",
+			"enableForWorkspaceAction": "Aktiver (arbeidsområde)",
+			"enableGloballyAction": "Aktiver",
 			"id required": "Utvidelses-ID kreves.",
+			"install": "Installer",
 			"install another version": "Installer bestemt versjon...",
+			"install anyway": "Installer likevel",
+			"install pre-release": "Installer forhåndsversjon",
+			"install pre-release version": "Installer forhåndsversjon",
 			"install previous version": "Installer en bestemt versjon av utvidelsen...",
+			"install release version": "Installer stabil versjon",
+			"installing": "Installerer",
+			"no versions": "Denne utvidelsen har ingen andre versjoner.",
+			"not signed": "Utvidelsen «{0}» kommer fra en ukjent kilde. Er du sikker på at du vil installere den?",
+			"not signed detail": "Utvidelsen er ikke signert.",
+			"notInstalled": "Utvidelsen «{0}» er ikke installert. Bruk hele utvidelses-ID-en, inkludert utgiveren, for eksempel ms-dotnettools.csharp.",
+			"pre-release": "forhåndsversjon",
+			"restart extensions": "Start utvidelsene på nytt",
+			"select color theme": "Velg fargetema",
+			"select file icon theme": "Velg filikontema",
+			"select product icon theme": "Velg produktikontema",
+			"selectVersion": "Velg versjon som skal installeres",
 			"toggleAutoUpdatesForPublisherLabel": "Oppdater alle automatisk (fra utgiveren)",
+			"uninstallAction": "Avinstaller",
+			"update": "Oppdater",
+			"update to": "Oppdater til v{0}",
 			"workbench.extensions.action.setColorTheme": "Angi fargetema",
 			"workbench.extensions.action.setFileIconTheme": "Angi filikontema",
 			"workbench.extensions.action.setProductIconTheme": "Angi produktikontema"
 		},
 		"vs/workbench/contrib/extensions/browser/extensionsCopyActions": {
+			"extensionInfoDescription": "Beskrivelse: {0}",
+			"extensionInfoId": "ID: {0}",
+			"extensionInfoName": "Navn: {0}",
+			"extensionInfoPublisher": "Utgiver: {0}",
+			"extensionInfoVersion": "Versjon: {0}",
 			"workbench.extensions.action.copyExtension": "Kopier",
 			"workbench.extensions.action.copyExtensionId": "Kopier utvidelses-ID",
 			"workbench.extensions.action.copyLink": "Kopier lenke"
@@ -3949,6 +4209,10 @@
 			"disabledExtensions": "Deaktivert",
 			"enabled": "Aktivert",
 			"enabledExtensions": "Aktivert",
+			"extensionToReload": "{0} krever omstart",
+			"extensionToUpdate": "{0} krever oppdatering",
+			"extensionsToReload": "{0} krever omstart",
+			"extensionsToUpdate": "{0} krever oppdatering",
 			"installed": "Installert",
 			"marketPlace": "Markedsplass",
 			"otherRecommendedExtensions": "Andre anbefalinger",
@@ -3956,6 +4220,7 @@
 			"recently updated": "Nylig oppdatert",
 			"recommendedExtensions": "Anbefalt",
 			"restart required": "Omstart kreves",
+			"searchExtensions": "Søk etter utvidelser på markedsplassen",
 			"untrustedPartiallySupportedExtensions": "Begrenset i begrenset modus",
 			"untrustedUnsupportedExtensions": "Deaktivert i begrenset modus",
 			"virtualPartiallySupportedExtensions": "Begrenset i virtuelle arbeidsområder",
@@ -3963,8 +4228,34 @@
 			"workspaceRecommendedExtensions": "Anbefalinger for arbeidsområdet",
 			"workspaceUnsupported": "Støttes ikke i arbeidsområdet"
 		},
+		"vs/workbench/contrib/extensions/browser/extensionsViews": {
+			"no extensions found": "Fant ingen utvidelser.",
+			"no local extensions": "Det er ingen utvidelser å installere.",
+			"offline error": "Kan ikke søke på markedsplassen i frakoblet modus. Kontroller nettverkstilkoblingen."
+		},
+		"vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+			"allplatforms": "Alle plattformer",
+			"download": "Last ned",
+			"download title": "Velg mappe for nedlasting av VSIX-filen",
+			"download.completed": "VSIX-filen er lastet ned",
+			"download.failed": "Feil ved nedlasting av VSIX-filen: {0}",
+			"downloading...": "Laster ned VSIX-filen...",
+			"extension not found": "Fant ikke utvidelsen «{0}».",
+			"installButtonLabel": "&&Installer utvidelse",
+			"installButtonLabelWithAction": "&&Installer utvidelse og {0}",
+			"installExtensionMessage": "Vil du installere utvidelsen «{0}» fra «{1}»?",
+			"no versions": "Denne utvidelsen har ingen andre versjoner.",
+			"not found": "Kan ikke installere utvidelsen «{0}» fordi den ikke ble funnet.",
+			"not found version": "Kan ikke installere utvidelsen «{0}» fordi den forespurte versjonen «{1}» ikke ble funnet.",
+			"platform placeholder": "Velg hvilken plattform du vil laste ned VSIX-filen for",
+			"pre-release": "forhåndsversjon",
+			"selectVersion": "Velg versjon som skal lastes ned"
+		},
 		"vs/workbench/contrib/extensions/common/extensions": {
 			"extensions": "Utvidelser"
+		},
+		"vs/workbench/contrib/extensions/common/extensionsInput": {
+			"extensionsInputName": "Utvidelse: {0}"
 		},
 		"vs/workbench/contrib/extensions/electron-browser/debugExtensionHostAction": {
 			"debugExtensionHost": "Feilsøk utvidelsesverten i nytt vindu",
@@ -4504,6 +4795,12 @@
 			"openContainer": "Åpne overordnet mappe",
 			"revealInMac": "Vis i Finder",
 			"revealInWindows": "Vis i Filutforsker"
+		},
+		"vs/workbench/contrib/localization/common/localization.contribution": {
+			"language id": "Språk-ID",
+			"localizations": "Språkpakker",
+			"localizations language name": "Språknavn",
+			"localizations localized language name": "Språknavn (lokalisert)"
 		},
 		"vs/workbench/contrib/localization/common/localizationsActions": {
 			"available": "Tilgjengelig",
@@ -5091,6 +5388,14 @@
 			"showFoldingControls.mouseover": "Vis foldekontrollene bare når du peker på dem.",
 			"showFoldingControls.never": "Skjul alltid foldekontrollene og gjør margen smalere."
 		},
+		"vs/workbench/contrib/notebook/browser/notebookExtensionPoint": {
+			"Notebook id": "ID",
+			"Notebook mimetypes": "MIME-typer",
+			"Notebook name": "Navn",
+			"Notebook renderer name": "Navn",
+			"notebookRenderer": "Gjengivere for notatblokker",
+			"notebooks": "Notatblokker"
+		},
 		"vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl": {
 			"workbench.notebook.clearNotebookKernelsMRUCache": "Tøm bufferen for sist brukte notatblokkjerner"
 		},
@@ -5144,6 +5449,9 @@
 		"vs/workbench/contrib/notebook/browser/viewParts/notebookViewZones": {
 			"workbench.notebook.developer.addViewZones": "Slå av/på visningssoner i notatblokken"
 		},
+		"vs/workbench/contrib/notebook/common/notebookEditorInput": {
+			"vetoExtHostRestart": "Kunne ikke lagre notatblokken for «{0}» fra en utvidelse."
+		},
 		"vs/workbench/contrib/onboarding/browser/onboarding.contribution": {
 			"onboarding.resetShownState": "Tilbakestill tilstanden for vist innføring"
 		},
@@ -5186,6 +5494,15 @@
 			"outline.showIcons": "Vis ikoner for elementene i disposisjonen.",
 			"outline.showProblem": "Vis feil og advarsler i disposisjonen. Overstyres når {0} er deaktivert.",
 			"outlineConfigurationTitle": "Disposisjon"
+		},
+		"vs/workbench/contrib/outline/browser/outlineActions": {
+			"collapse": "Skjul alle",
+			"expand": "Utvid alle",
+			"filterOnType": "Filtrer mens du skriver",
+			"followCur": "Følg markøren",
+			"sortByKind": "Sorter etter: Kategori",
+			"sortByName": "Sorter etter: Navn",
+			"sortByPosition": "Sorter etter: Plassering"
 		},
 		"vs/workbench/contrib/outline/browser/outlinePane": {
 			"loading": "Laster inn dokumentsymboler for «{0}»...",
@@ -5461,6 +5778,21 @@
 		"vs/workbench/contrib/processExplorer/browser/processExplorer.contribution": {
 			"miOpenProcessExplorerer": "Å&&pne prosessutforskeren",
 			"openProcessExplorer": "Åpne prosessutforskeren"
+		},
+		"vs/workbench/contrib/processExplorer/browser/processExplorerControl": {
+			"copy": "Kopier",
+			"copyAll": "Kopier alt",
+			"debug": "Feilsøking",
+			"forceKillProcess": "Tvangsavslutt prosess",
+			"killProcess": "Avslutt prosess",
+			"processCpu": "CPU (%)",
+			"processExplorer": "Prosessutforsker",
+			"processMemory": "Minne (MB)",
+			"processName": "Prosessnavn",
+			"processPid": "PID"
+		},
+		"vs/workbench/contrib/processExplorer/browser/processExplorerEditorInput": {
+			"processExplorerInputName": "Prosessutforsker"
 		},
 		"vs/workbench/contrib/quickaccess/browser/commandsQuickAccess": {
 			"clearButtonLabel": "&&Tøm",
@@ -6966,14 +7298,29 @@
 		},
 		"vs/workbench/contrib/themes/browser/themes.contribution": {
 			"browseColorThemeInMarketPlace.label": "Bla gjennom fargetemaer i markedsplassen",
+			"defaultDark": "Standard mørkt",
+			"defaultLight": "Standard lyst",
+			"defaultProductIconThemeLabel": "Standard",
+			"fileIconThemeCategory": "filikontemaer",
 			"generateColorTheme.label": "Generer fargetema fra gjeldende innstillinger",
+			"manage extension": "Administrer utvidelse",
 			"miSelectTheme": "&&Temaer",
+			"noIconThemeDesc": "Deaktiver filikoner",
+			"noIconThemeLabel": "Ingen",
+			"productIconThemeCategory": "produktikontemaer",
 			"selectIconTheme.label": "Filikontema",
 			"selectProductIconTheme.label": "Produktikontema",
 			"selectTheme.label": "Fargetema",
 			"themes": "Temaer",
+			"themes.category.dark": "mørke temaer",
+			"themes.category.hc": "temaer med høy kontrast",
+			"themes.category.light": "lyse temaer",
+			"themes.configure.switchingDisabled": "Automatisk gjenkjenning av systemets fargemodus er deaktivert. Klikk for å konfigurere.",
+			"themes.selectIconTheme": "Velg filikontema (bruk pil opp og pil ned for å forhåndsvise)",
 			"themes.selectIconTheme.label": "Filikontema",
+			"themes.selectProductIconTheme": "Velg produktikontema (bruk pil opp og pil ned for å forhåndsvise)",
 			"themes.selectProductIconTheme.label": "Produktikontema",
+			"themes.selectTheme.default": "Velg fargetema (automatisk gjenkjenning av systemets fargemodus er deaktivert)",
 			"toggleLightDarkThemes.label": "Bytt mellom lyst og mørkt tema",
 			"tryNewDefaultThemes": "Prøv nye standardtemaer"
 		},
@@ -7583,9 +7930,14 @@
 			"restart": "Start på nytt"
 		},
 		"vs/workbench/services/actions/common/menusExtensionPoint": {
+			"command name": "ID",
+			"command title": "Tittel",
+			"commands": "Kommandoer",
 			"dup0": "Kommandoen `{0}` er allerede registrert",
 			"dup1": "Kommandoen `{0}` er allerede registrert av {1} ({2})",
 			"dupe.command": "Menyelementet bruker samme kommando som standardkommando og alternativ kommando",
+			"keyboard shortcuts": "Hurtigtaster",
+			"menuContexts": "Menykontekster",
 			"missing.submenu": "Menyelementet viser til en undermeny `{0}` som ikke er definert i delen 'submenus'.",
 			"nonempty": "Forventet en verdi som ikke er tom.",
 			"opticon": "Egenskapen `icon` kan utelates, men må ellers være en streng eller en objektliteral som `{dark, light}`",
@@ -7605,6 +7957,21 @@
 		},
 		"vs/workbench/services/configuration/browser/configurationService": {
 			"setting description": "Angi innstillinger som skal gjelde for alle profiler."
+		},
+		"vs/workbench/services/configurationResolver/common/variableResolver": {
+			"canNotFindFolder": "Kan ikke finne verdien av variabelen {0}. Mappen «{1}» finnes ikke.",
+			"canNotResolveColumnNumber": "Kan ikke finne verdien av variabelen {0}. Velg en kolonne i den aktive editoren.",
+			"canNotResolveFile": "Kan ikke finne verdien av variabelen {0}. Åpne en editor.",
+			"canNotResolveFolderForFile": "Variabelen {0}: Finner ikke arbeidsområdemappen for «{1}».",
+			"canNotResolveLineNumber": "Kan ikke finne verdien av variabelen {0}. Merk en linje i den aktive editoren.",
+			"canNotResolveSelectedText": "Kan ikke finne verdien av variabelen {0}. Merk tekst i den aktive editoren.",
+			"canNotResolveUserHome": "Kan ikke finne verdien av variabelen {0}. Banen til brukerens hjemmemappe er ikke angitt",
+			"canNotResolveWorkspaceFolder": "Kan ikke finne verdien av variabelen {0}. Åpne en mappe.",
+			"canNotResolveWorkspaceFolderMultiRoot": "Kan ikke finne verdien av variabelen {0} i et arbeidsområde med flere mapper. Angi hvilken mappe variabelen gjelder for, med ':' etterfulgt av navnet på arbeidsområdemappen.",
+			"configNoString": "Kan ikke finne verdien av variabelen {0} fordi «{1}» er en strukturert verdi.",
+			"configNotFound": "Kan ikke finne verdien av variabelen {0} fordi innstillingen «{1}» ikke ble funnet.",
+			"missingConfigName": "Kan ikke finne verdien av variabelen {0} fordi navnet på innstillingen mangler.",
+			"missingEnvVarName": "Kan ikke finne verdien av variabelen {0} fordi navnet på miljøvariabelen mangler."
 		},
 		"vs/workbench/services/dialogs/browser/abstractFileDialogService": {
 			"allFiles": "Alle filer",
@@ -7658,19 +8025,86 @@
 			"editor.hiddenEditorTypes": "Angi hvilke editortyper som skal skjules i editorvelgeren. Den aktive typen forblir synlig."
 		},
 		"vs/workbench/services/extensionManagement/browser/extensionBisect": {
+			"I cannot reproduce": "Jeg kan ikke gjenskape problemet",
+			"This is Bad": "Jeg kan gjenskape problemet",
+			"bisect": "Halveringssøket pågår og har deaktivert {0} utvidelser. Sjekk om du fortsatt kan gjenskape problemet, og velg et av alternativene for å fortsette.",
+			"bisect.plural": "Halveringssøket pågår og har deaktivert {0} utvidelser. Sjekk om du fortsatt kan gjenskape problemet, og velg et av alternativene for å fortsette.",
+			"bisect.singular": "Halveringssøket pågår og har deaktivert 1 utvidelse. Sjekk om du fortsatt kan gjenskape problemet, og velg et av alternativene for å fortsette.",
+			"continue": "Fortsett",
+			"detail.start": "Halveringssøk bruker binærsøk for å finne utvidelsen som forårsaker problemet. Vinduet lastes inn på nytt flere ganger (~{0} ganger). Hver gang må du bekrefte om problemet fortsatt oppstår.",
+			"done.detail": "Halveringssøket er fullført. Det er utvidelsen {0} som forårsaker problemet.",
+			"done.detail2": "Halveringssøket er fullført uten at det ble funnet noen utvidelse som forårsaker problemet. Feilen kan ligge i {0}.",
+			"done.disbale": "La denne utvidelsen være deaktivert",
+			"done.msg": "Halveringssøk i utvidelser",
+			"msg.next": "Halveringssøk i utvidelser",
+			"msg.start": "Halveringssøk i utvidelser",
+			"msg2": "&&Start halveringssøk i utvidelser",
+			"next.bad": "Jeg kan &&gjenskape problemet",
+			"next.cancel": "&&Avbryt halveringssøket",
+			"next.good": "Jeg kan &&ikke gjenskape problemet",
+			"next.stop": "&&Stopp halveringssøket",
 			"title.isBad": "Fortsett halveringssøk i utvidelser",
 			"title.start": "Start halveringssøk i utvidelser",
 			"title.stop": "Stopp halveringssøk i utvidelser"
 		},
+		"vs/workbench/services/extensionManagement/browser/extensionEnablementService": {
+			"cannot change disablement environment": "Kan ikke aktivere utvidelsen {0} fordi den er deaktivert i miljøet",
+			"cannot change enablement dependency": "Kan ikke aktivere utvidelsen «{0}» fordi den er avhengig av utvidelsen «{1}», som ikke kan aktiveres",
+			"cannot change enablement environment": "Kan ikke deaktivere utvidelsen {0} fordi den er aktivert i miljøet",
+			"cannot change enablement virtual workspace": "Kan ikke aktivere utvidelsen {0} fordi den ikke støtter virtuelle arbeidsområder",
+			"cannot change invalid extension enablement": "Kan ikke aktivere utvidelsen {0} fordi den er ugyldig",
+			"cannot disable language pack extension": "Kan ikke endre aktiveringsstatusen for utvidelsen {0} fordi den inneholder språkpakker.",
+			"noWorkspace": "Ingen åpne arbeidsområder."
+		},
+		"vs/workbench/services/extensionManagement/common/extensionManagementService": {
+			"allUnverifed": "Utgiverne er [**ikke** verifisert]({0}).",
+			"checkAllTrustedPublishersTitle": "Stoler du på utgiveren «{0}» og {1} andre?",
+			"checkTrustedPublisherTitle": "Stoler du på utgiveren «{0}»?",
+			"checkTwoTrustedPublishersTitle": "Stoler du på utgiverne «{0}» og «{1}»?",
+			"extension published by message": "Utvidelsen {0} er utgitt av {1}.",
+			"firstTimeInstallingMessage": "Dette er første gang du installerer utvidelser fra disse utgiverne.",
+			"learnMore": "&&Les mer",
+			"message1": "Utvidelsen {0} er utgitt av {1}. Dette er den første utvidelsen du installerer fra denne utgiveren.",
+			"message2": "{0} har ingen kontroll over hvordan tredjepartsutvidelser fungerer, heller ikke hvordan de behandler personopplysningene dine. Fortsett bare hvis du stoler på utgiveren.",
+			"message3": "Når du installerer denne utvidelsen, installeres også [utvidelser]({0}) fra {1} og {2}.",
+			"message4": "{0} har ingen kontroll over hvordan tredjepartsutvidelser fungerer, heller ikke hvordan de behandler personopplysningene dine. Fortsett bare hvis du stoler på utgiverne.",
+			"multiInstallMessage": "Dette er første gang du installerer utvidelser fra utgiverne {0} og {1}.",
+			"singleUntrustedPublisher": "Når du installerer denne utvidelsen, installeres også [utvidelser]({0}) fra {1}.",
+			"trust and install": "Stol på utgiveren & &&installer",
+			"trust publishers and install": "Stol på utgiverne & &&installer",
+			"unverifiedPublisherWithName": "{0} er [**ikke** verifisert]({1}).",
+			"unverifiedPublishers": "{0} og {1} er [**ikke** verifisert]({2}).",
+			"verifiedPublisherWithName": "{0} har bekreftet eierskapet til {1}."
+		},
+		"vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig": {
+			"select for add": "Legg til utvidelsesanbefaling i",
+			"select for remove": "Fjern utvidelsesanbefaling fra",
+			"workspace": "Arbeidsområde",
+			"workspace folder": "Arbeidsområdemappe"
+		},
 		"vs/workbench/services/extensions/browser/extensionUrlHandler": {
+			"confirmUrl": "Vil du tillate at utvidelsen «{0}» åpner denne URI-en?",
 			"extensions": "Utvidelser",
-			"manage": "Administrer autoriserte URI-er for utvidelser..."
+			"installDetail": "Denne utvidelsen vil åpne en URI:",
+			"manage": "Administrer autoriserte URI-er for utvidelser...",
+			"open": "&&Åpne",
+			"openUri": "Åpne URI",
+			"rememberConfirmUrl": "Ikke spør meg igjen for denne utvidelsen"
+		},
+		"vs/workbench/services/extensions/common/abstractExtensionService": {
+			"activation": "Aktiveringshendelser",
+			"extensionStopVetoMessage": "Bekreft at du vil starte utvidelsene på nytt.",
+			"proceedAnyways": "Start på nytt likevel"
 		},
 		"vs/workbench/services/extensions/common/extensionHostManager": {
 			"measureExtHostLatency": "Mål forsinkelsen i utvidelsesverten"
 		},
+		"vs/workbench/services/extensions/common/extensionsProposedApi": {
+			"enabledProposedAPIs": "API-forslag"
+		},
 		"vs/workbench/services/extensions/electron-browser/nativeExtensionService": {
-			"restartExtensionHost": "Start utvidelsesverten på nytt"
+			"restartExtensionHost": "Start utvidelsesverten på nytt",
+			"restartExtensionHost.reason": "En uttrykkelig forespørsel"
 		},
 		"vs/workbench/services/keybinding/browser/keybindingService": {
 			"invalid.keybindings": "Ugyldig `contributes.{0}`: {1}",
@@ -7685,6 +8119,14 @@
 		},
 		"vs/workbench/services/label/common/labelService": {
 			"workspaceNameVerbose": "{0} (arbeidsområde)"
+		},
+		"vs/workbench/services/language/common/languageService": {
+			"file extensions": "Filendelser",
+			"grammar": "Grammatikk",
+			"language id": "ID",
+			"language name": "Navn",
+			"languages": "Programmeringsspråk",
+			"snippets": "Kodesnutter"
 		},
 		"vs/workbench/services/localization/electron-browser/localeService": {
 			"installing": "Installerer språkstøtte for {0}...",
@@ -7761,6 +8203,30 @@
 			"overwriteIrreversible": "Det finnes allerede en fil eller mappe med navnet «{0}» i mappen «{1}». Hvis du erstatter den, overskrives det eksisterende innholdet.",
 			"replaceButtonLabel": "&&Erstatt"
 		},
+		"vs/workbench/services/themes/common/colorExtensionPoint": {
+			"colors": "Farger",
+			"defaultDark": "Standard for mørkt tema",
+			"defaultHC": "Standard for høy kontrast",
+			"defaultLight": "Standard for lyst tema",
+			"description": "Beskrivelse",
+			"id": "ID",
+			"invalid.colorConfiguration": "'configuration.colors' må være en matrise",
+			"invalid.default.colorType": "{0} må enten være en heksadesimal fargeverdi (#RRGGBB[AA] eller #RGB[A]) eller ID-en til en temafarge som angir standardverdien.",
+			"invalid.defaults": "'configuration.colors.defaults' må være definert og inneholde 'light' og 'dark'",
+			"invalid.defaults.highContrast": "'configuration.colors.defaults.highContrast' må være en streng hvis den er definert.",
+			"invalid.defaults.highContrastLight": "'configuration.colors.defaults.highContrastLight' må være en streng hvis den er definert.",
+			"invalid.description": "'configuration.colors.description' må være definert og kan ikke være tom",
+			"invalid.id": "'configuration.colors.id' må være definert og kan ikke være tom",
+			"invalid.id.format": "'configuration.colors.id' kan bare inneholde bokstaver, sifre og punktum og kan ikke begynne med punktum"
+		},
+		"vs/workbench/services/themes/common/iconExtensionPoint": {
+			"invalid.icons.configuration": "'configuration.icons' må være et objekt med ikonnavnene som egenskaper.",
+			"invalid.icons.default": "'configuration.icons.default' må enten være en referanse til ID-en til et annet temaikon (streng) eller en ikondefinisjon (objekt) med egenskapene `fontPath` og `fontCharacter`.",
+			"invalid.icons.default.fontPath.extension": "Forventet at `contributes.icons.default.fontPath` skulle ha filtypen 'woff', 'woff2' eller 'ttf', men fikk '{0}'.",
+			"invalid.icons.default.fontPath.path": "Forventet at `contributes.icons.default.fontPath` ({0}) skulle ligge i mappen til utvidelsen ({0}).",
+			"invalid.icons.description": "'configuration.icons.description' må være definert og kan ikke være tom",
+			"invalid.icons.id.format": "Nøklene i 'configuration.icons' angir ikon-ID-en og kan bare inneholde bokstaver, sifre og bindestreker. De må bestå av minst to deler på formen `component-iconname`."
+		},
 		"vs/workbench/services/themes/common/themeConfiguration": {
 			"autoDetectHighContrast": "Bytt automatisk til et høykontrasttema når operativsystemet bruker et slikt tema. Temaet angis med {0} og {1}.",
 			"colorTheme": "Angir fargetemaet på arbeidsbenken når {0} ikke er aktivert.",
@@ -7778,6 +8244,24 @@
 			"sizeCustomizations": "Tilpass panelhjørner og avstanden mellom paneler i piksler. Bruk panels.cornerRadius (0–8) for felles hjørneradius, med mulighet for overstyring per område. Bruk panels.spacing (0–16) for avstanden mellom paneler. Panelene i agentvinduet støtter også overstyringer med agentsWindow. Kompakte oppsett beholder null mellomrom, og sammenføyde kanter forblir rette. Kontroller, hurtigvinduer, systemets egne grensesnittelementer og marger langs vinduskantene påvirkes ikke.",
 			"workbenchColors": "Overstyr farger fra det valgte fargetemaet."
 		},
+		"vs/workbench/services/themes/common/themeExtensionPoints": {
+			"color themes": "Fargetemaer",
+			"file icon themes": "Filikontemaer",
+			"product icon themes": "Produktikontemaer",
+			"themes": "Temaer"
+		},
+		"vs/workbench/services/themes/common/tokenClassificationExtensionPoint": {
+			"invalid.description": "'configuration.{0}.description' må være definert og kan ikke være tom",
+			"invalid.id": "'configuration.{0}.id' må være definert og kan ikke være tom",
+			"invalid.id.format": "'configuration.{0}.id' må følge mønsteret letterOrDigit[-_letterOrDigit]*",
+			"invalid.semanticTokenModifierConfiguration": "'configuration.semanticTokenModifier' må være en matrise",
+			"invalid.semanticTokenScopes.configuration": "'configuration.semanticTokenScopes' må være en matrise",
+			"invalid.semanticTokenScopes.language": "'configuration.semanticTokenScopes.language' må være en streng",
+			"invalid.semanticTokenScopes.scopes": "'configuration.semanticTokenScopes.scopes' må defineres som et objekt",
+			"invalid.semanticTokenScopes.scopes.value": "Verdiene i 'configuration.semanticTokenScopes.scopes' må være matriser med strenger",
+			"invalid.semanticTokenTypeConfiguration": "'configuration.semanticTokenType' må være en matrise",
+			"invalid.superType.format": "'configuration.{0}.superType' må følge mønsteret letterOrDigit[-_letterOrDigit]*"
+		},
 		"vs/workbench/services/themes/electron-browser/themes.contribution": {
 			"window.systemColorTheme": "Angi fargemodus for systemelementer som dialoger, menyer og tittellinjen. Du kan velge et mørkt systemtema for vinduet selv om operativsystemet bruker lys modus. Du kan også velge automatisk tilpasning basert på {0}.\n\nMerk: Innstillingen ignoreres når {1} er aktivert.",
 			"window.systemColorTheme.auto": "Bruk lyse systemkontroller med lyse fargetemaer og mørke med mørke temaer.",
@@ -7786,7 +8270,8 @@
 			"window.systemColorTheme.light": "Bruk lyse systemkontroller."
 		},
 		"vs/workbench/services/userDataProfile/browser/extensionsResource": {
-			"extensions": "Utvidelser"
+			"extensions": "Utvidelser",
+			"installingExtension": "Installerer utvidelsen {0}..."
 		},
 		"vs/workbench/services/userDataProfile/browser/globalStateResource": {
 			"globalState": "Tilstand for brukergrensesnittet"
@@ -7806,6 +8291,7 @@
 		"vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService": {
 			"export profile dialog": "Lagre profil",
 			"export success": "Profilen «{0}» er eksportert.",
+			"installing extensions": "Installerer utvidelser...",
 			"profile already exists": "Det finnes allerede en profil med navnet «{0}». Vil du erstatte innholdet i den?"
 		},
 		"vs/workbench/services/userDataProfile/browser/userDataProfileManagement": {
