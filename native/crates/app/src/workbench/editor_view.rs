@@ -2440,6 +2440,8 @@ impl Workbench {
                 let highlights = gpui::combine_highlights(highlights, self.linked_editing_styles(editor, index, tab_size));
                 let highlights = text_decorations::overlay_text_decoration_styles(highlights.collect(), &self.text_decoration_styles(editor, &decorations, index, tab_size));
                 let runs = gpui::combine_highlights(highlights, find_colors);
+                let runs = gpui::combine_highlights(runs, self.search_editor_text_styles(editor, index, tab_size));
+                let runs = gpui::combine_highlights(runs, self.code_action_text_styles(editor, index, tab_size));
                 let runs = gpui::combine_highlights(runs, self.marker_text_styles(editor, index, tab_size));
                 let runs = gpui::combine_highlights(runs, self.definition_link_styles(editor, index, tab_size));
                 let mut show_more = None;

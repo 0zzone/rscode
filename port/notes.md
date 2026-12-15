@@ -1511,4 +1511,5 @@ Open: a webview that calls `getUserMedia` still fails. WebKit asks `WKUIDelegate
 
 ## VS Code 1.151.0: UI gaps of M7 and M8 (rscode#681 to rscode#686)
 
+- Find colors in high contrast (rscode#681, #352678): theme.rs `registry_default` and `hc_light_default` carry the new defaults. The match foregrounds paint as text styles, not as inline classes: find_widget.rs `find_line_decorations`, code_actions.rs `code_action_text_styles` (the quick fix edit highlight) and search_editor_view.rs `search_editor_text_styles`, the last two only when the theme sets the foreground (high contrast themes), so the other themes do no extra work per line. The notebook's back layer and preloads take the swapped `findMatchHighlightBackground` and `findMatchBackground` as upstream's CSS variables.
 - Dark 2026 borders (rscode#682, #353057): nothing to port; the theme file is read from the reference's theme-defaults, and theme.rs `resolves_like_the_reference_workbench` checks the four borders that resolve to `#242526`.
