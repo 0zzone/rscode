@@ -102,6 +102,8 @@ pub(super) struct WebviewPanel {
     /// Restored from the editor state (`LazilyResolvedWebviewEditorInput`): `$deserializeWebviewPanel` waits for
     /// the editor to show and a serializer of its view type.
     revive: bool,
+    /// A restored panel whose extension is not installed or enabled: its editor shows the error instead of a webview.
+    unavailable: bool,
 }
 
 impl Workbench {
@@ -341,7 +343,7 @@ impl Workbench {
                 true => visible_views.contains(&panel.path),
                 false => visible_editors.iter().any(|visible| panel.covers(visible)),
             };
-            if shown && panel.webview.is_none() && webview::supported() {
+            if shown && panel.webview.is_none() && !panel.unavailable && webview::supported() {
                 created.push(panel.handle.clone());
             }
             if shown && panel.revive {
@@ -373,6 +375,18 @@ impl Workbench {
         let position = self.groups_in_grid_order().iter().position(|id| *id == group);
         let index = self.webview_panels.panels.iter().position(|panel| panel.handle == handle).expect("a shown panel");
         let active = self.editors.active().is_some_and(|editor| self.webview_panels.panels[index].shows(editor));
+        // mainThreadWebviewPanels.ts (1.151.0, #352573): once the installed extensions are registered, a restored
+        // panel whose view type has no reviver and whose extension does not run fails instead of waiting forever.
+        if let Some(extension) = self.unavailable_webview_extension(&self.webview_panels.panels[index]) {
+            let message = format!("This view can't be restored because the extension that created it ('{extension}') is not installed or enabled.");
+            let panel = &mut self.webview_panels.panels[index];
+            panel.revive = false;
+            panel.unavailable = true;
+            panel.webview = None;
+            let (group, tab) = self.webview_editor_group(handle).expect("a shown panel");
+            self.with_group(group, |workbench| workbench.editors.editors[tab].document_mut().open_error = Some(crate::editor::OpenError::Info(message)));
+            return;
+        }
         let panel = &mut self.webview_panels.panels[index];
         if !self.webview_panels.serializers.contains(&panel.view_type) {
             let event = format!("onWebviewPanel:{}", panel.view_type);
@@ -392,11 +406,32 @@ impl Workbench {
         self.host.send("ExtHostWebviewPanels", "$deserializeWebviewPanel", args);
     }
 
+    /// mainThreadWebviewPanels.ts `getUnavailableExtension`: the extension of a restored panel without a reviver of
+    /// its view type, once the installed extensions are registered and it is not one of them.
+    fn unavailable_webview_extension(&self, panel: &WebviewPanel) -> Option<String> {
+        if !panel.revive || panel.extension_id.is_empty() || self.webview_panels.serializers.contains(&panel.view_type) || !self.host.installed_extensions_registered {
+            return None;
+        }
+        (!self.extensions.iter().any(|extension| extension.id.eq_ignore_ascii_case(&panel.extension_id))).then(|| panel.extension_id.clone())
+    }
+
+    /// The error's Try Again (`group.openEditor(input)`): the restored panel resolves again, its error gone.
+    pub(super) fn retry_webview_restore(&mut self, scheme: &str, path: &std::path::Path, cx: &mut Context<Self>) {
+        let Some(panel) = self.webview_panels.panels.iter_mut().find(|panel| panel.unavailable && panel.scheme == scheme && panel.path == path) else { return };
+        panel.unavailable = false;
+        panel.revive = true;
+        if let Some(editor) = self.editors.active_mut() {
+            editor.document_mut().open_error = None;
+        }
+        cx.notify();
+    }
+
     /// webviewEditorInputSerializer.ts `toJson` of a panel `shouldPersist` keeps: one restored, or one whose view type
     /// has a serializer.
     pub(super) fn serialized_webview_editor(&self, editor: &OpenEditor) -> Option<Value> {
         let panel = self.webview_panels.panels.iter().find(|panel| panel.scheme == WEBVIEW_PANEL_SCHEME && panel.is_extensions() && panel.custom.is_none() && panel.shows(editor))?;
-        if !panel.revive && !self.webview_panels.serializers.contains(&panel.view_type) {
+        // A panel whose extension is unavailable stays: the resolver that fails it claims it (`canResolve`).
+        if !panel.revive && !panel.unavailable && !self.webview_panels.serializers.contains(&panel.view_type) {
             return None;
         }
         let mut options = panel.content_options.clone();
@@ -906,6 +941,7 @@ impl WebviewPanel {
             bounds: Rc::default(),
             covered: false,
             revive: false,
+            unavailable: false,
         }
     }
 
@@ -1275,6 +1311,69 @@ mod tests {
         assert_eq!(deserialize.len(), 1);
         let handle = workbench.read_with(cx, |workbench, _| workbench.webview_panels.panels[0].handle.clone());
         assert_eq!(deserialize[0], vec![json!(handle), json!("preview"), json!({ "title": "Preview", "state": { "page": 2 }, "panelOptions": { "enableFindWidget": true, "retainContextWhenHidden": false }, "webviewOptions": { "enableScripts": true, "enableFindWidget": true, "retainContextWhenHidden": false }, "active": true }), json!(0)]);
+    }
+
+    /// mainThreadWebviewPanels.test.ts "fails restoring a webview whose extension is not available instead of waiting
+    /// forever (#352554)": once the installed extensions are registered a restored panel of an extension that does not
+    /// run shows the error with the info icon; a live panel is not claimed, and Try Again once the extension runs
+    /// revives it.
+    #[gpui::test]
+    fn a_restored_panel_whose_extension_is_unavailable_shows_an_error(cx: &mut gpui::TestAppContext) {
+        const EDITOR_PART_KEY: &str = "memento/workbench.parts.editor";
+        let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
+        let themes = exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap();
+        let theme = crate::theme::load_theme(&[themes], "Dark Modern").unwrap();
+        let (sender, host) = std::sync::mpsc::channel();
+        let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), None, crate::languages::Languages::new(&[]), crate::default_settings(), crate::host_sync::HostSync::new(sender), cx));
+        let request = |method: &str, args: Vec<Value>, cx: &mut gpui::VisualTestContext| workbench.update_in(cx, |workbench, window, cx| drop(workbench.handle_webview_request(method, &args, window, cx)));
+        let activations = || host.try_iter().filter(|message| message.method == "$activateByEvent" && message.args[0] == "onWebviewPanel:preview").count();
+        let init = json!({ "title": "Preview", "panelOptions": {}, "webviewOptions": { "enableScripts": true } });
+        request("$registerSerializer", vec![json!("preview")], cx);
+        request("$createWebviewPanel", vec![json!({ "id": "pub.gone" }), json!("h1"), json!("preview"), init.clone(), json!({})], cx);
+        let saved = workbench.update(cx, |workbench, _| {
+            workbench.save_editor_part_state();
+            workbench.workspace_storage.lock().unwrap().get(EDITOR_PART_KEY).unwrap().to_owned()
+        });
+        request("$disposeWebview", vec![json!("h1")], cx);
+        request("$unregisterSerializer", vec![json!("preview")], cx);
+        let error = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.editors.active().unwrap().document().open_error.clone());
+        let restore = |registered: bool, cx: &mut gpui::VisualTestContext| {
+            workbench.update_in(cx, |workbench, window, cx| {
+                workbench.host.installed_extensions_registered = registered;
+                workbench.workspace_storage.lock().unwrap().set(EDITOR_PART_KEY, saved.clone());
+                workbench.restore_editor_part_state();
+                workbench.update_webview_panels(window, cx);
+            })
+        };
+
+        // Before the installed extensions are registered the panel waits for its extension.
+        activations();
+        restore(false, cx);
+        assert_eq!((error(cx), activations()), (None, 1));
+        workbench.update_in(cx, |workbench, window, cx| {
+            workbench.host.installed_extensions_registered = true;
+            workbench.update_webview_panels(window, cx);
+        });
+        let message = "This view can't be restored because the extension that created it ('pub.gone') is not installed or enabled.";
+        assert_eq!((error(cx), activations()), (Some(crate::editor::OpenError::Info(message.into())), 0));
+        assert!(workbench.read_with(cx, |workbench, _| workbench.webview_panels.panels[0].webview.is_none()));
+        let kept = workbench.update(cx, |workbench, _| workbench.serialized_webview_editor(workbench.editors.active().unwrap()).is_some());
+        assert!(kept, "the failed panel stays in the editor state");
+
+        // A live panel of an extension that does not run is not claimed.
+        request("$createWebviewPanel", vec![json!({ "id": "pub.other" }), json!("h2"), json!("live"), init, json!({})], cx);
+        workbench.update_in(cx, |workbench, window, cx| workbench.update_webview_panels(window, cx));
+        assert_eq!(error(cx), None);
+        request("$disposeWebview", vec![json!("h2")], cx);
+
+        // Once the extension runs, Try Again revives the panel.
+        workbench.update_in(cx, |workbench, window, cx| {
+            workbench.extensions = vec![exthost::scan::ScannedExtension { id: "Pub.Gone".into(), location: "/ext".into(), description: json!({}).into() }];
+            workbench.run_placeholder_action("Try Again", window, cx);
+            workbench.update_webview_panels(window, cx);
+        });
+        let waiting = workbench.read_with(cx, |workbench, _| workbench.webview_panels.panels.iter().any(|panel| panel.revive && !panel.unavailable));
+        assert_eq!((error(cx), waiting), (None, true), "Try Again resolves the panel again: it waits for its serializer");
     }
 
     #[test]
