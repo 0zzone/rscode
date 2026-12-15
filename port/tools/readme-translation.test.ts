@@ -209,3 +209,12 @@ test('menu title overrides apply only to the registered scope and count once', (
 		['lookup', 'first'], ['missing lookup', 'copy'],
 	]);
 });
+
+test('invariant CLI help and schema types leave matching UI and validation labels in scope', () => {
+	const labels = new Map([['Options', [copy]], ['string', [copy]]]);
+	const sites = inventory(labels, empty, units, [
+		{ file: 'app/argv.rs', text: 'const HELP_CATEGORIES: [&str; 1] = ["Options"];' },
+		{ file: 'app/settings_editor.rs', text: 'fn value_type() { has("string"); } fn button() { label("Options"); label("string"); }' },
+	]);
+	expect(sites.map(site => site.status)).toEqual(['invariant', 'invariant', 'missing lookup', 'missing lookup']);
+});

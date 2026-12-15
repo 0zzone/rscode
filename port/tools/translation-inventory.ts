@@ -262,6 +262,25 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// src/cli.ts resolves the help formatter in English before --locale is parsed.
+			// argv/tests.rs help_matches_upstream_text compares the complete output with a pack installed.
+			if (surface === 'argv' && /^(HELP_CATEGORIES|CLI_DATA_DIR|PROFILE|OPTIONS|CHAT_OPTIONS|build_help_message|build_stdin_message|build_version_message)$/.test(symbol)) {
+				add(location, surface, english, undefined, false, dynamic, 'English CLI output before locale resolution', 'invariant');
+				continue;
+			}
+			if (source.file.endsWith('/suggest/memory.rs') && (symbol === 'NAMES' || (dynamic && english.startsWith('{language}/')))) {
+				add(location, surface, english, undefined, false, dynamic, 'stored suggestion kind or cache key', 'invariant');
+				continue;
+			}
+			if (surface === 'settings_editor' && /^(value_type|is_simple_type|object_renderable_schema_type)$/.test(symbol)
+				&& /^(string|number|integer|boolean|array|null|object|enum)$/.test(english)) {
+				add(location, surface, english, undefined, false, false, 'JSON schema type identifier', 'invariant');
+				continue;
+			}
+			if ((symbol === 'build_movable_views' && call === 'view' && frame?.arg === 3) || (symbol === 'tree_view_default_container' && frame?.arg === 1)) {
+				add(location, surface, english, undefined, false, false, 'view icon identifier', 'false positive');
+				continue;
+			}
 			// Inactive Settings groups share labels like Appearance with active groups.
 			// Limit exclusions to the particular TOC node and its ledger decision.
 			if (surface === 'settings_editor' && symbol === 'TOC_DATA') {
@@ -339,7 +358,8 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 					const first = prefix.match(/"([^"]+)"/)?.[1];
 					const constant = prefix.match(/([\w:]+)\)?\s*,\s*$/)?.[1];
 					const guard = source.text.slice(Math.max(0, at - 128), at).match(/id\s*==\s*(\w+)\s*=>\s*crate::nls::localize_in\(id,\s*$/)?.[1];
-					const scope = first ?? resolve(guard ?? constant ?? '', source.file);
+					const arm = symbol === 'container_title' ? source.text.slice(Math.max(0, at - 128), at).match(/(\w+_CONTAINER)\s*=>\s*crate::nls::localize_in\(id,\s*$/)?.[1] : undefined;
+					const scope = first ?? resolve(guard ?? arm ?? constant ?? '', source.file);
 					const scoped = call === 'localize_in';
 					let key = scope?.includes('#') ? scope : undefined;
 					if (scoped) key = reference.nlsKeys[scope ?? '']?.[english];
