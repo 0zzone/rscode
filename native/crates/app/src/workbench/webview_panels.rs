@@ -41,6 +41,8 @@ pub struct WebviewPanels {
     events: Option<UnboundedSender<WebviewEvent>>,
     /// `$registerSerializer` view types.
     serializers: HashSet<String>,
+    /// Generated keyboard profile of the focused Markdown Editor. Loaded only on its first key.
+    markdown_keys: Option<HashSet<crate::keybindings::Chord>>,
     pub(super) insets: Vec<super::editor_insets::EditorInset>,
     /// The view states the host heard last.
     view_states: Value,
@@ -607,7 +609,22 @@ impl Workbench {
                 }
                 window.blur(cx);
             }
-            "did-keydown" => page_keydown(&data, panel.has_element(), window, cx),
+            "did-keydown" => {
+                let element = panel.has_element();
+                if element && panel.view_type == "vscode.markdown.editor" && self.context_keys.get("markdownEditorFocus") == Some(&Value::Bool(true))
+                    && let Some(key) = keystroke(&data)
+                {
+                    let keys = self.webview_panels.markdown_keys.get_or_insert_with(|| {
+                        let extension = self.extensions.iter().find(|extension| extension.id.eq_ignore_ascii_case("vscode.markdown-language-features"));
+                        extension.map(|extension| markdown_forwarded_keys(&extension.description)).unwrap_or_default()
+                    });
+                    if keys.contains(&crate::keybindings::Chord::from_keystroke(&key)) {
+                        window.defer(cx, move |window, cx| webview::dispatch_page_keystroke(window, key, cx));
+                        return;
+                    }
+                }
+                page_keydown(&data, element, window, cx);
+            }
             "find-focus" => {
                 panel.find_focused = data["focused"] == true;
                 // show_find's take_keyboard reaches an element's view only while its focus handle is focused.
@@ -996,6 +1013,28 @@ fn webview_origin(view_type: &str, extension_id: &str) -> String {
     format!("{}-{}-{}-{}-{}", &hex[..8], &hex[8..12], &hex[12..16], &hex[16..20], &hex[20..32])
 }
 
+/// markdown-editor-src/editor.ts gives EditorController vscodeHostKeyboardProfile.
+/// The controller prevents these keys in the frame but leaves dispatch to the
+/// workbench. WebKit consumes each prevented key, so only did-keydown can run it.
+/// Use the extension's generated defaults even if a user rebound the command.
+fn markdown_forwarded_keys(manifest: &Value) -> HashSet<crate::keybindings::Chord> {
+    let context = std::collections::HashMap::from([
+        ("activeCustomEditorId".to_string(), json!("vscode.markdown.editor")),
+        ("markdownEditorFocus".to_string(), json!(true)),
+    ]);
+    let mut keys = HashSet::new();
+    for rule in manifest["contributes"]["keybindings"].as_array().into_iter().flatten() {
+        if rule["$generated"] == true
+            && let Some(key) = rule["key"].as_str()
+            && let Some(when) = rule["when"].as_str().and_then(crate::contextkey::Expr::deserialize)
+            && when.evaluate(&context)
+        {
+            keys.extend(crate::keybindings::parse_keybinding(key));
+        }
+    }
+    keys
+}
+
 /// index.html `handleInnerKeydown` with `onElectron` (`host_page_url` asks for it): the keys whose default it prevents,
 /// undo and redo, print, find, save, copy, cut and paste. WebKit keeps a key whose default was prevented, so an element's
 /// view leaves GPUI only the others.
@@ -1073,6 +1112,25 @@ mod tests {
         assert_eq!(parsed(event("ArrowUp", "ArrowUp", false, false)), Some("up".into()));
         assert_eq!(parsed(event("Escape", "Escape", false, false)), Some("escape".into()));
         assert_eq!(parsed(event("Shift", "ShiftLeft", false, true)), None);
+    }
+
+    #[test]
+    fn markdown_editor_prevents_the_generated_host_keys_and_leaves_other_shortcuts_alone() {
+        let path = Path::new(env!("VSCODE_SRC")).join("extensions/markdown-language-features/package.json");
+        let manifest = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        let keys = markdown_forwarded_keys(&manifest);
+        let mac = cfg!(target_os = "macos");
+        let contains = |key: &str, code: &str, modifier: bool| {
+            let press = keystroke(&json!({"key": key, "code": code, "ctrlKey": modifier && !mac, "metaKey": modifier && mac})).unwrap();
+            keys.contains(&crate::keybindings::Chord::from_keystroke(&press))
+        };
+        assert!(contains("b", "KeyB", true));
+        assert!(contains("i", "KeyI", true));
+        assert!(contains("Enter", "Enter", false));
+        assert!(contains("ArrowLeft", "ArrowLeft", false));
+        assert!(!contains("b", "KeyB", false));
+        assert!(!contains("w", "KeyW", true));
+        assert!(!contains("F2", "F2", false));
     }
 
     #[test]
