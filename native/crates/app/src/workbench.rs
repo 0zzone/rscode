@@ -790,6 +790,7 @@ impl Render for Workbench {
             .children(hover.map(|hover| gpui::deferred(hover).with_priority(2)))
             .child(self.cross_window_drag(cx))
             .on_modifiers_changed(cx.listener(|workbench, event: &gpui::ModifiersChangedEvent, window, cx| {
+                workbench.repeat_modifiers_changed(event.modifiers);
                 workbench.hover_modifiers_changed(event.modifiers.alt, cx);
                 workbench.terminal_link_modifiers_changed(event.modifiers, cx);
                 workbench.menubar_modifiers_changed(event.modifiers, window, cx);
@@ -804,6 +805,7 @@ impl Render for Workbench {
             }))
             .child(self.aria_live_region())
             .capture_any_mouse_down(cx.listener(|workbench, _, window, cx| {
+                workbench.cancel_keybinding_repeat();
                 workbench.user_activity(cx);
                 // menubar.ts: a press outside the focused bar is a focus out.
                 if workbench.menubar_focus.state == menubar::MenubarState::Focused {
@@ -1228,11 +1230,13 @@ impl Workbench {
             }
             // A key a webview's page takes comes back as its `did-keydown` (webview::page_takes_keystroke).
             if crate::webview::page_takes_keystroke(&event.keystroke, window) {
+                let _ = entity.update(cx, |workbench, _| workbench.cancel_keybinding_repeat());
                 return;
             }
             let _ = entity.update(cx, |workbench, cx| {
                 workbench.user_activity(cx);
-                workbench.dispatch_key(&event.keystroke, window, cx)
+                let can_repeat = !crate::webview::PAGE_KEY.get() && !event.context_stack.iter().any(|context| context.contains("Webview"));
+                workbench.dispatch_key(&event.keystroke, can_repeat, window, cx)
             });
         })
         .detach();

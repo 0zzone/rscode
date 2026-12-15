@@ -603,3 +603,29 @@ fn menu_key_equivalents_follow_the_macos_layout() {
     assert_eq!(keystroke("cmd+a").as_deref(), Some("cmd-a"));
     assert_eq!(keystroke("cmd+a"), parse_keybinding("cmd+a")[0].gpui_keystroke());
 }
+
+/// keybindingRepeat.test.ts: ChordRepeatContext is checked on the next key, separately from the rule's `when`.
+#[test]
+fn only_the_eight_default_group_keybindings_repeat_in_editor_context() {
+    let description = json!({ "contributes": { "keybindings": [
+        { "command": "workbench.action.focusLeftGroup", "key": "ctrl+k ctrl+left", "repeat": "true" }
+    ] } });
+    let extension = exthost::scan::ScannedExtension { id: "test.repeat".into(), location: "/x".into(), description: description.into() };
+    for os in [Os::Macintosh, Os::Windows, Os::Linux] {
+        let items = super::default_keybindings_in(os, std::slice::from_ref(&extension));
+        let repeating: Vec<_> = items.iter().filter(|item| item.repeat.is_some()).collect();
+        assert_eq!(repeating.len(), 8);
+        for item in repeating {
+            assert!(item.extension.is_none() && item.is_default);
+            assert_eq!(item.chords.len(), 2);
+            let expression = item.repeat.unwrap();
+            assert!(expression.evaluate(&context(&[])));
+            assert!(expression.evaluate(&context(&[("inputFocus", json!(true)), ("textInputFocus", json!(true))])));
+            for key in ["inputFocus", "terminalFocus", "inChatQuestionCarousel", "suggestWidgetVisible", "inlineSuggestionVisible", "parameterHintsVisible"] {
+                assert!(!expression.evaluate(&context(&[(key, json!(true))])), "{os:?} {key}");
+            }
+        }
+    }
+    let rule = json!({ "command": "workbench.action.moveActiveEditorGroupLeft", "repeat": "true" });
+    assert!(super::rule_item(&rule, "ctrl+k left", false).unwrap().repeat.is_none());
+}

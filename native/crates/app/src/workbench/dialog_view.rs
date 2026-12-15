@@ -183,7 +183,7 @@ impl Workbench {
             ("right" | "left", _) if in_input => return false,
             ("right", _) => self.focus_dialog_element((focused + 1) % count, window, cx),
             ("left", _) => self.focus_dialog_element((focused + count - 1) % count, window, cx),
-            _ if in_input => return self.dialog_blocks_key(keystroke, window),
+            _ if in_input => return self.dialog_blocks_key(keystroke, window, cx),
             _ => {}
         }
         cx.notify();
@@ -212,9 +212,9 @@ impl Workbench {
 
     /// workbench/browser/parts/dialogs/dialog.ts `keyEventProcessor`: a key bound to a command outside
     /// `ALLOWABLE_COMMANDS` does nothing.
-    fn dialog_blocks_key(&self, keystroke: &Keystroke, window: &Window) -> bool {
+    fn dialog_blocks_key(&self, keystroke: &Keystroke, window: &Window, cx: &gpui::App) -> bool {
         let chord = crate::keyboard_mapper::event_chord(keystroke);
-        match self.keybindings.resolver.resolve(&self.key_context(window), &[], chord) {
+        match self.resolve_key(chord, window, cx, &mut Vec::new()).0 {
             crate::keybindings::Resolution::KbFound { command, .. } => !command.is_empty() && !ALLOWABLE_COMMANDS.contains(&command.as_str()),
             _ => false,
         }
