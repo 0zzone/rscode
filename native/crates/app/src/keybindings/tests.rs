@@ -544,6 +544,9 @@ fn linux_default_table_binds_ctrl_keys() {
     assert_eq!(command(&context(&[]), "ctrl+b"), "workbench.action.toggleSidebarVisibility");
     assert_eq!(command(&editor, "ctrl+c"), "editor.action.clipboardCopyAction");
     assert_eq!(command(&editor, "ctrl+right"), "cursorWordEndRight");
+    // terminal.clipboard.contribution.ts registers Paste Selection only on a Linux host.
+    let terminal = context(&[("terminalFocus", json!(true)), ("terminalHasBeenCreated", json!(true))]);
+    assert_eq!(command(&terminal, "shift+insert"), "workbench.action.terminal.pasteSelection");
     let formatter = context(&[("editorTextFocus", json!(true)), ("editorHasDocumentFormattingProvider", json!(true))]);
     assert_eq!(command(&formatter, "ctrl+shift+i"), "editor.action.formatDocument");
     assert_ne!(command(&formatter, "shift+alt+f"), "editor.action.formatDocument");
