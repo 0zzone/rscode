@@ -458,9 +458,10 @@ impl Workbench {
 
     /// viewDescriptorService.ts `<view id>.active` of the contributed views.
     pub(super) fn view_containers_context(&self, context: &mut HashMap<String, Value>) {
+        // One pass over the views: `views_in` per container builds the view list once per container.
+        let enabled: std::collections::HashSet<&str> = self.movable_views().iter().filter(|view| self.view_when_holds(view)).map(|view| self.view_container(view)).collect();
         for container in &self.tree_views.containers {
-            let enabled = self.views_in(container.id).iter().any(|view| self.view_when_holds(view));
-            context.insert(format!("viewContainer.{}.enabled", container.id), json!(enabled));
+            context.insert(format!("viewContainer.{}.enabled", container.id), json!(enabled.contains(container.id)));
         }
         for view in &self.tree_views.views {
             if view.when.as_ref().is_none_or(|when| when.evaluate(&self.context_keys)) {
