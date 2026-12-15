@@ -1,0 +1,18 @@
+[
+  { "wait": 9000 },
+  { "click": [361, 116] },
+  { "wait": 1500 },
+  { "click": [712, 299] },
+  { "wait": 800 },
+  { "type": "A long draft line that should grow the floating comment input." },
+  { "key": "return" },
+  { "type": "Second line of the draft." },
+  { "key": "return" },
+  { "type": "Third line of the draft." },
+  { "key": "return" },
+  { "type": "Fourth line of the draft." },
+  { "key": "return" },
+  { "type": "Fifth line of the draft." },
+  { "wait": 600 },
+  { "shot": "long-draft" }
+]
