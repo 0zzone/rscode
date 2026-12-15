@@ -210,6 +210,8 @@ pub enum MenuId {
     CommentThreadTitleContext,
     /// `MenuId.CommentThreadCommentContext`: the context menu of a comment in a thread widget.
     CommentThreadCommentContext,
+    /// `MenuId.CommentGlyphContext`: the context menu of a comment gutter glyph (#352925).
+    CommentGlyphContext,
     TerminalStickyScrollContext,
     /// A `contributes.submenus` entry, `MenuId.for('api:<id>')`, by registration order.
     Api(usize),
@@ -972,6 +974,16 @@ fn build_workbench_menus(stable: bool) -> Vec<MenuItem> {
     for (id, title, order, when) in downloads {
         let entry = Entry::Command { id: id.into(), precondition: None, toggled: None, alt: None };
         items.push(MenuItem { menu: MenuId::ExtensionContext, entry, title: title.into(), group: String::new(), order, when: Expr::deserialize(when) });
+    }
+    // commentsEditorContribution.ts: the gutter glyph's menu, in order, while the workspace has commenting.
+    let glyph = Expr::deserialize("workspaceHasCommenting");
+    for (id, title, order) in [
+        ("workbench.action.collapseAllComments", "Collapse All Comments", 1.),
+        ("workbench.action.expandAllComments", "Expand All Comments", 2.),
+        ("workbench.action.toggleCommenting", "Toggle Editor Commenting", 3.),
+    ] {
+        let entry = Entry::Command { id: id.into(), precondition: None, toggled: None, alt: None };
+        items.push(MenuItem { menu: MenuId::CommentGlyphContext, entry, title: title.into(), group: "inline".into(), order, when: glyph.clone() });
     }
     let entry = Entry::Command { id: "workbench.extensions.action.toggleApplyToAllProfiles".into(), precondition: None, toggled: Toggled::when(Expr::deserialize("isApplicationScopedExtension")), alt: None };
     let when = Expr::deserialize("extensionStatus == 'installed' && !isDefaultApplicationScopedExtension && !isBuiltinExtension && isWorkspaceScopedExtension == false");
