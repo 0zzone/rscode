@@ -1454,7 +1454,7 @@ mod tests {
         });
         let shown = |cx: &mut gpui::VisualTestContext| workbench.read_with(cx, |workbench, _| workbench.accessibility.view.shown.as_ref().map(|shown| (shown.provider, shown.help, shown.lines.clone(), shown.selection.head.line)));
         let (provider, help, lines, line) = shown(cx).unwrap();
-        assert_eq!((provider.id(), help, lines.as_slice(), line), ("terminal", false, ["$ a", "out", "$ b", "out", "$"].as_slice(), 4));
+        assert_eq!((provider.id(), help, lines.as_slice(), line), ("terminal", false, ["$ a", "out", "$ b", "out", "$"].map(str::to_owned).as_slice(), 4));
         let run = |cx: &mut gpui::VisualTestContext, command: &str| workbench.update_in(cx, |workbench, window, cx| drop(workbench.execute_command(command, Vec::new(), window, cx)));
         run(cx, "workbench.action.terminal.accessibleBufferGoToPreviousCommand");
         assert_eq!(shown(cx).unwrap().3, 2);
