@@ -294,6 +294,8 @@ mod image_carousel;
 mod release_notes;
 pub(crate) mod webview_panels;
 mod custom_documents;
+mod custom_editor_outline;
+mod notebook_accessible_view;
 mod url_actions;
 pub(crate) mod url_handler;
 mod workspace_actions;

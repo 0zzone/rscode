@@ -134,9 +134,11 @@ impl Workbench {
                 }
                 if line.starts_with(HANDSHAKE_PREFIX) {
                     handshake_done = true;
-                    let _ = workbench.update(cx, |workbench, _| {
+                    let _ = workbench.update(cx, |workbench, cx| {
                         workbench.host.installed_extensions_registered = true;
                         workbench.store_custom_editors_memento();
+                        // Restored webviews whose extension is unavailable fail on the next render (webview_panels.rs).
+                        cx.notify();
                     });
                     if start == 1 {
                         perf::mark("code/didLoadExtensions");

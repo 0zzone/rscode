@@ -39,11 +39,13 @@ pub struct AccessibleViewState {
     pub toolbar_focus: FocusHandle,
     /// `_lastProviderPosition`: where the cursor was when each provider's view closed.
     last_positions: HashMap<&'static str, Position>,
+    /// The notebook output provider's state while its view shows (notebook_accessible_view.rs).
+    notebook: Option<super::notebook_accessible_view::NotebookOutputView>,
 }
 
 impl AccessibleViewState {
     pub fn new(cx: &mut Context<Workbench>) -> Self {
-        AccessibleViewState { shown: None, focus: cx.focus_handle(), toolbar_focus: cx.focus_handle(), last_positions: HashMap::new() }
+        AccessibleViewState { shown: None, focus: cx.focus_handle(), toolbar_focus: cx.focus_handle(), last_positions: HashMap::new(), notebook: None }
     }
 }
 
@@ -71,6 +73,8 @@ enum Provider {
     ExtensionHelp(&'static str),
     /// customEditors.ts: a custom editor's `accessibilityHelpContent`, by view type.
     CustomEditorHelp(&'static str),
+    /// notebookAccessibleView.ts: the outputs of a notebook cell.
+    Notebook,
 }
 
 impl Provider {
@@ -84,6 +88,7 @@ impl Provider {
             Provider::Terminal(_) => "terminal",
             Provider::TerminalHelp(_) => "terminal-help",
             Provider::ExtensionHelp(view) | Provider::CustomEditorHelp(view) => view,
+            Provider::Notebook => "notebook",
         }
     }
 
@@ -95,6 +100,7 @@ impl Provider {
             Provider::Notification(_) => Some("accessibility.verbosity.notification"),
             Provider::Comments => Some("accessibility.verbosity.comments"),
             Provider::Terminal(_) | Provider::TerminalHelp(_) => Some("accessibility.verbosity.terminal"),
+            Provider::Notebook => Some("accessibility.verbosity.notebook"),
             Provider::ExtensionHelp(_) | Provider::CustomEditorHelp(_) => None,
         }
     }
@@ -164,7 +170,11 @@ impl Workbench {
             Outcome::done()
         });
         self.commands.register("editor.action.accessibleView", |workbench, _, window, cx| {
-            if let Some(key) = workbench.notification_focused(window) {
+            // `NotebookAccessibleView` (priority 100) when its cell has output text.
+            if let Some((view, content)) = workbench.notebook_output_view(window) {
+                workbench.accessibility.view.notebook = Some(view);
+                workbench.show_accessible_view_content(Provider::Notebook, false, false, (content, Vec::new(), Vec::new()), window, cx);
+            } else if let Some(key) = workbench.notification_focused(window) {
                 workbench.show_accessible_view(Provider::Notification(key), false, window, cx);
             } else if workbench.terminal_view.focus.is_focused(window) {
                 workbench.show_terminal_accessible_buffer(window, cx);
@@ -244,7 +254,7 @@ impl Workbench {
         context.insert("accessibilityHelpIsShown".into(), json!(shown.help));
         context.insert("accessibleViewCurrentProviderId".into(), json!(shown.provider.id()));
         context.insert("accessibleViewVerbosityEnabled".into(), json!(self.accessible_view_verbose(shown.provider)));
-        context.insert("accessibleViewSupportsNavigation".into(), json!(!shown.help && matches!(shown.provider, Provider::Notification(_))));
+        context.insert("accessibleViewSupportsNavigation".into(), json!(!shown.help && matches!(shown.provider, Provider::Notification(_) | Provider::Notebook)));
         context.insert("accessibleViewHasUnassignedKeybindings".into(), json!(!shown.unassigned.is_empty()));
         context.insert("accessibleViewHasAssignedKeybindings".into(), json!(!shown.assigned.is_empty()));
         context.insert("accessibleViewOnLastLine".into(), json!(shown.selection.head.line + 1 == shown.lines.len()));
@@ -311,6 +321,11 @@ impl Workbench {
             (Provider::Notification(key), _) => self.notification_accessible_content(key)?,
             (Provider::ExtensionHelp(view), _) => self.view_accessibility_help_content(view)?,
             (Provider::CustomEditorHelp(view_type), _) => self.custom_editor_accessibility_help(view_type)?,
+            (Provider::Notebook, _) => {
+                let view = self.accessibility.view.notebook.as_ref()?;
+                let (handles, text) = self.notebook_output_cells(view.tab)?;
+                view.content(&handles, &text)
+            }
         };
         if !help {
             return Some((content, Vec::new(), Vec::new()));
@@ -620,6 +635,11 @@ impl Workbench {
                     self.focus_webview_panel(&handle, window, cx);
                 }
             }
+            Provider::Notebook => {
+                if let Some(view) = self.accessibility.view.notebook.take() {
+                    self.close_notebook_output_view(view, window, cx);
+                }
+            }
         }
     }
 
@@ -653,6 +673,16 @@ impl Workbench {
 
     /// The notification provider's `provideNextContent`/`providePreviousContent`: the list moves its focus.
     fn accessible_view_navigate(&mut self, next: bool, window: &mut Window, cx: &mut Context<Self>) {
+        if self.accessibility.view.shown.as_ref().is_some_and(|shown| !shown.help && shown.provider == Provider::Notebook) {
+            // `provideNextContent` and `providePreviousContent`: nothing past either end.
+            let Some(mut view) = self.accessibility.view.notebook.take() else { return };
+            let content = self.notebook_output_cells(view.tab).and_then(|(handles, text)| view.navigate(&handles, if next { 1 } else { -1 }, &text));
+            self.accessibility.view.notebook = Some(view);
+            if let Some(content) = content {
+                self.show_accessible_view_content(Provider::Notebook, false, false, (content, Vec::new(), Vec::new()), window, cx);
+            }
+            return;
+        }
         let Some(Provider::Notification(key)) = self.accessibility.view.shown.as_ref().filter(|shown| !shown.help).map(|shown| shown.provider) else { return };
         let items = &self.notifications.model.items;
         let Some(index) = items.iter().position(|item| item.key == key) else { return };
@@ -1185,7 +1215,7 @@ mod tests {
         let help = |cx: &mut gpui::VisualTestContext, proposals: Value, focused: bool| {
             workbench.update_in(cx, |workbench, window, cx| {
                 workbench.extensions = vec![extension(proposals)];
-                let custom = CustomEditor { resource: json!({ "scheme": "file", "path": "/w/a.pdf" }), resolved: true, backup_id: None, navigation: Navigation::None, diff: None };
+                let custom = CustomEditor { resource: json!({ "scheme": "file", "path": "/w/a.pdf" }), resolved: true, backup_id: None, navigation: Navigation::None, outline: None, diff: None };
                 let handle = workbench.add_custom_document_editor("test.pdfEditor", "a.pdf".into(), &Value::Null, false, Some(custom), false);
                 workbench.webview_panel_mut(&handle).unwrap().focused = focused;
                 drop(workbench.execute_command("editor.action.accessibilityHelp", Vec::new(), window, cx));

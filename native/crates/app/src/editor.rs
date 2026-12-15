@@ -113,6 +113,9 @@ pub enum OpenError {
     NotFound,
     /// Any other read error.
     Failed,
+    /// `createEditorOpenError(message, [], { forceMessage: true, forceSeverity: Severity.Info })`: the message
+    /// with the info icon and the default Try Again and Show Logs.
+    Info(String),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
