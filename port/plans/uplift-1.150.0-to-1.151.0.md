@@ -112,7 +112,7 @@ The larger items: named layouts get settings per layout with a Layout tab in the
 
 ### M16 Debug
 
-- [ ] rscode#678: js-debug 1.140.1 to 1.151.0 (#353203): arrives with `fetch-builtin-extensions`. Check: api-tests debug suites and a Node launch with a breakpoint.
+- [x] rscode#678: js-debug 1.140.1 to 1.151.0 (#353203): arrives with `fetch-builtin-extensions`. Check: api-tests debug suites and a Node launch with a breakpoint.
 
 ### M17 Custom editors, PDF, Markdown, notebooks
 
