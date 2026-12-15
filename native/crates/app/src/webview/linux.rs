@@ -41,6 +41,8 @@ use super::{BRIDGE_SCRIPT, HOST_SITE, HTTP_LOOPBACK_ONLY_RULES, MESSAGE_HANDLER,
 /// The view of a webview, which `place` shows.
 pub type View = Rc<Offscreen>;
 
+mod pump;
+
 thread_local! {
     static SUPPORTED: OnceCell<bool> = const { OnceCell::new() };
     /// Every live view, for `pump_gtk` to upload what GTK painted and to hand keys to the one with the keyboard.
@@ -78,14 +80,21 @@ pub fn pump_gtk(cx: &mut App) {
     })
     .detach();
     // shortcut: polls every 8 ms; hand glib's poll fds to GPUI's loop if the wakeups show up in power use.
+    // Done (`pump`): GTK's events run as soon as one of GLib's poll fds is ready, a GLib timeout is due, or GPUI hands
+    // GTK something (`pump::nudge_pump`); at least every 50 ms, and every 8 ms while there is no doorbell.
     cx.spawn(async move |cx| {
+        let mut pump = pump::Pump::new(Duration::from_millis(8));
         loop {
             if SUPPORTED.with(|supported| supported.get() == Some(&true)) {
                 let context = glib::MainContext::default();
-                while context.iteration(false) {}
+                let mut dispatched = false;
+                while context.iteration(false) {
+                    dispatched = true;
+                }
                 cx.update(upload_painted);
+                pump.ran(&context, dispatched);
             }
-            cx.background_executor().timer(Duration::from_millis(8)).await;
+            pump.wait(cx.background_executor()).await;
         }
     })
     .detach();
@@ -217,14 +226,31 @@ impl Offscreen {
         view
     }
 
+    /// macos.rs `hide` (`setHidden:`), as a hidden webview's iframe stops rendering upstream: the offscreen window is
+    /// unmapped, so WebKit takes the page as not visible (WebKitWebViewBase's unmap drops `ActivityState::IsVisible`)
+    /// and stops its animation frames and painting until `show` maps it again. A view left mapped kept painting while
+    /// its panel was hidden: a spinner in a background tab woke GTK, the upload and GPUI's frames at the display's rate.
+    /// The view gives the keyboard back first, as a hidden view always did.
+    fn hide(self: &Rc<Self>) {
+        self.release_keyboard();
+        if self.window.is_visible() {
+            self.window.hide();
+        }
+    }
+
     /// Sizes the view to `frame` and shows its part inside `clip`, all in GPUI window coordinates; the pointer reaches
     /// the view over `hit_rects` only, never over `hole`, which the view also leaves undrawn.
     fn show(self: &Rc<Self>, window: &mut Window, frame: Bounds<Pixels>, clip: Bounds<Pixels>, hit_rects: Vec<Bounds<Pixels>>, hole: Option<Bounds<Pixels>>, cx: &mut App) {
+        // A view `hide` unmapped is mapped again: WebKit paints it anew, into `damage`.
+        if !self.window.is_visible() {
+            self.window.show();
+        }
         let scale = window.scale_factor();
         let zoom = f64::from(scale) / f64::from(self.window.scale_factor());
         let gtk_size = |pixels: Pixels| ((f64::from(f32::from(pixels)) * zoom).round() as i32).max(1);
         let (width, height) = (gtk_size(frame.size.width), gtk_size(frame.size.height));
         if self.window.size() != (width, height) {
+            pump::nudge_pump();
             self.web.set_size_request(width, height);
             self.window.resize(width, height);
         }
@@ -237,6 +263,7 @@ impl Offscreen {
             if state.zoom != zoom {
                 state.zoom = zoom;
                 self.web.set_zoom_level(zoom);
+                pump::nudge_pump();
             }
             if state.shown != shown {
                 state.shown = shown;
@@ -489,6 +516,7 @@ unsafe fn dispatch(event: *mut gdk::ffi::GdkEvent, keyboard: bool) {
         gtk::ffi::gtk_main_do_event(event);
         gdk::ffi::gdk_event_free(event);
     }
+    pump::nudge_pump();
 }
 
 fn gdk_button(button: MouseButton) -> u32 {
@@ -650,6 +678,7 @@ impl Native {
         }
         reload_on_own_certificate(&web, context.clone(), trusted);
         load_with_http_rules(&web, &content, url);
+        pump::nudge_pump();
         Native { view: Offscreen::new(web), content, proxy }
     }
 
@@ -658,6 +687,7 @@ impl Native {
     }
 
     pub(super) fn hide(&self) {
+        self.view.hide();
         self.release_keyboard();
     }
 
@@ -673,6 +703,7 @@ impl Native {
             _ => return,
         };
         self.view.web.execute_editing_command(command);
+        pump::nudge_pump();
     }
 
     /// Gives the view the keyboard, as a click into it does.
@@ -701,6 +732,7 @@ impl Native {
 
     pub(super) fn evaluate(&self, script: &str) {
         self.view.web.evaluate_javascript(script, None, None, None::<&gio::Cancellable>, |_| {});
+        pump::nudge_pump();
     }
 }
 
