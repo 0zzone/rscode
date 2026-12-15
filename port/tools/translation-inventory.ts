@@ -190,7 +190,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 		const keys = matches.filter(included);
 		if (matches.length && !keys.length) return;
 		const area = owner(surface);
-		const issue = area === 768 ? owner(location.file + '/' + location.symbol) : area;
+		const issue = surface === 'Action Tooltip' ? owner(key ?? '') : area === 768 ? owner(location.file + '/' + location.symbol) : area;
 		let status: Site['status'] = excluded ?? (keys.length ? 'missing lookup' : 'review');
 		if (lookup && keys.length) {
 			status = pack && !keys.some(({ module, key }) => {
@@ -232,6 +232,24 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			const symbol = location.symbol;
 			const dynamic = /^(?:format|format_args|anyhow|bail|write|writeln)!$/.test(call) && frame?.arg === (call.startsWith('write') ? 1 : 0);
 			const surface = source.file.split('/').pop()!.replace(/\.rs$/, '');
+			// hover.rs action_title looks up the key selected by (command, title). This route
+			// belongs to the tooltip only, even when a context menu shares both strings.
+			if (symbol === 'action_title') {
+				const tail = source.text.slice(end, end + 512);
+				const command = prefix.match(/^\s*"([^"]+)"\s*,\s*$/)?.[1];
+				const key = tail.match(/^\s*\)\s*=>\s*"(vs\/[^"]+#[^"]+)"/)?.[1];
+				if (command && key) {
+					add(location, 'Action Tooltip', english, key, true, false, 'action_title ' + command);
+					continue;
+				}
+				const scope = tail.match(/^\s*,\s*_\s*\)\s*=>\s*return (?:crate::nls::)?localize_in\("([^"]+)",\s*title\)/)?.[1];
+				if (scope) {
+					for (const [title, key] of Object.entries(reference.nlsKeys[scope] ?? {})) {
+						add(location, 'Action Tooltip', title, key, true, false, 'action_title ' + english);
+					}
+					continue;
+				}
+			}
 			// enabled_commands requires a registered handler. Include tables iterated by registration
 			// routines, as well as direct registrations. A mention in a menu or execute call isn't one.
 			if (ids.has(english) && ((call === 'register' && frame?.arg === 0) || (!call && /^(?:register_.*|.*_(?:COMMANDS|ACTIONS))$/.test(symbol)))) {

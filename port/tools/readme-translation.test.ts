@@ -130,3 +130,21 @@ test('scoped constants resolve by module and pack gaps use the exact lookup key'
 	], { [files]: { copy: 'Kopiuj ścieżkę' } });
 	expect(sites.filter(site => site.english === 'Copy Path').map(site => site.status)).toEqual(['missing pack entry', 'lookup']);
 });
+
+test('action_title keys apply to tooltips independently of shared context menu titles', () => {
+	const reference = { commandPalette: [], nlsKeys: { terminal: { Terminal: 'vs/workbench/contrib/terminal/common/terminalStrings#terminal' } } };
+	const sources = [{ file: 'workbench/hover.rs', text: `
+		fn action_title(command: &str, title: &str) {
+			let key = match (command, title) {
+				("files.copy", "Copy Path") => "${files}#copy",
+				("toggleTerminal", _) => return crate::nls::localize_in("terminal", title),
+				_ => return title,
+			};
+			crate::nls::localize_key(Some(key), title)
+		}
+		fn context_menu() { menu("files.copy", "Copy Path"); }` }];
+	const sites = inventory(index, reference, units, sources, { [files]: { copy: 'Kopiuj ścieżkę' } });
+	expect(sites.filter(site => site.english === 'Copy Path').map(site => site.status)).toEqual(['lookup', 'missing lookup']);
+	expect(sites.find(site => site.english === 'Terminal')).toMatchObject({ surface: 'Action Tooltip', issue: 775, status: 'missing pack entry' });
+	expect(portStrings(index, reference, units, [sources[0].text]).get('Copy Path')).toEqual({ routed: true, keys: [copy] });
+});
