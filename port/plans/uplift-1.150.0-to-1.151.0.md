@@ -88,14 +88,14 @@ The larger items: named layouts get settings per layout with a Layout tab in the
 
 ### M12 Files, dialogs and links
 
-- [ ] rscode#696: Simple file dialog keeps what was typed at the create folder prompt (#352577); an external link longer than 1,000 characters is confirmed in the custom dialog (#353022); a dropped native path is read as a file path, not a URI (#352441). Check: `port/tools/cargo-test -p app simple_file_dialog open_external` with simpleFileDialog.test.ts and trustedDomainsValidator.test.ts cases.
-- [ ] rscode#697: Modern Color file icons (#352486): arrives with the extension. Check: ui-pair of the Explorer with the color variant.
+- [x] rscode#696: Simple file dialog keeps what was typed at the create folder prompt (#352577); an external link longer than 1,000 characters is confirmed in the custom dialog (#353022); a dropped native path is read as a file path, not a URI (#352441). Check: `port/tools/cargo-test -p app simple_file_dialog open_external` with simpleFileDialog.test.ts and trustedDomainsValidator.test.ts cases.
+- [x] rscode#697: Modern Color file icons (#352486): arrives with the extension. Check: ui-pair of the Explorer with the color variant.
 - n/a: Windows watcher backslash excludes (#352438), no counterpart in the Rust watcher; recheck under M24.
 
 ### M13 Comments and hovers
 
-- [ ] rscode#698: `workbench/contrib/comments`, about 340 lines: a context menu on the comment gutter glyph (#352925, new `MenuId.CommentGlyphContext` with Toggle Editor Commenting, Collapse All Comments and Expand All Comments); the floating comment input grows with its text (#351593); a restored draft survives the reply editor's init (#351997). The comment usage telemetry (#352895) is skipped. Check: `port/tools/cargo-test -p app comments` with commentsController.test.ts, commentReply.test.ts and commentThreadFloatingWidget.test.ts cases; ui-pair of the floating widget with a long draft.
-- [ ] rscode#699: `platform/hover` `hoverWidget.ts`: Tab in a hover whose actions render after it shows sets up the focus trap then (#352029, shared part of a sessions commit). Check: `port/tools/cargo-test -p app hover`.
+- [x] rscode#698: `workbench/contrib/comments`, about 340 lines: a context menu on the comment gutter glyph (#352925, new `MenuId.CommentGlyphContext` with Toggle Editor Commenting, Collapse All Comments and Expand All Comments); the floating comment input grows with its text (#351593); a restored draft survives the reply editor's init (#351997). The comment usage telemetry (#352895) is skipped. Check: `port/tools/cargo-test -p app comments` with commentsController.test.ts, commentReply.test.ts and commentThreadFloatingWidget.test.ts cases; ui-pair of the floating widget with a long draft.
+- [x] rscode#699: `platform/hover` `hoverWidget.ts`: Tab in a hover whose actions render after it shows sets up the focus trap then (#352029, shared part of a sessions commit). Check: `port/tools/cargo-test -p app hover`.
 
 ### M14 Source control
 
