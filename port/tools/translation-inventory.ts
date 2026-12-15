@@ -171,6 +171,15 @@ function* literals({ file, text }: Source, registrations?: Set<string>) {
 	}
 }
 
+// keyCodes.ts, native-keymap and Chromium's DOM code table define stable keyboard identifiers.
+const keyboardTables: Record<string, string[]> = {
+	'keybindings/key_codes.rs': ['KEY_CODES', 'SCAN_CODES', 'NATIVE_WINDOWS_KEY_CODES'],
+	'keybindings/scan_codes.rs': ['SCAN_CODE_INFO'],
+	'keyboard_layout.rs': ['MAC_KEY_CODES'],
+	'keyboard_layout/windows.rs': ['WINDOWS_SCAN_CODES', 'VKEY_NAMES'],
+	'keyboard_layout/linux.rs': ['XKB_KEY_CODES'],
+};
+
 const menubar = 'vs/platform/menubar/electron-main/menubar#';
 const paletteFile = 'native/crates/app/src/command_palette/reference-commands.json';
 
@@ -226,6 +235,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 		}
 	}
 	for (const source of sources) {
+		const keyboardNames = Object.entries(keyboardTables).find(([file]) => source.file.endsWith('/' + file))?.[1];
 		for (const name of registrations.get(source.file)!) {
 			const id = resolve(name, source.file);
 			if (id) registered.add(id);
@@ -298,7 +308,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 			}
 			// Generated from vs/base/common/keyCodes.ts. These strings are key names and
 			// settings syntax, even if a command elsewhere uses the same word (e.g. Delete).
-			if (source.file.endsWith('/keybindings/key_codes.rs') && /^(KEY_CODES|SCAN_CODES|NATIVE_WINDOWS_KEY_CODES)$/.test(symbol)) {
+			if (keyboardNames?.includes(symbol)) {
 				add(location, surface, english, undefined, false, false, 'KeyCodeUtils or keyboard layout identifier', 'invariant');
 				continue;
 			}
