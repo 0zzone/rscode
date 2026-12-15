@@ -376,10 +376,12 @@ fn translated_command_tooltips_keep_the_original_only_in_search() {
 #[test]
 fn localized_focus_view_recovers_the_template_and_uses_the_view_scope() {
     let _pack = crate::nls::test_pack::set(serde_json::json!({
-        "vs/workbench/services/views/browser/viewsService": { "focus view": "Fokus na widok {0}" },
+        "vs/workbench/services/views/browser/viewsService": { "focus view": "Fokus na widok {0}", "show view": "Pokaż {0}" },
         "vs/workbench/contrib/output/browser/output.contribution": { "output": "Dane wyjściowe" }
     }));
     assert_eq!(palette_text("workbench.panel.output.focus", None, "Focus on Output View"), "Fokus na widok Dane wyjściowe");
+    assert_eq!(palette_text("workbench.view.extension.test", None, "Show Testing"), "Pokaż Testing");
+    assert_eq!(palette_text("other", None, "Show Testing"), "Show Testing");
     assert_eq!(palette_text("extension.focus", None, "Focus on Output View"), "Fokus na widok Output");
     assert_eq!(palette_text("other", None, "Focus on Output View"), "Focus on Output View");
 }

@@ -249,11 +249,20 @@ pub fn has_args_metadata(id: &str) -> bool {
 /// reference dump may have only the already formatted title and no template key.
 fn palette_text<'a>(id: &str, key: Option<&str>, english: &'a str) -> std::borrow::Cow<'a, str> {
     const FOCUS: &str = "vs/workbench/services/views/browser/viewsService#focus view";
-    if let Some(view) = id.strip_suffix(".focus")
+    let view = if let Some(view) = id.strip_suffix(".focus")
         && key.is_none_or(|key| key == FOCUS)
         && let Some(name) = english.strip_prefix("Focus on ").and_then(|title| title.strip_suffix(" View"))
     {
-        let template = crate::nls::localize_key(Some(FOCUS), "Focus on {0} View");
+        Some((view, name, FOCUS, "Focus on {0} View"))
+    } else if key.is_none() && let Some(name) = english.strip_prefix("Show ") && REFERENCE["nlsKeys"][id][name].is_string() {
+        Some((id, name, "vs/workbench/services/views/browser/viewsService#show view", "Show {0}"))
+    } else if key.is_none() && let Some(name) = english.strip_prefix("Toggle ") && REFERENCE["nlsKeys"][id][name].is_string() {
+        Some((id, name, "vs/workbench/services/views/browser/viewsService#toggle view", "Toggle {0}"))
+    } else {
+        None
+    };
+    if let Some((view, name, template_key, default)) = view {
+        let template = crate::nls::localize_key(Some(template_key), default);
         if template.contains("{0}") {
             return std::borrow::Cow::Owned(template.replace("{0}", &crate::nls::localize_in(view, name)));
         }

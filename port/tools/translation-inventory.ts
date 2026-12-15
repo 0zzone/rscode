@@ -443,7 +443,7 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 				registered.add(english);
 			}
 			// The reference rows below account for each use of the shared focus template.
-			if (surface === 'command_palette' && symbol === 'palette_text' && english === 'Focus on {0} View') continue;
+			if (surface === 'command_palette' && symbol === 'palette_text' && /^(Focus on \{0\} View|Show \{0\}|Toggle \{0\})$/.test(english)) continue;
 			if (call === 'Some' && parent?.arg === 0 && parent.call.startsWith('localize_')) continue;
 			if (/^(localize_key|localize_formatted|localize_args|main_label|localize_in)$/.test(call)) {
 				if (frame?.arg === 0) continue;
@@ -522,12 +522,14 @@ export function inventory(index: Index, reference: Reference, units: string[], s
 		if (!registered.has(item.id) && !(item.id.endsWith('.focus') && seen.has(item.id.slice(0, -6)))) continue;
 		if (item.titleKey && !included(split(item.titleKey))) continue;
 		const focus = item.id.endsWith('.focus') && item.title.match(/^Focus on (.+) View$/)?.[1];
-		const nameKey = focus && reference.nlsKeys[item.id.slice(0, -6)]?.[focus];
+		const view = item.title.match(/^(Show|Toggle) (.+)$/);
+		const nameKey = focus ? reference.nlsKeys[item.id.slice(0, -6)]?.[focus] : view && reference.nlsKeys[item.id]?.[view[2]];
+		const template = focus ? 'focus' : view && nameKey && view[1].toLowerCase();
 		if (nameKey && !included(split(nameKey))) continue;
 		for (const field of ['title', 'category', 'description'] as const) {
 			const english = item[field];
-			const key = item[`${field}Key`] ?? (focus && english === item.title && field !== 'category'
-				? 'vs/workbench/services/views/browser/viewsService#focus view' : undefined);
+			const key = item[`${field}Key`] ?? (template && english === item.title && field !== 'category'
+				? 'vs/workbench/services/views/browser/viewsService#' + template + ' view' : undefined);
 			if (english) {
 				const symbol = `commandPalette[${i}].${field} (${item.id})`;
 				add({ file: paletteFile, symbol }, 'Command Palette', english, key, true, false, key ? 'reference key' : 'English index');
